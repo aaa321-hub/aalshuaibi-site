@@ -37,7 +37,18 @@
 @font-face{font-family:'IBM Plex Sans';font-style:normal;font-display:swap;font-weight:600;src:url(fonts/plex-sans-600.woff2) format('woff2');}
 @font-face{font-family:'IBM Plex Mono';font-style:normal;font-display:swap;font-weight:400;src:url(fonts/plex-mono-400.woff2) format('woff2');}
 @font-face{font-family:'IBM Plex Mono';font-style:normal;font-display:swap;font-weight:500;src:url(fonts/plex-mono-500.woff2) format('woff2');}
-@font-face{font-family:'Source Serif 4';font-style:normal;font-display:swap;font-weight:200 900;src:url(fonts/source-serif.woff2) format('woff2');}</style>
+@font-face{font-family:'Source Serif 4';font-style:normal;font-display:swap;font-weight:200 900;src:url(fonts/source-serif.woff2) format('woff2');}
+.lang-menu { position: relative; }
+.lang-menu > summary { list-style: none; display: inline-flex; align-items: center; gap: .45rem; cursor: pointer; }
+.lang-menu > summary::-webkit-details-marker { display: none; }
+.lang-menu .flag { width: 20px; height: 15px; border-radius: 2px; box-shadow: 0 0 0 1px rgba(127,127,127,.35); flex: none; display: block; }
+.lang-menu .caret { font-size: .6em; opacity: .7; }
+.lang-menu ul { position: absolute; top: calc(100% + 6px); inset-inline-end: 0; margin: 0; padding: .3rem; list-style: none; background: var(--bg, #0b1418); border: 1px solid var(--line); border-radius: 3px; min-width: 9.5rem; z-index: 60; box-shadow: 0 10px 30px rgba(0,0,0,.35); }
+.lang-menu li a { display: flex; align-items: center; gap: .55rem; padding: .5rem .6rem; color: var(--ink); text-decoration: none; border-radius: 2px; font-size: .92rem; letter-spacing: 0; text-transform: none; font-family: inherit; }
+.lang-menu li a:hover, .lang-menu li a:focus-visible { background: rgba(127,127,127,.14); }
+.lang-menu li a[aria-current] { color: var(--muted); }
+.lang-menu li a[aria-current]::after { content: "✓"; margin-inline-start: auto; }
+</style>
 <style>
 /* Layout idea: a precision instrument at night. One dark world, a live
    surface-profile trace as the signature, tick marks and mono readouts
@@ -471,7 +482,7 @@ h1:focus { outline: none; }
       <a href="#notes" data-nav="notes">Notes</a>
       <a href="#contact" data-nav="contact">Contact</a>
     </nav>
-    <a class="theme-btn lang-btn" href="ar/" lang="ar" hreflang="ar" title="النسخة العربية">عربي</a>
+    <details class="lang-menu lang-btn"><summary class="theme-btn" aria-label="Language: English. Choose language"><img class="flag" src="img/flags/us.svg" alt="" width="20" height="15"><span class="caret" aria-hidden="true">▾</span></summary><ul><li><a href="./" lang="en" hreflang="en" aria-current="page"><img class="flag" src="img/flags/us.svg" alt="" width="20" height="15">English</a></li><li><a href="ar/" lang="ar" hreflang="ar"><img class="flag" src="img/flags/sa.svg" alt="" width="20" height="15">عربي</a></li></ul></details>
     <button class="theme-btn qs-btn" type="button" id="qs-open" aria-label="Search the site"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true" style="vertical-align:-2px"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg><span class="tx"> Search</span><kbd>/</kbd></button>
     <button class="theme-btn" type="button" id="theme-btn" aria-label="Switch light or dark theme">Light</button>
   </div>
@@ -1127,7 +1138,7 @@ h1:focus { outline: none; }
   </div>
 </footer>
 
-<script src="content.js?v=20261224i"></script>
+<script src="content.js?v=20261224j"></script>
 <script>
 (function () {
   var views = ["home", "work", "research", "projects", "ventures", "leadership", "teaching", "honors", "news", "notes", "contact"];
@@ -1542,5 +1553,11 @@ h1:focus { outline: none; }
 })();
 </script>
 <script data-goatcounter="https://aalshuaibi.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+
+<script>
+(function(){var m=document.querySelector('.lang-menu');if(!m)return;
+document.addEventListener('click',function(e){if(m.open&&!m.contains(e.target))m.open=false;});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&m.open){m.open=false;m.querySelector('summary').focus();}});})();
+</script>
 </body>
 </html>

@@ -86,6 +86,17 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
   nav { order: 3; width: 100%; overflow-x: auto; flex-wrap: nowrap; }
   nav a { white-space: nowrap; }
 }
+
+.lang-menu { position: relative; }
+.lang-menu > summary { list-style: none; display: inline-flex; align-items: center; gap: .45rem; cursor: pointer; }
+.lang-menu > summary::-webkit-details-marker { display: none; }
+.lang-menu .flag { width: 20px; height: 15px; border-radius: 2px; box-shadow: 0 0 0 1px rgba(127,127,127,.35); flex: none; display: block; }
+.lang-menu .caret { font-size: .6em; opacity: .7; }
+.lang-menu ul { position: absolute; top: calc(100% + 6px); inset-inline-end: 0; margin: 0; padding: .3rem; list-style: none; background: var(--bg, #0b1418); border: 1px solid var(--line); border-radius: 3px; min-width: 9.5rem; z-index: 60; box-shadow: 0 10px 30px rgba(0,0,0,.35); }
+.lang-menu li a { display: flex; align-items: center; gap: .55rem; padding: .5rem .6rem; color: var(--ink); text-decoration: none; border-radius: 2px; font-size: .92rem; letter-spacing: 0; text-transform: none; font-family: inherit; }
+.lang-menu li a:hover, .lang-menu li a:focus-visible { background: rgba(127,127,127,.14); }
+.lang-menu li a[aria-current] { color: var(--muted); }
+.lang-menu li a[aria-current]::after { content: "✓"; margin-inline-start: auto; }
 </style>
 <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
 </head>
@@ -104,7 +115,7 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
       <a href="#contact">تواصل</a>
     </nav>
     <div class="tools">
-      <a class="btn-sm" href="../" lang="en" hreflang="en">English</a>
+      <details class="lang-menu lang-btn"><summary class="btn-sm" aria-label="اللغة: العربية. اختر اللغة"><img class="flag" src="../img/flags/sa.svg" alt="" width="20" height="15"><span class="caret" aria-hidden="true">▾</span></summary><ul><li><a href="../" lang="en" hreflang="en"><img class="flag" src="../img/flags/us.svg" alt="" width="20" height="15">English</a></li><li><a href="../ar/" lang="ar" hreflang="ar" aria-current="page"><img class="flag" src="../img/flags/sa.svg" alt="" width="20" height="15">عربي</a></li></ul></details>
       <button class="btn-sm" type="button" id="theme-btn" aria-label="تبديل المظهر الفاتح أو الداكن">☀</button>
     </div>
   </div>
@@ -239,5 +250,11 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
 })();
 </script>
 <script data-goatcounter="https://aalshuaibi.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+
+<script>
+(function(){var m=document.querySelector('.lang-menu');if(!m)return;
+document.addEventListener('click',function(e){if(m.open&&!m.contains(e.target))m.open=false;});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&m.open){m.open=false;m.querySelector('summary').focus();}});})();
+</script>
 </body>
 </html>
