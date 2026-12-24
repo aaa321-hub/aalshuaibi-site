@@ -34,17 +34,16 @@ window.SITE = {
     ["2027", "New book chapter on the darknet ecosystem", "A chapter in Demystifying the Darknet on how extremist and illegal content spreads, and what that means for defenders.", "", "https://doi.org/10.4018/979-8-3373-9755-9.ch008"],
     ["2026", "Joined Intel", "Started as an Experienced Module Engineer in thin film process in Chandler, Arizona.", "joined-intel.jpg", ""],
     ["2026", "Pitching NanoCapture Technologies", "Nanoparticles for safer, more predictable carbon storage.", "pitch-co2-storage.jpg", "nanocapture/"],
+    ["2026", "At IEEE headquarters", "Treasurer training for IEEE section leaders, representing the Ithaca Section.", "ieee-headquarters.jpg", ""],
     ["2025", "Elevated to IEEE Senior Member", "Fourteen years after founding a student branch, a milestone I am proud of.", "ieee-senior-member-plaque.jpg", ""],
     ["2025", "Chair of the IEEE Ithaca Section", "Leading programs for engineers and students across the Ithaca area, 2025 to 2027.", "ieee-ithaca-banner.jpg", ""],
     ["2025", "Speaking at ICTIS 2025 in New York", "Securing serverless computing platforms: detection and response to emerging threats.", "ictis-2025-talk-1.jpg", ""],
     ["2025", "With IEEE volunteers and section leaders", "Meeting the people who keep IEEE sections running.", "ieee-event-group.jpg", ""],
-    ["2025", "At IEEE", "Representing the Ithaca Section.", "ieee-headquarters.jpg", ""],
     ["2025", "First-author paper in Energy & Fuels", "Two bench techniques, one clearer picture of what happens inside a porous solid. The core of my Ph.D.", "", "https://doi.org/10.1021/acs.energyfuels.5c02258"],
     ["2025", "Named an ACS Bridge Fellow", "Recognized by the American Chemical Society's Bridge program.", "", ""],
     ["2025", "Four IEEE conference papers on IoT and 6G security", "A year of collaboration on zero trust, blockchain protocols, and security education.", "", ""],
     ["2024", "Ph.D. from Cornell", "Hooded as a Doctor of Philosophy in Materials Science and Engineering.", "hooding-handshake.jpg", ""],
-    ["2024", "Talk at the ACS Spring Meeting", "Determining the hydrophilicity of porous media with dielectric spectroscopy and Hansen parameters. I also chaired a session.", "acs-2024-podium.jpg", ""],
-    ["2024", "On stage at ACS", "Presenting dielectric relaxation results in New Orleans.", "acs-2024-talk-slide.jpg", ""],
+    ["2024", "Talk at the ACS Spring Meeting", "In New Orleans, I presented how dielectric spectroscopy and Hansen parameters reveal the hydrophilicity of porous media, and chaired a session.", "acs-2024-podium.jpg", ""],
     ["2024", "Talk and three chaired sessions at the APS March Meeting", "Influence of temperature and wettability on the dielectric response of calcite.", "", "https://meetings.aps.org/Meeting/MAR24/Session/Z20.5"],
     ["2024", "ECS PRiME in Honolulu and the 245th ECS Meeting in San Francisco", "Dielectric spectroscopy of fluid and rock interactions for enhanced oil recovery.", "", ""],
     ["2024", "Colman Inclusive Leadership Program", "Completed Cornell's leadership program for graduate students and postdocs.", "colman-certificate.jpg", ""],
@@ -72,7 +71,7 @@ window.SITE = {
     ["Nanoparticle photoresists", "A study of how particle size changes photopatterning in hybrid inorganic-organic resists.", "Lithography", "Materials"],
     ["Perovskite-graphene solar cell", "A design concept for an inkjet-printed hybrid solar cell with improved stability.", "Energy", "Materials"],
     ["Zero trust for 6G and IoT", "A run of IEEE papers on survivability, blockchain protocols, and secure data aggregation for connected systems.", "Security · Networks", "Security"],
-    ["Graduate consulting", "Client projects with the Cornell Graduate Consulting Club, which I later led as President.", "Consulting", "Ventures"]
+    ["Graduate consulting", "Client projects with the Cornell Graduate Consulting Club, which I later led as President.", "Consulting", "Leadership"]
   ],
   "pubs": {
     "journals": [
@@ -108,8 +107,8 @@ window.SITE = {
   "tables": {
     "earlier": [
       ["2017 to 2018", "Business Analyst, management consulting", "Horváth &amp; Partners, Riyadh"],
-      ["2014", "Engineer II, process engineering", "SABIC, Saudi Arabia"],
       ["2017", "Researcher, advanced sensors: laser detection of bacteria in wells", "Saudi Aramco Research and Development Center"],
+      ["2014", "Engineer II, process engineering", "SABIC, Saudi Arabia"],
       ["2011 to 2013", "Summer internships: pilot plant engineering, power operations, field maintenance", "Saudi Aramco"]
     ],
     "talks": [
@@ -129,7 +128,7 @@ window.SITE = {
       ["2024", "Session Chair", "ACS Spring Meeting, New Orleans"],
       ["2023", "Symposium Assistant, three sessions", "MRS Fall Meeting, Boston"],
       ["2019 to 2022", "Vice President", "Cornell Saudi Club"],
-      ["2019", "Symposium Assistant, four sessions. Materials Voice advocate for research funding", "MRS Fall Meeting, Boston"],
+      ["2019", "Symposium Assistant, four sessions; Materials Voice advocate for research funding", "MRS Fall Meeting, Boston"],
       ["2017 to 2018", "Executive Committee Chair", "KAUST Alumni Chapter"],
       ["2015 to 2016", "Chair, International Business Relations Committee", "KAUST Graduate Student Council"],
       ["2014 to 2016", "Chapter Secretary", "Society of Petroleum Engineers, KAUST"],

@@ -448,6 +448,7 @@ h1:focus { outline: none; }
 @media (min-width: 1200px) { .site-head .nav { gap: 0.95rem; } .qs-btn .tx, .qs-btn kbd { display: none; } }
 @media (max-width: 1099px) { .lang-btn { padding: 0.3rem 0.5rem; font-size: 0.82rem; } }
 @media (max-width: 430px) { .brand { font-size: 0.95rem; } .site-head .wrap { column-gap: 0.4rem; } .theme-btn { padding: 0.32rem 0.45rem; } }
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 </style>
 </head>
 <body>
@@ -608,7 +609,7 @@ h1:focus { outline: none; }
   <div class="wrap page-head">
     <div class="stack">
       <p class="label t">Industry</p>
-      <h1>Work</h1>
+      <h1>Work</h1><h2 class="sr-only">Roles</h2>
       <p class="lede measure">I build hardware and the software around it: optical systems, characterization, process, and materials. I turn raw instrument data into decisions a team can act on, and I automate the analysis so engineers get answers instead of raw scans.</p>
     </div>
   </div>
@@ -708,7 +709,7 @@ h1:focus { outline: none; }
   <div class="wrap page-head">
     <div class="stack">
       <p class="label t">Science</p>
-      <h1>Research</h1>
+      <h1>Research</h1><h2 class="sr-only">Research themes</h2>
       <p class="lede measure">I study how materials behave at interfaces, and I invent the methods that reveal it. My work runs from nanoparticles and porous solids to semiconductor devices and secure hardware, and it has produced papers, two invention disclosures, and ventures.</p>
       <div class="btn-row"><a class="btn ghost" href="https://scholar.google.com/citations?user=Laf-2dgAAAAJ&hl=en">Google Scholar profile</a></div>
     </div>
@@ -748,7 +749,7 @@ h1:focus { outline: none; }
         <figure><div class="figbox"><img src="img/fig-dielectric-setup.png" alt="Diagram of a porous sample between two electrodes connected to an impedance analyzer, with the dielectric response plotted against frequency" loading="lazy"></div><figcaption>Dielectric spectroscopy: an alternating field probes the sample, and the shape of the response across frequency reveals how water is organized inside the pores.</figcaption></figure>
         <figure><div class="figbox"><img src="img/fig-hansen-spheres.png" alt="Three-dimensional Hansen solubility plot with two spheres marking high-polarity hydrophilic and low-polarity hydrophobic surfaces" loading="lazy"></div><figcaption>Hansen affinity parameters: testing a surface against many liquids places it in a three-dimensional map, separating water-loving surfaces from oil-loving ones.</figcaption></figure>
       </div>
-      <p class="muted measure">Adapted from AlShuaibi et al., <em>Energy &amp; Fuels</em> (2025). <a href="https://doi.org/10.1021/acs.energyfuels.5c02258">Read the paper</a></p>
+      <p class="muted measure">Adapted from AlShuaibi et al., <em>Energy &amp; Fuels</em> 2025, 39 (31), 15074–15087. Copyright 2025 American Chemical Society. <a href="https://doi.org/10.1021/acs.energyfuels.5c02258">Read the paper</a></p>
     </div>
   </section>
 
@@ -828,7 +829,7 @@ h1:focus { outline: none; }
   <div class="wrap page-head">
     <div class="stack">
       <p class="label t">Things I have built</p>
-      <h1>Projects</h1>
+      <h1>Projects</h1><h2 class="sr-only">Project list</h2>
       <p class="lede measure">Software, devices, hardware designs, and venture work. Some shipped inside companies, some became papers, some became startups.</p>
     </div>
   </div>
@@ -840,6 +841,7 @@ h1:focus { outline: none; }
         <button class="chip" type="button" data-f="Materials" aria-pressed="false">Materials and devices</button>
         <button class="chip" type="button" data-f="Ventures" aria-pressed="false">Ventures</button>
         <button class="chip" type="button" data-f="Security" aria-pressed="false">Security</button>
+        <button class="chip" type="button" data-f="Leadership" aria-pressed="false">Leadership</button>
       </div>
       <div class="grid3" id="projects-grid">
       </div>
@@ -1044,7 +1046,7 @@ h1:focus { outline: none; }
   <div class="wrap page-head">
     <div class="stack">
       <p class="label t">Updates</p>
-      <h1>News</h1>
+      <h1>News</h1><h2 class="sr-only">Updates</h2>
       <p class="lede measure">Papers, talks, awards, and milestones, newest first.</p>
     </div>
   </div>
@@ -1071,7 +1073,7 @@ h1:focus { outline: none; }
   <div class="wrap page-head">
     <div class="stack">
       <p class="label t">Contact</p>
-      <h1>Let's talk.</h1>
+      <h1>Let's talk.</h1><h2 class="sr-only">Ways to reach me</h2>
       <p class="lede measure">Looking to collaborate, or need a speaker? I would like to hear from you. My CV is one click away, and I am happy to share more by email.</p>
       <div class="btn-row"><a class="btn" href="AlShuaibi_CV.pdf" download="AlShuaibi_CV.pdf">Download CV</a></div>
     </div>
@@ -1080,7 +1082,6 @@ h1:focus { outline: none; }
     <div class="wrap">
       <dl class="contact-list">
         <div><dt>Email</dt><dd><a href="mailto:abalshuaibi@gmail.com">abalshuaibi@gmail.com</a> <button class="copy" type="button" data-copy="abalshuaibi@gmail.com">Copy email</button></dd></div>
-        <div><dt>Phone</dt><dd><a href="tel:+16072797638">(607) 279-7638</a></dd></div>
         <div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/abdullah-alshuaibi">linkedin.com/in/abdullah-alshuaibi</a></dd></div>
         <div><dt>Google Scholar</dt><dd><a href="https://scholar.google.com/citations?user=Laf-2dgAAAAJ&hl=en">Publications and citations</a></dd></div>
         <div><dt>GitHub</dt><dd><a href="https://github.com/aaa321-hub">github.com/aaa321-hub</a></dd></div>
@@ -1126,7 +1127,7 @@ h1:focus { outline: none; }
   </div>
 </footer>
 
-<script src="content.js?v=20261224g"></script>
+<script src="content.js?v=20261224h"></script>
 <script>
 (function () {
   var views = ["home", "work", "research", "projects", "ventures", "leadership", "teaching", "honors", "news", "notes", "contact"];
