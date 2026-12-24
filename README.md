@@ -11,3 +11,7 @@ Personal website of Abdullah AlShuaibi. Static site served by GitHub Pages.
   After adding a place, run `npm i d3-geo topojson-client topojson-simplify us-atlas world-atlas`
   in a scratch folder, then `NODE_PATH=<scratch>/node_modules node tools/build-map.mjs` to rebuild `map-data.js`.
   Map shapes: us-atlas and world-atlas (ISC license; US Census Bureau and Natural Earth data).
+- Arabic site (`ar/index.html`) is generated: run `NODE_PATH=<scratch>/node_modules python3 tools/build-ar.py`
+  (needs `npm i cssjanus`). Page text is in `tools/ar_strings.py`; list content (news, projects, tables,
+  map places, notes) is in `content.ar.js`. Publications and talk titles come from `content.js` in English.
+  The build prints any English text that has no Arabic yet.

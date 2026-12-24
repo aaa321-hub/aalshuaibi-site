@@ -355,7 +355,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
 
 /* Filters */
 .tools { display: flex; flex-wrap: wrap; gap: 0.8rem 1.2rem; align-items: center; margin: 1.4rem 0 0.4rem; }
-.search { flex: 1 1 260px; max-width: 420px; font: inherit; font-size: 1rem; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 2px; padding: 0.7rem 0.9rem; }
+.search { flex: 1 1 260px; min-width: 0; width: 100%; max-width: 420px; font: inherit; font-size: 1rem; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 2px; padding: 0.7rem 0.9rem; }
 .search:focus { outline: 3px solid var(--amber); outline-offset: 2px; }
 .chips { display: flex; flex-wrap: wrap; gap: 0.5rem; }
 .chip { font-family: var(--mono); font-size: 0.76rem; letter-spacing: 0.06em; text-transform: uppercase; background: transparent; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 0.42rem 0.85rem; cursor: pointer; }
@@ -1213,7 +1213,7 @@ h1:focus { outline: none; }
   </div>
 </footer>
 
-<script src="content.js?v=20261224m"></script>
+<script src="content.js?v=20261224n"></script>
 <script>
 (function () {
   var views = ["home", "work", "research", "projects", "ventures", "leadership", "teaching", "honors", "news", "notes", "contact"];
