@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="canonical" href="https://aalshuaibi.com/nanocapture/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NanoCapture Technologies | Nanoparticles for safer carbon storage</title>
+<meta name="description" content="NanoCapture Technologies is a venture in formation using nanoparticles to make underground carbon storage safer and more predictable.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="NanoCapture Technologies | Nanoparticles for safer carbon storage">
+<meta property="og:description" content="NanoCapture Technologies is a venture in formation using nanoparticles to make underground carbon storage safer and more predictable.">
+<meta property="og:url" content="https://aalshuaibi.com/nanocapture/">
+<meta property="og:image" content="https://aalshuaibi.com/img/headshot.jpg">
+<meta name="twitter:card" content="summary">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="stylesheet" href="../fonts/fonts.css?v=20261224">
+<style>
+/* Layout idea: the site reads like a geological cross-section. Wide grotesk
+   headlines, a report-style serif for reading, mono for depth and labels.
+   One bold thing: the hero cross-section. Everything else stays quiet. */
+:root {
+  --bg: #F0F2ED;
+  --surface: #FAFBF8;
+  --ink: #12211F;
+  --muted: #53625D;
+  --line: #C9D0C9;
+  --brine: #0B6B6E;
+  --on-brine: #FFFFFF;
+  --particle: #C98A12;
+  --strata-a: #E2E6DF;
+  --strata-b: #D5DBD2;
+  --cap: #3A4A46;
+  --formation: #BFD9D6;
+  --droplet: #FFFFFF;
+  --display: "Archivo", "Arial Narrow", Arial, sans-serif;
+  --body: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0D1716;
+    --surface: #142220;
+    --ink: #E7EDE8;
+    --muted: #9BAAA4;
+    --line: #2B3B38;
+    --brine: #55C4BE;
+    --on-brine: #06201F;
+    --particle: #F0B541;
+    --strata-a: #162523;
+    --strata-b: #1B2D2A;
+    --cap: #6F827D;
+    --formation: #17403F;
+    --droplet: #0D1716;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0D1716;
+  --surface: #142220;
+  --ink: #E7EDE8;
+  --muted: #9BAAA4;
+  --line: #2B3B38;
+  --brine: #55C4BE;
+  --on-brine: #06201F;
+  --particle: #F0B541;
+  --strata-a: #162523;
+  --strata-b: #1B2D2A;
+  --cap: #6F827D;
+  --formation: #17403F;
+  --droplet: #0D1716;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: 1.125rem;
+  line-height: 1.6;
+}
+img, svg { max-width: 100%; }
+a { color: var(--brine); text-underline-offset: 0.18em; }
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+  outline: 3px solid var(--particle);
+  outline-offset: 3px;
+}
+h1, h2, h3 {
+  font-family: var(--display);
+  font-stretch: 112%;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+  margin: 0;
+  text-wrap: balance;
+}
+h1 { font-size: clamp(2.5rem, 6.2vw, 4.5rem); }
+h2 { font-size: clamp(1.8rem, 3.6vw, 2.75rem); }
+h3 { font-size: 1.25rem; font-stretch: 105%; letter-spacing: -0.01em; line-height: 1.2; }
+p { margin: 0; }
+sub { font-size: 0.62em; line-height: 0; vertical-align: -0.2em; }
+.wrap { width: min(1120px, 100% - 2.5rem); margin-inline: auto; }
+.measure { max-width: 62ch; }
+.stack { display: flex; flex-direction: column; gap: 1.1rem; }
+.label {
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.lede { font-size: clamp(1.2rem, 2vw, 1.45rem); line-height: 1.45; color: var(--ink); }
+
+/* Header */
+.site-head {
+  border-bottom: 1px solid var(--line);
+  background: var(--bg);
+  position: sticky;
+  top: 0;
+  z-index: 5;
+}
+.site-head .wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  flex-wrap: wrap;
+  padding-block: 0.8rem;
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--display);
+  font-stretch: 118%;
+  font-weight: 800;
+  font-size: 1.1rem;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  text-decoration: none;
+}
+.brand svg { width: 28px; height: 28px; flex: none; }
+.nav { display: flex; flex-wrap: wrap; gap: 0.25rem 1.4rem; align-items: center; }
+.nav a {
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--ink);
+  text-decoration: none;
+  padding: 0.3rem 0;
+  border-bottom: 2px solid transparent;
+}
+.nav a:hover { border-bottom-color: var(--line); }
+.nav a[aria-current="page"] { border-bottom-color: var(--brine); color: var(--brine); }
+
+/* Buttons */
+.btn {
+  display: inline-block;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 1rem;
+  text-decoration: none;
+  padding: 0.85rem 1.35rem;
+  border: 2px solid var(--brine);
+  border-radius: 2px;
+  background: var(--brine);
+  color: var(--on-brine);
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+.btn:hover { transform: translateY(-2px); }
+.btn.ghost { background: transparent; color: var(--ink); border-color: var(--ink); }
+.btn-row { display: flex; flex-wrap: wrap; gap: 0.8rem; }
+
+/* Views */
+.view[hidden] { display: none; }
+section { padding-block: clamp(3rem, 7vw, 5.5rem); }
+section + section { border-top: 1px solid var(--line); }
+.page-head { padding-block: clamp(3rem, 7vw, 5rem) clamp(2rem, 4vw, 3rem); }
+.page-head .stack { gap: 1.4rem; }
+
+/* Hero */
+.hero { padding-block: clamp(2.5rem, 5vw, 4rem) 0; overflow: hidden; }
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: clamp(1.5rem, 4vw, 4rem);
+  align-items: end;
+}
+.hero-copy { padding-bottom: clamp(2.5rem, 6vw, 5rem); gap: 1.6rem; }
+.hero-figure { margin: 0; }
+.hero-figure svg { display: block; width: 100%; height: auto; }
+.hero-figure figcaption { padding: 0.5rem 0 0.9rem; }
+
+/* SVG parts */
+.s-a { fill: var(--strata-a); }
+.s-b { fill: var(--strata-b); }
+.s-cap { fill: var(--cap); }
+.s-form { fill: var(--formation); }
+.s-line { stroke: var(--line); stroke-width: 1; fill: none; }
+.s-ink { stroke: var(--ink); fill: none; }
+.s-inkfill { fill: var(--ink); }
+.s-txt { font-family: var(--mono); font-size: 11px; fill: var(--muted); letter-spacing: 0.04em; }
+.s-txt-strong { font-family: var(--mono); font-size: 11px; fill: var(--ink); letter-spacing: 0.04em; }
+.s-txt-cap { font-family: var(--mono); font-size: 11px; fill: var(--bg); letter-spacing: 0.04em; }
+.drop { fill: var(--droplet); stroke: var(--brine); stroke-width: 1.5; }
+.skin { fill: none; stroke: var(--particle); stroke-width: 3.2; stroke-linecap: round; stroke-dasharray: 0.1 5; }
+.dot { fill: var(--particle); }
+.pore { fill: var(--brine); opacity: 0.28; }
+.co2-arrow { stroke: var(--brine); stroke-width: 2; fill: none; }
+.co2-head { fill: var(--brine); }
+@media (prefers-reduced-motion: no-preference) {
+  .float { animation: float 7s ease-in-out infinite alternate; }
+  .float.b { animation-duration: 9s; animation-delay: -3s; }
+  .float.c { animation-duration: 11s; animation-delay: -6s; }
+}
+@keyframes float { from { transform: translateY(0); } to { transform: translateY(-5px); } }
+
+/* Two-column text blocks */
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: clamp(1.25rem, 4vw, 4rem);
+  align-items: start;
+}
+.split.center { align-items: center; }
+
+/* Three benefits: ruled columns, no cards */
+.cols {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.25rem, 3vw, 2.5rem);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.cols > li { border-top: 3px solid var(--ink); padding-top: 1rem; display: flex; flex-direction: column; gap: 0.5rem; }
+.cols p { color: var(--muted); }
+
+/* Steps */
+.steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(1rem, 2.5vw, 2rem);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  counter-reset: step;
+}
+.steps > li { counter-increment: step; display: flex; flex-direction: column; gap: 0.7rem; }
+.steps > li::before {
+  content: "0" counter(step);
+  font-family: var(--mono);
+  font-size: 0.85rem;
+  color: var(--brine);
+  border-top: 1px solid var(--ink);
+  padding-top: 0.7rem;
+}
+.steps p { color: var(--muted); font-size: 1.02rem; }
+.steps svg { display: block; width: 100%; height: auto; background: var(--surface); border: 1px solid var(--line); }
+
+/* Status strip */
+.status { background: var(--surface); }
+.status .wrap { display: flex; gap: 1rem 2rem; flex-wrap: wrap; align-items: baseline; }
+.status p { max-width: 70ch; }
+.status.slim { padding-block: 2rem; }
+
+/* Closing band */
+.band { background: var(--ink); color: var(--bg); border-top: 0; }
+.band .wrap { display: flex; flex-wrap: wrap; gap: 1.5rem 3rem; align-items: center; justify-content: space-between; }
+.band p { color: var(--bg); opacity: 0.85; }
+.band .btn { background: var(--bg); color: var(--ink); border-color: var(--bg); }
+
+/* Table */
+.table-scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; min-width: 620px; font-size: 1.02rem; }
+th, td { text-align: left; vertical-align: top; padding: 0.9rem 1rem 0.9rem 0; border-bottom: 1px solid var(--line); }
+thead th { font-family: var(--mono); font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); font-weight: 500; border-bottom: 1px solid var(--ink); }
+tbody th { font-family: var(--display); font-weight: 700; width: 24%; }
+td:last-child { color: var(--ink); border-left: 3px solid var(--brine); padding-left: 1rem; background: var(--surface); }
+td:nth-child(2) { color: var(--muted); }
+
+/* Lists */
+.checks { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.checks li { padding: 0.85rem 0 0.85rem 1.8rem; border-bottom: 1px solid var(--line); position: relative; }
+.checks li::before {
+  content: "";
+  position: absolute; left: 0.1rem; top: 1.4rem;
+  width: 0.7rem; height: 0.7rem; border-radius: 50%;
+  border: 3px dotted var(--particle);
+}
+.faq { margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem clamp(1.25rem, 4vw, 3rem); }
+.faq div { border-top: 1px solid var(--ink); padding-top: 0.9rem; }
+.faq dt { font-family: var(--display); font-weight: 700; margin-bottom: 0.3rem; }
+.faq dd { margin: 0; color: var(--muted); }
+
+/* People */
+.person { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: clamp(1.25rem, 4vw, 4rem); padding-block: 2rem; border-top: 1px solid var(--line); }
+.person:first-of-type { border-top: 1px solid var(--ink); }
+.person .role { color: var(--brine); }
+
+/* Contact */
+.contact-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: clamp(1.5rem, 5vw, 4.5rem); align-items: start; }
+form { display: grid; grid-template-columns: 1fr 1fr; gap: 1.1rem; }
+.field { display: flex; flex-direction: column; gap: 0.35rem; }
+.field.full { grid-column: 1 / -1; }
+.field label { font-family: var(--display); font-weight: 600; font-size: 0.95rem; }
+input, select, textarea {
+  font: inherit;
+  font-size: 1rem;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--muted);
+  border-radius: 2px;
+  padding: 0.7rem 0.8rem;
+  width: 100%;
+}
+textarea { min-height: 9rem; resize: vertical; }
+.form-note { grid-column: 1 / -1; color: var(--muted); font-size: 0.95rem; }
+.ready {
+  grid-column: 1 / -1;
+  border: 1px solid var(--brine);
+  border-left-width: 4px;
+  background: var(--surface);
+  padding: 1.1rem 1.2rem;
+  display: flex; flex-direction: column; gap: 0.8rem;
+}
+.ready[hidden] { display: none; }
+.ready pre { margin: 0; white-space: pre-wrap; font-family: var(--mono); font-size: 0.85rem; color: var(--muted); max-height: 12rem; overflow: auto; }
+.aside { display: flex; flex-direction: column; gap: 1.6rem; }
+.aside dl { margin: 0; display: flex; flex-direction: column; gap: 0.9rem; }
+.aside dt { font-family: var(--mono); font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.aside dd { margin: 0; overflow-wrap: anywhere; }
+.prompts { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 1rem; }
+.prompts li { border-top: 1px solid var(--line); padding-top: 0.9rem; }
+.prompts strong { font-family: var(--display); display: block; }
+.prompts span { color: var(--muted); }
+
+/* Footer */
+footer { border-top: 1px solid var(--ink); padding-block: 2.2rem 3rem; font-size: 0.95rem; color: var(--muted); }
+footer .wrap { display: flex; flex-direction: column; gap: 0.6rem; }
+footer strong { font-family: var(--display); color: var(--ink); }
+
+@media (max-width: 860px) {
+  .hero-grid, .split, .person, .contact-grid { grid-template-columns: minmax(0, 1fr); }
+  .hero-grid { align-items: start; }
+  .hero-copy { padding-bottom: 0; }
+  .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cols, .faq { grid-template-columns: minmax(0, 1fr); }
+  .site-head { position: static; }
+}
+@media (max-width: 480px) {
+  .steps, form { grid-template-columns: minmax(0, 1fr); }
+  body { font-size: 1.05rem; }
+}
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+</style>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="#home" aria-label="NanoCapture Technologies, home">
+      <svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="7" class="drop"/><circle cx="14" cy="14" r="11" class="skin" style="stroke-width:3.4;stroke-dasharray:0.1 5.76"/></svg>
+      NanoCapture
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="#home" data-nav="home">Home</a>
+      <a href="#how-it-works" data-nav="how-it-works">How it works</a>
+      <a href="#pilot" data-nav="pilot">Work with us</a>
+      <a href="#about" data-nav="about">About</a>
+      <a href="#contact" data-nav="contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<!-- HOME -->
+<div class="view" id="view-home">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="stack hero-copy">
+        <p class="label">Carbon storage in salt-water formations</p>
+        <h1>Keep stored CO<sub>2</sub> where you put it.</h1>
+        <p class="lede measure">NanoCapture Technologies is developing nanoparticles that slow the movement of CO<sub>2</sub> underground, so carbon storage projects are easier to predict, permit, and monitor.</p>
+        <div class="btn-row">
+          <a class="btn" href="#contact">Let's talk</a>
+          <a class="btn ghost" href="#how-it-works">See how it works</a>
+        </div>
+      </div>
+      <figure class="hero-figure">
+        <svg viewBox="0 0 520 540" role="img" aria-label="Cross-section of a storage site: an injection well passes through overburden and a caprock seal into a salt-water formation, where CO2 droplets wrapped in nanoparticle skins sit below the seal.">
+          <!-- strata -->
+          <rect x="72" y="60" width="448" height="78" class="s-a"/>
+          <rect x="72" y="138" width="448" height="64" class="s-b"/>
+          <rect x="72" y="202" width="448" height="88" class="s-a"/>
+          <rect x="72" y="290" width="448" height="30" class="s-cap"/>
+          <rect x="72" y="320" width="448" height="120" class="s-form"/>
+          <rect x="72" y="440" width="448" height="100" class="s-b"/>
+          <path d="M72 100 H520 M72 170 H520 M72 246 H520 M72 480 H520" class="s-line"/>
+          <!-- pores -->
+          <g>
+            <circle cx="96" cy="338" r="2" class="pore"/><circle cx="128" cy="362" r="2" class="pore"/><circle cx="104" cy="396" r="2" class="pore"/><circle cx="146" cy="420" r="2" class="pore"/><circle cx="236" cy="412" r="2" class="pore"/><circle cx="300" cy="428" r="2" class="pore"/><circle cx="352" cy="402" r="2" class="pore"/><circle cx="412" cy="424" r="2" class="pore"/><circle cx="470" cy="398" r="2" class="pore"/><circle cx="498" cy="350" r="2" class="pore"/><circle cx="452" cy="336" r="2" class="pore"/><circle cx="262" cy="342" r="2" class="pore"/><circle cx="214" cy="380" r="2" class="pore"/><circle cx="386" cy="372" r="2" class="pore"/><circle cx="328" cy="352" r="2" class="pore"/>
+          </g>
+          <!-- depth ruler -->
+          <path d="M56 60 V540" class="s-ink" stroke-width="1"/>
+          <g class="s-ink" stroke-width="1"><path d="M48 60 H56 M48 170 H56 M48 280 H56 M48 390 H56 M48 500 H56"/></g>
+          <text x="42" y="64" text-anchor="end" class="s-txt">0 m</text>
+          <text x="42" y="174" text-anchor="end" class="s-txt">500</text>
+          <text x="42" y="284" text-anchor="end" class="s-txt">1000</text>
+          <text x="42" y="394" text-anchor="end" class="s-txt">1500</text>
+          <text x="42" y="504" text-anchor="end" class="s-txt">2000</text>
+          <!-- surface and well -->
+          <path d="M72 60 H520" class="s-ink" stroke-width="2"/>
+          <rect x="169" y="38" width="22" height="22" class="s-inkfill"/>
+          <path d="M180 60 V400" class="s-ink" stroke-width="4"/>
+          <path d="M174 372 H186 M174 384 H186 M174 396 H186" class="s-ink" stroke-width="2"/>
+          <text x="200" y="52" class="s-txt-strong">Injection well</text>
+          <!-- CO2 leaving the well -->
+          <path d="M190 384 C 214 384, 226 372, 236 358" class="co2-arrow"/>
+          <path d="M240 350 l-9 4 l6 6 z" class="co2-head"/>
+          <!-- wrapped droplets under the seal -->
+          <g class="float"><circle cx="262" cy="340" r="9" class="drop"/><circle cx="262" cy="340" r="12.5" class="skin"/></g>
+          <g class="float b"><circle cx="300" cy="336" r="11" class="drop"/><circle cx="300" cy="336" r="14.5" class="skin"/></g>
+          <g class="float c"><circle cx="340" cy="342" r="8" class="drop"/><circle cx="340" cy="342" r="11.5" class="skin"/></g>
+          <g class="float b"><circle cx="376" cy="338" r="10" class="drop"/><circle cx="376" cy="338" r="13.5" class="skin"/></g>
+          <g class="float"><circle cx="414" cy="344" r="7" class="drop"/><circle cx="414" cy="344" r="10.5" class="skin"/></g>
+          <g class="float c"><circle cx="282" cy="372" r="8" class="drop"/><circle cx="282" cy="372" r="11.5" class="skin"/></g>
+          <g class="float"><circle cx="322" cy="376" r="9" class="drop"/><circle cx="322" cy="376" r="12.5" class="skin"/></g>
+          <g class="float b"><circle cx="360" cy="380" r="7" class="drop"/><circle cx="360" cy="380" r="10.5" class="skin"/></g>
+          <g class="float c"><circle cx="252" cy="398" r="7" class="drop"/><circle cx="252" cy="398" r="10.5" class="skin"/></g>
+          <!-- labels -->
+          <text x="508" y="88" text-anchor="end" class="s-txt">Overburden</text>
+          <text x="508" y="309" text-anchor="end" class="s-txt-cap">Caprock seal</text>
+          <text x="508" y="430" text-anchor="end" class="s-txt-strong">Salt-water formation</text>
+        </svg>
+        <figcaption class="label">Schematic. Depths are illustrative.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap split">
+      <div class="stack">
+        <p class="label">The problem</p>
+        <h2>Injected CO<sub>2</sub> does not stay still.</h2>
+      </div>
+      <div class="stack measure">
+        <p>CO<sub>2</sub> is lighter than the salty water it is injected into. It rises, spreads, and finds channels. That movement is the hardest part of a storage project to predict, and it is what regulators, financiers, and monitoring teams ask about first.</p>
+        <p>Today's chemical fixes were not built for this job. Surfactants and foams weaken in hot, very salty water, which is exactly where most storage happens.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap split center">
+      <div class="stack">
+        <p class="label">What we do</p>
+        <h2>A tougher skin for every droplet.</h2>
+        <p class="measure">Our nanoparticles gather at the surface where CO<sub>2</sub> meets water and lock together into a firm, elastic skin. Droplets wrapped this way resist merging and rising. The CO<sub>2</sub> moves less, and more of it stays trapped in the rock.</p>
+      </div>
+      <svg viewBox="0 0 520 240" role="img" aria-label="Left: bare CO2 droplets merge and rise. Right: a droplet wrapped in a packed layer of nanoparticles holds its shape.">
+        <rect x="0" y="0" width="520" height="240" class="s-form"/>
+        <path d="M260 16 V224" class="s-line" stroke-dasharray="3 5"/>
+        <!-- bare -->
+        <circle cx="92" cy="150" r="30" class="drop"/>
+        <circle cx="140" cy="128" r="38" class="drop"/>
+        <path d="M120 78 V40" class="co2-arrow"/><path d="M120 30 l-6 11 h12 z" class="co2-head"/>
+        <text x="20" y="222" class="s-txt-strong">Bare droplets merge and rise</text>
+        <!-- wrapped -->
+        <circle cx="390" cy="118" r="52" class="drop"/>
+        <circle cx="390" cy="118" r="59" class="skin" style="stroke-width:9;stroke-dasharray:0.1 11.58"/>
+        <text x="280" y="222" class="s-txt-strong">A wrapped droplet holds its shape</text>
+      </svg>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <ul class="cols">
+        <li><h3>More predictable.</h3><p>A slower, steadier plume is easier to model and easier to defend.</p></li>
+        <li><h3>Built for salt and heat.</h3><p>Designed for the conditions where surfactants give out.</p></li>
+        <li><h3>Fits your operation.</h3><p>Added to the injection you already run. No new wells, no new rock.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap split">
+      <div class="stack">
+        <p class="label">How we work with you</p>
+        <h2>Exploring it together, on real site conditions.</h2>
+      </div>
+      <div class="stack measure">
+        <p>We are looking for partners who want to explore how this approach behaves with their water chemistry, temperature, and rock.</p>
+        <div class="btn-row"><a class="btn ghost" href="#pilot">How we could work together</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="status slim">
+    <div class="wrap">
+      <p class="label">Where we are</p>
+      <p>NanoCapture is an early-stage venture based on research at Cornell University. The approach is demonstrated at laboratory scale. We are looking for partners to explore it with.</p>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="stack">
+        <h2>Have a storage site in a salt-water formation?</h2>
+        <p>Tell us about it. A first conversation takes 30 minutes.</p>
+      </div>
+      <a class="btn" href="#contact">Get in touch</a>
+    </div>
+  </section>
+</div>
+
+<!-- HOW IT WORKS -->
+<div class="view" id="view-how-it-works" hidden>
+  <div class="wrap page-head">
+    <div class="stack">
+      <p class="label">The approach</p>
+      <h1>How it works</h1><h2 class="sr-only">Step by step</h2>
+      <p class="lede measure">The result: CO<sub>2</sub> droplets that hold their shape and stay put.</p>
+    </div>
+  </div>
+
+  <section>
+    <div class="wrap">
+      <ol class="steps">
+        <li>
+          <svg viewBox="0 0 200 130" role="img" aria-label="A well delivers CO2 into a deep formation.">
+            <rect x="0" y="0" width="200" height="50" class="s-a"/>
+            <rect x="0" y="50" width="200" height="14" class="s-cap"/>
+            <rect x="0" y="64" width="200" height="66" class="s-form"/>
+            <path d="M60 0 V100" class="s-ink" stroke-width="4"/>
+            <path d="M68 96 H120" class="co2-arrow"/><path d="M130 96 l-11 -6 v12 z" class="co2-head"/>
+            <circle cx="150" cy="96" r="9" class="drop"/>
+          </svg>
+          <h3>CO<sub>2</sub> goes in as usual.</h3>
+          <p>You inject CO<sub>2</sub> into a deep salt-water formation the way you do today.</p>
+        </li>
+        <li>
+          <svg viewBox="0 0 200 130" role="img" aria-label="Nanoparticles spread evenly through salty water.">
+            <rect x="0" y="0" width="200" height="130" class="s-form"/>
+            <g><circle cx="28" cy="30" r="3.2" class="dot"/><circle cx="70" cy="22" r="3.2" class="dot"/><circle cx="112" cy="36" r="3.2" class="dot"/><circle cx="158" cy="24" r="3.2" class="dot"/><circle cx="46" cy="66" r="3.2" class="dot"/><circle cx="92" cy="72" r="3.2" class="dot"/><circle cx="138" cy="62" r="3.2" class="dot"/><circle cx="176" cy="78" r="3.2" class="dot"/><circle cx="24" cy="104" r="3.2" class="dot"/><circle cx="68" cy="110" r="3.2" class="dot"/><circle cx="118" cy="102" r="3.2" class="dot"/><circle cx="160" cy="112" r="3.2" class="dot"/></g>
+          </svg>
+          <h3>Nanoparticles travel in the water.</h3>
+          <p>They are designed to stay stable in hot, very salty water, where most particles and chemicals clump or fail.</p>
+        </li>
+        <li>
+          <svg viewBox="0 0 200 130" role="img" aria-label="Nanoparticles are drawn toward the surface of a CO2 droplet.">
+            <rect x="0" y="0" width="200" height="130" class="s-form"/>
+            <circle cx="100" cy="65" r="34" class="drop"/>
+            <g class="co2-arrow" style="stroke-width:1.5"><path d="M22 22 L52 40"/><path d="M178 22 L148 40"/><path d="M22 108 L52 90"/><path d="M178 108 L148 90"/></g>
+            <g><circle cx="20" cy="20" r="3.2" class="dot"/><circle cx="180" cy="20" r="3.2" class="dot"/><circle cx="20" cy="110" r="3.2" class="dot"/><circle cx="180" cy="110" r="3.2" class="dot"/><circle cx="60" cy="45" r="3.2" class="dot"/><circle cx="140" cy="45" r="3.2" class="dot"/><circle cx="60" cy="85" r="3.2" class="dot"/><circle cx="140" cy="85" r="3.2" class="dot"/><circle cx="100" cy="27" r="3.2" class="dot"/><circle cx="100" cy="103" r="3.2" class="dot"/></g>
+          </svg>
+          <h3>Particles find the boundary.</h3>
+          <p>Where CO<sub>2</sub> meets water, the nanoparticles gather at the surface.</p>
+        </li>
+        <li>
+          <svg viewBox="0 0 200 130" role="img" aria-label="Nanoparticles packed tightly around a droplet form a skin.">
+            <rect x="0" y="0" width="200" height="130" class="s-form"/>
+            <circle cx="100" cy="65" r="34" class="drop"/>
+            <circle cx="100" cy="65" r="39" class="skin" style="stroke-width:7;stroke-dasharray:0.1 8.75"/>
+          </svg>
+          <h3>The particles lock into a skin.</h3>
+          <p>They pack tightly around each droplet and form a firm, elastic layer. Wrapped droplets resist merging, resist rising, and are more likely to stay trapped in the pores of the rock.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap split">
+      <h2>Why this matters to your project</h2>
+      <p class="lede measure">A plume that moves less is a plume you can model with more confidence. That shows up where storage projects feel pressure: permit applications, monitoring plans, and long-term liability.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap stack" style="gap:2rem">
+      <h2>How it compares</h2>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th scope="col">Approach</th><th scope="col">Where it struggles</th><th scope="col">NanoCapture</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Direct injection</th><td>CO<sub>2</sub> rises and channels</td><td>Droplets are wrapped so they resist rising and merging</td></tr>
+            <tr><th scope="row">Surfactants and foams</th><td>Weaken in hot, very salty water; stick to the rock; leave a soft skin</td><td>Particles stay stable in salt and heat and form a firm skin</td></tr>
+            <tr><th scope="row">Mineralization</th><td>Needs reactive volcanic rock, which is rare near most emitters</td><td>Works in ordinary salt-water formations</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="status">
+    <div class="wrap split">
+      <div class="stack">
+        <p class="label">Evidence to date</p>
+        <h2>What we have shown so far</h2>
+      </div>
+      <div class="stack measure">
+        <p>In the laboratory, our particles form strong, solid-like skins at liquid surfaces in two stand-in systems. Droplets hold their shape instead of relaxing, and the skin wrinkles like a solid film when pressed.</p>
+        <p>The next step is to show the same behavior with real CO<sub>2</sub> at underground pressure, temperature, and salt levels. That is what we hope to explore with partners.</p>
+        <div class="btn-row"><a class="btn" href="#pilot">How we could work together</a></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- THE PILOT -->
+<div class="view" id="view-pilot" hidden>
+  <div class="wrap page-head">
+    <div class="stack">
+      <p class="label">Exploring partnerships</p>
+      <h1>Work with us</h1>
+      <p class="lede measure">NanoCapture is not selling anything yet. We are looking for partners to explore the approach with us. Here is what a joint study could look like.</p>
+    </div>
+  </div>
+
+  <section>
+    <div class="wrap stack" style="gap:2rem">
+      <h2>What a joint study could look like</h2>
+      <ol class="steps">
+        <li><h3>Screen.</h3><p>Match a nanoparticle formulation to the formation water and temperature.</p></li>
+        <li><h3>Small-scale test.</h3><p>Watch it work under pressure and heat in a chip-sized model of the rock.</p></li>
+        <li><h3>Rock test.</h3><p>Run it through core samples from the site.</p></li>
+        <li><h3>Field plan.</h3><p>Draft a step-by-step field procedure with clear pass or fail criteria.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap split">
+      <h2>What we would learn together</h2>
+      <ul class="checks">
+        <li>A formulation matched to your site</li>
+        <li>Results in the measures you already use: how much the CO<sub>2</sub> slows down, how stable it stays in your water, and how much more is trapped</li>
+        <li>A field procedure that fits your current injection workflow</li>
+        <li>Data you can put in front of your regulator and your monitoring team</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap split">
+      <h2>Who it is for</h2>
+      <p class="lede measure">Developers and operators of carbon storage sites in salt-water formations, and the laboratories that serve them. If your team is responsible for where the CO<sub>2</sub> goes, this is for you.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap stack" style="gap:2rem">
+      <h2>Common questions</h2>
+      <dl class="faq">
+        <div><dt>Is NanoCapture selling anything today?</dt><dd>No. We are an early-stage venture, and right now we want to talk with people who work on carbon storage.</dd></div>
+        <div><dt>Do we need new equipment?</dt><dd>No. The tests run on standard laboratory equipment, at your service lab or a partner lab.</dd></div>
+        <div><dt>Who owns the data?</dt><dd>We agree that in writing before we start.</dd></div>
+        <div><dt>Is this ready for full-scale injection?</dt><dd>Not yet. The next step is laboratory testing under real underground conditions.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="stack">
+        <h2>Interested? Let's talk.</h2>
+        <p>A first conversation takes 30 minutes.</p>
+      </div>
+      <a class="btn" href="#contact">Start a conversation</a>
+    </div>
+  </section>
+</div>
+
+<!-- ABOUT -->
+<div class="view" id="view-about" hidden>
+  <div class="wrap page-head">
+    <div class="stack">
+      <p class="label">The company</p>
+      <h1>About NanoCapture</h1>
+      <p class="lede measure">We turn careful laboratory science into something a storage operator can use, with clear numbers behind it.</p>
+    </div>
+  </div>
+
+  <section>
+    <div class="wrap split">
+      <h2>Why we started</h2>
+      <p class="measure">Carbon storage only works if the CO<sub>2</sub> stays where it is put, and if everyone involved can trust that it will. Too often, strong laboratory results never become a procedure an operator can follow or a number a regulator can check. NanoCapture exists to close that gap for one of the hardest problems in storage: controlling how CO<sub>2</sub> moves underground.</p>
+      <p class="measure" style="grid-column:2;color:var(--muted)">NanoCapture Technologies was developed under the earlier working names PlumeLock Labs and CarbonEdge Energy.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2 style="margin-bottom:2rem">The team</h2>
+      <article class="person">
+        <div class="stack" style="gap:0.4rem">
+          <h3>Abdullah AlShuaibi, Ph.D.</h3>
+          <p class="label role">Technical founder</p>
+        </div>
+        <div class="stack measure">
+          <p>Abdullah is a materials scientist and engineer who has spent his career at the surfaces where liquids meet solids and other liquids. He earned his Ph.D. in Materials Science and Engineering at Cornell University, where he studied how fluids behave inside porous rock and other porous materials, and continued that work as a postdoctoral fellow.</p>
+          <p>He has also worked where measurements decide what ships: he owned optical and process characterization for augmented reality hardware at Meta Reality Labs and qualified more than 15 production line tools at Magic Leap. That mix of interface science and industrial measurement discipline is what NanoCapture is built on.</p>
+          <p>He is an IEEE Senior Member, chairs the IEEE Ithaca Section, and has completed six I-Corps customer discovery programs.</p>
+          <p><a href="/">Abdullah's personal site</a></p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap stack" style="gap:2rem">
+      <h2>What guides us</h2>
+      <ul class="cols">
+        <li><h3>Proof before promises.</h3><p>We say what is shown and what is not yet.</p></li>
+        <li><h3>Your conditions, not ours.</h3><p>Every test uses your water, your temperature, your rock.</p></li>
+        <li><h3>Fit the operation.</h3><p>If it does not work with how you inject today, it does not work.</p></li>
+      </ul>
+    </div>
+  </section>
+</div>
+
+<!-- CONTACT -->
+<div class="view" id="view-contact" hidden>
+  <div class="wrap page-head">
+    <div class="stack">
+      <p class="label">Contact</p>
+      <h1>Get in touch</h1><h2 class="sr-only">Contact form</h2>
+      <p class="lede measure">Tell us about your storage site, or ask us anything about the approach. We reply within two business days.</p>
+    </div>
+  </div>
+
+  <section>
+    <div class="wrap contact-grid">
+      <form id="contact-form" novalidate>
+        <div class="field"><label for="f-name">Name</label><input id="f-name" name="name" autocomplete="name" required></div>
+        <div class="field"><label for="f-org">Organization</label><input id="f-org" name="org" autocomplete="organization"></div>
+        <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
+        <div class="field"><label for="f-role">I am a</label>
+          <select id="f-role" name="role">
+            <option>Storage developer or operator</option>
+            <option>Service laboratory</option>
+            <option>Investor or funder</option>
+            <option>Researcher</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="field full"><label for="f-msg">What are you working on?</label><textarea id="f-msg" name="msg" required></textarea></div>
+        <div class="field full"><div class="btn-row"><button class="btn" type="submit">Prepare my message</button></div></div>
+        <p class="form-note" id="form-error" role="alert" hidden></p>
+        <div class="ready" id="ready" hidden aria-live="polite">
+          <h3>Your message is ready to send.</h3>
+          <p>Copy it and email it to <strong>abalshuaibi@gmail.com</strong>, or open it in your email app.</p>
+          <pre id="ready-text"></pre>
+          <div class="btn-row">
+            <button class="btn" type="button" id="copy-btn">Copy message</button>
+            <a class="btn ghost" id="mail-link" href="mailto:abalshuaibi@gmail.com">Open in email app</a>
+          </div>
+        </div>
+      </form>
+
+      <div class="aside">
+        <dl>
+          <div><dt>Email</dt><dd><a href="mailto:abalshuaibi@gmail.com">abalshuaibi@gmail.com</a></dd></div>
+          <div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/abdullah-alshuaibi">linkedin.com/in/abdullah-alshuaibi</a></dd></div>
+        </dl>
+        <ul class="prompts">
+          <li><strong>Storage developers and operators.</strong><span>Tell us your formation type and where your project stands.</span></li>
+          <li><strong>Service laboratories.</strong><span>Tell us what pressure and temperature testing you run today.</span></li>
+          <li><strong>Funders and partners.</strong><span>Tell us what you would like to see next.</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</div>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><strong>NanoCapture Technologies</strong> · Safer, more predictable carbon storage</p>
+    <p class="measure">Based on research conducted at Cornell University. NanoCapture Technologies is a venture in formation and is not affiliated with or endorsed by Cornell University.</p>
+    <p>© 2026 NanoCapture Technologies</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var views = ["home", "how-it-works", "pilot", "about", "contact"];
+  var titles = { "home": "NanoCapture Technologies", "how-it-works": "How it works", "pilot": "Work with us", "about": "About", "contact": "Contact" };
+  var first = true;
+  function show() {
+    var name = (location.hash || "").replace("#", "");
+    if (views.indexOf(name) === -1) name = "home";
+    views.forEach(function (v) {
+      document.getElementById("view-" + v).hidden = v !== name;
+    });
+    document.querySelectorAll("[data-nav]").forEach(function (a) {
+      if (a.getAttribute("data-nav") === name) a.setAttribute("aria-current", "page");
+      else a.removeAttribute("aria-current");
+    });
+    if (!first) window.scrollTo(0, 0);
+    first = false;
+  }
+
+  /* open outside links in a new tab */
+  document.querySelectorAll('a[href^="http"]').forEach(function (a) { a.target = "_blank"; a.rel = "noopener"; });
+  window.addEventListener("hashchange", show);
+  show();
+
+  var form = document.getElementById("contact-form");
+  var err = document.getElementById("form-error");
+  var ready = document.getElementById("ready");
+  var readyText = document.getElementById("ready-text");
+  var mail = document.getElementById("mail-link");
+  var copyBtn = document.getElementById("copy-btn");
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var name = form.elements.name.value.trim();
+    var org = form.elements.org.value.trim();
+    var email = form.elements.email.value.trim();
+    var role = form.elements.role.value;
+    var msg = form.elements.msg.value.trim();
+    var missing = [];
+    if (!name) missing.push("your name");
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) missing.push("a valid email address");
+    if (!msg) missing.push("a short note on what you are working on");
+    if (missing.length) {
+      err.textContent = "Please add " + missing.join(", ") + ".";
+      err.hidden = false;
+      ready.hidden = true;
+      return;
+    }
+    err.hidden = true;
+    var body = "Name: " + name + "\n" +
+      (org ? "Organization: " + org + "\n" : "") +
+      "Email: " + email + "\n" +
+      "I am a: " + role + "\n\n" + msg;
+    readyText.textContent = body;
+    mail.href = "mailto:abalshuaibi@gmail.com?subject=" + encodeURIComponent("NanoCapture inquiry") + "&body=" + encodeURIComponent(body);
+    copyBtn.textContent = "Copy message";
+    ready.hidden = false;
+  });
+
+  copyBtn.addEventListener("click", function () {
+    var text = readyText.textContent;
+    var done = function () { copyBtn.textContent = "Copied"; };
+    var fail = function () { copyBtn.textContent = "Select the text above to copy"; };
+    try {
+      navigator.clipboard.writeText(text).then(done, fail);
+    } catch (e) { fail(); }
+  });
+})();
+</script>
+<script data-goatcounter="https://aalshuaibi.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

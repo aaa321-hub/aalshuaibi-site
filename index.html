@@ -1,0 +1,1545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Abdullah AlShuaibi, Ph.D. | Materials, optics, and hardware</title>
+<meta name="description" content="Abdullah AlShuaibi, Ph.D. (Cornell): materials scientist and hardware engineer working on thin film process at Intel. Research, papers, and ventures.">
+<meta name="author" content="Abdullah AlShuaibi">
+<link rel="canonical" href="https://aalshuaibi.com/">
+<meta name="theme-color" content="#091317">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Abdullah AlShuaibi, Ph.D.">
+<meta property="og:description" content="Abdullah AlShuaibi, Ph.D. (Cornell): materials scientist and hardware engineer working on thin film process at Intel. Research, papers, and ventures.">
+<meta property="og:url" content="https://aalshuaibi.com/">
+<meta property="og:image" content="https://aalshuaibi.com/img/share-card.jpg">
+<meta property="og:site_name" content="Abdullah AlShuaibi">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Abdullah AlShuaibi, Experienced Module Engineer at Intel, Ph.D. Cornell">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://aalshuaibi.com/img/share-card.jpg">
+<link rel="alternate" hreflang="en" href="https://aalshuaibi.com/">
+<link rel="alternate" hreflang="ar" href="https://aalshuaibi.com/ar/">
+<meta name="twitter:title" content="Abdullah AlShuaibi, Ph.D.">
+<meta name="twitter:description" content="Abdullah AlShuaibi, Ph.D. (Cornell): materials scientist and hardware engineer working on thin film process at Intel. Research, papers, and ventures.">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Abdullah AlShuaibi", "honorificSuffix": "Ph.D.", "url": "https://aalshuaibi.com/", "image": "https://aalshuaibi.com/img/headshot.jpg", "jobTitle": "Experienced Module Engineer", "worksFor": {"@type": "Organization", "name": "Intel"}, "alumniOf": [{"@type": "CollegeOrUniversity", "name": "Cornell University"}, {"@type": "CollegeOrUniversity", "name": "King Abdullah University of Science and Technology"}, {"@type": "CollegeOrUniversity", "name": "King Faisal University"}], "knowsAbout": ["Materials science", "Thin films", "Dielectric spectroscopy", "Semiconductor process", "Augmented reality optics"], "sameAs": ["https://www.linkedin.com/in/abdullah-alshuaibi", "https://scholar.google.com/citations?user=Laf-2dgAAAAJ", "https://github.com/aaa321-hub", "https://orcid.org/0000-0001-9073-5956", "https://www.researchgate.net/profile/Abdullah-Alshuaibi"]}</script>
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:'Archivo';font-style:normal;font-display:swap;font-weight:100 900;font-stretch:62% 125%;src:url(fonts/archivo.woff2) format('woff2');}
+@font-face{font-family:'IBM Plex Sans';font-style:normal;font-display:swap;font-weight:400;src:url(fonts/plex-sans-400.woff2) format('woff2');}
+@font-face{font-family:'IBM Plex Sans';font-style:normal;font-display:swap;font-weight:500;src:url(fonts/plex-sans-500.woff2) format('woff2');}
+@font-face{font-family:'IBM Plex Sans';font-style:normal;font-display:swap;font-weight:600;src:url(fonts/plex-sans-600.woff2) format('woff2');}
+@font-face{font-family:'IBM Plex Mono';font-style:normal;font-display:swap;font-weight:400;src:url(fonts/plex-mono-400.woff2) format('woff2');}
+@font-face{font-family:'IBM Plex Mono';font-style:normal;font-display:swap;font-weight:500;src:url(fonts/plex-mono-500.woff2) format('woff2');}
+@font-face{font-family:'Source Serif 4';font-style:normal;font-display:swap;font-weight:200 900;src:url(fonts/source-serif.woff2) format('woff2');}</style>
+<style>
+/* Layout idea: a precision instrument at night. One dark world, a live
+   surface-profile trace as the signature, tick marks and mono readouts
+   as the only ornament. Wide grotesk headlines carry the voice. */
+:root {
+  --bg: #091317;
+  --surface: #0F1D23;
+  --raised: #152930;
+  --ink: #E9F0EE;
+  --muted: #94A7A7;
+  --line: #23383F;
+  --teal: #3FD0C9;
+  --amber: #F2B84B;
+  --display: "Archivo", "Arial Narrow", Arial, sans-serif;
+  --body: "IBM Plex Sans", "Segoe UI", Helvetica, Arial, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: 1.06rem;
+  line-height: 1.6;
+}
+img { max-width: 100%; display: block; }
+a { color: var(--teal); text-underline-offset: 0.2em; }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--amber); outline-offset: 3px; }
+h1, h2, h3 {
+  font-family: var(--display);
+  font-stretch: 116%;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.04;
+  margin: 0;
+  text-wrap: balance;
+}
+h1 { font-size: clamp(2.7rem, 7.4vw, 6rem); }
+h2 { font-size: clamp(1.8rem, 3.8vw, 3rem); }
+h3 { font-size: 1.22rem; font-stretch: 106%; letter-spacing: -0.01em; line-height: 1.2; }
+p { margin: 0; }
+.wrap { width: min(1160px, 100% - 2.5rem); margin-inline: auto; }
+.measure { max-width: 64ch; }
+.stack { display: flex; flex-direction: column; gap: 1.1rem; }
+.label {
+  font-family: var(--mono);
+  font-size: 0.76rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.label.t { color: var(--teal); }
+.lede { font-size: clamp(1.15rem, 2vw, 1.4rem); line-height: 1.5; }
+.muted { color: var(--muted); }
+
+/* Header */
+.site-head { position: sticky; top: 0; z-index: 10; background: rgba(9, 19, 23, 0.88); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+.site-head .wrap { display: flex; align-items: center; justify-content: space-between; gap: 0.6rem 2rem; flex-wrap: wrap; padding-block: 0.8rem; }
+.brand { font-family: var(--display); font-stretch: 120%; font-weight: 800; font-size: 1.05rem; color: var(--ink); text-decoration: none; display: inline-flex; align-items: center; gap: 0.55rem; }
+.brand i { width: 10px; height: 10px; border-radius: 50%; background: var(--amber); display: inline-block; }
+.nav { display: flex; flex-wrap: wrap; gap: 0.2rem 1.15rem; }
+.nav a { font-family: var(--display); font-weight: 600; font-size: 0.93rem; color: var(--muted); text-decoration: none; padding: 0.3rem 0; border-bottom: 2px solid transparent; }
+.nav a:hover { color: var(--ink); }
+.nav a[aria-current="page"] { color: var(--ink); border-bottom-color: var(--teal); }
+
+/* Buttons */
+.btn { display: inline-block; font-family: var(--display); font-weight: 700; font-size: 1rem; text-decoration: none; padding: 0.85rem 1.4rem; border: 2px solid var(--teal); border-radius: 2px; background: var(--teal); color: #05201F; cursor: pointer; transition: transform 0.15s ease; }
+.btn:hover { transform: translateY(-2px); }
+.btn.ghost { background: transparent; color: var(--ink); border-color: var(--line); }
+.btn.ghost:hover { border-color: var(--ink); }
+.btn-row { display: flex; flex-wrap: wrap; gap: 0.8rem; }
+
+.view[hidden] { display: none; }
+section { padding-block: clamp(3rem, 7vw, 5.5rem); }
+section + section { border-top: 1px solid var(--line); }
+.page-head { padding-block: clamp(3rem, 7vw, 5rem) clamp(1.5rem, 4vw, 3rem); }
+.page-head .stack { gap: 1.3rem; }
+
+/* Hero */
+.hero { padding-block: clamp(2.5rem, 6vw, 4.5rem) 0; }
+.hero-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr); gap: clamp(1.5rem, 4vw, 4rem); align-items: center; }
+.hero-copy { gap: 1.5rem; }
+.hero h1 span { display: block; }
+.hero-facts { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--line); }
+.hero-facts li { padding: 0.9rem 1rem 0 0; display: flex; flex-direction: column; gap: 0.25rem; }
+.hero-facts li + li { padding-left: 1rem; border-left: 1px solid var(--line); }
+.hero-facts b { font-family: var(--mono); font-size: 0.76rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--amber); font-weight: 500; }
+.hero-facts span { font-size: 0.95rem; color: var(--muted); line-height: 1.4; }
+@media (max-width: 640px) { .hero-facts { grid-template-columns: minmax(0, 1fr); } .hero-facts li + li { padding-left: 0; border-left: 0; } }
+.hero .roles { font-family: var(--display); font-stretch: 108%; font-weight: 700; font-size: clamp(1.2rem, 2.4vw, 1.7rem); color: var(--teal); letter-spacing: -0.01em; }
+.portrait { position: relative; margin: 0; padding: 14px; }
+.portrait img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: top; filter: saturate(0.92) contrast(1.03); }
+.portrait::before, .portrait::after { content: ""; position: absolute; width: 34px; height: 34px; border: 2px solid var(--amber); }
+.portrait::before { top: 0; left: 0; border-right: 0; border-bottom: 0; }
+.portrait::after { bottom: 34px; right: 0; border-left: 0; border-top: 0; }
+.portrait figcaption { padding-top: 0.7rem; }
+
+/* News ticker */
+.ticker { margin-top: clamp(2rem, 5vw, 3.5rem); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: var(--surface); padding-block: 1.1rem 1.3rem; overflow: hidden; }
+.ticker-head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; flex-wrap: wrap; padding-bottom: 0.9rem; }
+.ticker-view { overflow-x: auto; scrollbar-width: none; }
+.ticker-view::-webkit-scrollbar { display: none; }
+.ticker-track { display: flex; gap: 1rem; width: max-content; padding-inline: 1.25rem; }
+.tcard { width: 250px; flex: none; display: flex; flex-direction: column; gap: 0.5rem; text-decoration: none; color: var(--ink); }
+.tcard img { width: 100%; height: 170px; object-fit: cover; object-position: center 25%; border: 1px solid var(--line); }
+.tcard b { font-family: var(--display); font-weight: 700; line-height: 1.25; font-size: 0.98rem; }
+.tcard:hover b { color: var(--teal); }
+@media (prefers-reduced-motion: no-preference) {
+  .ticker-view { overflow: hidden; }
+  .ticker-track { animation: slide 70s linear infinite; }
+  .ticker:hover .ticker-track, .ticker:focus-within .ticker-track, .ticker.paused .ticker-track { animation-play-state: paused; }
+}
+@keyframes slide { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+/* News and project grids */
+.grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); }
+.ncard { background: var(--bg); padding: 1.3rem; display: flex; flex-direction: column; gap: 0.6rem; }
+.ncard img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; object-position: center 25%; border: 1px solid var(--line); }
+.ncard p { color: var(--muted); font-size: 0.97rem; }
+.ncard a { font-family: var(--mono); font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; margin-top: auto; }
+.tags { font-family: var(--mono); font-size: 0.74rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--amber); margin-top: auto; }
+
+/* Proof strip */
+.proof { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2.4rem 0; list-style: none; margin: 0; padding: 0; }
+.proof li { padding: 0.4rem 1.4rem; border-left: 1px solid var(--line); display: flex; flex-direction: column; gap: 0.3rem; }
+.proof li:nth-child(4n+1) { border-left: 0; padding-left: 0; }
+.proof b { font-family: var(--display); font-stretch: 120%; font-weight: 800; font-size: clamp(2.2rem, 5vw, 3.6rem); line-height: 1; color: var(--ink); font-variant-numeric: tabular-nums; }
+.proof span { color: var(--muted); font-size: 0.98rem; }
+
+/* Four roles */
+.roles-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); }
+.role { background: var(--bg); padding: clamp(1.4rem, 3vw, 2.2rem); display: flex; flex-direction: column; gap: 0.8rem; text-decoration: none; color: var(--ink); transition: background 0.2s ease; }
+.role:hover { background: var(--surface); }
+.role h3 { font-size: clamp(1.5rem, 2.6vw, 2rem); font-stretch: 116%; }
+.role p { color: var(--muted); }
+.role .go { font-family: var(--mono); font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--teal); margin-top: auto; }
+
+/* Path */
+.path { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); border-top: 2px solid var(--line); }
+.path li { position: relative; padding: 1.2rem 0.9rem 0 0; display: flex; flex-direction: column; gap: 0.25rem; }
+.path li::before { content: ""; position: absolute; top: -7px; left: 0; width: 12px; height: 12px; border-radius: 50%; background: var(--bg); border: 2px solid var(--teal); }
+.path li:last-child::before { background: var(--amber); border-color: var(--amber); }
+.path time { font-family: var(--mono); font-size: 0.8rem; color: var(--teal); }
+.path strong { font-family: var(--display); font-weight: 700; line-height: 1.2; }
+.path span { color: var(--muted); font-size: 0.92rem; line-height: 1.4; }
+
+/* Photos */
+.photos { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
+.figs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; }
+.figs figure { margin: 0; display: flex; flex-direction: column; gap: 0.7rem; }
+.figbox { background: #F4F6F5; border-radius: 6px; padding: 1rem; display: flex; align-items: center; justify-content: center; height: clamp(240px, 32vw, 380px); }
+.figbox img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; }
+.figs figcaption { color: var(--muted); font-size: 0.95rem; line-height: 1.5; }
+@media (max-width: 760px) { .figs { grid-template-columns: minmax(0, 1fr); } }
+.photos figure { margin: 0; display: flex; flex-direction: column; gap: 0.6rem; }
+.photos img { width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; border: 1px solid var(--line); }
+.photos figcaption { font-size: 0.92rem; color: var(--muted); line-height: 1.4; }
+
+/* Band */
+.band { background: var(--teal); color: #05201F; border-top: 0; }
+.band .wrap { display: flex; flex-wrap: wrap; gap: 1.5rem 3rem; align-items: center; justify-content: space-between; }
+.band h2 { max-width: 20ch; }
+.band p { max-width: 46ch; font-weight: 500; }
+.band .btn { background: #05201F; color: var(--ink); border-color: #05201F; }
+
+/* Split and lists */
+.split { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: clamp(1.25rem, 4vw, 4rem); align-items: start; }
+.job { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: clamp(1.25rem, 4vw, 4rem); padding-block: 2.2rem; border-top: 1px solid var(--line); }
+.job:first-of-type { border-top: 2px solid var(--teal); }
+.job ul, .plain { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 0.75rem; }
+.job li, .plain li { padding-left: 1.3rem; position: relative; }
+.job li::before, .plain li::before { content: ""; position: absolute; left: 0; top: 0.72em; width: 0.6rem; height: 2px; background: var(--amber); }
+.cols3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.25rem, 3vw, 2.5rem); list-style: none; margin: 0; padding: 0; }
+.cols3 > li { border-top: 2px solid var(--line); padding-top: 1rem; display: flex; flex-direction: column; gap: 0.5rem; }
+.cols3 p { color: var(--muted); }
+.cols2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1.25rem, 3vw, 2.5rem); }
+
+.table-scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; min-width: 560px; font-size: 0.99rem; }
+th, td { text-align: left; vertical-align: top; padding: 0.75rem 1rem 0.75rem 0; border-bottom: 1px solid var(--line); }
+thead th { font-family: var(--mono); font-size: 0.74rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); font-weight: 500; border-bottom-color: var(--muted); }
+td.y { font-family: var(--mono); font-size: 0.86rem; color: var(--teal); white-space: nowrap; }
+td.m { color: var(--muted); }
+
+.pubs { list-style: none; margin: 0; padding: 0; }
+.pubs li { display: grid; grid-template-columns: 4.2rem minmax(0, 1fr); gap: 0.2rem 1rem; padding: 0.85rem 0; border-bottom: 1px solid var(--line); }
+.pubs time { font-family: var(--mono); font-size: 0.86rem; color: var(--teal); padding-top: 0.15rem; }
+.pubs a, .pubs .t { color: var(--ink); font-weight: 500; text-decoration-color: var(--line); }
+.pubs a:hover { text-decoration-color: var(--teal); }
+.pubs em { display: block; color: var(--muted); font-style: normal; font-size: 0.93rem; }
+.group-title { display: flex; align-items: baseline; gap: 0.8rem; margin: 2.2rem 0 0.4rem; }
+.group-title b { font-family: var(--mono); font-size: 0.8rem; color: var(--amber); }
+
+.venture { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: clamp(1.25rem, 4vw, 4rem); padding-block: 2.2rem; border-top: 1px solid var(--line); }
+.venture:first-of-type { border-top: 2px solid var(--amber); }
+.feature { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(1.25rem, 4vw, 4rem); align-items: center; }
+.feature img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border: 1px solid var(--line); }
+.feature.tall img { aspect-ratio: 3 / 4; object-position: top; }
+
+.contact-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); margin: 0; }
+.contact-list div { background: var(--bg); padding: 1.5rem; display: flex; flex-direction: column; gap: 0.4rem; }
+.contact-list dt { font-family: var(--mono); font-size: 0.76rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+.contact-list dd { margin: 0; font-family: var(--display); font-weight: 700; font-size: clamp(1.05rem, 2vw, 1.35rem); overflow-wrap: anywhere; }
+.contact-list dd a { color: var(--ink); text-decoration-color: var(--teal); }
+.copy { align-self: flex-start; font-family: var(--mono); font-size: 0.78rem; letter-spacing: 0.06em; text-transform: uppercase; background: transparent; color: var(--teal); border: 1px solid var(--line); border-radius: 2px; padding: 0.4rem 0.7rem; cursor: pointer; }
+.copy:hover { border-color: var(--teal); }
+
+footer { border-top: 1px solid var(--line); padding-block: 2rem 3rem; color: var(--muted); font-size: 0.92rem; }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.6rem 2rem; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .rise { animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+  .rise.d1 { animation-delay: 0.08s; } .rise.d2 { animation-delay: 0.16s; } .rise.d3 { animation-delay: 0.24s; }
+}
+@keyframes rise { from { transform: translateY(14px); } to { transform: none; } }
+
+@media (max-width: 900px) {
+  .hero-grid, .split, .job, .venture, .feature, .cols2 { grid-template-columns: minmax(0, 1fr); }
+  .portrait { max-width: 340px; }
+  .proof { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.6rem 0; }
+  .proof li:nth-child(2n+1) { border-left: 0; padding-left: 0; }
+  .path { grid-template-columns: minmax(0, 1fr); border-top: 0; border-left: 2px solid var(--line); }
+  .path li { padding: 0 0 1.4rem 1.4rem; }
+  .path li::before { top: 0.3rem; left: -7px; }
+  .photos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cols3, #bridges { grid-template-columns: minmax(0, 1fr) !important; }
+  .site-head { position: static; }
+}
+@media (max-width: 520px) {
+  .roles-grid, .contact-list, .grid3 { grid-template-columns: minmax(0, 1fr); }
+  .pubs li { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Light theme */
+:root { --head: rgba(9, 19, 23, 0.88); --on-teal: #05201F; }
+[data-theme="light"] {
+  --bg: #F5F8F7; --surface: #EAF0EE; --raised: #DFE8E5; --ink: #0C1B20; --muted: #4E6266;
+  --line: #CAD7D4; --teal: #0A7671; --amber: #A3600A; --head: rgba(245, 248, 247, 0.9); --on-teal: #FFFFFF;
+  color-scheme: light;
+}
+.site-head { background: var(--head) !important; }
+.btn { color: var(--on-teal); }
+[data-theme="light"] .band { color: #FFFFFF; }
+[data-theme="light"] .band .btn { background: #FFFFFF; color: #0C1B20; border-color: #FFFFFF; }
+.head-tools { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
+.theme-btn { font-family: var(--mono); font-size: 0.74rem; letter-spacing: 0.08em; text-transform: uppercase; background: transparent; color: var(--muted); border: 1px solid var(--line); border-radius: 2px; padding: 0.35rem 0.6rem; cursor: pointer; }
+.theme-btn:hover { color: var(--ink); border-color: var(--ink); }
+
+/* Filters */
+.tools { display: flex; flex-wrap: wrap; gap: 0.8rem 1.2rem; align-items: center; margin: 1.4rem 0 0.4rem; }
+.search { flex: 1 1 260px; max-width: 420px; font: inherit; font-size: 1rem; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 2px; padding: 0.7rem 0.9rem; }
+.search:focus { outline: 3px solid var(--amber); outline-offset: 2px; }
+.chips { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.chip { font-family: var(--mono); font-size: 0.76rem; letter-spacing: 0.06em; text-transform: uppercase; background: transparent; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 0.42rem 0.85rem; cursor: pointer; }
+.chip:hover { color: var(--ink); border-color: var(--ink); }
+.chip[aria-pressed="true"] { background: var(--teal); border-color: var(--teal); color: var(--on-teal); }
+.result-note { font-family: var(--mono); font-size: 0.8rem; color: var(--muted); }
+.pubs mark { background: color-mix(in srgb, var(--amber) 35%, transparent); color: inherit; padding: 0 0.1em; }
+[hidden] { display: none !important; }
+
+/* Clickable path */
+.path li { padding: 0; }
+.path button { all: unset; box-sizing: border-box; cursor: pointer; display: flex; flex-direction: column; gap: 0.25rem; padding: 1.2rem 0.9rem 0.6rem 0; width: 100%; height: 100%; }
+.path button:focus-visible { outline: 3px solid var(--amber); outline-offset: 2px; }
+.path button:hover strong { color: var(--teal); }
+.path li.on::before { background: var(--teal); box-shadow: 0 0 0 5px color-mix(in srgb, var(--teal) 25%, transparent); }
+.path li.on strong { color: var(--teal); }
+.path-detail { background: var(--surface); border: 1px solid var(--line); border-left: 3px solid var(--teal); padding: 1.3rem 1.5rem; display: flex; flex-direction: column; gap: 0.6rem; }
+.path-detail h3 { font-size: 1.3rem; }
+.path-detail p { color: var(--muted); max-width: 70ch; }
+.path-detail a { font-family: var(--mono); font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; }
+.path-hint { font-family: var(--mono); font-size: 0.78rem; color: var(--muted); }
+@media (max-width: 900px) {
+  .path button { padding: 0 0 1.2rem 1.4rem; }
+  .site-head .wrap { flex-wrap: wrap; row-gap: 0.4rem; }
+  .theme-btn { order: 2; margin-left: auto; }
+  .nav { order: 3; width: 100%; flex-wrap: nowrap; overflow-x: auto; gap: 1.1rem; scrollbar-width: none; padding-bottom: 0.2rem; }
+  .nav::-webkit-scrollbar { display: none; }
+  .nav a { white-space: nowrap; }
+}
+
+/* Quick search */
+.qs-btn kbd { font-family: var(--mono); font-size: 0.7rem; border: 1px solid var(--line); border-radius: 3px; padding: 0 0.3rem; margin-left: 0.3rem; }
+.head-btns { display: flex; gap: 0.5rem; }
+.qs { position: fixed; inset: 0; z-index: 50; background: rgba(3, 8, 10, 0.72); backdrop-filter: blur(4px); display: flex; justify-content: center; align-items: flex-start; padding: 10vh 1rem 1rem; }
+.qs-box { width: min(640px, 100%); background: var(--surface); border: 1px solid var(--line); border-top: 3px solid var(--teal); box-shadow: 0 30px 80px rgba(0,0,0,.45); }
+#qs-input { width: 100%; font: inherit; font-size: 1.15rem; color: var(--ink); background: transparent; border: 0; border-bottom: 1px solid var(--line); padding: 1.1rem 1.2rem; outline: none; }
+#qs-results { list-style: none; margin: 0; padding: 0.4rem 0; max-height: 52vh; overflow-y: auto; }
+#qs-results li { padding: 0.7rem 1.2rem; cursor: pointer; display: flex; flex-direction: column; gap: 0.15rem; }
+#qs-results li[aria-selected="true"], #qs-results li:hover { background: var(--raised); }
+#qs-results .where { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--teal); }
+#qs-results .what { color: var(--ink); font-size: 0.97rem; line-height: 1.4; }
+#qs-results mark { background: color-mix(in srgb, var(--amber) 40%, transparent); color: inherit; }
+#qs-results .empty { color: var(--muted); cursor: default; }
+.qs-foot { font-family: var(--mono); font-size: 0.72rem; color: var(--muted); padding: 0.6rem 1.2rem; border-top: 1px solid var(--line); }
+.flash { animation: flash 1.8s ease-out; }
+@keyframes flash { 0%, 30% { box-shadow: 0 0 0 3px var(--amber); background-color: color-mix(in srgb, var(--amber) 14%, transparent); } 100% { box-shadow: 0 0 0 3px transparent; } }
+
+.theme-btn:not(.qs-btn) .tx { display: none; }
+@media (min-width: 901px) and (max-width: 1199px) { .site-head .wrap { flex-wrap: wrap; row-gap: 0.4rem; } .qs-btn { order: 2; margin-left: auto; } .theme-btn:not(.qs-btn) { order: 2; } .site-head .nav { order: 3; width: 100%; flex-wrap: nowrap; overflow-x: auto; justify-content: space-between; } }
+@media (min-width: 901px) and (max-width: 1200px) { .site-head .nav { gap: 0.75rem; } .site-head .nav a { font-size: 0.86rem; } .qs-btn .tx { display: none; } }
+@media (max-width: 1500px) { .qs-btn kbd { display: none; } .site-head .nav { gap: 1.1rem; } }
+@media (min-width: 901px) { .qs-btn { margin-left: auto; } .site-head .wrap { gap: 0.6rem 1.4rem; } }
+@media (max-width: 900px) { .theme-btn:not(.qs-btn) { margin-left: 0; } .qs-btn kbd, .theme-btn .tx { display: none; } .theme-btn { padding: 0.4rem 0.55rem; font-size: 0.85rem; } }
+
+/* Lightbox */
+.zoomable { cursor: zoom-in; }
+.lb { position: fixed; inset: 0; z-index: 60; background: rgba(3, 8, 10, 0.94); display: flex; align-items: center; justify-content: center; padding: 3rem 4.5rem; }
+.lb figure { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 0.9rem; max-height: 100%; }
+.lb img { max-width: 100%; max-height: 80vh; width: auto; height: auto; object-fit: contain; border: 1px solid #23383F; background: #fff0; }
+.lb figcaption { color: #C9D6D4; max-width: 70ch; text-align: center; font-size: 0.97rem; }
+.lb-x, .lb-nav { position: absolute; background: transparent; color: #E9F0EE; border: 1px solid #3A5159; border-radius: 2px; cursor: pointer; font-size: 1.6rem; line-height: 1; width: 2.8rem; height: 2.8rem; }
+.lb-x { top: 1rem; right: 1rem; }
+.lb-prev { left: 1rem; top: 50%; } .lb-next { right: 1rem; top: 50%; }
+.lb-x:hover, .lb-nav:hover { border-color: #3FD0C9; color: #3FD0C9; }
+@media (max-width: 640px) { .lb { padding: 3.5rem 0.6rem; } .lb-nav { top: auto; bottom: 1rem; } }
+
+/* Contact card */
+.card-row { margin-top: 1.5rem; display: flex; flex-wrap: wrap; gap: 1.5rem 3rem; align-items: center; justify-content: space-between; background: var(--surface); border: 1px solid var(--line); padding: clamp(1.3rem, 3vw, 2rem); }
+.qr { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 0.5rem; }
+.qr img { width: 168px; height: 168px; background: #fff; padding: 6px; border-radius: 4px; }
+.contact-list dd .copy { margin-left: 0.4rem; vertical-align: middle; }
+
+/* Back to top + progress */
+.to-top { position: fixed; right: 1.2rem; bottom: 1.2rem; z-index: 20; width: 2.9rem; height: 2.9rem; border-radius: 50%; border: 1px solid var(--line); background: var(--surface); color: var(--teal); font-size: 1.2rem; cursor: pointer; box-shadow: 0 8px 24px rgba(0,0,0,.25); }
+.to-top:hover { border-color: var(--teal); }
+.progress { position: fixed; top: 0; left: 0; height: 3px; width: 0; background: linear-gradient(90deg, var(--teal), var(--amber)); z-index: 30; pointer-events: none; }
+
+/* Copy reference */
+.pub-copy { font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.06em; text-transform: uppercase; background: transparent; color: var(--muted); border: 1px solid var(--line); border-radius: 2px; padding: 0.2rem 0.5rem; margin-top: 0.4rem; cursor: pointer; }
+.pub-copy:hover { color: var(--teal); border-color: var(--teal); }
+
+/* Reveal on scroll */
+@media (prefers-reduced-motion: no-preference) {
+  .reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1); }
+  .reveal.in { opacity: 1; transform: none; }
+}
+
+/* Print: clean CV-like printout */
+@media print {
+  .site-head, .ticker, .band, .qs, .lb, .to-top, .progress, .tools, .chips, .btn-row, .card-row, .copy, .pub-copy, .path-hint, .path-detail, footer .wrap span:last-child { display: none !important; }
+  :root, [data-theme] { --bg: #fff; --surface: #fff; --ink: #000; --muted: #333; --line: #bbb; --teal: #075e5a; --amber: #7a4a05; }
+  .view[hidden] { display: block !important; }
+  body { font-size: 10.5pt; }
+  section { padding-block: 1rem; break-inside: avoid-page; }
+  .reveal { opacity: 1 !important; transform: none !important; }
+  a { color: #000; }
+}
+
+.skip { position: absolute; left: 1rem; top: -3rem; z-index: 100; background: var(--teal); color: var(--on-teal); padding: 0.6rem 1rem; font-weight: 600; text-decoration: none; }
+.skip:focus { top: 0.6rem; }
+main:focus { outline: none; }
+.ticker-tools { display: inline-flex; gap: 1rem; align-items: baseline; }
+.ticker-pause { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; background: transparent; color: var(--muted); border: 1px solid var(--line); border-radius: 2px; padding: 0.25rem 0.6rem; cursor: pointer; min-height: 28px; }
+.ticker-pause:hover { color: var(--ink); border-color: var(--ink); }
+@media (prefers-reduced-motion: reduce) { .ticker-pause { display: none; } }
+.zoomable:focus-visible { outline: 3px solid var(--amber); outline-offset: 3px; }
+.pub-copy, .copy { min-height: 28px; }
+.contact-list a, .ticker-head a.label { display: inline-block; padding-block: 0.25rem; }
+@media (max-width: 1099px) {
+  .site-head .wrap { position: relative; }
+  .site-head .nav { -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent); mask-image: linear-gradient(90deg, #000 85%, transparent); padding-right: 2.2rem; }
+  .site-head .nav.end { -webkit-mask-image: none; mask-image: none; }
+}
+
+.grid3 { background: transparent; border: 0; gap: 0; }
+.grid3 > .ncard { box-shadow: 0 0 0 0.5px var(--line), inset 0 0 0 0.5px var(--line); }
+h1:focus { outline: none; }
+#qs-results li:hover:not([aria-selected="true"]) { background: color-mix(in srgb, var(--raised) 55%, transparent); }
+@media (max-width: 380px) { .brand { font-size: 1rem; } .site-head .wrap { gap: 0.4rem 0.5rem; } }
+@media print {
+  section { break-inside: auto !important; }
+  img { max-height: 3.2in !important; width: auto !important; object-fit: contain; }
+  .ticker, .photos, #news-grid img { display: none !important; }
+  .view { break-before: page; } #view-home { break-before: auto; }
+}
+
+/* Notes */
+.notes { display: grid; gap: 1px; background: var(--line); border: 1px solid var(--line); }
+.note { background: var(--bg); padding: clamp(1.3rem, 3vw, 2rem); display: flex; flex-direction: column; gap: 0.7rem; }
+.note h2 { font-size: clamp(1.4rem, 2.6vw, 1.9rem); }
+.note .body { display: flex; flex-direction: column; gap: 0.9rem; max-width: 70ch; }
+.note .body p { color: var(--ink); }
+.note-toggle { align-self: flex-start; font-family: var(--mono); font-size: 0.76rem; letter-spacing: 0.08em; text-transform: uppercase; background: transparent; color: var(--teal); border: 1px solid var(--line); border-radius: 2px; padding: 0.4rem 0.8rem; cursor: pointer; min-height: 30px; }
+.note-toggle:hover { border-color: var(--teal); }
+/* Demo */
+.demo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); }
+.demo-card { background: var(--surface); padding: clamp(1.2rem, 3vw, 1.8rem); display: flex; flex-direction: column; gap: 0.9rem; }
+.demo-card h3 { font-size: 1.2rem; }
+#ds-plot { width: 100%; height: auto; background: var(--bg); border: 1px solid var(--line); }
+.demo-ctl { display: grid; grid-template-columns: 1fr auto; gap: 0.3rem 1rem; font-family: var(--mono); font-size: 0.8rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+.demo-ctl input { grid-column: 1 / -1; width: 100%; accent-color: var(--teal); min-height: 28px; }
+.demo-ctl output { color: var(--ink); }
+.demo-read { color: var(--ink); min-height: 3em; }
+.small { font-size: 0.86rem; }
+.hs-meter { position: relative; height: 14px; background: var(--bg); border: 1px solid var(--line); border-radius: 999px; overflow: hidden; }
+.hs-bar { height: 100%; width: 0; background: linear-gradient(90deg, var(--teal), var(--amber)); transition: width 0.35s ease; }
+.hs-mark { position: absolute; top: -2px; bottom: -2px; width: 2px; background: var(--ink); opacity: 0.7; }
+@media (max-width: 900px) { .demo { grid-template-columns: minmax(0, 1fr); } }
+.lang-btn { text-decoration: none; font-family: inherit; font-size: 0.9rem; letter-spacing: 0; text-transform: none; }
+@media (min-width: 901px) { .lang-btn { margin-left: auto; } .qs-btn { margin-left: 0 !important; } }
+@media (max-width: 1199px) { .lang-btn { order: 2; margin-left: auto; } .qs-btn { margin-left: 0 !important; } .site-head .nav { mask-image: linear-gradient(90deg, #000 85%, transparent); -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent); } .site-head .nav.end { mask-image: none; -webkit-mask-image: none; } }
+
+@media (min-width: 1200px) { .site-head .nav { gap: 0.95rem; } .qs-btn .tx, .qs-btn kbd { display: none; } }
+@media (max-width: 1099px) { .lang-btn { padding: 0.3rem 0.5rem; font-size: 0.82rem; } }
+@media (max-width: 430px) { .brand { font-size: 0.95rem; } .site-head .wrap { column-gap: 0.4rem; } .theme-btn { padding: 0.32rem 0.45rem; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main-content">Skip to content</a>
+<noscript><style>.view[hidden]{display:block!important}.reveal{opacity:1!important;transform:none!important}.ticker,.tools,.chips,#qs-open,#theme-btn,.path-hint{display:none!important}</style><p style="padding:1rem 1.25rem;margin:0;background:#152930;color:#E9F0EE">JavaScript is off, so the full page is shown. Publications and news are listed in my <a href="AlShuaibi_CV.pdf" style="color:#3FD0C9">CV (PDF)</a>.</p></noscript>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="#home"><i></i>Abdullah AlShuaibi</a>
+    <nav class="nav" aria-label="Main">
+      <a href="#home" data-nav="home">Home</a>
+      <a href="#work" data-nav="work">Work</a>
+      <a href="#research" data-nav="research">Research</a>
+      <a href="#projects" data-nav="projects">Projects</a>
+      <a href="#ventures" data-nav="ventures">Ventures</a>
+      <a href="#leadership" data-nav="leadership">Leadership</a>
+      <a href="#teaching" data-nav="teaching">Teaching</a>
+      <a href="#honors" data-nav="honors">Honors</a>
+      <a href="#news" data-nav="news">News</a>
+      <a href="#notes" data-nav="notes">Notes</a>
+      <a href="#contact" data-nav="contact">Contact</a>
+    </nav>
+    <a class="theme-btn lang-btn" href="ar/" lang="ar" hreflang="ar" title="النسخة العربية">عربي</a>
+    <button class="theme-btn qs-btn" type="button" id="qs-open" aria-label="Search the site"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true" style="vertical-align:-2px"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg><span class="tx"> Search</span><kbd>/</kbd></button>
+    <button class="theme-btn" type="button" id="theme-btn" aria-label="Switch light or dark theme">Light</button>
+  </div>
+</header>
+
+<main id="main-content" tabindex="-1">
+
+<!-- HOME -->
+<div class="view" id="view-home">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="stack hero-copy">
+        <p class="label t rise">Materials scientist · Optical and hardware engineer · Ph.D., Cornell</p>
+        <h1 class="rise d1"><span>Abdullah</span><span>AlShuaibi</span></h1>
+        <p class="roles rise d2">I work where materials, optics, and hardware meet.</p>
+        <p class="lede measure rise d2">I make materials, build the instruments that measure them, and write the software that turns those measurements into decisions.</p>
+        <ul class="hero-facts rise d3">
+          <li><b>Materials</b><span>Cornell Ph.D. on what happens at interfaces inside porous solids</span></li>
+          <li><b>Hardware</b><span>Semiconductor process at Intel, and optics for AR glasses at Meta and Magic Leap</span></li>
+          <li><b>Software</b><span>Python pipelines that automate the analysis of instrument data</span></li>
+        </ul>
+        <div class="btn-row rise d3">
+          <a class="btn" href="#work">See my engineering work</a>
+          <a class="btn ghost" href="#research">Research</a>
+          <a class="btn ghost" href="AlShuaibi_CV.pdf" download="AlShuaibi_CV.pdf">Download CV</a>
+        </div>
+      </div>
+      <figure class="portrait rise d1">
+        <img src="img/headshot.jpg" alt="Portrait of Abdullah AlShuaibi" width="960" height="1200" fetchpriority="high">
+        <figcaption class="label">IEEE Senior Member · ACS Bridge Fellow</figcaption>
+      </figure>
+    </div>
+    <div class="ticker">
+      <div class="wrap ticker-head">
+        <span class="label t">In the field</span>
+        <span class="ticker-tools"><button class="ticker-pause" type="button" id="ticker-pause" aria-pressed="false">Pause</button><a class="label" href="#news">See all news</a></span>
+      </div>
+      <div class="ticker-view"><div class="ticker-track" id="ticker"></div></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <ul class="proof" id="numbers"></ul>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap stack" style="gap:2.2rem">
+      <div class="split">
+        <div class="stack">
+          <p class="label t">At the edge of fields</p>
+          <h2>My edge is the space between fields.</h2>
+        </div>
+        <div class="stack measure">
+          <p class="lede">I trained as an electrical engineer, became a materials scientist, and built optical hardware. Every move carried tools across a border, and that is where my best work comes from.</p>
+          <p class="muted">Deep technical roots in each field, plus the habit of connecting them, is how I find answers that a single discipline misses.</p>
+        </div>
+      </div>
+      <ul class="cols3" style="grid-template-columns:repeat(4,minmax(0,1fr))" id="bridges"></ul>
+    </div>
+  </section>
+
+
+  <section>
+    <div class="wrap stack" style="gap:2rem">
+      <div class="stack">
+        <p class="label">Four ways I work</p>
+        <h2>One person. Four kinds of ownership.</h2>
+      </div>
+      <div class="roles-grid">
+        <a class="role" href="#work">
+          <p class="label t">01 · Engineer and developer</p>
+          <h3>I build the system and write the software.</h3>
+          <p>Today I work on thin film process technology at Intel. Before that, at Meta Reality Labs I owned optical characterization for augmented reality waveguides, and at Magic Leap I qualified more than 15 production line tools. I design the system, write the Python that automates it, and stand behind the decisions it drives.</p>
+          <span class="go">Engineering work →</span>
+        </a>
+        <a class="role" href="#research">
+          <p class="label t">02 · Scientist</p>
+          <h3>I follow problems across fields.</h3>
+          <p>At Cornell I developed a new way to see what liquids do inside porous materials, with applications from batteries to carbon storage. My publications span materials, energy, control systems, and hardware security.</p>
+          <span class="go">Research and publications →</span>
+        </a>
+        <a class="role" href="#ventures">
+          <p class="label t">03 · Founder</p>
+          <h3>I take results past the paper.</h3>
+          <p>I am turning research into ventures: NanoCapture Technologies for safer carbon storage, shaped by customer discovery in NSF and NASA I-Corps programs; AquaPurge for removing PFAS from water; and EnergeTech, a team venture in porous carbons where I lead materials.</p>
+          <span class="go">Ventures →</span>
+        </a>
+        <a class="role" href="#leadership">
+          <p class="label t">04 · Leader</p>
+          <h3>I build communities and bring people along.</h3>
+          <p>I founded an IEEE student branch as a sophomore and now chair the IEEE Ithaca Section. I have led the Cornell Graduate Consulting Club as President, taught engineering at Cornell, and chaired sessions at national conferences.</p>
+          <span class="go">Leadership and service →</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap stack" style="gap:2.2rem">
+      <div class="stack">
+        <p class="label">The path</p>
+        <h2>Electrical engineer, then materials scientist, then hardware builder.</h2>
+        <p class="measure muted">The pattern has been the same at every stop: take ownership, build it properly, and bring people along.</p>
+      </div>
+      <p class="path-hint">Tap any stop for details.</p>
+      <ol class="path">
+        <li><button type="button" data-i="0" aria-controls="path-detail" aria-expanded="false"><time>2014</time><strong>B.S., Electrical and Electronics Engineering</strong><span>King Faisal University. Founded its IEEE student branch.</span></button></li>
+        <li><button type="button" data-i="1" aria-controls="path-detail" aria-expanded="false"><time>2016</time><strong>M.S., KAUST</strong><span>Electrical and Computer Engineering. Cleanroom device fabrication.</span></button></li>
+        <li><button type="button" data-i="2" aria-controls="path-detail" aria-expanded="false"><time>2018</time><strong>Virgin Hyperloop One</strong><span>Materials R&amp;D, Los Angeles.</span></button></li>
+        <li><button type="button" data-i="3" aria-controls="path-detail" aria-expanded="false"><time>2023</time><strong>Magic Leap</strong><span>Optical process engineering on the eyepiece factory line.</span></button></li>
+        <li><button type="button" data-i="4" aria-controls="path-detail" aria-expanded="false"><time>2024</time><strong>Ph.D., Cornell</strong><span>Materials Science and Engineering.</span></button></li>
+        <li><button type="button" data-i="5" aria-controls="path-detail" aria-expanded="false"><time>2024 to 2026</time><strong>Postdoc and Visiting Lecturer</strong><span>Cornell. Coatings research with a startup, and teaching.</span></button></li>
+        <li><button type="button" data-i="6" aria-controls="path-detail" aria-expanded="false"><time>2026</time><strong>Meta Reality Labs</strong><span>Optical engineering for AR waveguide eyepieces.</span></button></li>
+        <li><button type="button" data-i="7" aria-controls="path-detail" aria-expanded="false"><time>2026 to now</time><strong>Intel</strong><span>Experienced Module Engineer, thin film process. Chandler, Arizona.</span></button></li>
+      </ol>
+      <div class="path-detail" id="path-detail" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <h2>Building something hard? Let's talk.</h2>
+      <div class="stack">
+        <p>Open to collaborations, speaking, and research partnerships in materials and optics.</p>
+        <div class="btn-row"><a class="btn" href="#contact">Get in touch</a></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- WORK -->
+<div class="view" id="view-work" hidden>
+  <div class="wrap page-head">
+    <div class="stack">
+      <p class="label t">Industry</p>
+      <h1>Work</h1>
+      <p class="lede measure">I build hardware and the software around it: optical systems, characterization, process, and materials. I turn raw instrument data into decisions a team can act on, and I automate the analysis so engineers get answers instead of raw scans.</p>
+    </div>
+  </div>
+
+  <section>
+    <div class="wrap">
+      <article class="job">
+        <div class="stack" style="gap:0.5rem">
+          <p class="label t">2026 to present · Chandler, AZ</p>
+          <h3>Experienced Module Engineer</h3>
+          <p class="muted">Intel</p>
+        </div>
+        <ul>
+          <li>Thin film process engineering for semiconductor technology development.</li>
+        </ul>
+      </article>
+      <article class="job">
+        <div class="stack" style="gap:0.5rem">
+          <p class="label t">2026 · Redmond, WA</p>
+          <h3>Optical and Process Engineer</h3>
+          <p class="muted">Meta Reality Labs, Eyepiece Engineering</p>
+        </div>
+        <ul>
+          <li>Owned optical and process characterization for AR waveguide builds, from surface and thin-film measurements to optical performance.</li>
+          <li>Ran cross-operator Gage R&amp;R studies and aligned operators on one measurement and processing convention.</li>
+          <li>Built Python pipelines that batch-process 3D surface scans into standard metrics, replacing manual per-scan analysis.</li>
+          <li>Made process capability reporting traceable back to its source data.</li>
+          <li>Delivered root-cause findings and validation reports to optical design, process, and manufacturing teams.</li>
+        </ul>
+      </article>
+      <article class="job">
+        <div class="stack" style="gap:0.5rem">
+          <p class="label t">2023 · Plantation, FL</p>
+          <h3>Optical Process Engineer</h3>
+          <p class="muted">Magic Leap, Eyepiece Factory</p>
+        </div>
+        <ul>
+          <li>Led Gage R&amp;R qualification for more than 15 tools on the eyepiece production line.</li>
+          <li>Designed a long-term stability program with control charts and KPI dashboards to catch process drift before it reached product.</li>
+          <li>Investigated failure modes and closed root causes with tool engineers.</li>
+          <li>Built an interactive GRR and stability dashboard adopted by the process engineering team.</li>
+        </ul>
+      </article>
+      <article class="job">
+        <div class="stack" style="gap:0.5rem">
+          <p class="label t">2018 to 2026 · Ithaca, NY</p>
+          <h3>Researcher, Postdoctoral Fellow, Visiting Lecturer</h3>
+          <p class="muted">Cornell University</p>
+        </div>
+        <ul>
+          <li>Developed a method that combines dielectric spectroscopy with Hansen affinity parameters to read pore connectivity and surface chemistry in porous materials.</li>
+          <li>As a postdoctoral fellow, worked on coating and emulsion characterization with a Cornell startup.</li>
+          <li>Taught ENGR 5910 and ENGR 5920, the Innovation Collaborative courses, as Visiting Lecturer in Cornell Engineering.</li>
+        </ul>
+      </article>
+      <article class="job">
+        <div class="stack" style="gap:0.5rem">
+          <p class="label t">2018 · Los Angeles, CA</p>
+          <h3>Graduate Researcher Intern, Materials R&amp;D</h3>
+          <p class="muted">Virgin Hyperloop One</p>
+        </div>
+        <ul>
+          <li>Ran laboratory tests on candidate materials to open up new applications for the hyperloop system.</li>
+          <li>Characterized how materials behave in a vacuum environment, comparing outgassed and un-outgassed samples.</li>
+          <li>Worked inside a fast-moving engineering team building a new mode of transport from scratch.</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap stack" style="gap:1.6rem">
+      <h2>Earlier roles</h2>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>Dates</th><th>Role</th><th>Organization</th></tr></thead>
+          <tbody data-list="earlier"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap stack" style="gap:1.8rem">
+      <h2>Skills</h2>
+      <ul class="cols3">
+        <li><h3>Software and data</h3><p>Python (pandas, SciPy), JMP, instrument automation over API, dashboards, Linux, MATLAB, FPGA design.</p></li>
+        <li><h3>Materials and fabrication</h3><p>Cleanroom lithography, etch, and deposition. SEM, TEM, AFM, XRD, XPS, FTIR. Dielectric and impedance spectroscopy.</p></li>
+        <li><h3>Test, quality, and process</h3><p>Gage R&amp;R and MSA, SPC, Cpk, DMAIC, root-cause analysis, Lean Six Sigma Green Belt.</p></li>
+      </ul>
+    </div>
+  </section>
+</div>
+
+<!-- RESEARCH -->
+<div class="view" id="view-research" hidden>
+  <div class="wrap page-head">
+    <div class="stack">
+      <p class="label t">Science</p>
+      <h1>Research</h1>
+      <p class="lede measure">I study how materials behave at interfaces, and I invent the methods that reveal it. My work runs from nanoparticles and porous solids to semiconductor devices and secure hardware, and it has produced papers, two invention disclosures, and ventures.</p>
+      <div class="btn-row"><a class="btn ghost" href="https://scholar.google.com/citations?user=Laf-2dgAAAAJ&hl=en">Google Scholar profile</a></div>
+    </div>
+  </div>
+
+  <section>
+    <div class="wrap">
+      <ul class="cols3">
+        <li>
+          <p class="label t">Theme 1</p>
+          <h3>Seeing inside porous materials</h3>
+          <p>How a liquid wets and moves through a porous solid controls batteries, fuel cells, and underground storage, yet it is hard to observe directly. I combined dielectric spectroscopy with Hansen affinity parameters to give a practical readout of pore connectivity and surface chemistry.</p>
+          <a href="https://doi.org/10.1021/acs.energyfuels.5c02258">Read the paper</a>
+        </li>
+        <li>
+          <p class="label t">Theme 2</p>
+          <h3>Nanoparticles that organize at interfaces</h3>
+          <p>Particles designed to gather where two liquids meet can lock an emulsion in place. With colleagues in the Giannelis Lab I worked on polymer-brush nanoparticles that form structures from bijels to strong Pickering emulsions.</p>
+          <a href="https://doi.org/10.1016/j.polymer.2025.128699">Read the paper</a>
+        </li>
+        <li>
+          <p class="label t">Theme 3</p>
+          <h3>Devices and secure hardware</h3>
+          <p>My electrical engineering work started with FPGA implementations of RSA and modular arithmetic, and continued at KAUST with liquid-gate transistors on silicon. Recent collaborations extend this to security for IoT networks and 6G systems.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap stack" style="gap:2rem">
+      <div class="stack">
+        <p class="label t">The method, in two pictures</p>
+        <h2>Reading a porous material from the outside.</h2>
+      </div>
+      <div class="figs">
+        <figure><div class="figbox"><img src="img/fig-dielectric-setup.png" alt="Diagram of a porous sample between two electrodes connected to an impedance analyzer, with the dielectric response plotted against frequency" loading="lazy"></div><figcaption>Dielectric spectroscopy: an alternating field probes the sample, and the shape of the response across frequency reveals how water is organized inside the pores.</figcaption></figure>
+        <figure><div class="figbox"><img src="img/fig-hansen-spheres.png" alt="Three-dimensional Hansen solubility plot with two spheres marking high-polarity hydrophilic and low-polarity hydrophobic surfaces" loading="lazy"></div><figcaption>Hansen affinity parameters: testing a surface against many liquids places it in a three-dimensional map, separating water-loving surfaces from oil-loving ones.</figcaption></figure>
+      </div>
+      <p class="muted measure">Adapted from AlShuaibi et al., <em>Energy &amp; Fuels</em> (2025). <a href="https://doi.org/10.1021/acs.energyfuels.5c02258">Read the paper</a></p>
+    </div>
+  </section>
+
+  <section id="demo">
+    <div class="wrap stack" style="gap:1.6rem">
+      <div class="stack">
+        <p class="label t">Try it</p>
+        <h2>Play with the idea.</h2>
+        <p class="muted measure">A simplified illustration of the two measurements. Move the sliders to see how pore structure shifts a dielectric response, and pick a liquid to see whether a surface would welcome it. Textbook values; not data from the paper.</p>
+      </div>
+      <div class="demo">
+        <div class="demo-card">
+          <h3>Dielectric response</h3>
+          <svg id="ds-plot" viewBox="0 0 520 300" role="img" aria-label="Plot of dielectric loss against frequency"></svg>
+          <label class="demo-ctl">Pore connectivity <output id="ds-c-out">50%</output><input type="range" id="ds-c" min="0" max="100" value="50"></label>
+          <label class="demo-ctl">Water in the pores <output id="ds-w-out">60%</output><input type="range" id="ds-w" min="5" max="100" value="60"></label>
+          <p class="demo-read" id="ds-read" aria-live="polite"></p>
+        </div>
+        <div class="demo-card">
+          <h3>Surface affinity (Hansen)</h3>
+          <div class="chips" id="hs-surf" role="group" aria-label="Surface type">
+            <button class="chip" type="button" data-s="0" aria-pressed="true">Water-loving surface</button>
+            <button class="chip" type="button" data-s="1" aria-pressed="false">Oil-loving surface</button>
+          </div>
+          <div class="chips" id="hs-liq" role="group" aria-label="Test liquid"></div>
+          <div class="hs-meter"><div class="hs-bar" id="hs-bar"></div><span class="hs-mark" style="left:50%"></span></div>
+          <p class="demo-read" id="hs-read" aria-live="polite"></p>
+          <p class="muted small">Distance in Hansen space: Ra² = 4(ΔδD)² + (ΔδP)² + (ΔδH)². A liquid inside the surface's sphere (Ra/R0 below 1) tends to wet it.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Publications</h2>
+      <div class="tools">
+        <input class="search" type="search" id="pub-search" placeholder="Search titles, venues, or years" aria-label="Search publications">
+        <div class="chips" id="pub-chips" role="group" aria-label="Filter by type">
+          <button class="chip" type="button" data-f="all" aria-pressed="true">All</button>
+          <button class="chip" type="button" data-f="journals" aria-pressed="false">Journals</button>
+          <button class="chip" type="button" data-f="conferences" aria-pressed="false">Conferences</button>
+          <button class="chip" type="button" data-f="chapters" aria-pressed="false">Chapters</button>
+          <button class="chip" type="button" data-f="preprints" aria-pressed="false">Preprints</button>
+          <button class="chip" type="button" data-f="dissertation" aria-pressed="false">Dissertation</button>
+        </div>
+      </div>
+      <p class="result-note" id="pub-note" aria-live="polite"></p>
+      <div class="pub-group" data-group="journals"><div class="group-title"><h3>Journal articles</h3><b data-count="journals"></b></div>
+      <ul class="pubs" data-pubs="journals"></ul></div>
+      <div class="pub-group" data-group="conferences"><div class="group-title"><h3>Conference papers</h3><b data-count="conferences"></b></div>
+      <ul class="pubs" data-pubs="conferences"></ul></div>
+      <div class="pub-group" data-group="chapters"><div class="group-title"><h3>Book chapters</h3><b data-count="chapters"></b></div>
+      <ul class="pubs" data-pubs="chapters"></ul></div>
+      <div class="pub-group" data-group="preprints"><div class="group-title"><h3>Preprints</h3><b data-count="preprints"></b></div>
+      <ul class="pubs" data-pubs="preprints"></ul></div>
+      <div class="pub-group" data-group="dissertation"><div class="group-title"><h3>Dissertation</h3></div>
+      <ul class="pubs" data-pubs="dissertation"></ul></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap stack" style="gap:1.6rem">
+      <h2>Talks and posters</h2>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>Year</th><th>Title</th><th>Meeting</th></tr></thead>
+          <tbody data-list="talks"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- PROJECTS -->
+<div class="view" id="view-projects" hidden>
+  <div class="wrap page-head">
+    <div class="stack">
+      <p class="label t">Things I have built</p>
+      <h1>Projects</h1>
+      <p class="lede measure">Software, devices, hardware designs, and venture work. Some shipped inside companies, some became papers, some became startups.</p>
+    </div>
+  </div>
+  <section>
+    <div class="wrap">
+      <div class="chips" id="proj-chips" role="group" aria-label="Filter projects" style="margin-bottom:1.4rem">
+        <button class="chip" type="button" data-f="all" aria-pressed="true">All</button>
+        <button class="chip" type="button" data-f="Software" aria-pressed="false">Software and data</button>
+        <button class="chip" type="button" data-f="Materials" aria-pressed="false">Materials and devices</button>
+        <button class="chip" type="button" data-f="Ventures" aria-pressed="false">Ventures</button>
+        <button class="chip" type="button" data-f="Security" aria-pressed="false">Security</button>
+      </div>
+      <div class="grid3" id="projects-grid">
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- VENTURES -->
+<div class="view" id="view-ventures" hidden>
+  <div class="wrap page-head">
+    <div class="stack">
+      <p class="label t">Lab to market</p>
+      <h1>Ventures</h1>
+      <p class="lede measure">From the lab bench toward the market. These are the ventures and commercialization projects I have helped build, mostly out of the Giannelis Lab at Cornell.</p>
+    </div>
+  </div>
+  <section>
+    <div class="wrap">
+      <article class="venture">
+        <div class="stack" style="gap:0.6rem">
+          <p class="label" style="color:var(--amber)">Latest · Technical founder</p>
+          <h2>NanoCapture Technologies</h2>
+          <p class="muted">Formerly PlumeLock Labs and CarbonEdge Energy.</p>
+        </div>
+        <div class="stack">
+          <p class="lede">Nanoparticles that slow the movement of CO2 underground, so carbon storage projects are safer and easier to verify.</p>
+          <ul class="plain">
+            <li>Cornell invention disclosure, January 2025.</li>
+            <li>Customer discovery with storage developers, service labs, and regulators through I-Corps programs including NASA Small Spacecraft in Salt Lake City, NSF AgCorps in Anaheim, and NSF I-Corps at the 2026 ARPA-E Energy Innovation Summit.</li>
+            <li>The biggest lesson from those interviews: operators were not looking for a better additive. They wanted less uncertainty about where the CO2 goes.</li>
+          </ul>
+          <div class="btn-row"><a class="btn" href="nanocapture/">Visit the NanoCapture website</a></div>
+        </div>
+      </article>
+      <article class="venture">
+        <div class="stack" style="gap:0.6rem">
+          <p class="label t">Founder and inventor</p>
+          <h3>AquaPurge</h3>
+        </div>
+        <p>A low-energy way to pull PFAS "forever chemicals" out of water, using nanoparticles that assemble into a solid-like layer where two liquids meet. Cornell invention disclosure, 2025. <a href="aquapurge/">Visit the AquaPurge website</a></p>
+      </article>
+      <article class="venture">
+        <div class="stack" style="gap:0.6rem">
+          <p class="label t">Team venture</p>
+          <h3>EnergeTech</h3>
+        </div>
+        <p>A venture built around porous carbon materials for energy applications, developed and pitched during the Cornell Green Technology Innovation Fellowship. <a href="energetech/">Visit the EnergeTech website</a></p>
+      </article>
+    </div>
+  </section>
+</div>
+
+<!-- LEADERSHIP -->
+<div class="view" id="view-leadership" hidden>
+  <div class="wrap page-head">
+    <div class="stack">
+      <p class="label t">Service, teaching, honors</p>
+      <h1>Leadership</h1>
+      <p class="lede measure">I founded an IEEE student branch as a sophomore and have been building communities ever since: sections, clubs, classrooms, and conference sessions.</p>
+    </div>
+  </div>
+
+  <section>
+    <div class="wrap feature tall">
+      <img src="img/ieee-ithaca-banner.jpg" alt="Abdullah standing beside an IEEE Ithaca Section banner at Cornell Engineering" loading="lazy">
+      <div class="stack">
+        <p class="label" style="color:var(--amber)">2025 to 2027</p>
+        <h2>Chair, IEEE Ithaca Section</h2>
+        <p class="measure">I lead the section's programs for engineers and students across the Ithaca area, from technical talks to professional development events. If you would like to speak, partner, or volunteer, get in touch.</p>
+        <div class="btn-row"><a class="btn ghost" href="#contact">Get in touch</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap stack" style="gap:1.6rem">
+      <h2>Roles</h2>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>Years</th><th>Role</th><th>Organization</th></tr></thead>
+          <tbody data-list="roles"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap feature">
+      <div class="stack">
+        <p class="label t">Community</p>
+        <h2>Showing up, in the section and in the city.</h2>
+        <p class="measure muted">I bring engineers together through IEEE events and volunteer with the Ithaca Kitchen Cupboard and the Salvation Army.</p>
+        <div class="btn-row"><a class="btn ghost" href="#teaching">Teaching and mentoring</a><a class="btn ghost" href="#honors">Honors</a></div>
+      </div>
+      <img src="img/ieee-event-group.jpg" alt="Abdullah with fellow IEEE volunteers at an IEEE event" loading="lazy">
+    </div>
+  </section>
+</div>
+
+<!-- TEACHING -->
+<div class="view" id="view-teaching" hidden>
+  <div class="wrap page-head">
+    <div class="stack">
+      <p class="label t">Classroom and mentoring</p>
+      <h1>Teaching</h1>
+      <p class="lede measure">I teach engineering the way I learned to practice it: start from a real problem, measure carefully, and explain the result so someone else can use it.</p>
+    </div>
+  </div>
+  <section>
+    <div class="wrap stack" style="gap:1.6rem">
+      <h2>Courses</h2>
+      <p class="muted measure">Project and communication courses for classes of up to 70 students, including graduate client projects.</p>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>When</th><th>Course</th><th>Role and place</th><th>Students</th></tr></thead>
+          <tbody data-list="courses"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+  <section>
+    <div class="wrap cols2">
+      <div class="stack">
+        <h2>Mentoring</h2>
+        <p class="muted">More than 30 students, through programs including:</p>
+        <ul class="plain">
+          <li>APS National Mentoring Community, 2023 to present.</li>
+          <li>Nuqsh mentoring program, mentor.</li>
+          <li>Cornell Multicultural Academic Council, peer mentor, 2024 to 2025.</li>
+          <li>MiSK mentoring program for high school students, 2019 to 2021.</li>
+          <li>MRS PREM Research Scholars Summit, with NSF, 2018 to 2019.</li>
+        </ul>
+      </div>
+      <div class="stack">
+        <h2>Outreach</h2>
+        <p class="muted">Bringing science to students who have not met an engineer yet.</p>
+        <ul class="plain">
+          <li>Expanding Your Horizons, STEM day for Ithaca and Tompkins County students, 2022 to 2023.</li>
+          <li>Poster judge, Upstate LSAMP Conference, Cornell, 2019.</li>
+          <li>Ithra Knowledge STEM outreach, Saudi Aramco, 2013 to 2014.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+  <section>
+    <div class="wrap feature">
+      <img src="img/poster-session-cornell.jpg" alt="Abdullah explaining a research poster to a visitor at Cornell" loading="lazy">
+      <div class="stack">
+        <p class="label t">Explaining the work</p>
+        <h2>If someone else cannot use it, it is not finished.</h2>
+        <p class="measure muted">Whether it is a poster session, a client project, or a classroom, the goal is the same: make the idea clear enough that the next person can build on it.</p>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- HONORS -->
+<div class="view" id="view-honors" hidden>
+  <div class="wrap page-head">
+    <div class="stack">
+      <p class="label t">Awards, fellowships, credentials</p>
+      <h1>Honors</h1>
+      <p class="lede measure">Recognition from IEEE, the American Chemical Society, the American Physical Society, ARPA-E, and Cornell.</p>
+    </div>
+  </div>
+  <section>
+    <div class="wrap feature">
+      <div class="stack" style="gap:1.4rem">
+        <h2>Awards and fellowships</h2>
+        <div class="table-scroll">
+          <table style="min-width:440px">
+            <tbody data-list="awards"></tbody>
+          </table>
+        </div>
+      </div>
+      <img src="img/colman-certificate.jpg" alt="Abdullah receiving a certificate with two program staff" loading="lazy">
+    </div>
+  </section>
+  <section>
+    <div class="wrap">
+      <ul class="cols3">
+        <li><h3>Education</h3><p>Ph.D. and M.S., Materials Science and Engineering, Cornell University. M.S., Electrical and Computer Engineering, KAUST. B.S., Electrical and Electronics Engineering, King Faisal University.</p></li>
+        <li><h3>Certifications</h3><p>Lean Six Sigma Green Belt, 2024. OSHA General Industry Safety and Health. JMP Statistical Thinking for Industrial Problem Solving.</p></li>
+        <li><h3>Conference travel grants</h3><p>AIChE Annual Meeting 2024. APS March Meeting 2024 and 2023. MRS Fall Meeting 2023 and 2020.</p></li>
+      </ul>
+    </div>
+  </section>
+  <section>
+    <div class="wrap stack" style="gap:1.6rem">
+      <p class="label">Cornell Ph.D., 2024</p>
+      <div class="photos" style="grid-template-columns:repeat(3,minmax(0,1fr))">
+        <figure><img style="aspect-ratio:4/3" src="img/phd-hooding-2024.jpg" alt="Abdullah being hooded at the Cornell doctoral ceremony" loading="lazy"><figcaption>The hooding ceremony.</figcaption></figure>
+        <figure><img style="aspect-ratio:4/3" src="img/phd-diplomas-group.jpg" alt="A group of new Cornell Ph.D. graduates in regalia holding diplomas" loading="lazy"><figcaption>With my graduating class.</figcaption></figure>
+        <figure><img style="aspect-ratio:4/3;object-position:center 70%" src="img/phd-regalia-arts-quad.jpg" alt="Abdullah in doctoral regalia on the Cornell Arts Quad" loading="lazy"><figcaption>On the Arts Quad.</figcaption></figure>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- NEWS -->
+<div class="view" id="view-news" hidden>
+  <div class="wrap page-head">
+    <div class="stack">
+      <p class="label t">Updates</p>
+      <h1>News</h1>
+      <p class="lede measure">Papers, talks, awards, and milestones, newest first.</p>
+    </div>
+  </div>
+  <section>
+    <div class="wrap"><div class="chips" id="news-chips" role="group" aria-label="Filter news by year" style="margin-bottom:1.4rem"></div><div class="grid3" id="news-grid"></div></div>
+  </section>
+</div>
+
+<!-- CONTACT -->
+<div class="view" id="view-notes" hidden>
+  <div class="wrap page-head">
+    <div class="stack">
+      <p class="label t">Writing</p>
+      <h1>Notes</h1>
+      <p class="lede measure">Short pieces on my research, the tools I build, and what I learn along the way.</p>
+    </div>
+  </div>
+  <section>
+    <div class="wrap notes" id="notes-list"></div>
+  </section>
+</div>
+
+<div class="view" id="view-contact" hidden>
+  <div class="wrap page-head">
+    <div class="stack">
+      <p class="label t">Contact</p>
+      <h1>Let's talk.</h1>
+      <p class="lede measure">Looking to collaborate, or need a speaker? I would like to hear from you. My CV is one click away, and I am happy to share more by email.</p>
+      <div class="btn-row"><a class="btn" href="AlShuaibi_CV.pdf" download="AlShuaibi_CV.pdf">Download CV</a></div>
+    </div>
+  </div>
+  <section>
+    <div class="wrap">
+      <dl class="contact-list">
+        <div><dt>Email</dt><dd><a href="mailto:abalshuaibi@gmail.com">abalshuaibi@gmail.com</a> <button class="copy" type="button" data-copy="abalshuaibi@gmail.com">Copy email</button></dd></div>
+        <div><dt>Phone</dt><dd><a href="tel:+16072797638">(607) 279-7638</a></dd></div>
+        <div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/abdullah-alshuaibi">linkedin.com/in/abdullah-alshuaibi</a></dd></div>
+        <div><dt>Google Scholar</dt><dd><a href="https://scholar.google.com/citations?user=Laf-2dgAAAAJ&hl=en">Publications and citations</a></dd></div>
+        <div><dt>GitHub</dt><dd><a href="https://github.com/aaa321-hub">github.com/aaa321-hub</a></dd></div>
+        <div><dt>ORCID</dt><dd><a href="https://orcid.org/0000-0001-9073-5956">0000-0001-9073-5956</a></dd></div>
+        <div><dt>ResearchGate</dt><dd><a href="https://www.researchgate.net/profile/Abdullah-Alshuaibi">Abdullah-Alshuaibi</a></dd></div>
+        <div><dt>Open to</dt><dd>Collaborations, speaking, and research partnerships</dd></div>
+      </dl>
+      <div class="card-row">
+        <div class="stack" style="gap:0.8rem">
+          <p class="label t">Keep my details</p>
+          <h3>Save me to your phone in one tap.</h3>
+          <p class="muted">Adds my name, email, phone, and website to your contacts.</p>
+          <div class="btn-row"><a class="btn" href="AlShuaibi.vcf" download="Abdullah AlShuaibi.vcf">Save contact</a><button class="btn ghost" type="button" id="share-btn">Share this site</button></div>
+        </div>
+        <figure class="qr"><img src="img/qr-site.svg" alt="QR code that opens aalshuaibi.com" width="168" height="168"><figcaption class="label">Scan to open on a phone</figcaption></figure>
+      </div>
+    </div>
+  </section>
+</div>
+
+</main>
+
+<div class="qs" id="qs" hidden role="dialog" aria-modal="true" aria-label="Search the site">
+  <div class="qs-box">
+    <input type="search" id="qs-input" placeholder="Search everything: Intel, Hansen, IEEE, PFAS..." aria-label="Search the site" autocomplete="off">
+    <ul id="qs-results" role="listbox"></ul>
+    <p class="qs-foot">Enter to open · Esc to close</p>
+  </div>
+</div>
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Photo viewer">
+  <button class="lb-x" type="button" id="lb-x" aria-label="Close">×</button>
+  <button class="lb-nav lb-prev" type="button" id="lb-prev" aria-label="Previous photo">‹</button>
+  <figure><img id="lb-img" alt=""><figcaption id="lb-cap"></figcaption></figure>
+  <button class="lb-nav lb-next" type="button" id="lb-next" aria-label="Next photo">›</button>
+</div>
+<button class="to-top" type="button" id="to-top" aria-label="Back to top" hidden>↑</button>
+<div class="progress" id="progress"></div>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Abdullah AlShuaibi</span>
+    <span>Materials, optics, and hardware.</span>
+  </div>
+</footer>
+
+<script src="content.js?v=20261224g"></script>
+<script>
+(function () {
+  var views = ["home", "work", "research", "projects", "ventures", "leadership", "teaching", "honors", "news", "notes", "contact"];
+  var first = true;
+  function show() {
+    var name = (location.hash || "").replace("#", "");
+    if (views.indexOf(name) === -1) name = "home";
+    views.forEach(function (v) { document.getElementById("view-" + v).hidden = v !== name; });
+    document.querySelectorAll("[data-nav]").forEach(function (a) {
+      if (a.getAttribute("data-nav") === name) a.setAttribute("aria-current", "page");
+      else a.removeAttribute("aria-current");
+    });
+    var act = document.querySelector(".site-head [aria-current=page]"); if (act) { var nv = act.parentNode; nv.scrollLeft = Math.max(0, act.offsetLeft - nv.clientWidth / 2 + act.offsetWidth / 2); }
+    if (!first) window.scrollTo(0, 0);
+    first = false;
+  }
+  window.addEventListener("hashchange", show);
+
+  document.querySelectorAll("[data-copy]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var orig = b.textContent; var done = function () { b.textContent = "Copied"; setTimeout(function () { b.textContent = orig; }, 1600); };
+      var fail = function () { b.textContent = "Select the address to copy"; };
+      try { navigator.clipboard.writeText(b.getAttribute("data-copy")).then(done, fail); } catch (e) { fail(); }
+    });
+  });
+
+  var SITE = window.SITE; var news = SITE.news;
+
+  function thumb(f) { return "img/t/" + f.replace(/\.(jpg|png)$/, ".webp"); }
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; }
+  var grid = document.getElementById("news-grid");
+  news.forEach(function (n) {
+    var c = el("article", "ncard");
+    if (n[3]) { var im = el("img"); im.src = thumb(n[3]); im.setAttribute("data-full", "img/" + n[3]); im.alt = n[1]; im.loading = "lazy"; im.decoding = "async"; c.appendChild(im); }
+    c.appendChild(el("span", "label t", n[0]));
+    c.appendChild(el("h3", "", n[1]));
+    c.appendChild(el("p", "", n[2]));
+    if (n[4]) { var a = el("a", "", "Open →"); a.href = n[4]; c.appendChild(a); }
+    grid.appendChild(c);
+  });
+  var num = document.getElementById("numbers");
+  SITE.numbers.forEach(function (n) { var li = el("li"); li.appendChild(el("b", "", n[0])); li.appendChild(el("span", "", n[1])); num.appendChild(li); });
+  var br = document.getElementById("bridges");
+  SITE.bridges.forEach(function (n) { var li = el("li"); li.appendChild(el("h3", "", n[0])); li.appendChild(el("p", "", n[1])); br.appendChild(li); });
+  document.querySelectorAll("tbody[data-list]").forEach(function (tb) {
+    (SITE.tables[tb.getAttribute("data-list")] || []).forEach(function (row) {
+      var tr = el("tr");
+      row.forEach(function (cell, i) {
+        var td = el("td"); td.innerHTML = cell;
+        if (i === 0 || i === 3) td.className = "y"; else if (i === 2) td.className = "m";
+        tr.appendChild(td);
+      });
+      tb.appendChild(tr);
+    });
+  });
+  document.querySelectorAll("ul[data-pubs]").forEach(function (ul) {
+    var key = ul.getAttribute("data-pubs");
+    (SITE.pubs[key] || []).forEach(function (p) {
+      var li = el("li"); li.appendChild(el("time", "", p[0]));
+      var d = el("div"); var t = p[2] ? el("a") : el("span", "t"); t.innerHTML = p[1]; if (p[2]) t.href = p[2];
+      d.appendChild(t); var em = el("em"); em.innerHTML = p[3]; d.appendChild(em); li.appendChild(d); ul.appendChild(li);
+    });
+    var c = document.querySelector('[data-count="' + key + '"]'); if (c) c.textContent = (SITE.pubs[key] || []).length;
+  });
+  var pg = document.getElementById("projects-grid");
+  SITE.projects.forEach(function (p) { var c = el("div", "ncard"); c.setAttribute("data-cat", p[3] || ""); var h = el("h3"); h.innerHTML = p[0]; var t = el("p"); t.innerHTML = p[1]; c.appendChild(h); c.appendChild(t); c.appendChild(el("span", "tags", p[2])); pg.appendChild(c); });
+  var track = document.getElementById("ticker");
+  var withPhotos = news.filter(function (n) { return n[3]; });
+  [0, 1].forEach(function (pass) {
+    withPhotos.forEach(function (n) {
+      var a = el("a", "tcard"); a.href = "#news";
+      if (pass) { a.setAttribute("aria-hidden", "true"); a.tabIndex = -1; }
+      var im = el("img"); im.src = thumb(n[3]); im.alt = pass ? "" : n[1]; im.loading = "lazy"; im.decoding = "async"; im.width = 250; im.height = 170; a.appendChild(im);
+      a.appendChild(el("span", "label t", n[0]));
+      a.appendChild(el("b", "", n[1]));
+      track.appendChild(a);
+    });
+  });
+
+  // ---- Theme toggle ----
+  var tb = document.getElementById("theme-btn");
+  function cur() { return document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark"; }
+  function label() { tb.innerHTML = cur() === "light" ? '<span aria-hidden="true">☾</span><span class="tx"> Dark</span>' : '<span aria-hidden="true">☀</span><span class="tx"> Light</span>'; }
+  label();
+  tb.addEventListener("click", function () {
+    var n = cur() === "light" ? "dark" : "light";
+    document.documentElement.setAttribute("data-theme", n);
+    try { localStorage.setItem("theme", n); } catch (e) {}
+    label();
+  });
+
+  // ---- Publications search and filter ----
+  var pubType = "all", q = "";
+  var search = document.getElementById("pub-search");
+  var note = document.getElementById("pub-note");
+  function esc(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }
+  function applyPubs() {
+    var shown = 0, total = 0, rx = q ? new RegExp("(" + esc(q) + ")", "ig") : null;
+    document.querySelectorAll(".pub-group").forEach(function (g) {
+      var key = g.getAttribute("data-group"), n = 0;
+      g.querySelectorAll("li").forEach(function (li) {
+        total++;
+        var ok = (pubType === "all" || pubType === key) && (!q || li.getAttribute("data-text").indexOf(q.toLowerCase()) !== -1);
+        li.hidden = !ok;
+        var t = li.querySelector("a, .t"), em = li.querySelector("em");
+        [t, em].forEach(function (x) { if (!x) return; var o = x.getAttribute("data-orig"); if (o === null) { o = x.innerHTML; x.setAttribute("data-orig", o); }
+          x.innerHTML = (ok && rx) ? o.replace(/(<[^>]*>)|([^<]+)/g, function (m, tag, txt) { return tag ? tag : txt.replace(rx, "<mark>$1</mark>"); }) : o; });
+        if (ok) { n++; shown++; }
+      });
+      g.hidden = n === 0;
+      var c = g.querySelector("[data-count]"); if (c) c.textContent = n;
+    });
+    note.textContent = (q || pubType !== "all") ? (shown ? "Showing " + shown + " of " + total : "No matches. Try another word.") : "";
+  }
+  document.querySelectorAll(".pubs li").forEach(function (li) { li.setAttribute("data-text", li.textContent.toLowerCase()); });
+  search.addEventListener("input", function () { q = search.value.trim(); applyPubs(); });
+  function chipGroup(id, fn) {
+    var box = document.getElementById(id);
+    box.addEventListener("click", function (e) {
+      var b = e.target.closest(".chip"); if (!b) return;
+      box.querySelectorAll(".chip").forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+      fn(b.getAttribute("data-f"));
+    });
+  }
+  chipGroup("pub-chips", function (f) { pubType = f; applyPubs(); });
+
+  // ---- Project filter ----
+  chipGroup("proj-chips", function (f) {
+    document.querySelectorAll("#projects-grid > .ncard").forEach(function (c) { c.hidden = !(f === "all" || c.getAttribute("data-cat") === f); });
+  });
+
+  // ---- Clickable path ----
+  var PD = [["King Faisal University", "B.S. in Electrical and Electronics Engineering. As a sophomore I founded the university's IEEE student branch, the start of fifteen years building IEEE communities.", "#leadership", "Leadership"], ["KAUST", "M.S. in Electrical and Computer Engineering, with cleanroom device fabrication: silicon devices where a liquid replaces the solid gate, built and tested in the KAUST cleanroom.", "#projects", "Projects"], ["Virgin Hyperloop One", "Graduate researcher intern in Materials R&D. I ran laboratory tests on candidate materials and characterized how they behave in a vacuum environment, comparing outgassed and un-outgassed samples.", "#work", "Engineering work"], ["Magic Leap", "Optical process engineering on the eyepiece factory line. I led Gage R&R qualification for more than 15 production line tools and built an interactive GRR and stability dashboard adopted by the process engineering team.", "#work", "Engineering work"], ["Cornell Ph.D.", "Materials Science and Engineering. I developed a method that combines dielectric spectroscopy with Hansen affinity parameters to read pore connectivity and surface chemistry in porous materials.", "#research", "Research"], ["Cornell postdoc and teaching", "As a postdoctoral fellow I worked on coating and emulsion characterization with a Cornell startup, and taught ENGR 5910 and ENGR 5920, the Innovation Collaborative courses, as Visiting Lecturer.", "#teaching", "Teaching"], ["Meta Reality Labs", "Optical and Process Engineer in Eyepiece Engineering. I owned optical and process characterization for AR waveguide builds and built Python pipelines that batch-process 3D surface scans into standard metrics.", "#work", "Engineering work"], ["Intel", "Experienced Module Engineer in Chandler, Arizona, working on thin film process engineering for semiconductor technology development.", "#work", "Engineering work"]];
+  var detail = document.getElementById("path-detail");
+  var pbtns = document.querySelectorAll(".path button");
+  function pick(i) {
+    pbtns.forEach(function (b, j) { b.setAttribute("aria-expanded", j === i ? "true" : "false"); b.parentNode.classList.toggle("on", j === i); });
+    var d = PD[i], b = pbtns[i];
+    detail.innerHTML = "";
+    detail.appendChild(el("span", "label t", b.querySelector("time").textContent));
+    detail.appendChild(el("h3", "", d[0]));
+    detail.appendChild(el("p", "", d[1]));
+    var a = el("a", "", d[3] + " \u2192"); a.href = d[2]; detail.appendChild(a);
+  }
+  pbtns.forEach(function (b, i) { b.addEventListener("click", function () { pick(i); }); });
+  pick(pbtns.length - 1);
+
+  // ---- helpers ----
+  function escH(s) { return s.replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function copyText(t, b, okLabel) {
+    var orig = b.textContent;
+    var done = function () { b.textContent = okLabel || "Copied"; setTimeout(function () { b.textContent = orig; }, 1600); };
+    try { navigator.clipboard.writeText(t).then(done, function () {}); } catch (e) {}
+  }
+
+  // ---- Count-up numbers ----
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if ("IntersectionObserver" in window && !reduce) {
+    var cio = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return; cio.unobserve(e.target);
+        var b = e.target, m = b.textContent.match(/^(\d+)(.*)$/); if (!m) return;
+        var end = +m[1], suf = m[2], t0 = null;
+        function step(t) { if (!t0) t0 = t; var p = Math.min(1, (t - t0) / 1100); b.textContent = Math.round(end * (1 - Math.pow(1 - p, 3))) + suf; if (p < 1) requestAnimationFrame(step); }
+        b.textContent = "0" + suf; requestAnimationFrame(step);
+      });
+    }, { threshold: 0.6 });
+    document.querySelectorAll("#numbers b").forEach(function (b) { cio.observe(b); });
+  }
+
+  // ---- Reveal on scroll ----
+  if ("IntersectionObserver" in window) {
+    var rio = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); rio.unobserve(e.target); } }); }, { rootMargin: "0px 0px -8% 0px" });
+    document.querySelectorAll("main section:not(.hero) > .wrap").forEach(function (w) { w.classList.add("reveal"); rio.observe(w); });
+  }
+
+  // ---- News year filter ----
+  var nchips = document.getElementById("news-chips");
+  var years = [];
+  document.querySelectorAll("#news-grid > .ncard").forEach(function (c) { var y = c.querySelector(".label").textContent; c.setAttribute("data-y", /^\d{4}$/.test(y) ? (+y >= 2026 ? "2026+" : +y >= 2023 ? y : "Earlier") : "Earlier"); });
+  ["All", "2026+", "2025", "2024", "2023", "Earlier"].forEach(function (y, i) {
+    var b = el("button", "chip", y === "2026+" ? "2026" : y); b.type = "button"; b.setAttribute("data-f", y); b.setAttribute("aria-pressed", i === 0 ? "true" : "false"); nchips.appendChild(b);
+  });
+  chipGroup("news-chips", function (f) { document.querySelectorAll("#news-grid > .ncard").forEach(function (c) { c.hidden = !(f === "All" || c.getAttribute("data-y") === f); }); });
+
+  // ---- Copy reference on publications ----
+  document.querySelectorAll(".pubs li").forEach(function (li) {
+    var t = li.querySelector("a, .t"), em = li.querySelector("em"), y = li.querySelector("time");
+    var venue = em ? em.textContent.trim().replace(/\.\s*(First author|Sole author|Last author|Corresponding author)[^.]*\.?$/i, "").replace(/\.$/, "") : "";
+    var ref = t.textContent.trim() + ". " + (venue ? venue : "") + (y ? " (" + y.textContent.trim() + ")" : "") + "." + (t.href ? " " + t.href : "");
+    var b = el("button", "pub-copy", "Copy reference"); b.type = "button";
+    b.addEventListener("click", function () { copyText(ref, b); });
+    li.querySelector("div").appendChild(b);
+  });
+
+  // ---- Lightbox ----
+  var lb = document.getElementById("lb"), lbImg = document.getElementById("lb-img"), lbCap = document.getElementById("lb-cap"), shots = [], lbIdx = 0, lastFocus = null;
+  document.querySelectorAll("main img").forEach(function (im) {
+    if (im.closest(".ticker") || im.closest(".qr") || im.closest(".portrait")) return;
+    im.classList.add("zoomable"); im.tabIndex = 0; im.setAttribute("role", "button");
+    im.addEventListener("click", function () { openLb(im); });
+    im.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openLb(im); } });
+  });
+  function caption(im) { var f = im.closest("figure"); var c = f && f.querySelector("figcaption"); if (c) return c.textContent; var card = im.closest(".ncard"); if (card) { var h = card.querySelector("h3"); return h ? h.textContent : im.alt; } return im.alt; }
+  var openLb = function (im) {
+    var view = im.closest(".view"); shots = [].slice.call(view.querySelectorAll("img.zoomable")).filter(function (x) { return x.offsetParent !== null; });
+    lbIdx = Math.max(0, shots.indexOf(im)); lastFocus = document.activeElement; lb.hidden = false; showLb(); document.getElementById("lb-x").focus(); document.body.style.overflow = "hidden";
+  }
+  function showLb() { var im = shots[lbIdx]; lbImg.src = im.getAttribute("data-full") || im.currentSrc || im.src; lbImg.alt = im.alt; lbCap.textContent = caption(im); var multi = shots.length > 1; document.getElementById("lb-prev").hidden = !multi; document.getElementById("lb-next").hidden = !multi; }
+  var closeLb = function () { lb.hidden = true; document.body.style.overflow = ""; if (lastFocus) lastFocus.focus(); }
+  function moveLb(d) { lbIdx = (lbIdx + d + shots.length) % shots.length; showLb(); }
+  document.getElementById("lb-x").addEventListener("click", function () { closeLb(); });
+  document.getElementById("lb-prev").addEventListener("click", function () { moveLb(-1); });
+  document.getElementById("lb-next").addEventListener("click", function () { moveLb(1); });
+  lb.addEventListener("click", function (e) { if (e.target === lb) closeLb(); });
+  var tx = null; lb.addEventListener("touchstart", function (e) { tx = e.touches[0].clientX; }, { passive: true });
+  lb.addEventListener("touchend", function (e) { if (tx === null) return; var dx = e.changedTouches[0].clientX - tx; if (Math.abs(dx) > 50) moveLb(dx < 0 ? 1 : -1); tx = null; });
+
+  // ---- Quick search ----
+  var qs = document.getElementById("qs"), qi = document.getElementById("qs-input"), qr = document.getElementById("qs-results"), idx = [], sel = 0, hits = [];
+  var names = { home: "Home", work: "Work", research: "Research", projects: "Projects", ventures: "Ventures", leadership: "Leadership", teaching: "Teaching", honors: "Honors", news: "News", notes: "Notes", contact: "Contact" };
+  function txt(n) { return [].map.call(n.childNodes, function (c) { return c.nodeType === 3 ? c.textContent : (c.tagName === "BUTTON" ? "" : " " + txt(c) + " "); }).join(""); }
+  function buildIdx() {
+    idx = [];
+    views.forEach(function (v) {
+      var root = document.getElementById("view-" + v);
+      root.querySelectorAll("h1, h2, h3, p, li, tr, figcaption, dd, dt, .ncard").forEach(function (n) {
+        if (n.closest(".chips, .tools, .ticker, .path-detail, .btn-row") ) return;
+        if (!n.classList.contains("ncard") && n.closest(".ncard, li, tr") && n.tagName !== "LI" && n.tagName !== "TR") return;
+        var t = (n.tagName === "TR" ? [].map.call(n.cells, function (c) { return txt(c); }).join(" · ") : txt(n)).replace(/\s+/g, " ").replace(/Copy reference|Copy email|Open →/g, "").trim();
+        if (t.length < 3) return;
+        idx.push({ v: v, n: n, t: t, l: t.toLowerCase(), h: /^H[1-3]$/.test(n.tagName) ? 2 : 0 });
+      });
+    });
+  }
+  function snippet(t, q) {
+    var i = t.toLowerCase().indexOf(q), s = Math.max(0, i - 50), part = (s ? "…" : "") + t.slice(s, s + 150) + (t.length > s + 150 ? "…" : "");
+    return escH(part).replace(new RegExp("(" + escH(q).replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + ")", "ig"), "<mark>$1</mark>");
+  }
+  function runQs() {
+    var q = qi.value.trim().toLowerCase(); qr.innerHTML = ""; hits = []; sel = 0;
+    if (q.length < 2) { var li0 = el("li", "empty", "Type at least two letters. Try Intel, Hansen, IEEE, PFAS, or 2025."); qr.appendChild(li0); return; }
+    var words = q.split(/\s+/);
+    idx.forEach(function (it) { if (words.every(function (w) { return it.l.indexOf(w) !== -1; })) hits.push(it); });
+    hits.sort(function (a, b) { return (b.h - a.h) || (a.t.length - b.t.length); });
+    hits = hits.slice(0, 9);
+    if (!hits.length) { qr.appendChild(el("li", "empty", "Nothing found. Try another word.")); return; }
+    hits.forEach(function (it, i) {
+      var li = el("li"); li.setAttribute("role", "option"); li.setAttribute("aria-selected", i === 0 ? "true" : "false");
+      li.innerHTML = '<span class="where">' + names[it.v] + '</span><span class="what">' + snippet(it.t, words[0]) + "</span>";
+      li.addEventListener("click", function () { go(it); }); qr.appendChild(li);
+    });
+  }
+  function mark(i) { [].forEach.call(qr.children, function (c, j) { c.setAttribute("aria-selected", j === i ? "true" : "false"); if (j === i) c.scrollIntoView({ block: "nearest" }); }); }
+  function go(it) {
+    closeQs();
+    if (it.n.closest(".pub-group")) { search.value = ""; q = ""; pubType = "all"; document.querySelectorAll("#pub-chips .chip").forEach(function (x) { x.setAttribute("aria-pressed", x.getAttribute("data-f") === "all" ? "true" : "false"); }); applyPubs(); }
+    if (it.n.closest("#news-grid")) { document.querySelectorAll("#news-chips .chip").forEach(function (x, i) { x.setAttribute("aria-pressed", i === 0 ? "true" : "false"); }); document.querySelectorAll("#news-grid > .ncard").forEach(function (x) { x.hidden = false; }); }
+    if (it.n.closest("#projects-grid")) { document.querySelectorAll("#proj-chips .chip").forEach(function (x, i) { x.setAttribute("aria-pressed", i === 0 ? "true" : "false"); }); document.querySelectorAll("#projects-grid > .ncard").forEach(function (x) { x.hidden = false; }); }
+    if (location.hash !== "#" + it.v) location.hash = it.v;
+    setTimeout(function () {
+      var n = it.n; var hid = n.closest("[hidden]");
+      if (hid && hid.closest(".view") && !hid.classList.contains("view")) { var p = n.closest("li[hidden], .ncard[hidden], .pub-group[hidden]"); while (p) { p.hidden = false; p = p.parentNode.closest("[hidden]:not(.view)"); } }
+      n.scrollIntoView({ block: "center", behavior: reduce ? "auto" : "smooth" }); n.classList.remove("flash"); void n.offsetWidth; n.classList.add("flash");
+    }, 80);
+  }
+  var openQs = function () { if (!idx.length) buildIdx(); qs.hidden = false; qi.value = ""; runQs(); qi.focus(); document.body.style.overflow = "hidden"; }
+  var closeQs = function () { qs.hidden = true; document.body.style.overflow = ""; }
+  document.getElementById("qs-open").addEventListener("click", function () { openQs(); });
+  qi.addEventListener("input", runQs);
+  qi.addEventListener("keydown", function (e) {
+    if (e.key === "ArrowDown") { e.preventDefault(); if (hits.length) { sel = (sel + 1) % hits.length; mark(sel); } }
+    else if (e.key === "ArrowUp") { e.preventDefault(); if (hits.length) { sel = (sel - 1 + hits.length) % hits.length; mark(sel); } }
+    else if (e.key === "Enter") { e.preventDefault(); if (hits[sel]) go(hits[sel]); }
+  });
+  qs.addEventListener("click", function (e) { if (e.target === qs) closeQs(); });
+  document.addEventListener("keydown", function (e) {
+    var typing = /INPUT|TEXTAREA/.test((document.activeElement || {}).tagName || "");
+    if (e.key === "Escape") { if (!qs.hidden) closeQs(); if (!lb.hidden) closeLb(); }
+    else if (!lb.hidden && e.key === "ArrowRight") moveLb(1);
+    else if (!lb.hidden && e.key === "ArrowLeft") moveLb(-1);
+    else if (lb.hidden && qs.hidden && (((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") || (!typing && e.key === "/"))) { e.preventDefault(); openQs(); }
+  });
+
+  // ---- Share ----
+  var shareBtn = document.getElementById("share-btn");
+  shareBtn.addEventListener("click", function () {
+    var data = { title: "Abdullah AlShuaibi, Ph.D.", url: "https://aalshuaibi.com/" };
+    if (navigator.share) { navigator.share(data).catch(function () {}); } else { copyText(data.url, shareBtn, "Link copied"); }
+  });
+
+  // ---- Back to top + progress ----
+  var top = document.getElementById("to-top"), bar = document.getElementById("progress");
+  function onScroll() { var y = window.scrollY, H = document.documentElement.scrollHeight - innerHeight; top.hidden = y < 700; bar.style.width = (H > 0 ? (y / H) * 100 : 0) + "%"; }
+  window.addEventListener("scroll", onScroll, { passive: true }); window.addEventListener("hashchange", function () { setTimeout(onScroll, 50); });
+  top.addEventListener("click", function () { window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" }); var m = document.getElementById("main-content"); m.focus({ preventScroll: true }); });
+
+  // ---- Slider pause ----
+  var tk = document.querySelector(".ticker"), tp = document.getElementById("ticker-pause");
+  tp.addEventListener("click", function () { var on = !tk.classList.contains("paused"); tk.classList.toggle("paused", on); tp.setAttribute("aria-pressed", on ? "true" : "false"); tp.textContent = on ? "Play" : "Pause"; });
+
+  // ---- Mobile nav end cue ----
+  var navEl = document.querySelector(".site-head .nav");
+  function navCue() { navEl.classList.toggle("end", navEl.scrollLeft + navEl.clientWidth >= navEl.scrollWidth - 4); }
+  navEl.addEventListener("scroll", navCue, { passive: true }); window.addEventListener("resize", navCue); navCue();
+
+  // ---- Skip link ----
+  document.querySelector(".skip").addEventListener("click", function (e) { e.preventDefault(); var m = document.getElementById("main-content"); m.focus(); m.scrollIntoView(); });
+
+  // ---- Modal helpers: make background inert + trap focus ----
+  var bg = [document.querySelector(".site-head"), document.getElementById("main-content"), document.querySelector("footer"), document.getElementById("to-top")];
+  function setInert(on) { bg.forEach(function (n) { if (!n) return; if (on) n.setAttribute("inert", ""); else n.removeAttribute("inert"); }); }
+  function trap(box, e) {
+    if (e.key !== "Tab") return;
+    var f = [].filter.call(box.querySelectorAll("button, input, a[href], [tabindex]:not([tabindex='-1'])"), function (x) { return !x.hidden && x.offsetParent !== null; });
+    if (!f.length) return; var a = f[0], z = f[f.length - 1];
+    if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); }
+    else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); }
+  }
+  qs.addEventListener("keydown", function (e) { trap(qs, e); });
+  lb.addEventListener("keydown", function (e) { trap(lb, e); });
+  var qsReturn = null;
+  var _openQs = openQs, _closeQs = closeQs;
+  openQs = function () { qsReturn = document.activeElement; setInert(true); _openQs(); };
+  closeQs = function () { _closeQs(); setInert(false); if (qsReturn && qsReturn.focus && !qsReturn.closest("#qs")) qsReturn.focus(); };
+  var _openLb = openLb, _closeLb = closeLb;
+  openLb = function (im) { setInert(true); _openLb(im); };
+  closeLb = function () { setInert(false); _closeLb(); };
+  document.getElementById("qs-open").onclick = null;
+  // combobox semantics
+  qi.setAttribute("role", "combobox"); qi.setAttribute("aria-controls", "qs-results"); qi.setAttribute("aria-autocomplete", "list"); qi.setAttribute("aria-expanded", "false");
+  new MutationObserver(function () {
+    [].forEach.call(qr.children, function (li, i) { li.id = "qs-opt-" + i; });
+    qi.setAttribute("aria-expanded", hits.length ? "true" : "false");
+    var s = qr.querySelector('[aria-selected="true"]'); if (s) qi.setAttribute("aria-activedescendant", s.id); else qi.removeAttribute("aria-activedescendant");
+  }).observe(qr, { childList: true, subtree: true, attributes: true, attributeFilter: ["aria-selected"] });
+
+  // ---- View titles + focus on navigation ----
+  var baseTitle = document.title;
+  function afterShow() {
+    var name = (location.hash || "").replace("#", ""); if (views.indexOf(name) === -1) name = "home";
+    document.title = name === "home" ? baseTitle : names[name] + " | Abdullah AlShuaibi";
+  }
+  window.addEventListener("hashchange", function () {
+    afterShow();
+    var name = (location.hash || "").replace("#", ""); if (views.indexOf(name) === -1) return;
+    var h1 = document.querySelector("#view-" + name + " h1"); if (h1 && qs.hidden) { h1.setAttribute("tabindex", "-1"); h1.focus({ preventScroll: true }); }
+  });
+  afterShow();
+  window.addEventListener("hashchange", function () {
+    try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: location.pathname + (location.hash || "#home"), title: document.title }); } catch (e) {}
+  });
+
+  // ---- Notes ----
+  var notesBox = document.getElementById("notes-list");
+  (SITE.notes || []).forEach(function (n) {
+    var a = el("article", "note"); a.id = "note-" + n[1];
+    a.appendChild(el("span", "label t", n[0]));
+    a.appendChild(el("h2", "", n[2]));
+    a.appendChild(el("p", "muted", n[3]));
+    var body = el("div", "body"); body.hidden = true;
+    n[4].forEach(function (para) { var p = el("p"); p.innerHTML = para; body.appendChild(p); });
+    a.appendChild(body);
+    var b = el("button", "note-toggle", "Read the note"); b.type = "button"; b.setAttribute("aria-expanded", "false");
+    b.addEventListener("click", function () { var open = body.hidden; body.hidden = !open; b.setAttribute("aria-expanded", open ? "true" : "false"); b.textContent = open ? "Show less" : "Read the note"; });
+    a.appendChild(b); notesBox.appendChild(a);
+  });
+
+  // ---- Research demo: dielectric ----
+  var svgNS = "http://www.w3.org/2000/svg", plot = document.getElementById("ds-plot");
+  var dc = document.getElementById("ds-c"), dw = document.getElementById("ds-w");
+  function sv(tag, at) { var e = document.createElementNS(svgNS, tag); for (var k in at) e.setAttribute(k, at[k]); return e; }
+  function drawDS() {
+    var conn = dc.value / 100, wat = dw.value / 100;
+    document.getElementById("ds-c-out").textContent = dc.value + "%"; document.getElementById("ds-w-out").textContent = dw.value + "%";
+    while (plot.firstChild) plot.removeChild(plot.firstChild);
+    var L = 46, R = 505, T = 16, B = 254, fmin = 0, fmax = 6;
+    var css = getComputedStyle(document.documentElement), line = css.getPropertyValue("--line").trim(), muted = css.getPropertyValue("--muted").trim(), teal = css.getPropertyValue("--teal").trim(), amber = css.getPropertyValue("--amber").trim();
+    for (var d = 0; d <= 6; d++) { var x = L + (R - L) * d / 6; plot.appendChild(sv("line", { x1: x, x2: x, y1: T, y2: B, stroke: line, "stroke-width": 1 })); var t = sv("text", { x: x, y: B + 18, fill: muted, "font-size": 11, "text-anchor": "middle", "font-family": "IBM Plex Mono, monospace" }); t.textContent = d === 0 ? "1 Hz" : d === 3 ? "1 kHz" : d === 6 ? "1 MHz" : ""; plot.appendChild(t); }
+    var xl = sv("text", { x: (L + R) / 2, y: 294, fill: muted, "font-size": 11, "text-anchor": "middle", "font-family": "IBM Plex Mono, monospace" }); xl.textContent = "Frequency"; plot.appendChild(xl);
+    var yl = sv("text", { x: 14, y: (T + B) / 2, fill: muted, "font-size": 11, "text-anchor": "middle", transform: "rotate(-90 14 " + (T + B) / 2 + ")", "font-family": "IBM Plex Mono, monospace" }); yl.textContent = "Dielectric loss"; plot.appendChild(yl);
+    // two Cole-Cole style loss peaks: interfacial (MWS) peak + bulk-water tail
+    var peakLog = 1.4 + 3.2 * conn, amp1 = 0.25 + 0.75 * wat * (1 - 0.35 * conn), width = 0.9 + 0.8 * (1 - conn);
+    var pts = [], maxY = 0, ys = [];
+    for (var i = 0; i <= 120; i++) { var lf = fmin + (fmax - fmin) * i / 120; var u = (lf - peakLog) / width; var y = amp1 / Math.cosh(u * 1.15) + 0.35 * wat * Math.exp(-(lf - fmin) * 0.9) + 0.03; ys.push([lf, y]); if (y > maxY) maxY = y; }
+    var scale = (B - T) / 1.25;
+    ys.forEach(function (p) { pts.push((L + (R - L) * (p[0] - fmin) / (fmax - fmin)).toFixed(1) + "," + (B - p[1] * scale).toFixed(1)); });
+    plot.appendChild(sv("polyline", { points: pts.join(" "), fill: "none", stroke: teal, "stroke-width": 3, "stroke-linejoin": "round" }));
+    var px = L + (R - L) * (peakLog - fmin) / (fmax - fmin), py = B - (amp1 / 1 + 0.35 * wat * Math.exp(-peakLog * 0.9) + 0.03) * scale;
+    plot.appendChild(sv("circle", { cx: px, cy: py, r: 5, fill: amber }));
+    var f = Math.pow(10, peakLog), fs = f >= 1000 ? (f / 1000).toFixed(1) + " kHz" : f.toFixed(0) + " Hz";
+    document.getElementById("ds-read").textContent = "The interfacial peak sits near " + fs + ". " + (conn > 0.6 ? "Well-connected pores let charge move freely, so the peak shifts to higher frequency." : conn < 0.35 ? "Poorly connected pores trap charge at interfaces, so the peak shifts to lower frequency and broadens." : "Moderate connectivity puts the peak in the middle of the range.");
+  }
+  dc.addEventListener("input", drawDS); dw.addEventListener("input", drawDS); drawDS();
+  document.getElementById("theme-btn").addEventListener("click", function () { setTimeout(drawDS, 30); });
+
+  // ---- Research demo: Hansen ----
+  var LIQ = [["Water", 15.5, 16.0, 42.3], ["Ethanol", 15.8, 8.8, 19.4], ["Acetone", 15.5, 10.4, 7.0], ["DMSO", 18.4, 16.4, 10.2], ["Toluene", 18.0, 1.4, 2.0], ["Hexane", 14.9, 0.0, 0.0]];
+  var SURF = [{ c: [16.5, 13.0, 24.0], r: 13.5 }, { c: [17.2, 3.0, 4.0], r: 8.0 }];
+  var sIdx = 0, lIdx = 0, lbox = document.getElementById("hs-liq");
+  LIQ.forEach(function (l, i) { var b = el("button", "chip", l[0]); b.type = "button"; b.setAttribute("data-f", i); b.setAttribute("aria-pressed", i === 0 ? "true" : "false"); lbox.appendChild(b); });
+  function drawHS() {
+    var l = LIQ[lIdx], s = SURF[sIdx];
+    var ra = Math.sqrt(4 * Math.pow(l[1] - s.c[0], 2) + Math.pow(l[2] - s.c[1], 2) + Math.pow(l[3] - s.c[2], 2)), red = ra / s.r;
+    document.getElementById("hs-bar").style.width = Math.min(100, red * 50) + "%";
+    document.getElementById("hs-read").textContent = l[0] + ": Ra = " + ra.toFixed(1) + " MPa½, Ra/R0 = " + red.toFixed(2) + ". " + (red < 1 ? "Inside the sphere: this liquid should wet the surface." : red < 1.3 ? "Near the edge: partial wetting." : "Outside the sphere: the surface should repel it.");
+  }
+  chipGroup("hs-liq", function (f) { lIdx = +f; drawHS(); });
+  document.getElementById("hs-surf").addEventListener("click", function (e) { var b = e.target.closest(".chip"); if (!b) return; this.querySelectorAll(".chip").forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); }); sIdx = +b.getAttribute("data-s"); drawHS(); });
+  drawHS();
+  show();
+})();
+</script>
+<script data-goatcounter="https://aalshuaibi.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

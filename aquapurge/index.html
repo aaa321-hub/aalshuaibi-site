@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="canonical" href="https://aalshuaibi.com/aquapurge/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AquaPurge | Low-energy PFAS removal from water</title>
+<meta name="description" content="AquaPurge is a venture in formation developing a low-energy way to remove PFAS forever chemicals from water using nanoparticles.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="AquaPurge | Low-energy PFAS removal from water">
+<meta property="og:description" content="AquaPurge is a venture in formation developing a low-energy way to remove PFAS forever chemicals from water using nanoparticles.">
+<meta property="og:url" content="https://aalshuaibi.com/aquapurge/">
+<meta property="og:image" content="https://aalshuaibi.com/img/headshot.jpg">
+<meta name="twitter:card" content="summary">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="stylesheet" href="../fonts/fonts.css?v=20261224">
+<style>
+/* Layout idea: the site reads like a water treatment schematic. Wide grotesk
+   headlines, a report-style serif for reading, mono for depth and labels.
+   One bold thing: the hero cross-section. Everything else stays quiet. */
+:root {
+  --bg: #EEF3F5;
+  --surface: #F9FCFD;
+  --ink: #0E1C24;
+  --muted: #4F626C;
+  --line: #C5D2D8;
+  --brine: #0B6E99;
+  --on-brine: #FFFFFF;
+  --particle: #D4472B;
+  --strata-a: #E0E9EC;
+  --strata-b: #D2DEE3;
+  --cap: #34495A;
+  --formation: #CDE8F2;
+  --droplet: #FFFFFF;
+  --display: "Archivo", "Arial Narrow", Arial, sans-serif;
+  --body: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0A141A;
+    --surface: #111F27;
+    --ink: #E6EEF2;
+    --muted: #96A8B2;
+    --line: #263842;
+    --brine: #5CC8F0;
+    --on-brine: #04202C;
+    --particle: #FF8A6B;
+    --strata-a: #132029;
+    --strata-b: #182A34;
+    --cap: #6E8794;
+    --formation: #123A4A;
+    --droplet: #0A141A;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0A141A;
+  --surface: #111F27;
+  --ink: #E6EEF2;
+  --muted: #96A8B2;
+  --line: #263842;
+  --brine: #5CC8F0;
+  --on-brine: #04202C;
+  --particle: #FF8A6B;
+  --strata-a: #132029;
+  --strata-b: #182A34;
+  --cap: #6E8794;
+  --formation: #123A4A;
+  --droplet: #0A141A;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: 1.125rem;
+  line-height: 1.6;
+}
+img, svg { max-width: 100%; }
+a { color: var(--brine); text-underline-offset: 0.18em; }
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+  outline: 3px solid var(--particle);
+  outline-offset: 3px;
+}
+h1, h2, h3 {
+  font-family: var(--display);
+  font-stretch: 112%;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+  margin: 0;
+  text-wrap: balance;
+}
+h1 { font-size: clamp(2.5rem, 6.2vw, 4.5rem); }
+h2 { font-size: clamp(1.8rem, 3.6vw, 2.75rem); }
+h3 { font-size: 1.25rem; font-stretch: 105%; letter-spacing: -0.01em; line-height: 1.2; }
+p { margin: 0; }
+sub { font-size: 0.62em; line-height: 0; vertical-align: -0.2em; }
+.wrap { width: min(1120px, 100% - 2.5rem); margin-inline: auto; }
+.measure { max-width: 62ch; }
+.stack { display: flex; flex-direction: column; gap: 1.1rem; }
+.label {
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.lede { font-size: clamp(1.2rem, 2vw, 1.45rem); line-height: 1.45; color: var(--ink); }
+
+/* Header */
+.site-head {
+  border-bottom: 1px solid var(--line);
+  background: var(--bg);
+  position: sticky;
+  top: 0;
+  z-index: 5;
+}
+.site-head .wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  flex-wrap: wrap;
+  padding-block: 0.8rem;
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--display);
+  font-stretch: 118%;
+  font-weight: 800;
+  font-size: 1.1rem;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  text-decoration: none;
+}
+.brand svg { width: 28px; height: 28px; flex: none; }
+.nav { display: flex; flex-wrap: wrap; gap: 0.25rem 1.4rem; align-items: center; }
+.nav a {
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--ink);
+  text-decoration: none;
+  padding: 0.3rem 0;
+  border-bottom: 2px solid transparent;
+}
+.nav a:hover { border-bottom-color: var(--line); }
+.nav a[aria-current="page"] { border-bottom-color: var(--brine); color: var(--brine); }
+
+/* Buttons */
+.btn {
+  display: inline-block;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 1rem;
+  text-decoration: none;
+  padding: 0.85rem 1.35rem;
+  border: 2px solid var(--brine);
+  border-radius: 2px;
+  background: var(--brine);
+  color: var(--on-brine);
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+.btn:hover { transform: translateY(-2px); }
+.btn.ghost { background: transparent; color: var(--ink); border-color: var(--ink); }
+.btn-row { display: flex; flex-wrap: wrap; gap: 0.8rem; }
+
+/* Views */
+.view[hidden] { display: none; }
+section { padding-block: clamp(3rem, 7vw, 5.5rem); }
+section + section { border-top: 1px solid var(--line); }
+.page-head { padding-block: clamp(3rem, 7vw, 5rem) clamp(2rem, 4vw, 3rem); }
+.page-head .stack { gap: 1.4rem; }
+
+/* Hero */
+.hero { padding-block: clamp(2.5rem, 5vw, 4rem) 0; overflow: hidden; }
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: clamp(1.5rem, 4vw, 4rem);
+  align-items: end;
+}
+.hero-copy { padding-bottom: clamp(2.5rem, 6vw, 5rem); gap: 1.6rem; }
+.hero-figure { margin: 0; }
+.hero-figure svg { display: block; width: 100%; height: auto; }
+.hero-figure figcaption { padding: 0.5rem 0 0.9rem; }
+
+/* SVG parts */
+.s-a { fill: var(--strata-a); }
+.s-b { fill: var(--strata-b); }
+.s-cap { fill: var(--cap); }
+.s-form { fill: var(--formation); }
+.s-line { stroke: var(--line); stroke-width: 1; fill: none; }
+.s-ink { stroke: var(--ink); fill: none; }
+.s-inkfill { fill: var(--ink); }
+.s-txt { font-family: var(--mono); font-size: 11px; fill: var(--muted); letter-spacing: 0.04em; }
+.s-txt-strong { font-family: var(--mono); font-size: 11px; fill: var(--ink); letter-spacing: 0.04em; }
+.s-txt-cap { font-family: var(--mono); font-size: 11px; fill: var(--bg); letter-spacing: 0.04em; }
+.drop { fill: var(--droplet); stroke: var(--brine); stroke-width: 1.5; }
+.skin { fill: none; stroke: var(--particle); stroke-width: 3.2; stroke-linecap: round; stroke-dasharray: 0.1 5; }
+.dot { fill: var(--particle); }
+.pore { fill: var(--brine); opacity: 0.28; }
+.co2-arrow { stroke: var(--brine); stroke-width: 2; fill: none; }
+.co2-head { fill: var(--brine); }
+@media (prefers-reduced-motion: no-preference) {
+  .float { animation: float 7s ease-in-out infinite alternate; }
+  .float.b { animation-duration: 9s; animation-delay: -3s; }
+  .float.c { animation-duration: 11s; animation-delay: -6s; }
+}
+@keyframes float { from { transform: translateY(0); } to { transform: translateY(-5px); } }
+
+/* Two-column text blocks */
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: clamp(1.25rem, 4vw, 4rem);
+  align-items: start;
+}
+.split.center { align-items: center; }
+
+/* Three benefits: ruled columns, no cards */
+.cols {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.25rem, 3vw, 2.5rem);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.cols > li { border-top: 3px solid var(--ink); padding-top: 1rem; display: flex; flex-direction: column; gap: 0.5rem; }
+.cols p { color: var(--muted); }
+
+/* Steps */
+.steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(1rem, 2.5vw, 2rem);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  counter-reset: step;
+}
+.steps > li { counter-increment: step; display: flex; flex-direction: column; gap: 0.7rem; }
+.steps > li::before {
+  content: "0" counter(step);
+  font-family: var(--mono);
+  font-size: 0.85rem;
+  color: var(--brine);
+  border-top: 1px solid var(--ink);
+  padding-top: 0.7rem;
+}
+.steps p { color: var(--muted); font-size: 1.02rem; }
+.steps svg { display: block; width: 100%; height: auto; background: var(--surface); border: 1px solid var(--line); }
+
+/* Status strip */
+.status { background: var(--surface); }
+.status .wrap { display: flex; gap: 1rem 2rem; flex-wrap: wrap; align-items: baseline; }
+.status p { max-width: 70ch; }
+.status.slim { padding-block: 2rem; }
+
+/* Closing band */
+.band { background: var(--ink); color: var(--bg); border-top: 0; }
+.band .wrap { display: flex; flex-wrap: wrap; gap: 1.5rem 3rem; align-items: center; justify-content: space-between; }
+.band p { color: var(--bg); opacity: 0.85; }
+.band .btn { background: var(--bg); color: var(--ink); border-color: var(--bg); }
+
+/* Table */
+.table-scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; min-width: 620px; font-size: 1.02rem; }
+th, td { text-align: left; vertical-align: top; padding: 0.9rem 1rem 0.9rem 0; border-bottom: 1px solid var(--line); }
+thead th { font-family: var(--mono); font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); font-weight: 500; border-bottom: 1px solid var(--ink); }
+tbody th { font-family: var(--display); font-weight: 700; width: 24%; }
+td:last-child { color: var(--ink); border-left: 3px solid var(--brine); padding-left: 1rem; background: var(--surface); }
+td:nth-child(2) { color: var(--muted); }
+
+/* Lists */
+.checks { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.checks li { padding: 0.85rem 0 0.85rem 1.8rem; border-bottom: 1px solid var(--line); position: relative; }
+.checks li::before {
+  content: "";
+  position: absolute; left: 0.1rem; top: 1.4rem;
+  width: 0.7rem; height: 0.7rem; border-radius: 50%;
+  border: 3px dotted var(--particle);
+}
+.faq { margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem clamp(1.25rem, 4vw, 3rem); }
+.faq div { border-top: 1px solid var(--ink); padding-top: 0.9rem; }
+.faq dt { font-family: var(--display); font-weight: 700; margin-bottom: 0.3rem; }
+.faq dd { margin: 0; color: var(--muted); }
+
+/* People */
+.person { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: clamp(1.25rem, 4vw, 4rem); padding-block: 2rem; border-top: 1px solid var(--line); }
+.person:first-of-type { border-top: 1px solid var(--ink); }
+.person .role { color: var(--brine); }
+
+/* Contact */
+.contact-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: clamp(1.5rem, 5vw, 4.5rem); align-items: start; }
+form { display: grid; grid-template-columns: 1fr 1fr; gap: 1.1rem; }
+.field { display: flex; flex-direction: column; gap: 0.35rem; }
+.field.full { grid-column: 1 / -1; }
+.field label { font-family: var(--display); font-weight: 600; font-size: 0.95rem; }
+input, select, textarea {
+  font: inherit;
+  font-size: 1rem;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--muted);
+  border-radius: 2px;
+  padding: 0.7rem 0.8rem;
+  width: 100%;
+}
+textarea { min-height: 9rem; resize: vertical; }
+.form-note { grid-column: 1 / -1; color: var(--muted); font-size: 0.95rem; }
+.ready {
+  grid-column: 1 / -1;
+  border: 1px solid var(--brine);
+  border-left-width: 4px;
+  background: var(--surface);
+  padding: 1.1rem 1.2rem;
+  display: flex; flex-direction: column; gap: 0.8rem;
+}
+.ready[hidden] { display: none; }
+.ready pre { margin: 0; white-space: pre-wrap; font-family: var(--mono); font-size: 0.85rem; color: var(--muted); max-height: 12rem; overflow: auto; }
+.aside { display: flex; flex-direction: column; gap: 1.6rem; }
+.aside dl { margin: 0; display: flex; flex-direction: column; gap: 0.9rem; }
+.aside dt { font-family: var(--mono); font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.aside dd { margin: 0; overflow-wrap: anywhere; }
+.prompts { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 1rem; }
+.prompts li { border-top: 1px solid var(--line); padding-top: 0.9rem; }
+.prompts strong { font-family: var(--display); display: block; }
+.prompts span { color: var(--muted); }
+
+/* Footer */
+footer { border-top: 1px solid var(--ink); padding-block: 2.2rem 3rem; font-size: 0.95rem; color: var(--muted); }
+footer .wrap { display: flex; flex-direction: column; gap: 0.6rem; }
+footer strong { font-family: var(--display); color: var(--ink); }
+
+@media (max-width: 860px) {
+  .hero-grid, .split, .person, .contact-grid { grid-template-columns: minmax(0, 1fr); }
+  .hero-grid { align-items: start; }
+  .hero-copy { padding-bottom: 0; }
+  .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cols, .faq { grid-template-columns: minmax(0, 1fr); }
+  .site-head { position: static; }
+}
+@media (max-width: 480px) {
+  .steps, form { grid-template-columns: minmax(0, 1fr); }
+  body { font-size: 1.05rem; }
+}
+
+.pf { fill: var(--particle); }
+.oil { fill: var(--strata-b); stroke: var(--brine); stroke-width: 1.5; }
+.np { fill: var(--ink); }
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+</style>
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="#home" aria-label="AquaPurge, home">
+      <svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="7" class="drop"/><circle cx="14" cy="14" r="11" class="skin" style="stroke-width:3.4;stroke-dasharray:0.1 5.76"/></svg>
+      AquaPurge
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="#home" data-nav="home">Home</a>
+      <a href="#how-it-works" data-nav="how-it-works">How it works</a>
+      <a href="#markets" data-nav="markets">Markets</a>
+      <a href="#about" data-nav="about">About</a>
+      <a href="#contact" data-nav="contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<div class="view" id="view-home">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="stack hero-copy">
+        <p class="label">PFAS removal from water</p>
+        <h1>Take the forever out of forever chemicals.</h1>
+        <p class="lede measure">AquaPurge is developing a low-energy way to pull PFAS out of water, using nanoparticles that lock around the contaminants so they can be lifted out and dealt with properly.</p>
+        <div class="btn-row">
+          <a class="btn" href="#contact">Let's talk</a>
+          <a class="btn ghost" href="#how-it-works">See how it works</a>
+        </div>
+      </div>
+      <figure class="hero-figure">
+        <svg viewBox="0 0 520 540" role="img" aria-label="Contaminated water at the bottom contains loose PFAS and nanoparticles. Droplets wrapped in nanoparticles carry the PFAS upward to a layer at the top that is skimmed off.">
+<rect x="20" y="20" width="480" height="500" class="s-form"/>
+<rect x="20" y="20" width="480" height="64" class="s-a"/>
+<path d="M20 84 H500" class="s-ink" stroke-width="2"/>
+<circle cx="161" cy="481" r="3" class="pf"/><circle cx="106" cy="424" r="3" class="pf"/><circle cx="282" cy="490" r="3" class="pf"/><circle cx="73" cy="485" r="3" class="pf"/><circle cx="46" cy="450" r="3" class="pf"/><circle cx="172" cy="471" r="3" class="pf"/><circle cx="159" cy="379" r="3" class="pf"/><circle cx="280" cy="468" r="3" class="pf"/><circle cx="283" cy="431" r="3" class="pf"/><circle cx="117" cy="389" r="3" class="pf"/><circle cx="117" cy="463" r="3" class="pf"/><circle cx="239" cy="333" r="3" class="pf"/><circle cx="72" cy="370" r="3" class="pf"/><circle cx="61" cy="407" r="3" class="pf"/><circle cx="55" cy="398" r="3" class="pf"/><circle cx="282" cy="482" r="3" class="pf"/><circle cx="238" cy="439" r="3" class="pf"/><circle cx="242" cy="477" r="3" class="pf"/><circle cx="267" cy="364" r="3" class="pf"/><circle cx="227" cy="354" r="3" class="pf"/><circle cx="58" cy="364" r="3" class="pf"/><circle cx="293" cy="385" r="3" class="pf"/><circle cx="172" cy="441" r="3" class="pf"/><circle cx="194" cy="437" r="3" class="pf"/><circle cx="299" cy="428" r="3" class="pf"/><circle cx="219" cy="466" r="3" class="pf"/><circle cx="248" cy="479" r="4" class="np"/><circle cx="158" cy="416" r="4" class="np"/><circle cx="54" cy="401" r="4" class="np"/><circle cx="123" cy="413" r="4" class="np"/><circle cx="93" cy="497" r="4" class="np"/><circle cx="148" cy="492" r="4" class="np"/><circle cx="176" cy="402" r="4" class="np"/><circle cx="103" cy="346" r="4" class="np"/><circle cx="286" cy="493" r="4" class="np"/><circle cx="287" cy="352" r="4" class="np"/><circle cx="216" cy="347" r="4" class="np"/><circle cx="250" cy="368" r="4" class="np"/><circle cx="50" cy="405" r="4" class="np"/><circle cx="258" cy="436" r="4" class="np"/>
+<circle cx="390" cy="400" r="44" class="oil"/><circle cx="428.0" cy="400.0" r="3.0" class="pf"/><circle cx="426.1" cy="411.7" r="3.0" class="pf"/><circle cx="420.7" cy="422.3" r="3.0" class="pf"/><circle cx="412.3" cy="430.7" r="3.0" class="pf"/><circle cx="401.7" cy="436.1" r="3.0" class="pf"/><circle cx="390.0" cy="438.0" r="3.0" class="pf"/><circle cx="378.3" cy="436.1" r="3.0" class="pf"/><circle cx="367.7" cy="430.7" r="3.0" class="pf"/><circle cx="359.3" cy="422.3" r="3.0" class="pf"/><circle cx="353.9" cy="411.7" r="3.0" class="pf"/><circle cx="352.0" cy="400.0" r="3.0" class="pf"/><circle cx="353.9" cy="388.3" r="3.0" class="pf"/><circle cx="359.3" cy="377.7" r="3.0" class="pf"/><circle cx="367.7" cy="369.3" r="3.0" class="pf"/><circle cx="378.3" cy="363.9" r="3.0" class="pf"/><circle cx="390.0" cy="362.0" r="3.0" class="pf"/><circle cx="401.7" cy="363.9" r="3.0" class="pf"/><circle cx="412.3" cy="369.3" r="3.0" class="pf"/><circle cx="420.7" cy="377.7" r="3.0" class="pf"/><circle cx="426.1" cy="388.3" r="3.0" class="pf"/><circle cx="439.0" cy="400.0" r="4.4" class="np"/><circle cx="437.9" cy="410.5" r="4.4" class="np"/><circle cx="434.5" cy="420.6" r="4.4" class="np"/><circle cx="429.0" cy="429.7" r="4.4" class="np"/><circle cx="421.7" cy="437.3" r="4.4" class="np"/><circle cx="413.0" cy="443.3" r="4.4" class="np"/><circle cx="403.1" cy="447.2" r="4.4" class="np"/><circle cx="392.7" cy="448.9" r="4.4" class="np"/><circle cx="382.1" cy="448.4" r="4.4" class="np"/><circle cx="371.9" cy="445.5" r="4.4" class="np"/><circle cx="362.5" cy="440.6" r="4.4" class="np"/><circle cx="354.4" cy="433.7" r="4.4" class="np"/><circle cx="348.0" cy="425.3" r="4.4" class="np"/><circle cx="343.6" cy="415.6" r="4.4" class="np"/><circle cx="341.3" cy="405.3" r="4.4" class="np"/><circle cx="341.3" cy="394.7" r="4.4" class="np"/><circle cx="343.6" cy="384.4" r="4.4" class="np"/><circle cx="348.0" cy="374.7" r="4.4" class="np"/><circle cx="354.4" cy="366.3" r="4.4" class="np"/><circle cx="362.5" cy="359.4" r="4.4" class="np"/><circle cx="371.9" cy="354.5" r="4.4" class="np"/><circle cx="382.1" cy="351.6" r="4.4" class="np"/><circle cx="392.7" cy="351.1" r="4.4" class="np"/><circle cx="403.1" cy="352.8" r="4.4" class="np"/><circle cx="413.0" cy="356.7" r="4.4" class="np"/><circle cx="421.7" cy="362.7" r="4.4" class="np"/><circle cx="429.0" cy="370.3" r="4.4" class="np"/><circle cx="434.5" cy="379.4" r="4.4" class="np"/><circle cx="437.9" cy="389.5" r="4.4" class="np"/><circle cx="300" cy="250" r="36" class="oil"/><circle cx="330.0" cy="250.0" r="3.0" class="pf"/><circle cx="327.7" cy="261.5" r="3.0" class="pf"/><circle cx="321.2" cy="271.2" r="3.0" class="pf"/><circle cx="311.5" cy="277.7" r="3.0" class="pf"/><circle cx="300.0" cy="280.0" r="3.0" class="pf"/><circle cx="288.5" cy="277.7" r="3.0" class="pf"/><circle cx="278.8" cy="271.2" r="3.0" class="pf"/><circle cx="272.3" cy="261.5" r="3.0" class="pf"/><circle cx="270.0" cy="250.0" r="3.0" class="pf"/><circle cx="272.3" cy="238.5" r="3.0" class="pf"/><circle cx="278.8" cy="228.8" r="3.0" class="pf"/><circle cx="288.5" cy="222.3" r="3.0" class="pf"/><circle cx="300.0" cy="220.0" r="3.0" class="pf"/><circle cx="311.5" cy="222.3" r="3.0" class="pf"/><circle cx="321.2" cy="228.8" r="3.0" class="pf"/><circle cx="327.7" cy="238.5" r="3.0" class="pf"/><circle cx="341.0" cy="250.0" r="4.4" class="np"/><circle cx="339.6" cy="260.6" r="4.4" class="np"/><circle cx="335.5" cy="270.5" r="4.4" class="np"/><circle cx="329.0" cy="279.0" r="4.4" class="np"/><circle cx="320.5" cy="285.5" r="4.4" class="np"/><circle cx="310.6" cy="289.6" r="4.4" class="np"/><circle cx="300.0" cy="291.0" r="4.4" class="np"/><circle cx="289.4" cy="289.6" r="4.4" class="np"/><circle cx="279.5" cy="285.5" r="4.4" class="np"/><circle cx="271.0" cy="279.0" r="4.4" class="np"/><circle cx="264.5" cy="270.5" r="4.4" class="np"/><circle cx="260.4" cy="260.6" r="4.4" class="np"/><circle cx="259.0" cy="250.0" r="4.4" class="np"/><circle cx="260.4" cy="239.4" r="4.4" class="np"/><circle cx="264.5" cy="229.5" r="4.4" class="np"/><circle cx="271.0" cy="221.0" r="4.4" class="np"/><circle cx="279.5" cy="214.5" r="4.4" class="np"/><circle cx="289.4" cy="210.4" r="4.4" class="np"/><circle cx="300.0" cy="209.0" r="4.4" class="np"/><circle cx="310.6" cy="210.4" r="4.4" class="np"/><circle cx="320.5" cy="214.5" r="4.4" class="np"/><circle cx="329.0" cy="221.0" r="4.4" class="np"/><circle cx="335.5" cy="229.5" r="4.4" class="np"/><circle cx="339.6" cy="239.4" r="4.4" class="np"/><circle cx="410" cy="170" r="30" class="oil"/><circle cx="434.0" cy="170.0" r="3.0" class="pf"/><circle cx="431.3" cy="181.2" r="3.0" class="pf"/><circle cx="423.6" cy="189.8" r="3.0" class="pf"/><circle cx="412.9" cy="193.8" r="3.0" class="pf"/><circle cx="401.5" cy="192.4" r="3.0" class="pf"/><circle cx="392.0" cy="185.9" r="3.0" class="pf"/><circle cx="386.7" cy="175.7" r="3.0" class="pf"/><circle cx="386.7" cy="164.3" r="3.0" class="pf"/><circle cx="392.0" cy="154.1" r="3.0" class="pf"/><circle cx="401.5" cy="147.6" r="3.0" class="pf"/><circle cx="412.9" cy="146.2" r="3.0" class="pf"/><circle cx="423.6" cy="150.2" r="3.0" class="pf"/><circle cx="431.3" cy="158.8" r="3.0" class="pf"/><circle cx="445.0" cy="170.0" r="4.4" class="np"/><circle cx="443.3" cy="180.8" r="4.4" class="np"/><circle cx="438.3" cy="190.6" r="4.4" class="np"/><circle cx="430.6" cy="198.3" r="4.4" class="np"/><circle cx="420.8" cy="203.3" r="4.4" class="np"/><circle cx="410.0" cy="205.0" r="4.4" class="np"/><circle cx="399.2" cy="203.3" r="4.4" class="np"/><circle cx="389.4" cy="198.3" r="4.4" class="np"/><circle cx="381.7" cy="190.6" r="4.4" class="np"/><circle cx="376.7" cy="180.8" r="4.4" class="np"/><circle cx="375.0" cy="170.0" r="4.4" class="np"/><circle cx="376.7" cy="159.2" r="4.4" class="np"/><circle cx="381.7" cy="149.4" r="4.4" class="np"/><circle cx="389.4" cy="141.7" r="4.4" class="np"/><circle cx="399.2" cy="136.7" r="4.4" class="np"/><circle cx="410.0" cy="135.0" r="4.4" class="np"/><circle cx="420.8" cy="136.7" r="4.4" class="np"/><circle cx="430.6" cy="141.7" r="4.4" class="np"/><circle cx="438.3" cy="149.4" r="4.4" class="np"/><circle cx="443.3" cy="159.2" r="4.4" class="np"/><circle cx="120" cy="52" r="20" class="oil"/><circle cx="134.0" cy="52.0" r="3.0" class="pf"/><circle cx="130.7" cy="61.0" r="3.0" class="pf"/><circle cx="122.4" cy="65.8" r="3.0" class="pf"/><circle cx="113.0" cy="64.1" r="3.0" class="pf"/><circle cx="106.8" cy="56.8" r="3.0" class="pf"/><circle cx="106.8" cy="47.2" r="3.0" class="pf"/><circle cx="113.0" cy="39.9" r="3.0" class="pf"/><circle cx="122.4" cy="38.2" r="3.0" class="pf"/><circle cx="130.7" cy="43.0" r="3.0" class="pf"/><circle cx="145.0" cy="52.0" r="4.4" class="np"/><circle cx="142.5" cy="62.8" r="4.4" class="np"/><circle cx="135.6" cy="71.5" r="4.4" class="np"/><circle cx="125.6" cy="76.4" r="4.4" class="np"/><circle cx="114.4" cy="76.4" r="4.4" class="np"/><circle cx="104.4" cy="71.5" r="4.4" class="np"/><circle cx="97.5" cy="62.8" r="4.4" class="np"/><circle cx="95.0" cy="52.0" r="4.4" class="np"/><circle cx="97.5" cy="41.2" r="4.4" class="np"/><circle cx="104.4" cy="32.5" r="4.4" class="np"/><circle cx="114.4" cy="27.6" r="4.4" class="np"/><circle cx="125.6" cy="27.6" r="4.4" class="np"/><circle cx="135.6" cy="32.5" r="4.4" class="np"/><circle cx="142.5" cy="41.2" r="4.4" class="np"/><circle cx="200" cy="50" r="22" class="oil"/><circle cx="216.0" cy="50.0" r="3.0" class="pf"/><circle cx="212.9" cy="59.4" r="3.0" class="pf"/><circle cx="204.9" cy="65.2" r="3.0" class="pf"/><circle cx="195.1" cy="65.2" r="3.0" class="pf"/><circle cx="187.1" cy="59.4" r="3.0" class="pf"/><circle cx="184.0" cy="50.0" r="3.0" class="pf"/><circle cx="187.1" cy="40.6" r="3.0" class="pf"/><circle cx="195.1" cy="34.8" r="3.0" class="pf"/><circle cx="204.9" cy="34.8" r="3.0" class="pf"/><circle cx="212.9" cy="40.6" r="3.0" class="pf"/><circle cx="227.0" cy="50.0" r="4.4" class="np"/><circle cx="224.9" cy="60.3" r="4.4" class="np"/><circle cx="219.1" cy="69.1" r="4.4" class="np"/><circle cx="210.3" cy="74.9" r="4.4" class="np"/><circle cx="200.0" cy="77.0" r="4.4" class="np"/><circle cx="189.7" cy="74.9" r="4.4" class="np"/><circle cx="180.9" cy="69.1" r="4.4" class="np"/><circle cx="175.1" cy="60.3" r="4.4" class="np"/><circle cx="173.0" cy="50.0" r="4.4" class="np"/><circle cx="175.1" cy="39.7" r="4.4" class="np"/><circle cx="180.9" cy="30.9" r="4.4" class="np"/><circle cx="189.7" cy="25.1" r="4.4" class="np"/><circle cx="200.0" cy="23.0" r="4.4" class="np"/><circle cx="210.3" cy="25.1" r="4.4" class="np"/><circle cx="219.1" cy="30.9" r="4.4" class="np"/><circle cx="224.9" cy="39.7" r="4.4" class="np"/><circle cx="290" cy="52" r="20" class="oil"/><circle cx="304.0" cy="52.0" r="3.0" class="pf"/><circle cx="300.7" cy="61.0" r="3.0" class="pf"/><circle cx="292.4" cy="65.8" r="3.0" class="pf"/><circle cx="283.0" cy="64.1" r="3.0" class="pf"/><circle cx="276.8" cy="56.8" r="3.0" class="pf"/><circle cx="276.8" cy="47.2" r="3.0" class="pf"/><circle cx="283.0" cy="39.9" r="3.0" class="pf"/><circle cx="292.4" cy="38.2" r="3.0" class="pf"/><circle cx="300.7" cy="43.0" r="3.0" class="pf"/><circle cx="315.0" cy="52.0" r="4.4" class="np"/><circle cx="312.5" cy="62.8" r="4.4" class="np"/><circle cx="305.6" cy="71.5" r="4.4" class="np"/><circle cx="295.6" cy="76.4" r="4.4" class="np"/><circle cx="284.4" cy="76.4" r="4.4" class="np"/><circle cx="274.4" cy="71.5" r="4.4" class="np"/><circle cx="267.5" cy="62.8" r="4.4" class="np"/><circle cx="265.0" cy="52.0" r="4.4" class="np"/><circle cx="267.5" cy="41.2" r="4.4" class="np"/><circle cx="274.4" cy="32.5" r="4.4" class="np"/><circle cx="284.4" cy="27.6" r="4.4" class="np"/><circle cx="295.6" cy="27.6" r="4.4" class="np"/><circle cx="305.6" cy="32.5" r="4.4" class="np"/><circle cx="312.5" cy="41.2" r="4.4" class="np"/><circle cx="380" cy="50" r="22" class="oil"/><circle cx="396.0" cy="50.0" r="3.0" class="pf"/><circle cx="392.9" cy="59.4" r="3.0" class="pf"/><circle cx="384.9" cy="65.2" r="3.0" class="pf"/><circle cx="375.1" cy="65.2" r="3.0" class="pf"/><circle cx="367.1" cy="59.4" r="3.0" class="pf"/><circle cx="364.0" cy="50.0" r="3.0" class="pf"/><circle cx="367.1" cy="40.6" r="3.0" class="pf"/><circle cx="375.1" cy="34.8" r="3.0" class="pf"/><circle cx="384.9" cy="34.8" r="3.0" class="pf"/><circle cx="392.9" cy="40.6" r="3.0" class="pf"/><circle cx="407.0" cy="50.0" r="4.4" class="np"/><circle cx="404.9" cy="60.3" r="4.4" class="np"/><circle cx="399.1" cy="69.1" r="4.4" class="np"/><circle cx="390.3" cy="74.9" r="4.4" class="np"/><circle cx="380.0" cy="77.0" r="4.4" class="np"/><circle cx="369.7" cy="74.9" r="4.4" class="np"/><circle cx="360.9" cy="69.1" r="4.4" class="np"/><circle cx="355.1" cy="60.3" r="4.4" class="np"/><circle cx="353.0" cy="50.0" r="4.4" class="np"/><circle cx="355.1" cy="39.7" r="4.4" class="np"/><circle cx="360.9" cy="30.9" r="4.4" class="np"/><circle cx="369.7" cy="25.1" r="4.4" class="np"/><circle cx="380.0" cy="23.0" r="4.4" class="np"/><circle cx="390.3" cy="25.1" r="4.4" class="np"/><circle cx="399.1" cy="30.9" r="4.4" class="np"/><circle cx="404.9" cy="39.7" r="4.4" class="np"/>
+<path d="M352 352 L322 296 M318 206 L378 186" class="co2-arrow"/>
+<text x="34" y="112" class="s-txt-strong">Skim layer: PFAS concentrated here</text>
+<text x="34" y="514" class="s-txt-strong">Contaminated water</text>
+<circle cx="318" cy="508" r="3" class="pf"/><text x="328" y="512" class="s-txt">PFAS</text>
+<circle cx="378" cy="508" r="4.4" class="np"/><text x="389" y="512" class="s-txt">Nanoparticle</text>
+</svg>
+        <figcaption class="label">Schematic of the separation. Not to scale.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap split">
+      <div class="stack">
+        <p class="label">The problem</p>
+        <h2>PFAS are costly to remove, and today's fixes move the problem.</h2>
+      </div>
+      <div class="stack measure">
+        <p>PFAS, the "forever chemicals" used in everything from non-stick coatings to firefighting foam, persist in water and in people. Limits are tightening, and utilities and industry are under pressure to act.</p>
+        <p>The common tools each carry a cost. Activated carbon needs frequent change-outs and struggles with short-chain PFAS. Ion-exchange resins are expensive to regenerate and leave waste brines. Advanced oxidation and electrochemical methods use a lot of energy. Much of the time the PFAS ends up in a new waste stream instead of being removed for good.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap split">
+      <div class="stack">
+        <p class="label">Our approach</p>
+        <h2>Capture at the surface, then lift out.</h2>
+      </div>
+      <div class="stack measure">
+        <p>We add a small amount of a second liquid and specially designed nanoparticles to the water. The particles gather where the two liquids meet and jam together into a firm skin, trapping PFAS there.</p>
+        <p>The wrapped droplets separate from the water and can be skimmed off, leaving cleaner water behind and a small, concentrated stream to dispose of or destroy.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <ul class="cols">
+        <li><h3>Low energy.</h3><p>Designed to run at ambient temperature and pressure, without the power demand of oxidation or electrochemical systems.</p></li>
+        <li><h3>Less secondary waste.</h3><p>Aims to concentrate PFAS into a small volume instead of loading tons of spent media.</p></li>
+        <li><h3>Built to be reversible.</h3><p>Designed so captured PFAS can be released under controlled conditions and the materials used again.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="status slim">
+    <div class="wrap">
+      <p class="label">Where we are</p>
+      <p>AquaPurge is an early-stage venture based on research at Cornell University. The approach has been shown at laboratory scale as a proof of concept, and the invention has been disclosed to Cornell. Removal performance on real water has not yet been measured in a pilot.</p>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="stack">
+        <h2>Dealing with PFAS in your water or wastewater?</h2>
+        <p>We are looking for partners to explore it with. A first conversation takes 30 minutes.</p>
+      </div>
+      <a class="btn" href="#contact">Get in touch</a>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-how-it-works" hidden>
+  <div class="wrap page-head">
+    <div class="stack">
+      <p class="label">The approach</p>
+      <h1>How it works</h1><h2 class="sr-only">Step by step</h2>
+      <p class="lede measure">Oil and water do not mix. We use that fact, and particles that sit between them, to collect PFAS in one place.</p>
+    </div>
+  </div>
+  <section>
+    <div class="wrap">
+      <ol class="steps">
+        <li><h3>Add the capture phase.</h3><p>A small amount of a second liquid and our nanoparticles are mixed into the contaminated water.</p></li>
+        <li><h3>Particles find the boundary.</h3><p>The nanoparticles are drawn to the surface where the two liquids meet, where PFAS also collect.</p></li>
+        <li><h3>The skin locks.</h3><p>The particles jam into a firm layer around each droplet, caging the PFAS at the surface.</p></li>
+        <li><h3>Separate and recover.</h3><p>The wrapped droplets are skimmed off. The captured PFAS can then be released for disposal or destruction.</p></li>
+      </ol>
+    </div>
+  </section>
+  <section>
+    <div class="wrap split">
+      <h2>Why particles instead of surfactants</h2>
+      <div class="stack measure">
+        <p>Emulsions held together by ordinary surfactants fall apart over time. Particles that jam at the boundary form a solid-like skin that holds, which makes the droplets robust enough to collect.</p>
+        <p>Our particles are designed to stay stable in harsh conditions, including salty and hot water, where many treatments lose effectiveness.</p>
+      </div>
+    </div>
+  </section>
+  <section>
+    <div class="wrap stack" style="gap:2rem">
+      <h2>How it compares</h2>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th scope="col">Method</th><th scope="col">Where it struggles</th><th scope="col">AquaPurge design goal</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Activated carbon</th><td>Limited for short-chain PFAS; large volumes of spent media</td><td>Capture at a liquid surface, with a small concentrated waste stream</td></tr>
+            <tr><th scope="row">Ion-exchange resins</th><td>Costly regeneration; waste brines</td><td>Reversible capture so materials can be reused</td></tr>
+            <tr><th scope="row">Oxidation and electrochemical</th><td>High energy use; possible byproducts; complex to run</td><td>Ambient operation with low energy demand</td></tr>
+            <tr><th scope="row">Foam fractionation</th><td>Relies on air bubbles, which carry only certain PFAS</td><td>Two liquids and particles in place of air</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="measure" style="color:var(--muted)">AquaPurge focuses on separation first and is meant to work alongside downstream destruction when it is needed. The right-hand column lists design goals, not measured results.</p>
+    </div>
+  </section>
+  <section class="status">
+    <div class="wrap split">
+      <div class="stack">
+        <p class="label">Evidence to date</p>
+        <h2>What is shown, and what is not yet</h2>
+      </div>
+      <div class="stack measure">
+        <p>Shown: in the laboratory, our particles form a strong, jammed skin at the boundary between two liquids in a proof-of-concept system.</p>
+        <p>Not yet shown: removal rates across PFAS types, including short-chain compounds, in real water, and the cost per volume treated. Those are the next things to test.</p>
+      </div>
+    </div>
+  </section>
+  <section>
+    <div class="wrap split">
+      <h2>One platform, several problems</h2>
+      <p class="lede measure">The same particle science applies beyond PFAS. Related work targets nanoplastics in water and safer underground storage of CO<sub>2</sub>.</p>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-markets" hidden>
+  <div class="wrap page-head">
+    <div class="stack">
+      <p class="label">Who it is for</p>
+      <h1>Markets</h1><h2 class="sr-only">Who it is for</h2>
+      <p class="lede measure">Operators need separation that is modular, low in energy and waste, and able to fit into the plants they already run.</p>
+    </div>
+  </div>
+  <section>
+    <div class="wrap">
+      <ul class="cols">
+        <li><h3>Industrial wastewater.</h3><p>Plating and textile plants, and sites handling firefighting foam wash-down.</p></li>
+        <li><h3>Municipal drinking water.</h3><p>A polishing step before or after existing treatment.</p></li>
+        <li><h3>Environmental cleanup.</h3><p>Mobile units for contamination hotspots.</p></li>
+      </ul>
+    </div>
+  </section>
+  <section>
+    <div class="wrap split">
+      <h2>How a joint study could run</h2>
+      <ul class="checks">
+        <li>A 6 to 12 month study with a utility or an environmental engineering partner</li>
+        <li>Measured on PFAS removal including short-chain compounds, cost per thousand gallons, waste reduction, uptime, and operator hours</li>
+        <li>Shared results that show clearly what works and what does not</li>
+      </ul>
+    </div>
+  </section>
+  <section>
+    <div class="wrap stack" style="gap:2rem">
+      <h2>Common questions</h2>
+      <dl class="faq">
+        <div><dt>Is AquaPurge selling anything today?</dt><dd>No. We are an early-stage venture looking for partners to explore the approach with us.</dd></div>
+        <div><dt>Does it destroy PFAS?</dt><dd>No. It separates and concentrates them, and is meant to pair with destruction or approved disposal.</dd></div>
+        
+        <div><dt>Who owns the technology?</dt><dd>The invention was made at Cornell University and has been disclosed to its technology licensing office.</dd></div>
+      </dl>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-about" hidden>
+  <div class="wrap page-head">
+    <div class="stack">
+      <p class="label">The venture</p>
+      <h1>About AquaPurge</h1>
+      <p class="lede measure">We are turning a discovery about how particles behave between two liquids into a practical tool for cleaning water.</p>
+    </div>
+  </div>
+  <section>
+    <div class="wrap split">
+      <h2>Why we started</h2>
+      <p class="measure">PFAS contamination is an urgent problem with no fully satisfying answer: the methods in use are expensive, energy-hungry, or leave new waste behind. Our research group studies particles that assemble and lock at liquid surfaces. We saw that the same effect could gather PFAS in one place, gently and at low energy, and set out to prove it outside the lab.</p>
+    </div>
+  </section>
+  <section>
+    <div class="wrap">
+      <h2 style="margin-bottom:2rem">The team</h2>
+      <article class="person">
+        <div class="stack" style="gap:0.4rem">
+          <h3>Abdullah AlShuaibi, Ph.D.</h3>
+          <p class="label role">Founder and inventor</p>
+        </div>
+        <div class="stack measure">
+          <p>Abdullah is a materials scientist and engineer with a Ph.D. in Materials Science and Engineering from Cornell University, where he studied how liquids behave at surfaces and inside porous materials. He founded AquaPurge, is an inventor on the Cornell disclosure behind it, and took the idea through I-Corps customer discovery.</p>
+          <p><a href="/">Abdullah's personal site</a></p>
+        </div>
+      </article>
+    </div>
+  </section>
+  <section>
+    <div class="wrap stack" style="gap:2rem">
+      <h2>What guides us</h2>
+      <ul class="cols">
+        <li><h3>Remove, do not relocate.</h3><p>A treatment that only moves PFAS into another waste stream has not finished the job.</p></li>
+        <li><h3>Proof before promises.</h3><p>We say what is shown and what is still a design goal.</p></li>
+        <li><h3>Fit the plant.</h3><p>It has to work inside the operations a utility or factory already runs.</p></li>
+      </ul>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-contact" hidden>
+  <div class="wrap page-head">
+    <div class="stack">
+      <p class="label">Contact</p>
+      <h1>Get in touch</h1><h2 class="sr-only">Contact form</h2>
+      <p class="lede measure">Tell us about your water, or ask us anything about the approach. We reply within two business days.</p>
+    </div>
+  </div>
+  <section>
+    <div class="wrap contact-grid">
+      <form id="contact-form" novalidate>
+        <div class="field"><label for="f-name">Name</label><input id="f-name" name="name" autocomplete="name" required></div>
+        <div class="field"><label for="f-org">Organization</label><input id="f-org" name="org" autocomplete="organization"></div>
+        <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
+        <div class="field"><label for="f-role">I am a</label>
+          <select id="f-role" name="role">
+            <option>Water utility</option>
+            <option>Industrial operator</option>
+            <option>Environmental engineering firm</option>
+            <option>Investor or funder</option>
+            <option>Researcher</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="field full"><label for="f-msg">What are you working on?</label><textarea id="f-msg" name="msg" required></textarea></div>
+        <div class="field full"><div class="btn-row"><button class="btn" type="submit">Prepare my message</button></div></div>
+        <p class="form-note" id="form-error" role="alert" hidden></p>
+        <div class="ready" id="ready" hidden aria-live="polite">
+          <h3>Your message is ready to send.</h3>
+          <p>Copy it and email it to <strong>abalshuaibi@gmail.com</strong>, or open it in your email app.</p>
+          <pre id="ready-text"></pre>
+          <div class="btn-row">
+            <button class="btn" type="button" id="copy-btn">Copy message</button>
+            <a class="btn ghost" id="mail-link" href="mailto:abalshuaibi@gmail.com">Open in email app</a>
+          </div>
+        </div>
+      </form>
+      <div class="aside">
+        <dl>
+          <div><dt>Email</dt><dd><a href="mailto:abalshuaibi@gmail.com">abalshuaibi@gmail.com</a></dd></div>
+          <div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/abdullah-alshuaibi">linkedin.com/in/abdullah-alshuaibi</a></dd></div>
+        </dl>
+        <ul class="prompts">
+          <li><strong>Utilities and industrial operators.</strong><span>Tell us your water source, flow, and which PFAS concern you.</span></li>
+          <li><strong>Engineering firms.</strong><span>Tell us where a separation step would fit in your designs.</span></li>
+          <li><strong>Funders and partners.</strong><span>Tell us what you would like to see next.</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</div>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><strong>AquaPurge</strong> · Cleaner water, less waste</p>
+    <p class="measure">Based on research conducted at Cornell University. AquaPurge is a venture in formation and is not affiliated with or endorsed by Cornell University.</p>
+    <p>© 2026 AquaPurge</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var views = ["home", "how-it-works", "markets", "about", "contact"];
+  var titles = { "home": "NanoCapture Technologies", "how-it-works": "How it works", "pilot": "The pilot", "about": "About", "contact": "Contact" };
+  var first = true;
+  function show() {
+    var name = (location.hash || "").replace("#", "");
+    if (views.indexOf(name) === -1) name = "home";
+    views.forEach(function (v) {
+      document.getElementById("view-" + v).hidden = v !== name;
+    });
+    document.querySelectorAll("[data-nav]").forEach(function (a) {
+      if (a.getAttribute("data-nav") === name) a.setAttribute("aria-current", "page");
+      else a.removeAttribute("aria-current");
+    });
+    if (!first) window.scrollTo(0, 0);
+    first = false;
+  }
+
+  /* open outside links in a new tab */
+  document.querySelectorAll('a[href^="http"]').forEach(function (a) { a.target = "_blank"; a.rel = "noopener"; });
+  window.addEventListener("hashchange", show);
+  show();
+
+  var form = document.getElementById("contact-form");
+  var err = document.getElementById("form-error");
+  var ready = document.getElementById("ready");
+  var readyText = document.getElementById("ready-text");
+  var mail = document.getElementById("mail-link");
+  var copyBtn = document.getElementById("copy-btn");
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var name = form.elements.name.value.trim();
+    var org = form.elements.org.value.trim();
+    var email = form.elements.email.value.trim();
+    var role = form.elements.role.value;
+    var msg = form.elements.msg.value.trim();
+    var missing = [];
+    if (!name) missing.push("your name");
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) missing.push("a valid email address");
+    if (!msg) missing.push("a short note on what you are working on");
+    if (missing.length) {
+      err.textContent = "Please add " + missing.join(", ") + ".";
+      err.hidden = false;
+      ready.hidden = true;
+      return;
+    }
+    err.hidden = true;
+    var body = "Name: " + name + "\n" +
+      (org ? "Organization: " + org + "\n" : "") +
+      "Email: " + email + "\n" +
+      "I am a: " + role + "\n\n" + msg;
+    readyText.textContent = body;
+    mail.href = "mailto:abalshuaibi@gmail.com?subject=" + encodeURIComponent("AquaPurge inquiry") + "&body=" + encodeURIComponent(body);
+    copyBtn.textContent = "Copy message";
+    ready.hidden = false;
+  });
+
+  copyBtn.addEventListener("click", function () {
+    var text = readyText.textContent;
+    var done = function () { copyBtn.textContent = "Copied"; };
+    var fail = function () { copyBtn.textContent = "Select the text above to copy"; };
+    try {
+      navigator.clipboard.writeText(text).then(done, fail);
+    } catch (e) { fail(); }
+  });
+})();
+</script>
+<script data-goatcounter="https://aalshuaibi.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
