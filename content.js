@@ -9,6 +9,8 @@
               a news item with a photo also appears in the Home slider
   projects  : [title, sentence, tags, filter: Software | Materials | Ventures | Security]
   pubs      : [year, title, link or "", venue]         (four groups)
+  places    : [id, city, years, name, sentence]  (Home map; the id must match tools/places.json,
+              then run node tools/build-map.mjs to place the dot)
   tables    : rows for Work (earlier), Research (talks), Leadership (roles),
               Teaching (courses), Honors (awards)
   Photos go in the img folder; use only the file name here.
@@ -156,5 +158,26 @@ window.SITE = {
   "notes": [
     ["December 2026", "reading-porous-materials", "Reading a porous material from the outside", "How two simple measurements, combined, reveal pore connectivity and surface chemistry.", ["How a liquid wets and moves through a porous solid controls batteries, fuel cells, and underground storage. Yet it is hard to see directly: you usually have to cut a sample open or image it with expensive tools.", "In my <em>Energy &amp; Fuels</em> paper, I combined two measurements that are each simple on their own. Dielectric spectroscopy applies an alternating electric field across the sample, and the shape of the response across frequency reflects how water is organized and connected inside the pores. Hansen affinity parameters come from testing a surface against a panel of liquids, which places it in a three-dimensional map that separates water-loving surfaces from oil-loving ones.", "Together they give a practical readout of pore connectivity and surface chemistry from the outside of the sample, which matters for anything that depends on how liquids move through porous media, from electrodes to carbon storage reservoirs.", "You can try a simplified version of the idea in the <a href=\"#research\">interactive demo on the Research page</a>, or <a href=\"https://doi.org/10.1021/acs.energyfuels.5c02258\">read the full paper</a>."]],
     ["December 2026", "icorps-lessons", "What customer discovery taught me", "Lessons from I-Corps programs supported by NSF and NASA.", ["Across six I-Corps programs supported by NSF and NASA, including NASA Small Spacecraft in Salt Lake City, AgCorps in Anaheim, and the regional course at the 2026 ARPA-E Energy Innovation Summit, I spoke with storage developers, service labs, and regulators about new ways to store carbon and clean water.", "The first lesson: test your assumptions with customers before building more. A focused pilot, scoped around a decision someone actually has to make, is worth more than an open-ended demonstration.", "The second: the barriers to deploying new climate technology are often institutional and financial, not only technical. Developers, regulators, investors, and insurers each need evidence in their own terms.", "Those lessons shape how my ventures, <a href=\"nanocapture/\">NanoCapture Technologies</a> and <a href=\"aquapurge/\">AquaPurge</a>, frame their pilot studies."]]
+  ],
+  "places": [
+    ["kfu", "Al-Ahsa, Saudi Arabia", "2014", "King Faisal University", "B.S. in Electrical and Electronics Engineering. Founded and chaired the IEEE student branch."],
+    ["aramco", "Dhahran, Saudi Arabia", "2011 to 2013, 2017", "Saudi Aramco", "Summer internships in pilot plant engineering, power operations, and field maintenance, then research on laser detection of bacteria in wells at the Research and Development Center."],
+    ["sabic", "Jubail, Saudi Arabia", "2014", "SABIC", "Engineer II in process engineering."],
+    ["kaust", "Thuwal, Saudi Arabia", "2016", "KAUST", "M.S. in Electrical and Computer Engineering, with cleanroom device fabrication."],
+    ["horvath", "Riyadh, Saudi Arabia", "2017 to 2018", "Horv\u00e1th & Partners", "Business analyst in management consulting."],
+    ["la", "Los Angeles, California", "2018", "Virgin Hyperloop One", "Materials R&D, with trips to the DevLoop test site in the Nevada desert. Also the USC Viterbi Technology Innovation and Entrepreneurship Program, and later NSF AgCorps in nearby Anaheim."],
+    ["cornell", "Ithaca, New York", "2018 to 2026", "Cornell University", "M.S. and Ph.D. in Materials Science and Engineering, then postdoctoral fellow and Visiting Lecturer. Chair of the IEEE Ithaca Section."],
+    ["magicleap", "Plantation, Florida", "2023", "Magic Leap", "Optical Process Engineer on the eyepiece factory line."],
+    ["meta", "Redmond, Washington", "2026", "Meta Reality Labs", "Optical and Process Engineer for AR waveguide eyepieces."],
+    ["intel", "Chandler, Arizona", "2026 to now", "Intel", "Experienced Module Engineer in thin film process."],
+    ["sandiego", "San Diego, California", "2026", "ARPA-E Energy Innovation Summit", "NSF I-Corps program at the summit."],
+    ["nyc", "New York, New York", "2025", "ICTIS 2025", "Talk on securing serverless computing platforms."],
+    ["saltlake", "Salt Lake City, Utah", "2025", "NASA I-Corps Small Spacecraft", "Customer discovery for a venture built on Cornell research."],
+    ["minneapolis", "Minneapolis, Minnesota", "2024", "APS March Meeting", "Talk on temperature, wettability, and the dielectric response of calcite. Chaired three sessions."],
+    ["neworleans", "New Orleans, Louisiana", "2024", "ACS Spring Meeting", "Talk on reading hydrophilicity with dielectric spectroscopy and Hansen parameters. Chaired a session."],
+    ["honolulu", "Honolulu, Hawaii", "2024", "ECS PRiME 2024", "Talk on fluid and rock interactions for enhanced oil recovery."],
+    ["sanfrancisco", "San Francisco, California", "2024", "245th ECS Meeting", "Poster on fluid and rock interactions."],
+    ["dallas", "Dallas, Texas", "2024", "ARPA-E Energy Innovation Summit", "Selected for the Student Program."],
+    ["boston", "Boston, Massachusetts", "2019 and 2023", "MRS Fall Meeting", "Talk on pore size and the surface properties of porous solids in 2023. Symposium assistant both years."]
   ]
 };
