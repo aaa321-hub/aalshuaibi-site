@@ -44,7 +44,7 @@ window.SITE = {
     ["2025", "Four IEEE conference papers on IoT and 6G security", "A year of collaboration on zero trust, blockchain protocols, and security education.", "", ""],
     ["2024", "Ph.D. from Cornell", "Hooded as a Doctor of Philosophy in Materials Science and Engineering.", "hooding-handshake.jpg", ""],
     ["2024", "Talk at the ACS Spring Meeting", "In New Orleans, I presented how dielectric spectroscopy and Hansen parameters reveal the hydrophilicity of porous media, and chaired a session.", "acs-2024-podium.jpg", ""],
-    ["2024", "Talk and three chaired sessions at the APS March Meeting", "Influence of temperature and wettability on the dielectric response of calcite.", "", "https://meetings.aps.org/Meeting/MAR24/Session/Z20.5"],
+    ["2024", "Talk and three chaired sessions at the APS March Meeting", "Influence of temperature and wettability on the dielectric response of calcite.", "", "https://meetings-archive.aps.org/mar/2024/z20/5"],
     ["2024", "ECS PRiME in Honolulu and the 245th ECS Meeting in San Francisco", "Dielectric spectroscopy of fluid and rock interactions for enhanced oil recovery.", "", ""],
     ["2024", "Colman Inclusive Leadership Program", "Completed Cornell's leadership program for graduate students and postdocs.", "colman-certificate.jpg", ""],
     ["2024", "Cornell NextGen Professors Fellow", "Selected by the Cornell Graduate School.", "", ""],
@@ -113,7 +113,7 @@ window.SITE = {
     ],
     "talks": [
       ["2025", "Securing Serverless Computing Platforms: Advanced Detection and Response to Emerging Security Threats", "ICTIS 2025, New York"],
-      ["2024", "<a href=\"https://meetings.aps.org/Meeting/MAR24/Session/Z20.5\">Influence of Temperature and Wettability on Dielectric Response of Calcite</a>", "APS March Meeting, Minneapolis"],
+      ["2024", "<a href=\"https://meetings-archive.aps.org/mar/2024/z20/5\">Influence of Temperature and Wettability on Dielectric Response of Calcite</a>", "APS March Meeting, Minneapolis"],
       ["2024", "Determining the Hydrophilicity of Porous Media Using Dielectric Spectroscopy and Hansen Solubility Parameters", "ACS Spring Meeting, New Orleans"],
       ["2024", "Dielectric Spectroscopy Investigation on Fluids/Rock Interactions for Enhanced Oil Recovery", "ECS PRiME 2024, Honolulu"],
       ["2024", "Dielectric Spectroscopy Investigation on Fluids/Rock Interactions for Enhanced Oil Recovery", "245th ECS Meeting, San Francisco (poster)"],

@@ -235,6 +235,16 @@ th, td { text-align: left; vertical-align: top; padding: 0.75rem 1rem 0.75rem 0;
 thead th { font-family: var(--mono); font-size: 0.74rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); font-weight: 500; border-bottom-color: var(--muted); }
 td.y { font-family: var(--mono); font-size: 0.86rem; color: var(--teal); white-space: nowrap; }
 td.m { color: var(--muted); }
+@media (max-width: 640px) {
+  .table-scroll { overflow: visible; }
+  .table-scroll table { min-width: 0 !important; }
+  .table-scroll thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .table-scroll tr { display: grid; grid-template-columns: 5.4rem minmax(0, 1fr); column-gap: 0.9rem; padding: 0.8rem 0; border-bottom: 1px solid var(--line); }
+  .table-scroll td { display: block; border: 0; padding: 0; grid-column: 2; }
+  .table-scroll td:first-child { grid-column: 1; grid-row: 1 / span 4; white-space: normal; }
+  .table-scroll td + td + td { color: var(--muted); font-size: 0.92rem; margin-top: 0.15rem; }
+  .table-scroll td[data-label="Students"]::before { content: "Students: "; }
+}
 
 .pubs { list-style: none; margin: 0; padding: 0; }
 .pubs li { display: grid; grid-template-columns: 4.2rem minmax(0, 1fr); gap: 0.2rem 1rem; padding: 0.85rem 0; border-bottom: 1px solid var(--line); }
@@ -253,6 +263,7 @@ td.m { color: var(--muted); }
 
 .contact-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); margin: 0; }
 .contact-list div { background: var(--bg); padding: 1.5rem; display: flex; flex-direction: column; gap: 0.4rem; }
+.contact-list div:last-child:nth-child(odd) { grid-column: 1 / -1; }
 .contact-list dt { font-family: var(--mono); font-size: 0.76rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
 .contact-list dd { margin: 0; font-family: var(--display); font-weight: 700; font-size: clamp(1.05rem, 2vw, 1.35rem); overflow-wrap: anywhere; }
 .contact-list dd a { color: var(--ink); text-decoration-color: var(--teal); }
@@ -344,6 +355,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
 #qs-results li { padding: 0.7rem 1.2rem; cursor: pointer; display: flex; flex-direction: column; gap: 0.15rem; }
 #qs-results li[aria-selected="true"], #qs-results li:hover { background: var(--raised); }
 #qs-results .where { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--teal); }
+[data-theme="light"] #qs-results .where { color: #075f5b; }
 #qs-results .what { color: var(--ink); font-size: 0.97rem; line-height: 1.4; }
 #qs-results mark { background: color-mix(in srgb, var(--amber) 40%, transparent); color: inherit; }
 #qs-results .empty { color: var(--muted); cursor: default; }
@@ -1138,7 +1150,7 @@ h1:focus { outline: none; }
   </div>
 </footer>
 
-<script src="content.js?v=20261224j"></script>
+<script src="content.js?v=20261224k"></script>
 <script>
 (function () {
   var views = ["home", "work", "research", "projects", "ventures", "leadership", "teaching", "honors", "news", "notes", "contact"];
@@ -1318,9 +1330,9 @@ h1:focus { outline: none; }
   // ---- News year filter ----
   var nchips = document.getElementById("news-chips");
   var years = [];
-  document.querySelectorAll("#news-grid > .ncard").forEach(function (c) { var y = c.querySelector(".label").textContent; c.setAttribute("data-y", /^\d{4}$/.test(y) ? (+y >= 2026 ? "2026+" : +y >= 2023 ? y : "Earlier") : "Earlier"); });
-  ["All", "2026+", "2025", "2024", "2023", "Earlier"].forEach(function (y, i) {
-    var b = el("button", "chip", y === "2026+" ? "2026" : y); b.type = "button"; b.setAttribute("data-f", y); b.setAttribute("aria-pressed", i === 0 ? "true" : "false"); nchips.appendChild(b);
+  document.querySelectorAll("#news-grid > .ncard").forEach(function (c) { var y = c.querySelector(".label").textContent; c.setAttribute("data-y", /^\d{4}$/.test(y) ? (+y >= 2023 ? y : "Earlier") : "Earlier"); });
+  (function () { var ys = {}; document.querySelectorAll("#news-grid > .ncard").forEach(function (c) { var y = c.getAttribute("data-y"); if (y !== "Earlier") ys[y] = 1; }); return ["All"].concat(Object.keys(ys).sort().reverse(), ["Earlier"]); })().forEach(function (y, i) {
+    var b = el("button", "chip", y); b.type = "button"; b.setAttribute("data-f", y); b.setAttribute("aria-pressed", i === 0 ? "true" : "false"); nchips.appendChild(b);
   });
   chipGroup("news-chips", function (f) { document.querySelectorAll("#news-grid > .ncard").forEach(function (c) { c.hidden = !(f === "All" || c.getAttribute("data-y") === f); }); });
 
@@ -1558,6 +1570,11 @@ h1:focus { outline: none; }
 (function(){var m=document.querySelector('.lang-menu');if(!m)return;
 document.addEventListener('click',function(e){if(m.open&&!m.contains(e.target))m.open=false;});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&m.open){m.open=false;m.querySelector('summary').focus();}});})();
+</script>
+
+<script>
+(function(){function lab(){document.querySelectorAll('.table-scroll table').forEach(function(t){var h=[].map.call(t.querySelectorAll('thead th'),function(x){return x.textContent.trim();});if(!h.length)return;t.querySelectorAll('tbody tr').forEach(function(r){[].forEach.call(r.children,function(c,i){if(h[i])c.setAttribute('data-label',h[i]);});});});}
+if(document.readyState!=='loading')setTimeout(lab,0);else document.addEventListener('DOMContentLoaded',function(){setTimeout(lab,0);});})();
 </script>
 </body>
 </html>
