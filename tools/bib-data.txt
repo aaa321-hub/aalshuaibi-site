@@ -1,0 +1,18 @@
+# Source: Crossref (api.crossref.org) on Dec 24, 2026; b18660-26 authors from the Taylor & Francis page.
+# doi|type|year|volume|issue|pages|article number|container|publisher|isbn|authors (Family:Given;...)
+10.1038/s41598-026-66396-2|journal-article|2026|16|1||38423|Scientific Reports|Springer Science and Business Media LLC||Chahbi:Aziz;Talibi:Said;Touti:Ezzeddine;AlShuaibi:Abdullah;Amharech:Amine;Ameziane:Hatim
+10.1021/acs.energyfuels.5c02258|journal-article|2025|39|31|15074-15087||Energy & Fuels|American Chemical Society (ACS)||AlShuaibi:Abdullah A.;Kanj:Mazen Y.;Poitzch:Martin E.;Giannelis:Emmanuel P.
+10.1016/j.polymer.2025.128699|journal-article|2025|333||128699|128699|Polymer|Elsevier BV||Aldakkan:Bashayer S.;Chalmpes:Nikolaos;Alsmaeil:Ahmed;AlShuaibi:Abdullah;Tantis:Iosif;Qi:Genggeng;Kanj:Mazen Y.;Giannelis:Emmanuel P.
+10.3390/polym17233182|journal-article|2025|17|23|3182||Polymers|MDPI AG||Otaru:Abdulrazak Jinadu;Albin Zaid:Zaid Abdulhamid Alhulaybi;Alkhaldi:Mubarak Mohammed;Albin Zaid:Saud Mahmood Alholiby;AlShuaibi:Abdullah
+10.1016/j.procs.2019.11.050|journal-article|2019|160||543-548||Procedia Computer Science|Elsevier BV||Asad:Mohammad M.;Marouf:Ibrahim;Al-Haija:Qasem Abu;AlShuaibi:Abdullah
+10.1016/j.procs.2019.11.049|journal-article|2019|160||549-554||Procedia Computer Science|Elsevier BV||Marouf:Ibrahim;Asad:Mohammad M.;Al-Haija:Qasem Abu;AlShuaibi:Abdullah
+10.24297/ijct.v17i1.6992|journal-article|2018|17|1|7133-7139||International Journal of Computers & Technology|CIRWORLD||Al-Haija:Qasem Abu;AlShuaibi:Abdullah;Al Badawi:Ahmad
+10.1016/j.procs.2014.07.092|journal-article|2014|34||647-654||Procedia Computer Science|Elsevier BV||Al-Haija:Qasem Abu;Smadi:Mahmoud;Al-Ja'fari:Monther;AlShuaibi:Abdullah
+10.1109/MASS66014.2025.00114|proceedings-article|2025|||700-704||2025 IEEE 22nd International Conference on Mobile Ad-Hoc and Smart Systems (MASS)|IEEE||AlTamimi:Shahad;Al-Haija:Qasem Abu;AlShuaibi:Abdullah
+10.1109/MILCOM64451.2025.11310450|proceedings-article|2025|||1-6||MILCOM 2025 - 2025 IEEE Military Communications Conference (MILCOM)|IEEE||Al-Haija:Qasem Abu;AlShuaibi:Abdullah
+10.1109/SWC65939.2025.00202|proceedings-article|2025|||1336-1343||2025 IEEE Smart World Congress (SWC)|IEEE||AlTamimi:Shahad;Al-Haija:Qasem Abu;AlShuaibi:Abdullah
+10.1109/UEMCON67449.2025.11267733|proceedings-article|2025|||526-532||2025 IEEE 16th Annual Ubiquitous Computing, Electronics & Mobile Communication Conference (UEMCON)|IEEE||AlTamimi:Shahad;Al-Haija:Qasem Abu;AlShuaibi:Abdullah
+10.1201/9781003650706-1|book-chapter|2026|||1-24||AI for Cybersecurity|CRC Press|9781003650706|AlShuaibi:Abdullah;AlArfaj:Lulu;Al-Haija:Qasem Abu
+10.1201/b18660-26|book-chapter|2015|||121-124||Network Security and Communication Engineering|CRC Press|9780429226120|Al-Haija:Q. A.;Jebril:N. A.;AlShuaibi:A.
+10.1007/978-981-95-1365-9_12|book-chapter|2025|||151-165||Smart Innovation, Systems and Technologies|Springer Nature Singapore|9789819513642|Al-Tamimi:Shahad;Al-Haija:Qasem Abu;AlShuaibi:Abdullah
+10.4018/979-8-3373-9755-9.ch008|book-chapter|2026|||183-206||Demystifying the Darknet|IGI Global Scientific Publishing|9798337397559|AlShuaibi:Abdullah;Alarfaj:Lulu

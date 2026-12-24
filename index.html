@@ -340,6 +340,24 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
 .map-list button[aria-pressed="true"] { background: var(--surface); }
 .map-list button:focus-visible { outline: 3px solid var(--amber); outline-offset: -3px; }
 @media (max-width: 760px) { .map-grid { grid-template-columns: minmax(0, 1fr); } }
+
+/* Role-tailored strip, case studies, bios */
+.fit { border-top: 1px solid var(--line); }
+.fit .grid3 { margin-top: 1.2rem; }
+.fit .ncard a { margin-top: auto; }
+.cases { display: grid; gap: 1px; background: var(--line); border: 1px solid var(--line); margin-bottom: 2.4rem; }
+.case { background: var(--bg); padding: clamp(1.2rem, 3vw, 1.8rem); display: flex; flex-direction: column; gap: 0.7rem; }
+.case h3 { font-size: clamp(1.25rem, 2.3vw, 1.6rem); }
+.case .body { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.1rem 2rem; max-width: 80rem; margin-top: 0.4rem; }
+.case .body h4 { font-family: var(--mono); font-size: 0.74rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--amber); font-weight: 500; margin: 0 0 0.35rem; }
+.case .body p { margin: 0; }
+.case .body .go { grid-column: 1 / -1; }
+@media (max-width: 760px) { .case .body { grid-template-columns: minmax(0, 1fr); } }
+.bios { display: grid; gap: 1px; background: var(--line); border: 1px solid var(--line); margin-top: 1rem; }
+.bio { background: var(--bg); padding: 1.2rem 1.3rem; display: flex; flex-direction: column; gap: 0.7rem; }
+.bio p { white-space: pre-line; max-width: 75ch; margin: 0; }
+.bio .copy { align-self: flex-start; }
+.kit { margin-top: 3rem; }
 [data-theme="light"] {
   --bg: #F5F8F7; --surface: #EAF0EE; --raised: #DFE8E5; --ink: #0C1B20; --muted: #4E6266;
   --line: #CAD7D4; --teal: #0A7671; --amber: #A3600A; --head: rgba(245, 248, 247, 0.9); --on-teal: #FFFFFF;
@@ -481,6 +499,10 @@ h1:focus { outline: none; }
   img { max-height: 3.2in !important; width: auto !important; object-fit: contain; }
   .ticker, .photos, #news-grid img { display: none !important; }
   .view { break-before: page; } #view-home { break-before: auto; }
+  .case .body[hidden] { display: grid !important; }
+  .note-toggle, .lang-menu, #places .map-grid, #places .map-legend, #places .map-list, #map-chips, .demo, .kit .btn-row, .bio .copy, .fit .ncard a { display: none !important; }
+  .pubs a[href]::after { content: " " attr(href); font-size: 8.5pt; color: #333; word-break: break-all; }
+  footer::after { content: "aalshuaibi.com"; display: block; margin-top: 0.5rem; }
 }
 
 /* Notes */
@@ -574,6 +596,13 @@ h1:focus { outline: none; }
         <span class="ticker-tools"><button class="ticker-pause" type="button" id="ticker-pause" aria-pressed="false">Pause</button><a class="label" href="#news">See all news</a></span>
       </div>
       <div class="ticker-view"><div class="ticker-track" id="ticker"></div></div>
+    </div>
+  </section>
+  <section class="fit" id="fit" hidden>
+    <div class="wrap">
+      <p class="label t" id="fit-label">For this role</p>
+      <h2 id="fit-title">Most relevant for this role</h2>
+      <div class="grid3" id="fit-grid"></div>
     </div>
   </section>
 
@@ -921,6 +950,10 @@ h1:focus { outline: none; }
   </div>
   <section>
     <div class="wrap">
+      <p class="label t">Case studies</p>
+      <h2 style="margin-bottom:1rem">Three problems, start to finish.</h2>
+      <div class="cases" id="cases"></div>
+      <p class="label t" style="margin-bottom:0.8rem">All projects</p>
       <div class="chips" id="proj-chips" role="group" aria-label="Filter projects" style="margin-bottom:1.4rem">
         <button class="chip" type="button" data-f="all" aria-pressed="true">All</button>
         <button class="chip" type="button" data-f="Software" aria-pressed="false">Software and data</button>
@@ -1184,6 +1217,13 @@ h1:focus { outline: none; }
         </div>
         <figure class="qr"><img src="img/qr-site.svg" alt="QR code that opens aalshuaibi.com" width="168" height="168"><figcaption class="label">Scan to open on a phone</figcaption></figure>
       </div>
+      <div class="kit" id="kit">
+        <p class="label t">Speaker and press kit</p>
+        <h2>Introducing me? Use these.</h2>
+        <p class="muted measure">Ready-to-use bios in three lengths, a headshot, and my CV, for event programs, introductions, and articles.</p>
+        <div class="btn-row" style="margin-top:1rem"><a class="btn" href="img/headshot.jpg" download="Abdullah AlShuaibi headshot.jpg">Download headshot</a><a class="btn ghost" href="AlShuaibi_CV.pdf" download="AlShuaibi_CV.pdf">Download CV</a></div>
+        <div class="bios" id="bios"></div>
+      </div>
     </div>
   </section>
 </div>
@@ -1213,7 +1253,8 @@ h1:focus { outline: none; }
   </div>
 </footer>
 
-<script src="content.js?v=20261224n"></script>
+<script src="content.js?v=20261224p"></script>
+<script src="bib.js?v=20261224a"></script>
 <script>
 (function () {
   var views = ["home", "work", "research", "projects", "ventures", "leadership", "teaching", "honors", "news", "notes", "contact"];
@@ -1399,6 +1440,46 @@ h1:focus { outline: none; }
   });
   chipGroup("news-chips", function (f) { document.querySelectorAll("#news-grid > .ncard").forEach(function (c) { c.hidden = !(f === "All" || c.getAttribute("data-y") === f); }); });
 
+  // ---- Case studies ----
+  var S = window.SITE || {};
+  var caseBox = document.getElementById("cases");
+  if (caseBox && S.cases) S.cases.forEach(function (c) {
+    var a = el("article", "case"); a.id = "case-" + c[0];
+    a.appendChild(el("p", "label", c[1])); a.appendChild(el("h3", "", c[2])); a.appendChild(el("p", "muted", c[3]));
+    var body = el("div", "body"); body.id = "case-body-" + c[0]; body.hidden = true;
+    c[4].forEach(function (sec) { var d = el("div"); d.appendChild(el("h4", "", sec[0])); d.appendChild(el("p", "", sec[1])); body.appendChild(d); });
+    if (c[5]) { var go = el("a", "go", c[6] + " \u2192"); go.href = c[5]; body.appendChild(go); }
+    var b = el("button", "note-toggle", "Read the case study"); b.type = "button"; b.setAttribute("aria-expanded", "false"); b.setAttribute("aria-controls", body.id);
+    b.addEventListener("click", function () { var open = body.hidden; body.hidden = !open; b.setAttribute("aria-expanded", open ? "true" : "false"); b.textContent = open ? "Show less" : "Read the case study"; });
+    a.appendChild(b); a.appendChild(body); caseBox.appendChild(a);
+  });
+
+  // ---- Bios ----
+  var bioBox = document.getElementById("bios");
+  if (bioBox && S.bios) S.bios.forEach(function (bi) {
+    var d = el("div", "bio"); d.appendChild(el("p", "label", bi[0])); d.appendChild(el("p", "", bi[1]));
+    var b = el("button", "copy", "Copy bio"); b.type = "button"; b.addEventListener("click", function () { copyText(bi[1], b); });
+    d.appendChild(b); bioBox.appendChild(d);
+  });
+
+  // ---- Role-tailored view: ?for=process | optics | materials ----
+  (function () {
+    var k = (new URLSearchParams(location.search).get("for") || "").toLowerCase(), R = (S.roles || {})[k];
+    if (!R) return;
+    var kick = document.querySelector(".hero .label.t"), tag = document.querySelector(".hero .roles");
+    if (kick) kick.textContent = R.kicker; if (tag) tag.textContent = R.tagline;
+    var fit = document.getElementById("fit"), g = document.getElementById("fit-grid");
+    document.getElementById("fit-title").textContent = "Most relevant for " + R.name + " roles";
+    R.items.forEach(function (it) {
+      var c = el("article", "ncard"); c.appendChild(el("p", "label", it[0])); c.appendChild(el("h3", "", it[1])); c.appendChild(el("p", "muted", it[2]));
+      var a = el("a", "", "More \u2192"); a.href = it[3]; c.appendChild(a); g.appendChild(c);
+    });
+    fit.hidden = false;
+    var pg = document.getElementById("projects-grid");
+    if (pg && R.order) [].slice.call(pg.children).sort(function (x, y) { return R.order.indexOf(x.getAttribute("data-cat")) - R.order.indexOf(y.getAttribute("data-cat")); }).forEach(function (c) { pg.appendChild(c); });
+    document.documentElement.setAttribute("data-for", k);
+  })();
+
   // ---- Copy reference on publications ----
   document.querySelectorAll(".pubs li").forEach(function (li) {
     var t = li.querySelector("a, .t"), em = li.querySelector("em"), y = li.querySelector("time");
@@ -1407,7 +1488,27 @@ h1:focus { outline: none; }
     var b = el("button", "pub-copy", "Copy reference"); b.type = "button";
     b.addEventListener("click", function () { copyText(ref, b); });
     li.querySelector("div").appendChild(b);
+    var BIB = window.BIB || {}, href = t.href || "", m = href.match(/doi\.org\/(.+)$/), key = m ? decodeURIComponent(m[1]) : (/ecommons/.test(href) ? "ecommons" : "");
+    if (BIB[key]) {
+      var bb = el("button", "pub-copy", "BibTeX"); bb.type = "button"; bb.setAttribute("aria-label", "Copy BibTeX for " + t.textContent.trim());
+      bb.addEventListener("click", function () { copyText(BIB[key], bb); });
+      li.querySelector("div").appendChild(bb);
+    }
   });
+  // Structured data for search engines: one ScholarlyArticle per paper
+  (function () {
+    var arts = [];
+    document.querySelectorAll(".pubs li").forEach(function (li) {
+      var t = li.querySelector("a, .t"), em = li.querySelector("em"), y = li.querySelector("time");
+      if (!t || !t.href) return;
+      arts.push({ "@type": "ScholarlyArticle", "headline": t.textContent.trim(), "url": t.href, "datePublished": y ? y.textContent.trim() : undefined,
+        "isPartOf": em ? em.textContent.trim().replace(/\.\s*(First author)[^.]*\.?$/i, "") : undefined,
+        "author": { "@type": "Person", "name": "Abdullah AlShuaibi", "url": "https://aalshuaibi.com/" } });
+    });
+    if (!arts.length) return;
+    var sd = document.createElement("script"); sd.type = "application/ld+json";
+    sd.textContent = JSON.stringify({ "@context": "https://schema.org", "@graph": arts }); document.head.appendChild(sd);
+  })();
 
   // ---- Lightbox ----
   var lb = document.getElementById("lb"), lbImg = document.getElementById("lb-img"), lbCap = document.getElementById("lb-cap"), shots = [], lbIdx = 0, lastFocus = null;

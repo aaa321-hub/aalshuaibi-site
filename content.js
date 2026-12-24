@@ -179,5 +179,68 @@ window.SITE = {
     ["sanfrancisco", "San Francisco, California", "2024", "245th ECS Meeting", "Poster on fluid and rock interactions."],
     ["dallas", "Dallas, Texas", "2024", "ARPA-E Energy Innovation Summit", "Selected for the Student Program."],
     ["boston", "Boston, Massachusetts", "2019 and 2023", "MRS Fall Meeting", "Talk on pore size and the surface properties of porous solids in 2023. Symposium assistant both years."]
+  ],
+  "roles": {
+    "process": {
+      "name": "process engineering",
+      "kicker": "Thin film process · Semiconductor fabrication · Ph.D., Cornell",
+      "tagline": "I make processes measurable, stable, and repeatable.",
+      "items": [
+        ["Now", "Thin film process at Intel", "Experienced Module Engineer in thin film process engineering for semiconductor technology development.", "#work"],
+        ["Production", "Qualified a production line", "At Magic Leap I led Gage R&R qualification for more than 15 tools and built a long-term stability program with control charts that catches drift before it reaches product.", "#work"],
+        ["Fab and quality", "Cleanroom hands and SPC habits", "Lithography, etch, and deposition at KAUST and Cornell, plus SPC, Cpk, DMAIC, and a Lean Six Sigma Green Belt.", "#work"]
+      ],
+      "order": ["Materials", "Software", "Ventures", "Leadership", "Security"]
+    },
+    "optics": {
+      "name": "optics and AR hardware",
+      "kicker": "Optics and AR hardware · Optical and process engineer · Ph.D., Cornell",
+      "tagline": "I build and characterize optical hardware, and write the software that reads it.",
+      "items": [
+        ["Meta Reality Labs", "AR waveguide characterization", "Owned optical and process characterization for AR waveguide builds, from surface and thin-film measurements to optical performance.", "#work"],
+        ["Magic Leap", "Eyepiece factory line", "Qualified more than 15 production tools and built the GRR and stability dashboard the process engineering team adopted.", "#work"],
+        ["Software", "Analysis that runs itself", "Python pipelines that batch-process 3D surface scans into standard metrics, with root-cause reports for optical design, process, and manufacturing teams.", "#projects"]
+      ],
+      "order": ["Software", "Materials", "Ventures", "Security", "Leadership"]
+    },
+    "materials": {
+      "name": "materials R&D",
+      "kicker": "Materials scientist · Interfaces and porous materials · Ph.D., Cornell",
+      "tagline": "I study how materials behave at interfaces, and invent the methods that reveal it.",
+      "items": [
+        ["Method", "Reading porous materials from the outside", "Combined dielectric spectroscopy with Hansen affinity parameters to read pore connectivity and surface chemistry. First author, Energy & Fuels, 2025.", "#research"],
+        ["Interfaces", "Nanoparticles that organize where liquids meet", "Polymer-brush nanoparticles that form structures from bijels to strong Pickering emulsions. Polymer, 2025.", "#research"],
+        ["Lab to market", "Two inventions, two ventures", "Two Cornell invention disclosures, turned into NanoCapture Technologies and AquaPurge through six I-Corps programs.", "#ventures"]
+      ],
+      "order": ["Materials", "Ventures", "Software", "Security", "Leadership"]
+    }
+  },
+  "cases": [
+    ["method", "Cornell research · 2018 to 2024", "Reading porous materials from the outside",
+     "A new way to see what liquids do inside porous solids, without cutting the sample.",
+     [["The problem", "How a liquid wets and moves through a porous solid controls batteries, fuel cells, and underground storage. It is hard to observe directly: usually you have to cut the sample or image it with costly tools."],
+      ["What I did", "I combined two measurements that are simple on their own. Dielectric spectroscopy shows how water is organized and connected inside the pores. Hansen affinity parameters show which liquids a surface welcomes. I sourced the samples, including calcite cores and crude oil from an industry partner lab, worked with the Cornell machine shop to make pellets that fit the sample holder, ran the measurements, and wrote the analysis."],
+      ["The result", "A practical readout of pore connectivity and surface chemistry from outside the sample. It became the core of my Ph.D., a first-author paper in Energy & Fuels, and talks at ACS, APS, ECS, and MRS meetings."],
+      ["My role", "Led the work end to end in the Giannelis Lab, from sample sourcing to publication."]],
+     "https://doi.org/10.1021/acs.energyfuels.5c02258", "Read the paper"],
+    ["line", "Magic Leap · 2023", "Qualifying a production line",
+     "Making sure every tool on an eyepiece line measured the same way, and kept doing so.",
+     [["The problem", "Process changes on a production line can only be trusted if every tool measures consistently, day after day."],
+      ["What I did", "I led Gage R&R qualification for more than 15 tools on the eyepiece production line, designed a long-term stability program with control charts and KPI dashboards, and investigated failure modes with the tool engineers until root causes were closed."],
+      ["The result", "Drift is caught before it reaches product, and the interactive GRR and stability dashboard I built was adopted by the process engineering team."],
+      ["My role", "Optical Process Engineer, owning tool qualification and the stability program."]],
+     "#work", "See the full role"],
+    ["venture", "NanoCapture Technologies · 2025 to now", "From invention disclosure to customer discovery",
+     "Taking a lab result about carbon storage to the people who would actually use it.",
+     [["The problem", "Injected CO2 is buoyant and moves through underground formations, which makes storage projects harder to predict, monitor, and permit."],
+      ["What I did", "I filed a Cornell invention disclosure in January 2025 for nanoparticles that assemble at the CO2 and brine interface to slow that movement. Then I tested the idea with storage developers, service labs, and regulators through I-Corps programs, including NASA Small Spacecraft in Salt Lake City, NSF AgCorps in Anaheim, and NSF I-Corps at the 2026 ARPA-E Energy Innovation Summit."],
+      ["The result", "The biggest lesson: operators were not looking for a better additive. They wanted less uncertainty about where the CO2 goes. That reshaped the product into a pilot with clear acceptance metrics and a field plan."],
+      ["My role", "Technical founder."]],
+     "nanocapture/", "Visit the NanoCapture website"]
+  ],
+  "bios": [
+    ["Short, about 50 words", "Abdullah AlShuaibi, Ph.D., is an Experienced Module Engineer working on thin film process at Intel. He earned his Ph.D. in Materials Science and Engineering at Cornell, where he developed a new way to read porous materials, and built optical hardware at Meta Reality Labs and Magic Leap. He chairs the IEEE Ithaca Section."],
+    ["Medium, about 100 words", "Abdullah AlShuaibi, Ph.D., is a materials scientist and hardware engineer. He is an Experienced Module Engineer in thin film process at Intel in Chandler, Arizona. Before Intel, he owned optical and process characterization for augmented reality waveguides at Meta Reality Labs and qualified more than 15 production tools at Magic Leap. At Cornell, where he earned his Ph.D. in Materials Science and Engineering, he combined dielectric spectroscopy with Hansen affinity parameters to read the inside of porous materials, work published in Energy & Fuels. He is an IEEE Senior Member, chairs the IEEE Ithaca Section, and is an ACS Bridge Fellow."],
+    ["Long, about 250 words", "Abdullah AlShuaibi, Ph.D., works where materials, optics, and hardware meet. He is an Experienced Module Engineer in thin film process engineering at Intel in Chandler, Arizona, supporting semiconductor technology development.\n\nBefore Intel, he was an Optical and Process Engineer at Meta Reality Labs, where he owned optical and process characterization for augmented reality waveguides and built Python pipelines that turn 3D surface scans into standard metrics. At Magic Leap he led the qualification of more than 15 production tools and built a long-term stability program for the eyepiece line.\n\nHe earned his Ph.D. and M.S. in Materials Science and Engineering at Cornell University, an M.S. in Electrical and Computer Engineering at KAUST, and a B.S. in Electrical and Electronics Engineering at King Faisal University. At Cornell he developed a method that combines dielectric spectroscopy with Hansen affinity parameters to read pore connectivity and surface chemistry, published in Energy & Fuels, and later taught the Innovation Collaborative courses as a Visiting Lecturer. He has also worked in materials R&D at Virgin Hyperloop One.\n\nHe turns research into ventures: two Cornell invention disclosures led to NanoCapture Technologies, for safer carbon storage, and AquaPurge, for removing PFAS from water, shaped by six NSF and NASA I-Corps programs.\n\nAn IEEE Senior Member and ACS Bridge Fellow, he chairs the IEEE Ithaca Section, has chaired sessions at APS and ACS national meetings, and has mentored more than 30 students."]
   ]
 };

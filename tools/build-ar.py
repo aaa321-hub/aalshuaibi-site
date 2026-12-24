@@ -24,7 +24,7 @@ def janus(css):
                        input=css, capture_output=True, text=True, check=True)
     return p.stdout
 
-LOCAL = re.compile(r'^(img/|fonts/|content\.js|map-data\.js|favicon|apple-touch|AlShuaibi|nanocapture/|energetech/|aquapurge/)')
+LOCAL = re.compile(r'^(img/|fonts/|content\.js|map-data\.js|bib\.js|favicon|apple-touch|AlShuaibi|nanocapture/|energetech/|aquapurge/)')
 
 def fix_attrs(tag):
     # local paths get ../ ; translatable attributes get Arabic

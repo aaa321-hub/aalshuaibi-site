@@ -4,6 +4,15 @@
 # JS: exact replacements inside the page scripts. RAW: exact replacements in the page markup, applied first.
 
 TEXT = {
+ "For this role": "لهذا الدور",
+ "Most relevant for this role": "الأكثر صلة بهذا الدور",
+ "Case studies": "دراسات حالة",
+ "Three problems, start to finish.": "ثلاث مشكلات، من البداية إلى النهاية.",
+ "All projects": "كل المشاريع",
+ "Speaker and press kit": "ملف المتحدث والإعلام",
+ "Introducing me? Use these.": "ستقدّمني؟ استخدم هذه.",
+ "Ready-to-use bios in three lengths, a headshot, and my CV, for event programs, introductions, and articles.": "نبذات جاهزة بثلاثة أطوال، وصورة شخصية، وسيرتي الذاتية، لبرامج الفعاليات والتقديم والمقالات.",
+ "Download headshot": "تنزيل الصورة الشخصية",
  "Abdullah AlShuaibi, Ph.D. | Materials, optics, and hardware": "عبدالله الشعيبي، دكتوراه | المواد والبصريات والأجهزة",
  "Skip to content": "تخطَّ إلى المحتوى",
  "JavaScript is off, so the full page is shown. Publications and news are listed in my": "جافاسكربت معطّل، لذا تظهر الصفحة كاملة. المنشورات والأخبار مذكورة في",
@@ -273,6 +282,13 @@ KEEP = {"Energy & Fuels", "AlShuaibi et al.,", "2025, 39 (31), 15074–15087. Co
 
 # Exact replacements inside the page scripts (left: English page, right: Arabic page).
 JS = [
+ ('el("button", "note-toggle", "Read the case study")', 'el("button", "note-toggle", "اقرأ دراسة الحالة")'),
+ ('b.textContent = open ? "Show less" : "Read the case study";', 'b.textContent = open ? "عرض أقل" : "اقرأ دراسة الحالة";'),
+ ('el("a", "go", c[6] + " \\u2192")', 'el("a", "go", c[6] + " \\u2190")'),
+ ('el("button", "copy", "Copy bio")', 'el("button", "copy", "نسخ النبذة")'),
+ ('"Most relevant for " + R.name + " roles"', '"الأكثر صلة بأدوار " + R.name'),
+ ('el("a", "", "More \\u2192")', 'el("a", "", "المزيد \\u2190")'),
+ ('"Copy BibTeX for " + t.textContent.trim()', '"نسخ BibTeX لـ " + t.textContent.trim()'),
  ('"img/t/"', '"../img/t/"'),
  ('"img/" + n[3]', '"../img/" + n[3]'),
  ('b.textContent = "Copied"', 'b.textContent = "تم النسخ"'),
