@@ -136,7 +136,7 @@ window.SITE = {
       ["2011 to 2014", "Founder and Chair", "IEEE Student Branch, King Faisal University"]
     ],
     "courses": [
-      ["Spring 2026", "ENGR 5920: Innovation Collaborative", "Visiting Lecturer, Cornell Engineering", ""],
+      ["Spring 2026", "ENGR 5920: Innovation Collaborative", "Visiting Lecturer, Cornell Engineering", "30"],
       ["Fall 2025", "ENGR 5910: Innovation Collaborative", "Visiting Lecturer, Cornell Engineering", "30"],
       ["Fall 2023", "STSCI 5954: Project Development and Professional Communication", "Teaching Assistant, Cornell Statistics and Data Science", "70"]
     ],
