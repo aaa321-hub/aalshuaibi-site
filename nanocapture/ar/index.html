@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<link rel="alternate" hreflang="en" href="https://aalshuaibi.com/nanocapture/">
+<link rel="canonical" href="https://aalshuaibi.com/nanocapture/ar/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>نانو كابتشر تكنولوجيز | جسيمات نانوية لتخزين أكثر أماناً للكربون</title>
+<meta name="description" content="نانو كابتشر تكنولوجيز مشروع ريادي قيد التأسيس يستخدم الجسيمات النانوية لجعل تخزين الكربون تحت الأرض أكثر أماناً وقابلية للتنبؤ.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="نانو كابتشر تكنولوجيز | جسيمات نانوية لتخزين أكثر أماناً للكربون">
+<meta property="og:description" content="نانو كابتشر تكنولوجيز مشروع ريادي قيد التأسيس يستخدم الجسيمات النانوية لجعل تخزين الكربون تحت الأرض أكثر أماناً وقابلية للتنبؤ.">
+<meta property="og:url" content="https://aalshuaibi.com/nanocapture/ar/">
+<meta property="og:locale" content="ar_SA">
+<meta property="og:image" content="https://aalshuaibi.com/img/headshot.jpg">
+<meta name="twitter:card" content="summary">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="stylesheet" href="../../fonts/fonts.css?v=20261224">
+<style>
+/* Layout idea: the site reads like a geological cross-section. Wide grotesk
+   headlines, a report-style serif for reading, mono for depth and labels.
+   One bold thing: the hero cross-section. Everything else stays quiet. */
+:root {
+  --bg: #F0F2ED;
+  --surface: #FAFBF8;
+  --ink: #12211F;
+  --muted: #53625D;
+  --line: #C9D0C9;
+  --brine: #0B6B6E;
+  --on-brine: #FFFFFF;
+  --particle: #C98A12;
+  --strata-a: #E2E6DF;
+  --strata-b: #D5DBD2;
+  --cap: #3A4A46;
+  --formation: #BFD9D6;
+  --droplet: #FFFFFF;
+  --display: "Archivo", "Arial Narrow", Arial, sans-serif;
+  --body: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0D1716;
+    --surface: #142220;
+    --ink: #E7EDE8;
+    --muted: #9BAAA4;
+    --line: #2B3B38;
+    --brine: #55C4BE;
+    --on-brine: #06201F;
+    --particle: #F0B541;
+    --strata-a: #162523;
+    --strata-b: #1B2D2A;
+    --cap: #6F827D;
+    --formation: #17403F;
+    --droplet: #0D1716;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0D1716;
+  --surface: #142220;
+  --ink: #E7EDE8;
+  --muted: #9BAAA4;
+  --line: #2B3B38;
+  --brine: #55C4BE;
+  --on-brine: #06201F;
+  --particle: #F0B541;
+  --strata-a: #162523;
+  --strata-b: #1B2D2A;
+  --cap: #6F827D;
+  --formation: #17403F;
+  --droplet: #0D1716;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: 1.125rem;
+  line-height: 1.6;
+}
+img, svg { max-width: 100%; }
+a { color: var(--brine); text-underline-offset: 0.18em; }
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+  outline: 3px solid var(--particle);
+  outline-offset: 3px;
+}
+h1, h2, h3 {
+  font-family: var(--display);
+  font-stretch: 112%;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+  margin: 0;
+  text-wrap: balance;
+}
+h1 { font-size: clamp(2.5rem, 6.2vw, 4.5rem); }
+h2 { font-size: clamp(1.8rem, 3.6vw, 2.75rem); }
+h3 { font-size: 1.25rem; font-stretch: 105%; letter-spacing: -0.01em; line-height: 1.2; }
+p { margin: 0; }
+sub { font-size: 0.62em; line-height: 0; vertical-align: -0.2em; }
+.wrap { width: min(1120px, 100% - 2.5rem); margin-inline: auto; }
+.measure { max-width: 62ch; }
+.stack { display: flex; flex-direction: column; gap: 1.1rem; }
+.label {
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.lede { font-size: clamp(1.2rem, 2vw, 1.45rem); line-height: 1.45; color: var(--ink); }
+
+/* Header */
+.site-head {
+  border-bottom: 1px solid var(--line);
+  background: var(--bg);
+  position: sticky;
+  top: 0;
+  z-index: 5;
+}
+.site-head .wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  flex-wrap: wrap;
+  padding-block: 0.8rem;
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--display);
+  font-stretch: 118%;
+  font-weight: 800;
+  font-size: 1.1rem;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  text-decoration: none;
+}
+.brand svg { width: 28px; height: 28px; flex: none; }
+.nav { display: flex; flex-wrap: wrap; gap: 0.25rem 1.4rem; align-items: center; }
+.nav a {
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--ink);
+  text-decoration: none;
+  padding: 0.3rem 0;
+  border-bottom: 2px solid transparent;
+}
+.nav a:hover { border-bottom-color: var(--line); }
+.nav a[aria-current="page"] { border-bottom-color: var(--brine); color: var(--brine); }
+
+/* Buttons */
+.btn {
+  display: inline-block;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 1rem;
+  text-decoration: none;
+  padding: 0.85rem 1.35rem;
+  border: 2px solid var(--brine);
+  border-radius: 2px;
+  background: var(--brine);
+  color: var(--on-brine);
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+.btn:hover { transform: translateY(-2px); }
+.btn.ghost { background: transparent; color: var(--ink); border-color: var(--ink); }
+.btn-row { display: flex; flex-wrap: wrap; gap: 0.8rem; }
+
+/* Views */
+.view[hidden] { display: none; }
+section { padding-block: clamp(3rem, 7vw, 5.5rem); }
+section + section { border-top: 1px solid var(--line); }
+.page-head { padding-block: clamp(3rem, 7vw, 5rem) clamp(2rem, 4vw, 3rem); }
+.page-head .stack { gap: 1.4rem; }
+
+/* Hero */
+.hero { padding-block: clamp(2.5rem, 5vw, 4rem) 0; overflow: hidden; }
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: clamp(1.5rem, 4vw, 4rem);
+  align-items: end;
+}
+.hero-copy { padding-bottom: clamp(2.5rem, 6vw, 5rem); gap: 1.6rem; }
+.hero-figure { margin: 0; }
+.hero-figure svg { display: block; width: 100%; height: auto; }
+.hero-figure figcaption { padding: 0.5rem 0 0.9rem; }
+
+/* SVG parts */
+.s-a { fill: var(--strata-a); }
+.s-b { fill: var(--strata-b); }
+.s-cap { fill: var(--cap); }
+.s-form { fill: var(--formation); }
+.s-line { stroke: var(--line); stroke-width: 1; fill: none; }
+.s-ink { stroke: var(--ink); fill: none; }
+.s-inkfill { fill: var(--ink); }
+.s-txt { font-family: var(--mono); font-size: 11px; fill: var(--muted); letter-spacing: 0.04em; }
+.s-txt-strong { font-family: var(--mono); font-size: 11px; fill: var(--ink); letter-spacing: 0.04em; }
+.s-txt-cap { font-family: var(--mono); font-size: 11px; fill: var(--bg); letter-spacing: 0.04em; }
+.drop { fill: var(--droplet); stroke: var(--brine); stroke-width: 1.5; }
+.skin { fill: none; stroke: var(--particle); stroke-width: 3.2; stroke-linecap: round; stroke-dasharray: 0.1 5; }
+.dot { fill: var(--particle); }
+.pore { fill: var(--brine); opacity: 0.28; }
+.co2-arrow { stroke: var(--brine); stroke-width: 2; fill: none; }
+.co2-head { fill: var(--brine); }
+@media (prefers-reduced-motion: no-preference) {
+  .float { animation: float 7s ease-in-out infinite alternate; }
+  .float.b { animation-duration: 9s; animation-delay: -3s; }
+  .float.c { animation-duration: 11s; animation-delay: -6s; }
+}
+@keyframes float { from { transform: translateY(0); } to { transform: translateY(-5px); } }
+
+/* Two-column text blocks */
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: clamp(1.25rem, 4vw, 4rem);
+  align-items: start;
+}
+.split.center { align-items: center; }
+
+/* Three benefits: ruled columns, no cards */
+.cols {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.25rem, 3vw, 2.5rem);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.cols > li { border-top: 3px solid var(--ink); padding-top: 1rem; display: flex; flex-direction: column; gap: 0.5rem; }
+.cols p { color: var(--muted); }
+
+/* Steps */
+.steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(1rem, 2.5vw, 2rem);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  counter-reset: step;
+}
+.steps > li { counter-increment: step; display: flex; flex-direction: column; gap: 0.7rem; }
+.steps > li::before {
+  content: "0" counter(step);
+  font-family: var(--mono);
+  font-size: 0.85rem;
+  color: var(--brine);
+  border-top: 1px solid var(--ink);
+  padding-top: 0.7rem;
+}
+.steps p { color: var(--muted); font-size: 1.02rem; }
+.steps svg { display: block; width: 100%; height: auto; background: var(--surface); border: 1px solid var(--line); }
+
+/* Status strip */
+.status { background: var(--surface); }
+.status .wrap { display: flex; gap: 1rem 2rem; flex-wrap: wrap; align-items: baseline; }
+.status p { max-width: 70ch; }
+.status.slim { padding-block: 2rem; }
+
+/* Closing band */
+.band { background: var(--ink); color: var(--bg); border-top: 0; }
+.band .wrap { display: flex; flex-wrap: wrap; gap: 1.5rem 3rem; align-items: center; justify-content: space-between; }
+.band p { color: var(--bg); opacity: 0.85; }
+.band .btn { background: var(--bg); color: var(--ink); border-color: var(--bg); }
+
+/* Table */
+.table-scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; min-width: 620px; font-size: 1.02rem; }
+th, td { text-align: right; vertical-align: top; padding: 0.9rem 0 0.9rem 1rem; border-bottom: 1px solid var(--line); }
+thead th { font-family: var(--mono); font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); font-weight: 500; border-bottom: 1px solid var(--ink); }
+tbody th { font-family: var(--display); font-weight: 700; width: 24%; }
+td:last-child { color: var(--ink); border-right: 3px solid var(--brine); padding-right: 1rem; background: var(--surface); }
+td:nth-child(2) { color: var(--muted); }
+
+/* Lists */
+.checks { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.checks li { padding: 0.85rem 1.8rem 0.85rem 0; border-bottom: 1px solid var(--line); position: relative; }
+.checks li::before {
+  content: "";
+  position: absolute; right: 0.1rem; top: 1.4rem;
+  width: 0.7rem; height: 0.7rem; border-radius: 50%;
+  border: 3px dotted var(--particle);
+}
+.faq { margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem clamp(1.25rem, 4vw, 3rem); }
+.faq div { border-top: 1px solid var(--ink); padding-top: 0.9rem; }
+.faq dt { font-family: var(--display); font-weight: 700; margin-bottom: 0.3rem; }
+.faq dd { margin: 0; color: var(--muted); }
+
+/* People */
+.person { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: clamp(1.25rem, 4vw, 4rem); padding-block: 2rem; border-top: 1px solid var(--line); }
+.person:first-of-type { border-top: 1px solid var(--ink); }
+.person .role { color: var(--brine); }
+
+/* Contact */
+.contact-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: clamp(1.5rem, 5vw, 4.5rem); align-items: start; }
+form { display: grid; grid-template-columns: 1fr 1fr; gap: 1.1rem; }
+.field { display: flex; flex-direction: column; gap: 0.35rem; }
+.field.full { grid-column: 1 / -1; }
+.field label { font-family: var(--display); font-weight: 600; font-size: 0.95rem; }
+input, select, textarea {
+  font: inherit;
+  font-size: 1rem;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--muted);
+  border-radius: 2px;
+  padding: 0.7rem 0.8rem;
+  width: 100%;
+}
+textarea { min-height: 9rem; resize: vertical; }
+.form-note { grid-column: 1 / -1; color: var(--muted); font-size: 0.95rem; }
+.ready {
+  grid-column: 1 / -1;
+  border: 1px solid var(--brine);
+  border-right-width: 4px;
+  background: var(--surface);
+  padding: 1.1rem 1.2rem;
+  display: flex; flex-direction: column; gap: 0.8rem;
+}
+.ready[hidden] { display: none; }
+.ready pre { margin: 0; white-space: pre-wrap; font-family: var(--mono); font-size: 0.85rem; color: var(--muted); max-height: 12rem; overflow: auto; }
+.aside { display: flex; flex-direction: column; gap: 1.6rem; }
+.aside dl { margin: 0; display: flex; flex-direction: column; gap: 0.9rem; }
+.aside dt { font-family: var(--mono); font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.aside dd { margin: 0; overflow-wrap: anywhere; }
+.prompts { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 1rem; }
+.prompts li { border-top: 1px solid var(--line); padding-top: 0.9rem; }
+.prompts strong { font-family: var(--display); display: block; }
+.prompts span { color: var(--muted); }
+
+/* Footer */
+footer { border-top: 1px solid var(--ink); padding-block: 2.2rem 3rem; font-size: 0.95rem; color: var(--muted); }
+footer .wrap { display: flex; flex-direction: column; gap: 0.6rem; }
+footer strong { font-family: var(--display); color: var(--ink); }
+
+@media (max-width: 860px) {
+  .hero-grid, .split, .person, .contact-grid { grid-template-columns: minmax(0, 1fr); }
+  .hero-grid { align-items: start; }
+  .hero-copy { padding-bottom: 0; }
+  .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cols, .faq { grid-template-columns: minmax(0, 1fr); }
+  .site-head { position: static; }
+}
+@media (max-width: 480px) {
+  .steps, form { grid-template-columns: minmax(0, 1fr); }
+  body { font-size: 1.05rem; }
+}
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.vlang { display: inline-flex; align-items: center; gap: 0.4rem; text-decoration: none; } .vlang .flag { width: 20px; height: 15px; border-radius: 2px; box-shadow: 0 0 0 1px rgba(0,0,0,.15); }
+@font-face{font-family:'IBM Plex Sans Arabic';font-style:normal;font-display:swap;font-weight:400;src:url(../../fonts/plex-arabic-400.woff2) format('woff2');}@font-face{font-family:'IBM Plex Sans Arabic';font-style:normal;font-display:swap;font-weight:600;src:url(../../fonts/plex-arabic-600.woff2) format('woff2');}@font-face{font-family:'IBM Plex Sans Arabic';font-style:normal;font-display:swap;font-weight:700;src:url(../../fonts/plex-arabic-700.woff2) format('woff2');}html[lang="ar"] { --display: "IBM Plex Sans Arabic", "Archivo", Arial, sans-serif; --body: "IBM Plex Sans Arabic", "Source Serif 4", Georgia, serif; --mono: "IBM Plex Sans Arabic", "IBM Plex Mono", monospace; } html[lang="ar"] *, html[lang="ar"] *::before, html[lang="ar"] *::after { letter-spacing: 0 !important; text-transform: none !important; } html[lang="ar"] h1, html[lang="ar"] h2, html[lang="ar"] h3 { line-height: 1.3; font-stretch: normal; } html[lang="ar"] body { line-height: 1.75; } html[lang="ar"] svg { direction: ltr; }</style>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="#home" aria-label="نانو كابتشر تكنولوجيز، الرئيسية">
+      <svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="7" class="drop"/><circle cx="14" cy="14" r="11" class="skin" style="stroke-width:3.4;stroke-dasharray:0.1 5.76"/></svg>
+      نانو كابتشر
+    </a>
+    <nav class="nav" aria-label="الرئيسية">
+      <a href="#home" data-nav="home">الرئيسية</a>
+      <a href="#how-it-works" data-nav="how-it-works">كيف تعمل</a>
+      <a href="#pilot" data-nav="pilot">اعمل معنا</a>
+      <a href="#about" data-nav="about">من نحن</a>
+      <a href="#contact" data-nav="contact">تواصل</a>
+      <a class="vlang" href="../" lang="en" hreflang="en"><img class="flag" src="../../../img/flags/us.svg" alt="" width="20" height="15">English</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<!-- HOME -->
+<div class="view" id="view-home">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="stack hero-copy">
+        <p class="label">تخزين الكربون في التكوينات الملحية</p>
+        <h1>أبقِ CO₂ المخزّن حيث وضعته.</h1>
+        <p class="lede measure">تطوّر نانو كابتشر تكنولوجيز جسيمات نانوية تبطئ حركة CO₂ تحت الأرض، لتصبح مشاريع تخزين الكربون أسهل في التنبؤ والترخيص والمراقبة.</p>
+        <div class="btn-row">
+          <a class="btn" href="#contact">لنتحدث</a>
+          <a class="btn ghost" href="#how-it-works">اطّلع على طريقة العمل</a>
+        </div>
+      </div>
+      <figure class="hero-figure">
+        <svg viewBox="0 0 520 540" role="img" aria-label="مقطع عرضي لموقع تخزين: بئر حقن يمر عبر الطبقات العلوية والصخرة الغطائية العازلة إلى تكوين ملحي، حيث تستقر تحت العازل قطرات CO₂ مغلّفة بجسيمات نانوية.">
+          <!-- strata -->
+          <rect x="72" y="60" width="448" height="78" class="s-a"/>
+          <rect x="72" y="138" width="448" height="64" class="s-b"/>
+          <rect x="72" y="202" width="448" height="88" class="s-a"/>
+          <rect x="72" y="290" width="448" height="30" class="s-cap"/>
+          <rect x="72" y="320" width="448" height="120" class="s-form"/>
+          <rect x="72" y="440" width="448" height="100" class="s-b"/>
+          <path d="M72 100 H520 M72 170 H520 M72 246 H520 M72 480 H520" class="s-line"/>
+          <!-- pores -->
+          <g>
+            <circle cx="96" cy="338" r="2" class="pore"/><circle cx="128" cy="362" r="2" class="pore"/><circle cx="104" cy="396" r="2" class="pore"/><circle cx="146" cy="420" r="2" class="pore"/><circle cx="236" cy="412" r="2" class="pore"/><circle cx="300" cy="428" r="2" class="pore"/><circle cx="352" cy="402" r="2" class="pore"/><circle cx="412" cy="424" r="2" class="pore"/><circle cx="470" cy="398" r="2" class="pore"/><circle cx="498" cy="350" r="2" class="pore"/><circle cx="452" cy="336" r="2" class="pore"/><circle cx="262" cy="342" r="2" class="pore"/><circle cx="214" cy="380" r="2" class="pore"/><circle cx="386" cy="372" r="2" class="pore"/><circle cx="328" cy="352" r="2" class="pore"/>
+          </g>
+          <!-- depth ruler -->
+          <path d="M56 60 V540" class="s-ink" stroke-width="1"/>
+          <g class="s-ink" stroke-width="1"><path d="M48 60 H56 M48 170 H56 M48 280 H56 M48 390 H56 M48 500 H56"/></g>
+          <text x="42" y="64" text-anchor="end" class="s-txt">0 m</text>
+          <text x="42" y="174" text-anchor="end" class="s-txt">500</text>
+          <text x="42" y="284" text-anchor="end" class="s-txt">1000</text>
+          <text x="42" y="394" text-anchor="end" class="s-txt">1500</text>
+          <text x="42" y="504" text-anchor="end" class="s-txt">2000</text>
+          <!-- surface and well -->
+          <path d="M72 60 H520" class="s-ink" stroke-width="2"/>
+          <rect x="169" y="38" width="22" height="22" class="s-inkfill"/>
+          <path d="M180 60 V400" class="s-ink" stroke-width="4"/>
+          <path d="M174 372 H186 M174 384 H186 M174 396 H186" class="s-ink" stroke-width="2"/>
+          <text x="200" y="52" class="s-txt-strong">بئر الحقن</text>
+          <!-- CO2 leaving the well -->
+          <path d="M190 384 C 214 384, 226 372, 236 358" class="co2-arrow"/>
+          <path d="M240 350 l-9 4 l6 6 z" class="co2-head"/>
+          <!-- wrapped droplets under the seal -->
+          <g class="float"><circle cx="262" cy="340" r="9" class="drop"/><circle cx="262" cy="340" r="12.5" class="skin"/></g>
+          <g class="float b"><circle cx="300" cy="336" r="11" class="drop"/><circle cx="300" cy="336" r="14.5" class="skin"/></g>
+          <g class="float c"><circle cx="340" cy="342" r="8" class="drop"/><circle cx="340" cy="342" r="11.5" class="skin"/></g>
+          <g class="float b"><circle cx="376" cy="338" r="10" class="drop"/><circle cx="376" cy="338" r="13.5" class="skin"/></g>
+          <g class="float"><circle cx="414" cy="344" r="7" class="drop"/><circle cx="414" cy="344" r="10.5" class="skin"/></g>
+          <g class="float c"><circle cx="282" cy="372" r="8" class="drop"/><circle cx="282" cy="372" r="11.5" class="skin"/></g>
+          <g class="float"><circle cx="322" cy="376" r="9" class="drop"/><circle cx="322" cy="376" r="12.5" class="skin"/></g>
+          <g class="float b"><circle cx="360" cy="380" r="7" class="drop"/><circle cx="360" cy="380" r="10.5" class="skin"/></g>
+          <g class="float c"><circle cx="252" cy="398" r="7" class="drop"/><circle cx="252" cy="398" r="10.5" class="skin"/></g>
+          <!-- labels -->
+          <text x="508" y="88" text-anchor="end" class="s-txt">الطبقات العلوية</text>
+          <text x="508" y="309" text-anchor="end" class="s-txt-cap">الصخرة الغطائية العازلة</text>
+          <text x="508" y="430" text-anchor="end" class="s-txt-strong">تكوين ملحي</text>
+        </svg>
+        <figcaption class="label">رسم توضيحي. الأعماق تقريبية.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap split">
+      <div class="stack">
+        <p class="label">المشكلة</p>
+        <h2>CO₂ المحقون لا يبقى ساكناً.</h2>
+      </div>
+      <div class="stack measure">
+        <p>CO₂ أخف من الماء المالح الذي يُحقن فيه، فيصعد وينتشر ويجد قنوات للحركة. هذه الحركة هي أصعب ما يمكن التنبؤ به في مشروع التخزين، وهي أول ما تسأل عنه الجهات التنظيمية والممولون وفرق المراقبة.</p>
+        <p>الحلول الكيميائية الحالية لم تُصمَّم لهذه المهمة. فالمواد الخافضة للتوتر السطحي والرغوات تضعف في الماء الساخن شديد الملوحة، وهو بالضبط حيث يجري معظم التخزين.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap split center">
+      <div class="stack">
+        <p class="label">ما نفعله</p>
+        <h2>غلاف أقوى لكل قطرة.</h2>
+        <p class="measure">تتجمع جسيماتنا النانوية عند السطح الذي يلتقي فيه CO₂ بالماء، وتتماسك في غلاف متين ومرن. والقطرات المغلّفة بهذه الطريقة تقاوم الاندماج والصعود، فيتحرك CO₂ أقل، ويبقى قدر أكبر منه محبوساً في الصخر.</p>
+      </div>
+      <svg viewBox="0 0 520 240" role="img" aria-label="يساراً: قطرات CO₂ عارية تندمج وتصعد. يميناً: قطرة مغلّفة بطبقة متراصة من الجسيمات النانوية تحافظ على شكلها.">
+        <rect x="0" y="0" width="520" height="240" class="s-form"/>
+        <path d="M260 16 V224" class="s-line" stroke-dasharray="3 5"/>
+        <!-- bare -->
+        <circle cx="92" cy="150" r="30" class="drop"/>
+        <circle cx="140" cy="128" r="38" class="drop"/>
+        <path d="M120 78 V40" class="co2-arrow"/><path d="M120 30 l-6 11 h12 z" class="co2-head"/>
+        <text x="20" y="222" class="s-txt-strong">القطرات العارية تندمج وتصعد</text>
+        <!-- wrapped -->
+        <circle cx="390" cy="118" r="52" class="drop"/>
+        <circle cx="390" cy="118" r="59" class="skin" style="stroke-width:9;stroke-dasharray:0.1 11.58"/>
+        <text x="280" y="222" class="s-txt-strong">القطرة المغلّفة تحافظ على شكلها</text>
+      </svg>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <ul class="cols">
+        <li><h3>قابلية تنبؤ أعلى.</h3><p>العمود الأبطأ والأثبت أسهل في النمذجة وأسهل في الدفاع عنه.</p></li>
+        <li><h3>مصمّم للملوحة والحرارة.</h3><p>مصمّم للظروف التي تفشل فيها المواد الخافضة للتوتر السطحي.</p></li>
+        <li><h3>يناسب عملياتك.</h3><p>يُضاف إلى الحقن الذي تجريه أصلاً. لا آبار جديدة ولا صخر جديد.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap split">
+      <div class="stack">
+        <p class="label">كيف نعمل معك</p>
+        <h2>نستكشفها معاً، في ظروف موقعك الحقيقية.</h2>
+      </div>
+      <div class="stack measure">
+        <p>نبحث عن شركاء يريدون استكشاف سلوك هذه المنهجية مع كيمياء مياههم ودرجات حرارتها وصخورها.</p>
+        <div class="btn-row"><a class="btn ghost" href="#pilot">كيف يمكن أن نعمل معاً</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="status slim">
+    <div class="wrap">
+      <p class="label">أين وصلنا</p>
+      <p>نانو كابتشر مشروع ريادي في مراحله الأولى قائم على أبحاث في جامعة كورنيل. أُثبتت المنهجية على المستوى المخبري، ونبحث عن شركاء لاستكشافها معهم.</p>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="stack">
+        <h2>لديك موقع تخزين في تكوين ملحي؟</h2>
+        <p>أخبرنا عنه. المحادثة الأولى تستغرق 30 دقيقة.</p>
+      </div>
+      <a class="btn" href="#contact">تواصل معنا</a>
+    </div>
+  </section>
+</div>
+
+<!-- HOW IT WORKS -->
+<div class="view" id="view-how-it-works" hidden>
+  <div class="wrap page-head">
+    <div class="stack">
+      <p class="label">المنهجية</p>
+      <h1>كيف تعمل</h1><h2 class="sr-only">خطوة بخطوة</h2>
+      <p class="lede measure">النتيجة: قطرات CO₂ تحافظ على شكلها وتبقى في مكانها.</p>
+    </div>
+  </div>
+
+  <section>
+    <div class="wrap">
+      <ol class="steps">
+        <li>
+          <svg viewBox="0 0 200 130" role="img" aria-label="بئر يوصل CO₂ إلى تكوين عميق.">
+            <rect x="0" y="0" width="200" height="50" class="s-a"/>
+            <rect x="0" y="50" width="200" height="14" class="s-cap"/>
+            <rect x="0" y="64" width="200" height="66" class="s-form"/>
+            <path d="M60 0 V100" class="s-ink" stroke-width="4"/>
+            <path d="M68 96 H120" class="co2-arrow"/><path d="M130 96 l-11 -6 v12 z" class="co2-head"/>
+            <circle cx="150" cy="96" r="9" class="drop"/>
+          </svg>
+          <h3>يُحقن CO₂ كالمعتاد.</h3>
+          <p>تحقن CO₂ في تكوين ملحي عميق بالطريقة التي تتبعها اليوم.</p>
+        </li>
+        <li>
+          <svg viewBox="0 0 200 130" role="img" aria-label="جسيمات نانوية تنتشر بالتساوي في الماء المالح.">
+            <rect x="0" y="0" width="200" height="130" class="s-form"/>
+            <g><circle cx="28" cy="30" r="3.2" class="dot"/><circle cx="70" cy="22" r="3.2" class="dot"/><circle cx="112" cy="36" r="3.2" class="dot"/><circle cx="158" cy="24" r="3.2" class="dot"/><circle cx="46" cy="66" r="3.2" class="dot"/><circle cx="92" cy="72" r="3.2" class="dot"/><circle cx="138" cy="62" r="3.2" class="dot"/><circle cx="176" cy="78" r="3.2" class="dot"/><circle cx="24" cy="104" r="3.2" class="dot"/><circle cx="68" cy="110" r="3.2" class="dot"/><circle cx="118" cy="102" r="3.2" class="dot"/><circle cx="160" cy="112" r="3.2" class="dot"/></g>
+          </svg>
+          <h3>تنتقل الجسيمات النانوية في الماء.</h3>
+          <p>صُمّمت لتبقى مستقرة في الماء الساخن شديد الملوحة، حيث تتكتل معظم الجسيمات والمواد الكيميائية أو تفشل.</p>
+        </li>
+        <li>
+          <svg viewBox="0 0 200 130" role="img" aria-label="جسيمات نانوية تنجذب نحو سطح قطرة CO₂.">
+            <rect x="0" y="0" width="200" height="130" class="s-form"/>
+            <circle cx="100" cy="65" r="34" class="drop"/>
+            <g class="co2-arrow" style="stroke-width:1.5"><path d="M22 22 L52 40"/><path d="M178 22 L148 40"/><path d="M22 108 L52 90"/><path d="M178 108 L148 90"/></g>
+            <g><circle cx="20" cy="20" r="3.2" class="dot"/><circle cx="180" cy="20" r="3.2" class="dot"/><circle cx="20" cy="110" r="3.2" class="dot"/><circle cx="180" cy="110" r="3.2" class="dot"/><circle cx="60" cy="45" r="3.2" class="dot"/><circle cx="140" cy="45" r="3.2" class="dot"/><circle cx="60" cy="85" r="3.2" class="dot"/><circle cx="140" cy="85" r="3.2" class="dot"/><circle cx="100" cy="27" r="3.2" class="dot"/><circle cx="100" cy="103" r="3.2" class="dot"/></g>
+          </svg>
+          <h3>تجد الجسيمات الحد الفاصل.</h3>
+          <p>حيث يلتقي CO₂ بالماء، تتجمع الجسيمات النانوية عند السطح.</p>
+        </li>
+        <li>
+          <svg viewBox="0 0 200 130" role="img" aria-label="جسيمات نانوية متراصة حول قطرة تكوّن غلافاً.">
+            <rect x="0" y="0" width="200" height="130" class="s-form"/>
+            <circle cx="100" cy="65" r="34" class="drop"/>
+            <circle cx="100" cy="65" r="39" class="skin" style="stroke-width:7;stroke-dasharray:0.1 8.75"/>
+          </svg>
+          <h3>تتماسك الجسيمات في غلاف.</h3>
+          <p>تتراص بإحكام حول كل قطرة وتكوّن طبقة متينة ومرنة. والقطرات المغلّفة تقاوم الاندماج والصعود، وتزيد احتمالية بقائها محبوسة في مسام الصخر.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap split">
+      <h2>لماذا يهم هذا مشروعك</h2>
+      <p class="lede measure">العمود الذي يتحرك أقل هو عمود يمكنك نمذجته بثقة أكبر. ويظهر أثر ذلك حيث تشعر مشاريع التخزين بالضغط: طلبات التصاريح، وخطط المراقبة، والمسؤولية طويلة الأمد.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap stack" style="gap:2rem">
+      <h2>مقارنة بالحلول الأخرى</h2>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th scope="col">المنهجية</th><th scope="col">نقطة الضعف</th><th scope="col">نانو كابتشر</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">الحقن المباشر</th><td>CO₂ يصعد ويشق قنوات</td><td>القطرات مغلّفة فتقاوم الصعود والاندماج</td></tr>
+            <tr><th scope="row">المواد الخافضة للتوتر السطحي والرغوات</th><td>تضعف في الماء الساخن شديد الملوحة، وتلتصق بالصخر، وتترك غلافاً ليّناً</td><td>الجسيمات تبقى مستقرة في الملوحة والحرارة وتكوّن غلافاً متيناً</td></tr>
+            <tr><th scope="row">التمعدن</th><td>يحتاج إلى صخور بركانية تفاعلية نادرة قرب معظم مصادر الانبعاثات</td><td>يعمل في التكوينات الملحية العادية</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="status">
+    <div class="wrap split">
+      <div class="stack">
+        <p class="label">الأدلة حتى الآن</p>
+        <h2>ما أثبتناه حتى الآن</h2>
+      </div>
+      <div class="stack measure">
+        <p>في المختبر، تكوّن جسيماتنا أغلفة قوية شبه صلبة عند أسطح السوائل في نظامين بديلين. تحافظ القطرات على شكلها بدلاً من أن ترتخي، ويتجعد الغلاف كغشاء صلب عند الضغط عليه.</p>
+        <p>الخطوة التالية إثبات السلوك نفسه مع CO₂ حقيقي في ضغط ودرجة حرارة وملوحة ما تحت الأرض. وهذا ما نأمل استكشافه مع الشركاء.</p>
+        <div class="btn-row"><a class="btn" href="#pilot">كيف يمكن أن نعمل معاً</a></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- THE PILOT -->
+<div class="view" id="view-pilot" hidden>
+  <div class="wrap page-head">
+    <div class="stack">
+      <p class="label">استكشاف الشراكات</p>
+      <h1>اعمل معنا</h1>
+      <p class="lede measure">نانو كابتشر لا تبيع شيئاً بعد. نبحث عن شركاء لاستكشاف المنهجية معنا. وهكذا يمكن أن تبدو دراسة مشتركة.</p>
+    </div>
+  </div>
+
+  <section>
+    <div class="wrap stack" style="gap:2rem">
+      <h2>كيف يمكن أن تبدو دراسة مشتركة</h2>
+      <ol class="steps">
+        <li><h3>الفرز.</h3><p>مطابقة تركيبة الجسيمات النانوية مع مياه التكوين ودرجة حرارته.</p></li>
+        <li><h3>اختبار مصغّر.</h3><p>مشاهدتها تعمل تحت الضغط والحرارة في نموذج للصخر بحجم شريحة.</p></li>
+        <li><h3>اختبار الصخر.</h3><p>تمريرها عبر لبّات صخرية من الموقع.</p></li>
+        <li><h3>خطة ميدانية.</h3><p>صياغة إجراء ميداني خطوة بخطوة بمعايير نجاح أو إخفاق واضحة.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap split">
+      <h2>ما سنتعلمه معاً</h2>
+      <ul class="checks">
+        <li>تركيبة مطابقة لموقعك</li>
+        <li>نتائج بالمقاييس التي تستخدمها أصلاً: كم يتباطأ CO₂، وما مدى استقرار التركيبة في مياهك، وكم يزيد ما يُحبس</li>
+        <li>إجراء ميداني يناسب سير عمل الحقن الحالي لديك</li>
+        <li>بيانات يمكنك تقديمها للجهة التنظيمية وفريق المراقبة</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap split">
+      <h2>لمن هذا</h2>
+      <p class="lede measure">مطورو ومشغّلو مواقع تخزين الكربون في التكوينات الملحية، والمختبرات التي تخدمهم. إن كان فريقك مسؤولاً عن مكان ذهاب CO₂، فهذا لك.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap stack" style="gap:2rem">
+      <h2>أسئلة شائعة</h2>
+      <dl class="faq">
+        <div><dt>هل تبيع نانو كابتشر شيئاً اليوم؟</dt><dd>لا. نحن مشروع ريادي في مراحله الأولى، ونريد الآن التحدث مع العاملين في تخزين الكربون.</dd></div>
+        <div><dt>هل نحتاج إلى معدات جديدة؟</dt><dd>لا. تُجرى الاختبارات بمعدات مخبرية قياسية، في مختبر الخدمات لديك أو في مختبر شريك.</dd></div>
+        <div><dt>لمن تعود ملكية البيانات؟</dt><dd>نتفق على ذلك كتابةً قبل أن نبدأ.</dd></div>
+        <div><dt>هل هذا جاهز للحقن على نطاق كامل؟</dt><dd>ليس بعد. الخطوة التالية هي الاختبار المخبري في ظروف ما تحت الأرض الحقيقية.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="stack">
+        <h2>مهتم؟ لنتحدث.</h2>
+        <p>المحادثة الأولى تستغرق 30 دقيقة.</p>
+      </div>
+      <a class="btn" href="#contact">ابدأ محادثة</a>
+    </div>
+  </section>
+</div>
+
+<!-- ABOUT -->
+<div class="view" id="view-about" hidden>
+  <div class="wrap page-head">
+    <div class="stack">
+      <p class="label">الشركة</p>
+      <h1>عن نانو كابتشر</h1>
+      <p class="lede measure">نحوّل العلم المخبري الدقيق إلى شيء يستطيع مشغّل التخزين استخدامه، مدعوماً بأرقام واضحة.</p>
+    </div>
+  </div>
+
+  <section>
+    <div class="wrap split">
+      <h2>لماذا بدأنا</h2>
+      <p class="measure">لا ينجح تخزين الكربون إلا إذا بقي CO₂ حيث وُضع، وإذا استطاع كل المعنيين الوثوق بذلك. وكثيراً ما لا تتحول النتائج المخبرية القوية إلى إجراء يتبعه المشغّل أو رقم تتحقق منه الجهة التنظيمية. وُجدت نانو كابتشر لسد هذه الفجوة في واحدة من أصعب مشكلات التخزين: التحكم في حركة CO₂ تحت الأرض.</p>
+      <p class="measure" style="grid-column:2;color:var(--muted)">طُوّرت نانو كابتشر تكنولوجيز تحت اسمي العمل السابقين PlumeLock Labs وCarbonEdge Energy.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2 style="margin-bottom:2rem">الفريق</h2>
+      <article class="person">
+        <div class="stack" style="gap:0.4rem">
+          <h3>الدكتور عبدالله الشعيبي</h3>
+          <p class="label role">مؤسس تقني</p>
+        </div>
+        <div class="stack measure">
+          <p>عبدالله عالم مواد ومهندس أمضى مسيرته عند الأسطح التي تلتقي فيها السوائل بالمواد الصلبة وبسوائل أخرى. نال الدكتوراه في علوم وهندسة المواد من جامعة كورنيل، حيث درس سلوك الموائع داخل الصخور المسامية وغيرها من المواد المسامية، وواصل هذا العمل زميلاً باحثاً ما بعد الدكتوراه.</p>
+          <p>وعمل أيضاً حيث تحدد القياسات ما يُشحن: تولّى التوصيف البصري وتوصيف العمليات لأجهزة الواقع المعزز في ميتا ريالِتي لابز، وأهّل أكثر من 15 أداة على خط الإنتاج في ماجيك ليب. وهذا المزيج من علم الواجهات وانضباط القياس الصناعي هو ما تقوم عليه نانو كابتشر.</p>
+          <p>وهو عضو أول في IEEE، ويرأس فرع IEEE إيثاكا، وأتمّ ستة برامج I‑Corps لاكتشاف العملاء.</p>
+          <p><a href="/ar/">موقع عبدالله الشخصي</a></p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap stack" style="gap:2rem">
+      <h2>ما يوجّهنا</h2>
+      <ul class="cols">
+        <li><h3>الدليل قبل الوعود.</h3><p>نقول ما أُثبت وما لم يُثبت بعد.</p></li>
+        <li><h3>ظروفك، لا ظروفنا.</h3><p>كل اختبار يستخدم مياهك ودرجة حرارتك وصخرك.</p></li>
+        <li><h3>التوافق مع العمليات.</h3><p>إن لم يعمل مع طريقة الحقن التي تتبعها اليوم، فهو لا يعمل.</p></li>
+      </ul>
+    </div>
+  </section>
+</div>
+
+<!-- CONTACT -->
+<div class="view" id="view-contact" hidden>
+  <div class="wrap page-head">
+    <div class="stack">
+      <p class="label">تواصل</p>
+      <h1>تواصل معنا</h1><h2 class="sr-only">نموذج التواصل</h2>
+      <p class="lede measure">أخبرنا عن موقع التخزين لديك، أو اسألنا أي شيء عن المنهجية. نرد خلال يومي عمل.</p>
+    </div>
+  </div>
+
+  <section>
+    <div class="wrap contact-grid">
+      <form id="contact-form" novalidate>
+        <div class="field"><label for="f-name">الاسم</label><input id="f-name" name="name" autocomplete="name" required></div>
+        <div class="field"><label for="f-org">الجهة</label><input id="f-org" name="org" autocomplete="organization"></div>
+        <div class="field"><label for="f-email">البريد الإلكتروني</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
+        <div class="field"><label for="f-role">أنا</label>
+          <select id="f-role" name="role">
+            <option>مطور أو مشغّل تخزين</option>
+            <option>مختبر خدمات</option>
+            <option>مستثمر أو جهة تمويل</option>
+            <option>باحث</option>
+            <option>أخرى</option>
+          </select>
+        </div>
+        <div class="field full"><label for="f-msg">على ماذا تعمل؟</label><textarea id="f-msg" name="msg" required></textarea></div>
+        <div class="field full"><div class="btn-row"><button class="btn" type="submit">جهّز رسالتي</button></div></div>
+        <p class="form-note" id="form-error" role="alert" hidden></p>
+        <div class="ready" id="ready" hidden aria-live="polite">
+          <h3>رسالتك جاهزة للإرسال.</h3>
+          <p>انسخها وأرسلها إلى <strong>abalshuaibi@gmail.com</strong>، أو افتحها في تطبيق البريد.</p>
+          <pre id="ready-text"></pre>
+          <div class="btn-row">
+            <button class="btn" type="button" id="copy-btn">نسخ الرسالة</button>
+            <a class="btn ghost" id="mail-link" href="mailto:abalshuaibi@gmail.com">فتح في تطبيق البريد</a>
+          </div>
+        </div>
+      </form>
+
+      <div class="aside">
+        <dl>
+          <div><dt>البريد الإلكتروني</dt><dd><a href="mailto:abalshuaibi@gmail.com">abalshuaibi@gmail.com</a></dd></div>
+          <div><dt>لينكدإن</dt><dd><a href="https://www.linkedin.com/in/abdullah-alshuaibi">linkedin.com/in/abdullah-alshuaibi</a></dd></div>
+        </dl>
+        <ul class="prompts">
+          <li><strong>مطورو ومشغّلو التخزين.</strong><span>أخبرنا بنوع التكوين وأين وصل مشروعك.</span></li>
+          <li><strong>مختبرات الخدمات.</strong><span>أخبرنا بما تجريه اليوم من اختبارات الضغط والحرارة.</span></li>
+          <li><strong>الممولون والشركاء.</strong><span>أخبرنا بما تودّ أن تراه لاحقاً.</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</div>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><strong>نانو كابتشر تكنولوجيز</strong> · تخزين كربون أكثر أماناً وقابلية للتنبؤ</p>
+    <p class="measure">قائم على أبحاث أُجريت في جامعة كورنيل. نانو كابتشر تكنولوجيز مشروع ريادي قيد التأسيس، وليس تابعاً لجامعة كورنيل ولا معتمداً منها.</p>
+    <p>© 2027 عبدالله الشعيبي</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var views = ["home", "how-it-works", "pilot", "about", "contact"];
+  var titles = { "home": "نانو كابتشر تكنولوجيز", "how-it-works": "كيف تعمل", "pilot": "اعمل معنا", "about": "من نحن", "contact": "تواصل" };
+  var first = true;
+  function show() {
+    var name = (location.hash || "").replace("#", "");
+    if (views.indexOf(name) === -1) name = "home";
+    views.forEach(function (v) {
+      document.getElementById("view-" + v).hidden = v !== name;
+    });
+    document.querySelectorAll("[data-nav]").forEach(function (a) {
+      if (a.getAttribute("data-nav") === name) a.setAttribute("aria-current", "page");
+      else a.removeAttribute("aria-current");
+    });
+    if (!first) window.scrollTo(0, 0);
+    first = false;
+  }
+
+  /* open outside links in a new tab */
+  document.querySelectorAll('a[href^="http"]').forEach(function (a) { a.target = "_blank"; a.rel = "noopener"; });
+  window.addEventListener("hashchange", show);
+  show();
+
+  var form = document.getElementById("contact-form");
+  var err = document.getElementById("form-error");
+  var ready = document.getElementById("ready");
+  var readyText = document.getElementById("ready-text");
+  var mail = document.getElementById("mail-link");
+  var copyBtn = document.getElementById("copy-btn");
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var name = form.elements.name.value.trim();
+    var org = form.elements.org.value.trim();
+    var email = form.elements.email.value.trim();
+    var role = form.elements.role.value;
+    var msg = form.elements.msg.value.trim();
+    var missing = [];
+    if (!name) missing.push("اسمك");
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) missing.push("بريداً إلكترونياً صحيحاً");
+    if (!msg) missing.push("نبذة قصيرة عمّا تعمل عليه");
+    if (missing.length) {
+      err.textContent = "يُرجى إضافة " + missing.join("، ") + ".";
+      err.hidden = false;
+      ready.hidden = true;
+      return;
+    }
+    err.hidden = true;
+    var body = "الاسم: " + name + "\n" +
+      (org ? "الجهة: " + org + "\n" : "") +
+      "البريد: " + email + "\n" +
+      "أنا: " + role + "\n\n" + msg;
+    readyText.textContent = body;
+    mail.href = "mailto:abalshuaibi@gmail.com?subject=" + encodeURIComponent("استفسار عن نانو كابتشر") + "&body=" + encodeURIComponent(body);
+    copyBtn.textContent = "نسخ الرسالة";
+    ready.hidden = false;
+  });
+
+  copyBtn.addEventListener("click", function () {
+    var text = readyText.textContent;
+    var done = function () { copyBtn.textContent = "تم النسخ"; };
+    var fail = function () { copyBtn.textContent = "حدّد النص أعلاه لنسخه"; };
+    try {
+      navigator.clipboard.writeText(text).then(done, fail);
+    } catch (e) { fail(); }
+  });
+})();
+</script>
+<script data-goatcounter="https://aalshuaibi.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

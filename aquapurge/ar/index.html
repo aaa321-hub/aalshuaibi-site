@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<link rel="alternate" hreflang="en" href="https://aalshuaibi.com/aquapurge/">
+<link rel="canonical" href="https://aalshuaibi.com/aquapurge/ar/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>أكوا بيرج | إزالة مركبات PFAS من المياه بطاقة منخفضة</title>
+<meta name="description" content="أكوا بيرج مشروع ريادي قيد التأسيس يطوّر طريقة منخفضة الطاقة لإزالة مركبات PFAS، المواد الكيميائية الأبدية، من المياه باستخدام الجسيمات النانوية.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="أكوا بيرج | إزالة مركبات PFAS من المياه بطاقة منخفضة">
+<meta property="og:description" content="أكوا بيرج مشروع ريادي قيد التأسيس يطوّر طريقة منخفضة الطاقة لإزالة مركبات PFAS، المواد الكيميائية الأبدية، من المياه باستخدام الجسيمات النانوية.">
+<meta property="og:url" content="https://aalshuaibi.com/aquapurge/ar/">
+<meta property="og:locale" content="ar_SA">
+<meta property="og:image" content="https://aalshuaibi.com/img/headshot.jpg">
+<meta name="twitter:card" content="summary">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="stylesheet" href="../../fonts/fonts.css?v=20261224">
+<style>
+/* Layout idea: the site reads like a water treatment schematic. Wide grotesk
+   headlines, a report-style serif for reading, mono for depth and labels.
+   One bold thing: the hero cross-section. Everything else stays quiet. */
+:root {
+  --bg: #EEF3F5;
+  --surface: #F9FCFD;
+  --ink: #0E1C24;
+  --muted: #4F626C;
+  --line: #C5D2D8;
+  --brine: #0B6E99;
+  --on-brine: #FFFFFF;
+  --particle: #D4472B;
+  --strata-a: #E0E9EC;
+  --strata-b: #D2DEE3;
+  --cap: #34495A;
+  --formation: #CDE8F2;
+  --droplet: #FFFFFF;
+  --display: "Archivo", "Arial Narrow", Arial, sans-serif;
+  --body: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0A141A;
+    --surface: #111F27;
+    --ink: #E6EEF2;
+    --muted: #96A8B2;
+    --line: #263842;
+    --brine: #5CC8F0;
+    --on-brine: #04202C;
+    --particle: #FF8A6B;
+    --strata-a: #132029;
+    --strata-b: #182A34;
+    --cap: #6E8794;
+    --formation: #123A4A;
+    --droplet: #0A141A;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0A141A;
+  --surface: #111F27;
+  --ink: #E6EEF2;
+  --muted: #96A8B2;
+  --line: #263842;
+  --brine: #5CC8F0;
+  --on-brine: #04202C;
+  --particle: #FF8A6B;
+  --strata-a: #132029;
+  --strata-b: #182A34;
+  --cap: #6E8794;
+  --formation: #123A4A;
+  --droplet: #0A141A;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: 1.125rem;
+  line-height: 1.6;
+}
+img, svg { max-width: 100%; }
+a { color: var(--brine); text-underline-offset: 0.18em; }
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+  outline: 3px solid var(--particle);
+  outline-offset: 3px;
+}
+h1, h2, h3 {
+  font-family: var(--display);
+  font-stretch: 112%;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+  margin: 0;
+  text-wrap: balance;
+}
+h1 { font-size: clamp(2.5rem, 6.2vw, 4.5rem); }
+h2 { font-size: clamp(1.8rem, 3.6vw, 2.75rem); }
+h3 { font-size: 1.25rem; font-stretch: 105%; letter-spacing: -0.01em; line-height: 1.2; }
+p { margin: 0; }
+sub { font-size: 0.62em; line-height: 0; vertical-align: -0.2em; }
+.wrap { width: min(1120px, 100% - 2.5rem); margin-inline: auto; }
+.measure { max-width: 62ch; }
+.stack { display: flex; flex-direction: column; gap: 1.1rem; }
+.label {
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.lede { font-size: clamp(1.2rem, 2vw, 1.45rem); line-height: 1.45; color: var(--ink); }
+
+/* Header */
+.site-head {
+  border-bottom: 1px solid var(--line);
+  background: var(--bg);
+  position: sticky;
+  top: 0;
+  z-index: 5;
+}
+.site-head .wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  flex-wrap: wrap;
+  padding-block: 0.8rem;
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--display);
+  font-stretch: 118%;
+  font-weight: 800;
+  font-size: 1.1rem;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  text-decoration: none;
+}
+.brand svg { width: 28px; height: 28px; flex: none; }
+.nav { display: flex; flex-wrap: wrap; gap: 0.25rem 1.4rem; align-items: center; }
+.nav a {
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--ink);
+  text-decoration: none;
+  padding: 0.3rem 0;
+  border-bottom: 2px solid transparent;
+}
+.nav a:hover { border-bottom-color: var(--line); }
+.nav a[aria-current="page"] { border-bottom-color: var(--brine); color: var(--brine); }
+
+/* Buttons */
+.btn {
+  display: inline-block;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 1rem;
+  text-decoration: none;
+  padding: 0.85rem 1.35rem;
+  border: 2px solid var(--brine);
+  border-radius: 2px;
+  background: var(--brine);
+  color: var(--on-brine);
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+.btn:hover { transform: translateY(-2px); }
+.btn.ghost { background: transparent; color: var(--ink); border-color: var(--ink); }
+.btn-row { display: flex; flex-wrap: wrap; gap: 0.8rem; }
+
+/* Views */
+.view[hidden] { display: none; }
+section { padding-block: clamp(3rem, 7vw, 5.5rem); }
+section + section { border-top: 1px solid var(--line); }
+.page-head { padding-block: clamp(3rem, 7vw, 5rem) clamp(2rem, 4vw, 3rem); }
+.page-head .stack { gap: 1.4rem; }
+
+/* Hero */
+.hero { padding-block: clamp(2.5rem, 5vw, 4rem) 0; overflow: hidden; }
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: clamp(1.5rem, 4vw, 4rem);
+  align-items: end;
+}
+.hero-copy { padding-bottom: clamp(2.5rem, 6vw, 5rem); gap: 1.6rem; }
+.hero-figure { margin: 0; }
+.hero-figure svg { display: block; width: 100%; height: auto; }
+.hero-figure figcaption { padding: 0.5rem 0 0.9rem; }
+
+/* SVG parts */
+.s-a { fill: var(--strata-a); }
+.s-b { fill: var(--strata-b); }
+.s-cap { fill: var(--cap); }
+.s-form { fill: var(--formation); }
+.s-line { stroke: var(--line); stroke-width: 1; fill: none; }
+.s-ink { stroke: var(--ink); fill: none; }
+.s-inkfill { fill: var(--ink); }
+.s-txt { font-family: var(--mono); font-size: 11px; fill: var(--muted); letter-spacing: 0.04em; }
+.s-txt-strong { font-family: var(--mono); font-size: 11px; fill: var(--ink); letter-spacing: 0.04em; }
+.s-txt-cap { font-family: var(--mono); font-size: 11px; fill: var(--bg); letter-spacing: 0.04em; }
+.drop { fill: var(--droplet); stroke: var(--brine); stroke-width: 1.5; }
+.skin { fill: none; stroke: var(--particle); stroke-width: 3.2; stroke-linecap: round; stroke-dasharray: 0.1 5; }
+.dot { fill: var(--particle); }
+.pore { fill: var(--brine); opacity: 0.28; }
+.co2-arrow { stroke: var(--brine); stroke-width: 2; fill: none; }
+.co2-head { fill: var(--brine); }
+@media (prefers-reduced-motion: no-preference) {
+  .float { animation: float 7s ease-in-out infinite alternate; }
+  .float.b { animation-duration: 9s; animation-delay: -3s; }
+  .float.c { animation-duration: 11s; animation-delay: -6s; }
+}
+@keyframes float { from { transform: translateY(0); } to { transform: translateY(-5px); } }
+
+/* Two-column text blocks */
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: clamp(1.25rem, 4vw, 4rem);
+  align-items: start;
+}
+.split.center { align-items: center; }
+
+/* Three benefits: ruled columns, no cards */
+.cols {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.25rem, 3vw, 2.5rem);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.cols > li { border-top: 3px solid var(--ink); padding-top: 1rem; display: flex; flex-direction: column; gap: 0.5rem; }
+.cols p { color: var(--muted); }
+
+/* Steps */
+.steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(1rem, 2.5vw, 2rem);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  counter-reset: step;
+}
+.steps > li { counter-increment: step; display: flex; flex-direction: column; gap: 0.7rem; }
+.steps > li::before {
+  content: "0" counter(step);
+  font-family: var(--mono);
+  font-size: 0.85rem;
+  color: var(--brine);
+  border-top: 1px solid var(--ink);
+  padding-top: 0.7rem;
+}
+.steps p { color: var(--muted); font-size: 1.02rem; }
+.steps svg { display: block; width: 100%; height: auto; background: var(--surface); border: 1px solid var(--line); }
+
+/* Status strip */
+.status { background: var(--surface); }
+.status .wrap { display: flex; gap: 1rem 2rem; flex-wrap: wrap; align-items: baseline; }
+.status p { max-width: 70ch; }
+.status.slim { padding-block: 2rem; }
+
+/* Closing band */
+.band { background: var(--ink); color: var(--bg); border-top: 0; }
+.band .wrap { display: flex; flex-wrap: wrap; gap: 1.5rem 3rem; align-items: center; justify-content: space-between; }
+.band p { color: var(--bg); opacity: 0.85; }
+.band .btn { background: var(--bg); color: var(--ink); border-color: var(--bg); }
+
+/* Table */
+.table-scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; min-width: 620px; font-size: 1.02rem; }
+th, td { text-align: right; vertical-align: top; padding: 0.9rem 0 0.9rem 1rem; border-bottom: 1px solid var(--line); }
+thead th { font-family: var(--mono); font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); font-weight: 500; border-bottom: 1px solid var(--ink); }
+tbody th { font-family: var(--display); font-weight: 700; width: 24%; }
+td:last-child { color: var(--ink); border-right: 3px solid var(--brine); padding-right: 1rem; background: var(--surface); }
+td:nth-child(2) { color: var(--muted); }
+
+/* Lists */
+.checks { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.checks li { padding: 0.85rem 1.8rem 0.85rem 0; border-bottom: 1px solid var(--line); position: relative; }
+.checks li::before {
+  content: "";
+  position: absolute; right: 0.1rem; top: 1.4rem;
+  width: 0.7rem; height: 0.7rem; border-radius: 50%;
+  border: 3px dotted var(--particle);
+}
+.faq { margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem clamp(1.25rem, 4vw, 3rem); }
+.faq div { border-top: 1px solid var(--ink); padding-top: 0.9rem; }
+.faq dt { font-family: var(--display); font-weight: 700; margin-bottom: 0.3rem; }
+.faq dd { margin: 0; color: var(--muted); }
+
+/* People */
+.person { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: clamp(1.25rem, 4vw, 4rem); padding-block: 2rem; border-top: 1px solid var(--line); }
+.person:first-of-type { border-top: 1px solid var(--ink); }
+.person .role { color: var(--brine); }
+
+/* Contact */
+.contact-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: clamp(1.5rem, 5vw, 4.5rem); align-items: start; }
+form { display: grid; grid-template-columns: 1fr 1fr; gap: 1.1rem; }
+.field { display: flex; flex-direction: column; gap: 0.35rem; }
+.field.full { grid-column: 1 / -1; }
+.field label { font-family: var(--display); font-weight: 600; font-size: 0.95rem; }
+input, select, textarea {
+  font: inherit;
+  font-size: 1rem;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--muted);
+  border-radius: 2px;
+  padding: 0.7rem 0.8rem;
+  width: 100%;
+}
+textarea { min-height: 9rem; resize: vertical; }
+.form-note { grid-column: 1 / -1; color: var(--muted); font-size: 0.95rem; }
+.ready {
+  grid-column: 1 / -1;
+  border: 1px solid var(--brine);
+  border-right-width: 4px;
+  background: var(--surface);
+  padding: 1.1rem 1.2rem;
+  display: flex; flex-direction: column; gap: 0.8rem;
+}
+.ready[hidden] { display: none; }
+.ready pre { margin: 0; white-space: pre-wrap; font-family: var(--mono); font-size: 0.85rem; color: var(--muted); max-height: 12rem; overflow: auto; }
+.aside { display: flex; flex-direction: column; gap: 1.6rem; }
+.aside dl { margin: 0; display: flex; flex-direction: column; gap: 0.9rem; }
+.aside dt { font-family: var(--mono); font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.aside dd { margin: 0; overflow-wrap: anywhere; }
+.prompts { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 1rem; }
+.prompts li { border-top: 1px solid var(--line); padding-top: 0.9rem; }
+.prompts strong { font-family: var(--display); display: block; }
+.prompts span { color: var(--muted); }
+
+/* Footer */
+footer { border-top: 1px solid var(--ink); padding-block: 2.2rem 3rem; font-size: 0.95rem; color: var(--muted); }
+footer .wrap { display: flex; flex-direction: column; gap: 0.6rem; }
+footer strong { font-family: var(--display); color: var(--ink); }
+
+@media (max-width: 860px) {
+  .hero-grid, .split, .person, .contact-grid { grid-template-columns: minmax(0, 1fr); }
+  .hero-grid { align-items: start; }
+  .hero-copy { padding-bottom: 0; }
+  .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cols, .faq { grid-template-columns: minmax(0, 1fr); }
+  .site-head { position: static; }
+}
+@media (max-width: 480px) {
+  .steps, form { grid-template-columns: minmax(0, 1fr); }
+  body { font-size: 1.05rem; }
+}
+
+.pf { fill: var(--particle); }
+.oil { fill: var(--strata-b); stroke: var(--brine); stroke-width: 1.5; }
+.np { fill: var(--ink); }
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.vlang { display: inline-flex; align-items: center; gap: 0.4rem; text-decoration: none; } .vlang .flag { width: 20px; height: 15px; border-radius: 2px; box-shadow: 0 0 0 1px rgba(0,0,0,.15); }
+@font-face{font-family:'IBM Plex Sans Arabic';font-style:normal;font-display:swap;font-weight:400;src:url(../../fonts/plex-arabic-400.woff2) format('woff2');}@font-face{font-family:'IBM Plex Sans Arabic';font-style:normal;font-display:swap;font-weight:600;src:url(../../fonts/plex-arabic-600.woff2) format('woff2');}@font-face{font-family:'IBM Plex Sans Arabic';font-style:normal;font-display:swap;font-weight:700;src:url(../../fonts/plex-arabic-700.woff2) format('woff2');}html[lang="ar"] { --display: "IBM Plex Sans Arabic", "Archivo", Arial, sans-serif; --body: "IBM Plex Sans Arabic", "Source Serif 4", Georgia, serif; --mono: "IBM Plex Sans Arabic", "IBM Plex Mono", monospace; } html[lang="ar"] *, html[lang="ar"] *::before, html[lang="ar"] *::after { letter-spacing: 0 !important; text-transform: none !important; } html[lang="ar"] h1, html[lang="ar"] h2, html[lang="ar"] h3 { line-height: 1.3; font-stretch: normal; } html[lang="ar"] body { line-height: 1.75; } html[lang="ar"] svg { direction: ltr; }</style>
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="#home" aria-label="أكوا بيرج، الرئيسية">
+      <svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="7" class="drop"/><circle cx="14" cy="14" r="11" class="skin" style="stroke-width:3.4;stroke-dasharray:0.1 5.76"/></svg>
+      أكوا بيرج
+    </a>
+    <nav class="nav" aria-label="الرئيسية">
+      <a href="#home" data-nav="home">الرئيسية</a>
+      <a href="#how-it-works" data-nav="how-it-works">كيف تعمل</a>
+      <a href="#markets" data-nav="markets">الأسواق</a>
+      <a href="#about" data-nav="about">من نحن</a>
+      <a href="#contact" data-nav="contact">تواصل</a>
+      <a class="vlang" href="../" lang="en" hreflang="en"><img class="flag" src="../../../img/flags/us.svg" alt="" width="20" height="15">English</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<div class="view" id="view-home">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="stack hero-copy">
+        <p class="label">إزالة مركبات PFAS من المياه</p>
+        <h1>انزع صفة الأبدية عن المواد الكيميائية الأبدية.</h1>
+        <p class="lede measure">تطوّر أكوا بيرج طريقة منخفضة الطاقة لسحب مركبات PFAS من المياه، باستخدام جسيمات نانوية تتماسك حول الملوثات ليمكن رفعها والتعامل معها كما ينبغي.</p>
+        <div class="btn-row">
+          <a class="btn" href="#contact">لنتحدث</a>
+          <a class="btn ghost" href="#how-it-works">اطّلع على طريقة العمل</a>
+        </div>
+      </div>
+      <figure class="hero-figure">
+        <svg viewBox="0 0 520 540" role="img" aria-label="في الأسفل مياه ملوثة تحتوي على مركبات PFAS حرة وجسيمات نانوية. وقطرات مغلّفة بالجسيمات النانوية تحمل مركبات PFAS إلى طبقة في الأعلى تُقشط.">
+<rect x="20" y="20" width="480" height="500" class="s-form"/>
+<rect x="20" y="20" width="480" height="64" class="s-a"/>
+<path d="M20 84 H500" class="s-ink" stroke-width="2"/>
+<circle cx="161" cy="481" r="3" class="pf"/><circle cx="106" cy="424" r="3" class="pf"/><circle cx="282" cy="490" r="3" class="pf"/><circle cx="73" cy="485" r="3" class="pf"/><circle cx="46" cy="450" r="3" class="pf"/><circle cx="172" cy="471" r="3" class="pf"/><circle cx="159" cy="379" r="3" class="pf"/><circle cx="280" cy="468" r="3" class="pf"/><circle cx="283" cy="431" r="3" class="pf"/><circle cx="117" cy="389" r="3" class="pf"/><circle cx="117" cy="463" r="3" class="pf"/><circle cx="239" cy="333" r="3" class="pf"/><circle cx="72" cy="370" r="3" class="pf"/><circle cx="61" cy="407" r="3" class="pf"/><circle cx="55" cy="398" r="3" class="pf"/><circle cx="282" cy="482" r="3" class="pf"/><circle cx="238" cy="439" r="3" class="pf"/><circle cx="242" cy="477" r="3" class="pf"/><circle cx="267" cy="364" r="3" class="pf"/><circle cx="227" cy="354" r="3" class="pf"/><circle cx="58" cy="364" r="3" class="pf"/><circle cx="293" cy="385" r="3" class="pf"/><circle cx="172" cy="441" r="3" class="pf"/><circle cx="194" cy="437" r="3" class="pf"/><circle cx="299" cy="428" r="3" class="pf"/><circle cx="219" cy="466" r="3" class="pf"/><circle cx="248" cy="479" r="4" class="np"/><circle cx="158" cy="416" r="4" class="np"/><circle cx="54" cy="401" r="4" class="np"/><circle cx="123" cy="413" r="4" class="np"/><circle cx="93" cy="497" r="4" class="np"/><circle cx="148" cy="492" r="4" class="np"/><circle cx="176" cy="402" r="4" class="np"/><circle cx="103" cy="346" r="4" class="np"/><circle cx="286" cy="493" r="4" class="np"/><circle cx="287" cy="352" r="4" class="np"/><circle cx="216" cy="347" r="4" class="np"/><circle cx="250" cy="368" r="4" class="np"/><circle cx="50" cy="405" r="4" class="np"/><circle cx="258" cy="436" r="4" class="np"/>
+<circle cx="390" cy="400" r="44" class="oil"/><circle cx="428.0" cy="400.0" r="3.0" class="pf"/><circle cx="426.1" cy="411.7" r="3.0" class="pf"/><circle cx="420.7" cy="422.3" r="3.0" class="pf"/><circle cx="412.3" cy="430.7" r="3.0" class="pf"/><circle cx="401.7" cy="436.1" r="3.0" class="pf"/><circle cx="390.0" cy="438.0" r="3.0" class="pf"/><circle cx="378.3" cy="436.1" r="3.0" class="pf"/><circle cx="367.7" cy="430.7" r="3.0" class="pf"/><circle cx="359.3" cy="422.3" r="3.0" class="pf"/><circle cx="353.9" cy="411.7" r="3.0" class="pf"/><circle cx="352.0" cy="400.0" r="3.0" class="pf"/><circle cx="353.9" cy="388.3" r="3.0" class="pf"/><circle cx="359.3" cy="377.7" r="3.0" class="pf"/><circle cx="367.7" cy="369.3" r="3.0" class="pf"/><circle cx="378.3" cy="363.9" r="3.0" class="pf"/><circle cx="390.0" cy="362.0" r="3.0" class="pf"/><circle cx="401.7" cy="363.9" r="3.0" class="pf"/><circle cx="412.3" cy="369.3" r="3.0" class="pf"/><circle cx="420.7" cy="377.7" r="3.0" class="pf"/><circle cx="426.1" cy="388.3" r="3.0" class="pf"/><circle cx="439.0" cy="400.0" r="4.4" class="np"/><circle cx="437.9" cy="410.5" r="4.4" class="np"/><circle cx="434.5" cy="420.6" r="4.4" class="np"/><circle cx="429.0" cy="429.7" r="4.4" class="np"/><circle cx="421.7" cy="437.3" r="4.4" class="np"/><circle cx="413.0" cy="443.3" r="4.4" class="np"/><circle cx="403.1" cy="447.2" r="4.4" class="np"/><circle cx="392.7" cy="448.9" r="4.4" class="np"/><circle cx="382.1" cy="448.4" r="4.4" class="np"/><circle cx="371.9" cy="445.5" r="4.4" class="np"/><circle cx="362.5" cy="440.6" r="4.4" class="np"/><circle cx="354.4" cy="433.7" r="4.4" class="np"/><circle cx="348.0" cy="425.3" r="4.4" class="np"/><circle cx="343.6" cy="415.6" r="4.4" class="np"/><circle cx="341.3" cy="405.3" r="4.4" class="np"/><circle cx="341.3" cy="394.7" r="4.4" class="np"/><circle cx="343.6" cy="384.4" r="4.4" class="np"/><circle cx="348.0" cy="374.7" r="4.4" class="np"/><circle cx="354.4" cy="366.3" r="4.4" class="np"/><circle cx="362.5" cy="359.4" r="4.4" class="np"/><circle cx="371.9" cy="354.5" r="4.4" class="np"/><circle cx="382.1" cy="351.6" r="4.4" class="np"/><circle cx="392.7" cy="351.1" r="4.4" class="np"/><circle cx="403.1" cy="352.8" r="4.4" class="np"/><circle cx="413.0" cy="356.7" r="4.4" class="np"/><circle cx="421.7" cy="362.7" r="4.4" class="np"/><circle cx="429.0" cy="370.3" r="4.4" class="np"/><circle cx="434.5" cy="379.4" r="4.4" class="np"/><circle cx="437.9" cy="389.5" r="4.4" class="np"/><circle cx="300" cy="250" r="36" class="oil"/><circle cx="330.0" cy="250.0" r="3.0" class="pf"/><circle cx="327.7" cy="261.5" r="3.0" class="pf"/><circle cx="321.2" cy="271.2" r="3.0" class="pf"/><circle cx="311.5" cy="277.7" r="3.0" class="pf"/><circle cx="300.0" cy="280.0" r="3.0" class="pf"/><circle cx="288.5" cy="277.7" r="3.0" class="pf"/><circle cx="278.8" cy="271.2" r="3.0" class="pf"/><circle cx="272.3" cy="261.5" r="3.0" class="pf"/><circle cx="270.0" cy="250.0" r="3.0" class="pf"/><circle cx="272.3" cy="238.5" r="3.0" class="pf"/><circle cx="278.8" cy="228.8" r="3.0" class="pf"/><circle cx="288.5" cy="222.3" r="3.0" class="pf"/><circle cx="300.0" cy="220.0" r="3.0" class="pf"/><circle cx="311.5" cy="222.3" r="3.0" class="pf"/><circle cx="321.2" cy="228.8" r="3.0" class="pf"/><circle cx="327.7" cy="238.5" r="3.0" class="pf"/><circle cx="341.0" cy="250.0" r="4.4" class="np"/><circle cx="339.6" cy="260.6" r="4.4" class="np"/><circle cx="335.5" cy="270.5" r="4.4" class="np"/><circle cx="329.0" cy="279.0" r="4.4" class="np"/><circle cx="320.5" cy="285.5" r="4.4" class="np"/><circle cx="310.6" cy="289.6" r="4.4" class="np"/><circle cx="300.0" cy="291.0" r="4.4" class="np"/><circle cx="289.4" cy="289.6" r="4.4" class="np"/><circle cx="279.5" cy="285.5" r="4.4" class="np"/><circle cx="271.0" cy="279.0" r="4.4" class="np"/><circle cx="264.5" cy="270.5" r="4.4" class="np"/><circle cx="260.4" cy="260.6" r="4.4" class="np"/><circle cx="259.0" cy="250.0" r="4.4" class="np"/><circle cx="260.4" cy="239.4" r="4.4" class="np"/><circle cx="264.5" cy="229.5" r="4.4" class="np"/><circle cx="271.0" cy="221.0" r="4.4" class="np"/><circle cx="279.5" cy="214.5" r="4.4" class="np"/><circle cx="289.4" cy="210.4" r="4.4" class="np"/><circle cx="300.0" cy="209.0" r="4.4" class="np"/><circle cx="310.6" cy="210.4" r="4.4" class="np"/><circle cx="320.5" cy="214.5" r="4.4" class="np"/><circle cx="329.0" cy="221.0" r="4.4" class="np"/><circle cx="335.5" cy="229.5" r="4.4" class="np"/><circle cx="339.6" cy="239.4" r="4.4" class="np"/><circle cx="410" cy="170" r="30" class="oil"/><circle cx="434.0" cy="170.0" r="3.0" class="pf"/><circle cx="431.3" cy="181.2" r="3.0" class="pf"/><circle cx="423.6" cy="189.8" r="3.0" class="pf"/><circle cx="412.9" cy="193.8" r="3.0" class="pf"/><circle cx="401.5" cy="192.4" r="3.0" class="pf"/><circle cx="392.0" cy="185.9" r="3.0" class="pf"/><circle cx="386.7" cy="175.7" r="3.0" class="pf"/><circle cx="386.7" cy="164.3" r="3.0" class="pf"/><circle cx="392.0" cy="154.1" r="3.0" class="pf"/><circle cx="401.5" cy="147.6" r="3.0" class="pf"/><circle cx="412.9" cy="146.2" r="3.0" class="pf"/><circle cx="423.6" cy="150.2" r="3.0" class="pf"/><circle cx="431.3" cy="158.8" r="3.0" class="pf"/><circle cx="445.0" cy="170.0" r="4.4" class="np"/><circle cx="443.3" cy="180.8" r="4.4" class="np"/><circle cx="438.3" cy="190.6" r="4.4" class="np"/><circle cx="430.6" cy="198.3" r="4.4" class="np"/><circle cx="420.8" cy="203.3" r="4.4" class="np"/><circle cx="410.0" cy="205.0" r="4.4" class="np"/><circle cx="399.2" cy="203.3" r="4.4" class="np"/><circle cx="389.4" cy="198.3" r="4.4" class="np"/><circle cx="381.7" cy="190.6" r="4.4" class="np"/><circle cx="376.7" cy="180.8" r="4.4" class="np"/><circle cx="375.0" cy="170.0" r="4.4" class="np"/><circle cx="376.7" cy="159.2" r="4.4" class="np"/><circle cx="381.7" cy="149.4" r="4.4" class="np"/><circle cx="389.4" cy="141.7" r="4.4" class="np"/><circle cx="399.2" cy="136.7" r="4.4" class="np"/><circle cx="410.0" cy="135.0" r="4.4" class="np"/><circle cx="420.8" cy="136.7" r="4.4" class="np"/><circle cx="430.6" cy="141.7" r="4.4" class="np"/><circle cx="438.3" cy="149.4" r="4.4" class="np"/><circle cx="443.3" cy="159.2" r="4.4" class="np"/><circle cx="120" cy="52" r="20" class="oil"/><circle cx="134.0" cy="52.0" r="3.0" class="pf"/><circle cx="130.7" cy="61.0" r="3.0" class="pf"/><circle cx="122.4" cy="65.8" r="3.0" class="pf"/><circle cx="113.0" cy="64.1" r="3.0" class="pf"/><circle cx="106.8" cy="56.8" r="3.0" class="pf"/><circle cx="106.8" cy="47.2" r="3.0" class="pf"/><circle cx="113.0" cy="39.9" r="3.0" class="pf"/><circle cx="122.4" cy="38.2" r="3.0" class="pf"/><circle cx="130.7" cy="43.0" r="3.0" class="pf"/><circle cx="145.0" cy="52.0" r="4.4" class="np"/><circle cx="142.5" cy="62.8" r="4.4" class="np"/><circle cx="135.6" cy="71.5" r="4.4" class="np"/><circle cx="125.6" cy="76.4" r="4.4" class="np"/><circle cx="114.4" cy="76.4" r="4.4" class="np"/><circle cx="104.4" cy="71.5" r="4.4" class="np"/><circle cx="97.5" cy="62.8" r="4.4" class="np"/><circle cx="95.0" cy="52.0" r="4.4" class="np"/><circle cx="97.5" cy="41.2" r="4.4" class="np"/><circle cx="104.4" cy="32.5" r="4.4" class="np"/><circle cx="114.4" cy="27.6" r="4.4" class="np"/><circle cx="125.6" cy="27.6" r="4.4" class="np"/><circle cx="135.6" cy="32.5" r="4.4" class="np"/><circle cx="142.5" cy="41.2" r="4.4" class="np"/><circle cx="200" cy="50" r="22" class="oil"/><circle cx="216.0" cy="50.0" r="3.0" class="pf"/><circle cx="212.9" cy="59.4" r="3.0" class="pf"/><circle cx="204.9" cy="65.2" r="3.0" class="pf"/><circle cx="195.1" cy="65.2" r="3.0" class="pf"/><circle cx="187.1" cy="59.4" r="3.0" class="pf"/><circle cx="184.0" cy="50.0" r="3.0" class="pf"/><circle cx="187.1" cy="40.6" r="3.0" class="pf"/><circle cx="195.1" cy="34.8" r="3.0" class="pf"/><circle cx="204.9" cy="34.8" r="3.0" class="pf"/><circle cx="212.9" cy="40.6" r="3.0" class="pf"/><circle cx="227.0" cy="50.0" r="4.4" class="np"/><circle cx="224.9" cy="60.3" r="4.4" class="np"/><circle cx="219.1" cy="69.1" r="4.4" class="np"/><circle cx="210.3" cy="74.9" r="4.4" class="np"/><circle cx="200.0" cy="77.0" r="4.4" class="np"/><circle cx="189.7" cy="74.9" r="4.4" class="np"/><circle cx="180.9" cy="69.1" r="4.4" class="np"/><circle cx="175.1" cy="60.3" r="4.4" class="np"/><circle cx="173.0" cy="50.0" r="4.4" class="np"/><circle cx="175.1" cy="39.7" r="4.4" class="np"/><circle cx="180.9" cy="30.9" r="4.4" class="np"/><circle cx="189.7" cy="25.1" r="4.4" class="np"/><circle cx="200.0" cy="23.0" r="4.4" class="np"/><circle cx="210.3" cy="25.1" r="4.4" class="np"/><circle cx="219.1" cy="30.9" r="4.4" class="np"/><circle cx="224.9" cy="39.7" r="4.4" class="np"/><circle cx="290" cy="52" r="20" class="oil"/><circle cx="304.0" cy="52.0" r="3.0" class="pf"/><circle cx="300.7" cy="61.0" r="3.0" class="pf"/><circle cx="292.4" cy="65.8" r="3.0" class="pf"/><circle cx="283.0" cy="64.1" r="3.0" class="pf"/><circle cx="276.8" cy="56.8" r="3.0" class="pf"/><circle cx="276.8" cy="47.2" r="3.0" class="pf"/><circle cx="283.0" cy="39.9" r="3.0" class="pf"/><circle cx="292.4" cy="38.2" r="3.0" class="pf"/><circle cx="300.7" cy="43.0" r="3.0" class="pf"/><circle cx="315.0" cy="52.0" r="4.4" class="np"/><circle cx="312.5" cy="62.8" r="4.4" class="np"/><circle cx="305.6" cy="71.5" r="4.4" class="np"/><circle cx="295.6" cy="76.4" r="4.4" class="np"/><circle cx="284.4" cy="76.4" r="4.4" class="np"/><circle cx="274.4" cy="71.5" r="4.4" class="np"/><circle cx="267.5" cy="62.8" r="4.4" class="np"/><circle cx="265.0" cy="52.0" r="4.4" class="np"/><circle cx="267.5" cy="41.2" r="4.4" class="np"/><circle cx="274.4" cy="32.5" r="4.4" class="np"/><circle cx="284.4" cy="27.6" r="4.4" class="np"/><circle cx="295.6" cy="27.6" r="4.4" class="np"/><circle cx="305.6" cy="32.5" r="4.4" class="np"/><circle cx="312.5" cy="41.2" r="4.4" class="np"/><circle cx="380" cy="50" r="22" class="oil"/><circle cx="396.0" cy="50.0" r="3.0" class="pf"/><circle cx="392.9" cy="59.4" r="3.0" class="pf"/><circle cx="384.9" cy="65.2" r="3.0" class="pf"/><circle cx="375.1" cy="65.2" r="3.0" class="pf"/><circle cx="367.1" cy="59.4" r="3.0" class="pf"/><circle cx="364.0" cy="50.0" r="3.0" class="pf"/><circle cx="367.1" cy="40.6" r="3.0" class="pf"/><circle cx="375.1" cy="34.8" r="3.0" class="pf"/><circle cx="384.9" cy="34.8" r="3.0" class="pf"/><circle cx="392.9" cy="40.6" r="3.0" class="pf"/><circle cx="407.0" cy="50.0" r="4.4" class="np"/><circle cx="404.9" cy="60.3" r="4.4" class="np"/><circle cx="399.1" cy="69.1" r="4.4" class="np"/><circle cx="390.3" cy="74.9" r="4.4" class="np"/><circle cx="380.0" cy="77.0" r="4.4" class="np"/><circle cx="369.7" cy="74.9" r="4.4" class="np"/><circle cx="360.9" cy="69.1" r="4.4" class="np"/><circle cx="355.1" cy="60.3" r="4.4" class="np"/><circle cx="353.0" cy="50.0" r="4.4" class="np"/><circle cx="355.1" cy="39.7" r="4.4" class="np"/><circle cx="360.9" cy="30.9" r="4.4" class="np"/><circle cx="369.7" cy="25.1" r="4.4" class="np"/><circle cx="380.0" cy="23.0" r="4.4" class="np"/><circle cx="390.3" cy="25.1" r="4.4" class="np"/><circle cx="399.1" cy="30.9" r="4.4" class="np"/><circle cx="404.9" cy="39.7" r="4.4" class="np"/>
+<path d="M352 352 L322 296 M318 206 L378 186" class="co2-arrow"/>
+<text x="34" y="112" class="s-txt-strong">⁧طبقة القشط: تتركز هنا مركبات PFAS⁩</text>
+<text x="34" y="514" class="s-txt-strong">مياه ملوثة</text>
+<circle cx="318" cy="508" r="3" class="pf"/><text x="328" y="512" class="s-txt">PFAS</text>
+<circle cx="378" cy="508" r="4.4" class="np"/><text x="389" y="512" class="s-txt">جسيم نانوي</text>
+</svg>
+        <figcaption class="label">رسم توضيحي للفصل. ليس بمقياس حقيقي.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap split">
+      <div class="stack">
+        <p class="label">المشكلة</p>
+        <h2>إزالة مركبات PFAS مكلفة، والحلول الحالية تنقل المشكلة فحسب.</h2>
+      </div>
+      <div class="stack measure">
+        <p>مركبات PFAS، أي "المواد الكيميائية الأبدية" المستخدمة في كل شيء من الطلاءات غير اللاصقة إلى رغوة إطفاء الحرائق، تبقى في المياه وفي أجسام الناس. والحدود المسموح بها تزداد صرامة، ومرافق المياه والصناعة تحت ضغط للتحرك.</p>
+        <p>لكل أداة شائعة تكلفتها. الكربون المنشط يحتاج إلى استبدال متكرر ويتعثر مع مركبات PFAS قصيرة السلسلة. وراتنجات التبادل الأيوني مكلفة التجديد وتترك محاليل ملحية مخلّفة. وطرق الأكسدة المتقدمة والطرق الكهروكيميائية تستهلك طاقة كبيرة. وفي أحيان كثيرة ينتهي المطاف بمركبات PFAS في تيار مخلفات جديد بدلاً من إزالتها نهائياً.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap split">
+      <div class="stack">
+        <p class="label">منهجيتنا</p>
+        <h2>التقاط عند السطح، ثم رفع إلى الخارج.</h2>
+      </div>
+      <div class="stack measure">
+        <p>نضيف إلى الماء كمية صغيرة من سائل ثانٍ وجسيمات نانوية مصممة خصيصاً. تتجمع الجسيمات حيث يلتقي السائلان وتتراص في غلاف متين يحبس مركبات PFAS هناك.</p>
+        <p>تنفصل القطرات المغلّفة عن الماء ويمكن قشطها، فتبقى مياه أنظف وتيار صغير مركّز يُتخلص منه أو يُتلف.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <ul class="cols">
+        <li><h3>طاقة منخفضة.</h3><p>مصممة للعمل في درجة حرارة وضغط الجو، دون حاجة أنظمة الأكسدة أو الأنظمة الكهروكيميائية إلى الطاقة.</p></li>
+        <li><h3>مخلفات ثانوية أقل.</h3><p>تهدف إلى تركيز مركبات PFAS في حجم صغير بدلاً من تحميل أطنان من الوسائط المستهلكة.</p></li>
+        <li><h3>مصممة لتكون قابلة للعكس.</h3><p>مصممة بحيث يمكن إطلاق مركبات PFAS الملتقطة في ظروف مضبوطة وإعادة استخدام المواد.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="status slim">
+    <div class="wrap">
+      <p class="label">أين وصلنا</p>
+      <p>أكوا بيرج مشروع ريادي في مراحله الأولى قائم على أبحاث في جامعة كورنيل. أُثبتت المنهجية على المستوى المخبري إثباتاً للمفهوم، وقُدّم الإفصاح عن الاختراع إلى كورنيل. ولم يُقس أداء الإزالة على مياه حقيقية في تجربة ميدانية بعد.</p>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="stack">
+        <h2>تتعامل مع مركبات PFAS في مياهك أو مياه الصرف لديك؟</h2>
+        <p>نبحث عن شركاء لاستكشافها معهم. المحادثة الأولى تستغرق 30 دقيقة.</p>
+      </div>
+      <a class="btn" href="#contact">تواصل معنا</a>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-how-it-works" hidden>
+  <div class="wrap page-head">
+    <div class="stack">
+      <p class="label">المنهجية</p>
+      <h1>كيف تعمل</h1><h2 class="sr-only">خطوة بخطوة</h2>
+      <p class="lede measure">الزيت والماء لا يمتزجان. نستخدم هذه الحقيقة، وجسيمات تقع بينهما، لجمع مركبات PFAS في مكان واحد.</p>
+    </div>
+  </div>
+  <section>
+    <div class="wrap">
+      <ol class="steps">
+        <li><h3>إضافة طور الالتقاط.</h3><p>تُمزج كمية صغيرة من سائل ثانٍ وجسيماتنا النانوية في المياه الملوثة.</p></li>
+        <li><h3>تجد الجسيمات الحد الفاصل.</h3><p>تنجذب الجسيمات النانوية إلى السطح الذي يلتقي فيه السائلان، حيث تتجمع مركبات PFAS أيضاً.</p></li>
+        <li><h3>يتماسك الغلاف.</h3><p>تتراص الجسيمات في طبقة متينة حول كل قطرة، فتحبس مركبات PFAS عند السطح.</p></li>
+        <li><h3>الفصل والاسترداد.</h3><p>تُقشط القطرات المغلّفة، ثم يمكن إطلاق مركبات PFAS الملتقطة للتخلص منها أو إتلافها.</p></li>
+      </ol>
+    </div>
+  </section>
+  <section>
+    <div class="wrap split">
+      <h2>لماذا الجسيمات بدلاً من المواد الخافضة للتوتر السطحي</h2>
+      <div class="stack measure">
+        <p>المستحلبات التي تتماسك بالمواد الخافضة للتوتر السطحي العادية تتفكك مع الوقت. أما الجسيمات التي تتراص عند الحد الفاصل فتكوّن غلافاً شبه صلب يصمد، مما يجعل القطرات متينة بما يكفي لجمعها.</p>
+        <p>صُمّمت جسيماتنا لتبقى مستقرة في الظروف القاسية، ومنها الماء المالح والساخن، حيث تفقد معالجات كثيرة فعاليتها.</p>
+      </div>
+    </div>
+  </section>
+  <section>
+    <div class="wrap stack" style="gap:2rem">
+      <h2>مقارنة بالحلول الأخرى</h2>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th scope="col">الطريقة</th><th scope="col">نقطة الضعف</th><th scope="col">هدف التصميم في أكوا بيرج</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">الكربون المنشط</th><td>محدود مع مركبات PFAS قصيرة السلسلة، وكميات كبيرة من الوسائط المستهلكة</td><td>التقاط عند سطح سائل، مع تيار مخلفات صغير مركّز</td></tr>
+            <tr><th scope="row">راتنجات التبادل الأيوني</th><td>تجديد مكلف، ومحاليل ملحية مخلّفة</td><td>التقاط قابل للعكس لإعادة استخدام المواد</td></tr>
+            <tr><th scope="row">الأكسدة والطرق الكهروكيميائية</th><td>استهلاك عالٍ للطاقة، ونواتج جانبية محتملة، وتشغيل معقد</td><td>تشغيل في ظروف الجو مع طلب منخفض على الطاقة</td></tr>
+            <tr><th scope="row">التجزئة بالرغوة</th><td>تعتمد على فقاعات الهواء التي لا تحمل إلا بعض مركبات PFAS</td><td>سائلان وجسيمات بدلاً من الهواء</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="measure" style="color:var(--muted)">تركز أكوا بيرج على الفصل أولاً، وصُمّمت لتعمل إلى جانب الإتلاف اللاحق عند الحاجة. العمود الأخير يسرد أهداف التصميم، لا نتائج مقيسة.</p>
+    </div>
+  </section>
+  <section class="status">
+    <div class="wrap split">
+      <div class="stack">
+        <p class="label">الأدلة حتى الآن</p>
+        <h2>ما أُثبت، وما لم يُثبت بعد</h2>
+      </div>
+      <div class="stack measure">
+        <p>أُثبت: في المختبر، تكوّن جسيماتنا غلافاً قوياً متراصاً عند الحد الفاصل بين سائلين في نظام لإثبات المفهوم.</p>
+        <p>لم يُثبت بعد: معدلات الإزالة لمختلف أنواع PFAS، ومنها المركبات قصيرة السلسلة، في مياه حقيقية، وتكلفة معالجة كل حجم. وهذه هي الاختبارات التالية.</p>
+      </div>
+    </div>
+  </section>
+  <section>
+    <div class="wrap split">
+      <h2>منصة واحدة لمشكلات عدة</h2>
+      <p class="lede measure">علم الجسيمات نفسه ينطبق خارج نطاق PFAS. وتستهدف أعمال ذات صلة البلاستيك النانوي في المياه والتخزين الأكثر أماناً لـ CO₂ تحت الأرض.</p>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-markets" hidden>
+  <div class="wrap page-head">
+    <div class="stack">
+      <p class="label">لمن هذا</p>
+      <h1>الأسواق</h1><h2 class="sr-only">لمن هذا</h2>
+      <p class="lede measure">يحتاج المشغّلون إلى فصل معياري منخفض الطاقة والمخلفات يتناسب مع المحطات التي يديرونها أصلاً.</p>
+    </div>
+  </div>
+  <section>
+    <div class="wrap">
+      <ul class="cols">
+        <li><h3>مياه الصرف الصناعي.</h3><p>مصانع الطلاء المعدني والنسيج، والمواقع التي تتعامل مع مياه غسل رغوة الإطفاء.</p></li>
+        <li><h3>مياه الشرب البلدية.</h3><p>خطوة تنقية نهائية قبل المعالجة الحالية أو بعدها.</p></li>
+        <li><h3>المعالجة البيئية.</h3><p>وحدات متنقلة لبؤر التلوث.</p></li>
+      </ul>
+    </div>
+  </section>
+  <section>
+    <div class="wrap split">
+      <h2>كيف يمكن أن تجري دراسة مشتركة</h2>
+      <ul class="checks">
+        <li>دراسة من 6 إلى 12 شهراً مع مرفق مياه أو شريك في الهندسة البيئية</li>
+        <li>تُقاس بإزالة مركبات PFAS ومنها قصيرة السلسلة، وتكلفة كل ألف غالون، وخفض المخلفات، وزمن التشغيل، وساعات عمل المشغّلين</li>
+        <li>نتائج مشتركة تُظهر بوضوح ما ينجح وما لا ينجح</li>
+      </ul>
+    </div>
+  </section>
+  <section>
+    <div class="wrap stack" style="gap:2rem">
+      <h2>أسئلة شائعة</h2>
+      <dl class="faq">
+        <div><dt>هل تبيع أكوا بيرج شيئاً اليوم؟</dt><dd>لا. نحن مشروع ريادي في مراحله الأولى نبحث عن شركاء لاستكشاف المنهجية معنا.</dd></div>
+        <div><dt>هل تُتلف مركبات PFAS؟</dt><dd>لا. إنها تفصلها وتركّزها، وصُمّمت لتقترن بالإتلاف أو بالتخلص المعتمد.</dd></div>
+        
+        <div><dt>لمن تعود ملكية التقنية؟</dt><dd>جرى الاختراع في جامعة كورنيل، وقُدّم الإفصاح عنه إلى مكتب ترخيص التقنية فيها.</dd></div>
+      </dl>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-about" hidden>
+  <div class="wrap page-head">
+    <div class="stack">
+      <p class="label">المشروع</p>
+      <h1>عن أكوا بيرج</h1>
+      <p class="lede measure">نحوّل اكتشافاً عن سلوك الجسيمات بين سائلين إلى أداة عملية لتنقية المياه.</p>
+    </div>
+  </div>
+  <section>
+    <div class="wrap split">
+      <h2>لماذا بدأنا</h2>
+      <p class="measure">التلوث بمركبات PFAS مشكلة ملحّة بلا إجابة مرضية تماماً: فالطرق المستخدمة مكلفة، أو شرهة للطاقة، أو تترك مخلفات جديدة. تدرس مجموعتنا البحثية جسيمات تتجمع وتتماسك عند أسطح السوائل. ورأينا أن الأثر نفسه يمكن أن يجمع مركبات PFAS في مكان واحد، بلطف وبطاقة منخفضة، فشرعنا في إثبات ذلك خارج المختبر.</p>
+    </div>
+  </section>
+  <section>
+    <div class="wrap">
+      <h2 style="margin-bottom:2rem">الفريق</h2>
+      <article class="person">
+        <div class="stack" style="gap:0.4rem">
+          <h3>الدكتور عبدالله الشعيبي</h3>
+          <p class="label role">مؤسس ومخترع</p>
+        </div>
+        <div class="stack measure">
+          <p>عبدالله عالم مواد ومهندس حاصل على الدكتوراه في علوم وهندسة المواد من جامعة كورنيل، حيث درس سلوك السوائل عند الأسطح وداخل المواد المسامية. أسّس أكوا بيرج، وهو مخترع في إفصاح كورنيل الذي يقوم عليه المشروع، وقاد الفكرة عبر برامج I‑Corps لاكتشاف العملاء.</p>
+          <p><a href="/ar/">موقع عبدالله الشخصي</a></p>
+        </div>
+      </article>
+    </div>
+  </section>
+  <section>
+    <div class="wrap stack" style="gap:2rem">
+      <h2>ما يوجّهنا</h2>
+      <ul class="cols">
+        <li><h3>أزِل، لا تنقل.</h3><p>المعالجة التي تنقل مركبات PFAS إلى تيار مخلفات آخر فحسب لم تُنجز المهمة.</p></li>
+        <li><h3>الدليل قبل الوعود.</h3><p>نقول ما أُثبت وما يزال هدفاً للتصميم.</p></li>
+        <li><h3>التوافق مع المحطة.</h3><p>يجب أن تعمل ضمن العمليات التي يديرها مرفق المياه أو المصنع أصلاً.</p></li>
+      </ul>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-contact" hidden>
+  <div class="wrap page-head">
+    <div class="stack">
+      <p class="label">تواصل</p>
+      <h1>تواصل معنا</h1><h2 class="sr-only">نموذج التواصل</h2>
+      <p class="lede measure">أخبرنا عن مياهك، أو اسألنا أي شيء عن المنهجية. نرد خلال يومي عمل.</p>
+    </div>
+  </div>
+  <section>
+    <div class="wrap contact-grid">
+      <form id="contact-form" novalidate>
+        <div class="field"><label for="f-name">الاسم</label><input id="f-name" name="name" autocomplete="name" required></div>
+        <div class="field"><label for="f-org">الجهة</label><input id="f-org" name="org" autocomplete="organization"></div>
+        <div class="field"><label for="f-email">البريد الإلكتروني</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
+        <div class="field"><label for="f-role">أنا</label>
+          <select id="f-role" name="role">
+            <option>مرفق مياه</option>
+            <option>مشغّل صناعي</option>
+            <option>شركة هندسة بيئية</option>
+            <option>مستثمر أو جهة تمويل</option>
+            <option>باحث</option>
+            <option>أخرى</option>
+          </select>
+        </div>
+        <div class="field full"><label for="f-msg">على ماذا تعمل؟</label><textarea id="f-msg" name="msg" required></textarea></div>
+        <div class="field full"><div class="btn-row"><button class="btn" type="submit">جهّز رسالتي</button></div></div>
+        <p class="form-note" id="form-error" role="alert" hidden></p>
+        <div class="ready" id="ready" hidden aria-live="polite">
+          <h3>رسالتك جاهزة للإرسال.</h3>
+          <p>انسخها وأرسلها إلى <strong>abalshuaibi@gmail.com</strong>، أو افتحها في تطبيق البريد.</p>
+          <pre id="ready-text"></pre>
+          <div class="btn-row">
+            <button class="btn" type="button" id="copy-btn">نسخ الرسالة</button>
+            <a class="btn ghost" id="mail-link" href="mailto:abalshuaibi@gmail.com">فتح في تطبيق البريد</a>
+          </div>
+        </div>
+      </form>
+      <div class="aside">
+        <dl>
+          <div><dt>البريد الإلكتروني</dt><dd><a href="mailto:abalshuaibi@gmail.com">abalshuaibi@gmail.com</a></dd></div>
+          <div><dt>لينكدإن</dt><dd><a href="https://www.linkedin.com/in/abdullah-alshuaibi">linkedin.com/in/abdullah-alshuaibi</a></dd></div>
+        </dl>
+        <ul class="prompts">
+          <li><strong>مرافق المياه والمشغّلون الصناعيون.</strong><span>أخبرنا بمصدر مياهك، والتدفق، وأي مركبات PFAS تهمك.</span></li>
+          <li><strong>الشركات الهندسية.</strong><span>أخبرنا أين يمكن أن تُدرج خطوة فصل في تصاميمك.</span></li>
+          <li><strong>الممولون والشركاء.</strong><span>أخبرنا بما تودّ أن تراه لاحقاً.</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</div>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><strong>أكوا بيرج</strong> · مياه أنظف، ومخلفات أقل</p>
+    <p class="measure">قائم على أبحاث أُجريت في جامعة كورنيل. أكوا بيرج مشروع ريادي قيد التأسيس، وليس تابعاً لجامعة كورنيل ولا معتمداً منها.</p>
+    <p>© 2027 عبدالله الشعيبي</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var views = ["home", "how-it-works", "markets", "about", "contact"];
+  var titles = { "home": "أكوا بيرج", "how-it-works": "كيف تعمل", "markets": "الأسواق", "about": "من نحن", "contact": "تواصل" };
+  var first = true;
+  function show() {
+    var name = (location.hash || "").replace("#", "");
+    if (views.indexOf(name) === -1) name = "home";
+    views.forEach(function (v) {
+      document.getElementById("view-" + v).hidden = v !== name;
+    });
+    document.querySelectorAll("[data-nav]").forEach(function (a) {
+      if (a.getAttribute("data-nav") === name) a.setAttribute("aria-current", "page");
+      else a.removeAttribute("aria-current");
+    });
+    if (!first) window.scrollTo(0, 0);
+    first = false;
+  }
+
+  /* open outside links in a new tab */
+  document.querySelectorAll('a[href^="http"]').forEach(function (a) { a.target = "_blank"; a.rel = "noopener"; });
+  window.addEventListener("hashchange", show);
+  show();
+
+  var form = document.getElementById("contact-form");
+  var err = document.getElementById("form-error");
+  var ready = document.getElementById("ready");
+  var readyText = document.getElementById("ready-text");
+  var mail = document.getElementById("mail-link");
+  var copyBtn = document.getElementById("copy-btn");
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var name = form.elements.name.value.trim();
+    var org = form.elements.org.value.trim();
+    var email = form.elements.email.value.trim();
+    var role = form.elements.role.value;
+    var msg = form.elements.msg.value.trim();
+    var missing = [];
+    if (!name) missing.push("اسمك");
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) missing.push("بريداً إلكترونياً صحيحاً");
+    if (!msg) missing.push("نبذة قصيرة عمّا تعمل عليه");
+    if (missing.length) {
+      err.textContent = "يُرجى إضافة " + missing.join("، ") + ".";
+      err.hidden = false;
+      ready.hidden = true;
+      return;
+    }
+    err.hidden = true;
+    var body = "الاسم: " + name + "\n" +
+      (org ? "الجهة: " + org + "\n" : "") +
+      "البريد: " + email + "\n" +
+      "أنا: " + role + "\n\n" + msg;
+    readyText.textContent = body;
+    mail.href = "mailto:abalshuaibi@gmail.com?subject=" + encodeURIComponent("استفسار عن أكوا بيرج") + "&body=" + encodeURIComponent(body);
+    copyBtn.textContent = "نسخ الرسالة";
+    ready.hidden = false;
+  });
+
+  copyBtn.addEventListener("click", function () {
+    var text = readyText.textContent;
+    var done = function () { copyBtn.textContent = "تم النسخ"; };
+    var fail = function () { copyBtn.textContent = "حدّد النص أعلاه لنسخه"; };
+    try {
+      navigator.clipboard.writeText(text).then(done, fail);
+    } catch (e) { fail(); }
+  });
+})();
+</script>
+<script data-goatcounter="https://aalshuaibi.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

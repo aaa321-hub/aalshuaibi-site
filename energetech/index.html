@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<link rel="alternate" hreflang="ar" href="https://aalshuaibi.com/energetech/ar/">
 <link rel="canonical" href="https://aalshuaibi.com/energetech/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -373,6 +374,7 @@ footer strong { font-family: var(--display); color: var(--ink); }
 .spec dd .ds { display: block; margin-top: 0.35rem; font-family: var(--body); font-weight: 400; font-stretch: 100%; line-height: 1.5; }
 @media (max-width: 860px) { .spec { grid-template-columns: minmax(0, 1fr); } }
 .sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.vlang { display: inline-flex; align-items: center; gap: 0.4rem; text-decoration: none; } .vlang .flag { width: 20px; height: 15px; border-radius: 2px; box-shadow: 0 0 0 1px rgba(0,0,0,.15); }
 </style>
 </head>
 <body>
@@ -388,6 +390,7 @@ footer strong { font-family: var(--display); color: var(--ink); }
       <a href="#market" data-nav="market">Market</a>
       <a href="#about" data-nav="about">About</a>
       <a href="#contact" data-nav="contact">Contact</a>
+      <a class="vlang" href="ar/" lang="ar" hreflang="ar"><img class="flag" src="../img/flags/sa.svg" alt="" width="20" height="15">عربي</a>
     </nav>
   </div>
 </header>
@@ -699,7 +702,7 @@ footer strong { font-family: var(--display); color: var(--ink); }
 <script>
 (function () {
   var views = ["home", "technology", "market", "about", "contact"];
-  var titles = { "home": "NanoCapture Technologies", "how-it-works": "How it works", "pilot": "The pilot", "about": "About", "contact": "Contact" };
+  var titles = { "home": "EnergeTech", "technology": "Technology", "market": "Market", "about": "About", "contact": "Contact" };
   var first = true;
   function show() {
     var name = (location.hash || "").replace("#", "");

@@ -31,6 +31,7 @@ def fix_attrs(tag):
     def path(m):
         k, v = m.group(1), m.group(2)
         if LOCAL.match(v): v = '../' + v
+        if re.match(r'^\.\./(nanocapture|aquapurge|energetech)/$', v): v += 'ar/'
         return '%s="%s"' % (k, v)
     tag = re.sub(r'\b(src|href|data-full)="([^"]*)"', path, tag)
     def tr(m):

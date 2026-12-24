@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<link rel="alternate" hreflang="ar" href="https://aalshuaibi.com/aquapurge/ar/">
 <link rel="canonical" href="https://aalshuaibi.com/aquapurge/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -362,6 +363,7 @@ footer strong { font-family: var(--display); color: var(--ink); }
 .oil { fill: var(--strata-b); stroke: var(--brine); stroke-width: 1.5; }
 .np { fill: var(--ink); }
 .sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.vlang { display: inline-flex; align-items: center; gap: 0.4rem; text-decoration: none; } .vlang .flag { width: 20px; height: 15px; border-radius: 2px; box-shadow: 0 0 0 1px rgba(0,0,0,.15); }
 </style>
 </head>
 <body>
@@ -377,6 +379,7 @@ footer strong { font-family: var(--display); color: var(--ink); }
       <a href="#markets" data-nav="markets">Markets</a>
       <a href="#about" data-nav="about">About</a>
       <a href="#contact" data-nav="contact">Contact</a>
+      <a class="vlang" href="ar/" lang="ar" hreflang="ar"><img class="flag" src="../img/flags/sa.svg" alt="" width="20" height="15">عربي</a>
     </nav>
   </div>
 </header>
@@ -677,7 +680,7 @@ footer strong { font-family: var(--display); color: var(--ink); }
 <script>
 (function () {
   var views = ["home", "how-it-works", "markets", "about", "contact"];
-  var titles = { "home": "NanoCapture Technologies", "how-it-works": "How it works", "pilot": "The pilot", "about": "About", "contact": "Contact" };
+  var titles = { "home": "AquaPurge", "how-it-works": "How it works", "markets": "Markets", "about": "About", "contact": "Contact" };
   var first = true;
   function show() {
     var name = (location.hash || "").replace("#", "");
