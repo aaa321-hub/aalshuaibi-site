@@ -512,9 +512,9 @@ h1:focus { outline: none; }
 .pore-card { background: var(--surface); padding: clamp(1.2rem, 3vw, 1.8rem); display: flex; flex-direction: column; gap: 0.9rem; }
 .pore canvas { width: 100%; aspect-ratio: 4 / 3; display: block; cursor: grab; touch-action: none; border-radius: 4px; }
 .pore canvas:active { cursor: grabbing; }
-/* @noflip */ #rx-plot, #rx-cc, #cap-svg, #fr-plot, #sn-svg, #qd-svg, #wt-svg, #ad-plot, #ad-strip { direction: ltr; }
-#rx-plot, #rx-cc, #cap-svg, #fr-plot, #sn-svg, #qd-svg, #wt-svg, #ad-plot, #ad-strip { width: 100%; height: auto; background: var(--bg); border: 1px solid var(--line); }
-#rx-plot text, #rx-cc text, #cap-svg text, #fr-plot text, #sn-svg text, #qd-svg text, #wt-svg text, #ad-plot text { font-family: var(--mono); font-size: 11px; fill: var(--muted); }
+/* @noflip */ #rx-plot, #rx-cc, #cap-svg, #fr-plot, #sn-svg, #qd-svg, #wt-svg, #ad-plot, #ad-strip, #xr-plot, #ss-plot, #ss-bar, #ph-plot, #df-plot, #df-bar { direction: ltr; }
+#rx-plot, #rx-cc, #cap-svg, #fr-plot, #sn-svg, #qd-svg, #wt-svg, #ad-plot, #ad-strip, #xr-plot, #ss-plot, #ss-bar, #ph-plot, #df-plot, #df-bar { width: 100%; height: auto; background: var(--bg); border: 1px solid var(--line); }
+#rx-plot text, #rx-cc text, #cap-svg text, #fr-plot text, #sn-svg text, #qd-svg text, #wt-svg text, #ad-plot text, #xr-plot text, #ss-plot text, #ph-plot text, #df-plot text, #df-bar text { font-family: var(--mono); font-size: 11px; fill: var(--muted); }
 #cap-svg { max-height: 460px; }
 .lab-wide { background: var(--surface); border: 1px solid var(--line); padding: clamp(1.2rem, 3vw, 1.8rem); display: flex; flex-direction: column; gap: 1.1rem; }
 .lab-ctl { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: 1.2rem 2rem; }
@@ -523,6 +523,8 @@ h1:focus { outline: none; }
 #ad-strip { margin-top: -1px; }
 .fr-scroll { overflow-x: auto; }
 @media (max-width: 640px) { #fr-plot { min-width: 680px; } }
+.demo-tools .chip { font-size: 0.7rem; }
+#xt-canvas { width: 100%; height: auto; display: block; }
 .lab-menu { display: flex; flex-wrap: wrap; gap: 0.5rem; }
 .pore-legend { display: flex; flex-wrap: wrap; gap: 1rem; font-size: 0.88rem; color: var(--muted); }
 .pore-legend i { display: inline-block; width: 11px; height: 11px; border-radius: 50%; margin-inline-end: 0.4rem; vertical-align: -1px; }
@@ -898,7 +900,7 @@ html[lang="ar"] .site-head .nav.end { -webkit-mask-image: none; mask-image: none
     <div class="wrap">
       <h2>جرّب العلم بنفسك في المختبر.</h2>
       <div class="stack">
-        <p>عشرة عروض تفاعلية، من الطيف العازل الكامل ولون الغشاء الرقيق إلى النقاط الكمية والقطرات وامتزاز الغاز ومادة مسامية ثلاثية الأبعاد يمكنك ملؤها.</p>
+        <p>خمسة عشر عرضاً تفاعلياً، من الطيف العازل الكامل والبنى البلورية إلى حيود الأشعة السينية ومخططات الأطوار والنقاط الكمية ومادة مسامية ثلاثية الأبعاد يمكنك ملؤها.</p>
         <div class="btn-row"><a class="btn" href="#lab">افتح المختبر</a></div>
       </div>
     </div>
@@ -953,8 +955,8 @@ html[lang="ar"] .site-head .nav.end { -webkit-mask-image: none; mask-image: none
     <div class="stack">
       <p class="label t">مجاني ومفتوح</p>
       <h1>المختبر</h1><h2 class="sr-only">عروض تفاعلية</h2>
-      <p class="lede measure">عشرة عروض تفاعلية للعلم الذي أعمل عليه، من العوازل والضوء إلى المواد النانوية والأسطح والمواد المسامية. مجانية لأي شخص يريد استخدامها في درس أو محاضرة. بلا تسجيل دخول ولا تثبيت. كل عرض يعتمد على فيزياء الكتب الدراسية ونماذج مبسطة، لا على بيانات قياس.</p>
-      <nav class="lab-menu" id="lab-menu" aria-label="عروض المختبر"><button class="chip" type="button" data-go="freq">أنظمة التردد</button><button class="chip" type="button" data-go="demo">العزل وهانسن</button><button class="chip" type="button" data-go="relax">الاسترخاء</button><button class="chip" type="button" data-go="film">لون الغشاء الرقيق</button><button class="chip" type="button" data-go="snell">انكسار الضوء</button><button class="chip" type="button" data-go="qdots">النقاط الكمية</button><button class="chip" type="button" data-go="capillary">الخاصية الشعرية</button><button class="chip" type="button" data-go="wetting">القطرات</button><button class="chip" type="button" data-go="adsorb">امتزاز الغاز</button><button class="chip" type="button" data-go="pores">الشبكة المسامية</button></nav>
+      <p class="lede measure">خمسة عشر عرضاً تفاعلياً للعلم الذي أعمل عليه، من العوازل والضوء إلى البلورات والميكانيكا والمواد النانوية والأسطح والمواد المسامية. مجانية لأي شخص يريد استخدامها في درس أو محاضرة. بلا تسجيل دخول ولا تثبيت. كل عرض يعتمد على فيزياء الكتب الدراسية ونماذج مبسطة، لا على بيانات قياس.</p>
+      <nav class="lab-menu" id="lab-menu" aria-label="عروض المختبر"><button class="chip" type="button" data-go="freq">أنظمة التردد</button><button class="chip" type="button" data-go="demo">العزل وهانسن</button><button class="chip" type="button" data-go="relax">الاسترخاء</button><button class="chip" type="button" data-go="film">لون الغشاء الرقيق</button><button class="chip" type="button" data-go="snell">انكسار الضوء</button><button class="chip" type="button" data-go="qdots">النقاط الكمية</button><button class="chip" type="button" data-go="crystal">البنى البلورية</button><button class="chip" type="button" data-go="xrd">حيود الأشعة السينية</button><button class="chip" type="button" data-go="stress">الإجهاد والانفعال</button><button class="chip" type="button" data-go="phase">مخطط الأطوار</button><button class="chip" type="button" data-go="diffusion">الانتشار</button><button class="chip" type="button" data-go="capillary">الخاصية الشعرية</button><button class="chip" type="button" data-go="wetting">القطرات</button><button class="chip" type="button" data-go="adsorb">امتزاز الغاز</button><button class="chip" type="button" data-go="pores">الشبكة المسامية</button></nav>
       <div class="btn-row"><a class="btn ghost" href="#research">العودة إلى البحث</a></div>
     </div>
   </div>
@@ -1147,6 +1149,129 @@ html[lang="ar"] .site-head .nav.end { -webkit-mask-image: none; mask-image: none
           <div class="pore-legend"><span><i style="background:#F2B84B"></i>ذرات السطح</span><span><i style="background:#8A9BA0"></i>ذرات داخلية</span></div>
           <p class="demo-read" id="qd-read" aria-live="polite"></p>
           <p class="muted small">الأحجام من منحنيات منشورة (Yu et al., Chemistry of Materials, 2003؛ Moreels et al., ACS Nano, 2009). لون التوهج مأخوذ بعد قمة الامتصاص الأولى بقليل. والبلورة مرسومة كشريحة مسطحة تمر بمنتصفها.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="crystal">
+    <div class="wrap stack" style="gap:1.6rem">
+      <div class="stack">
+        <p class="label t">جرّبها</p>
+        <h2>كيف تتراص الذرات في بلورات.</h2>
+        <p class="muted measure">معظم المواد الصلبة بلورات: الصندوق الصغير نفسه من الذرات، أي خلية الوحدة، مكرراً مليارات المرات في كل اتجاه. وطريقة جلوس الذرات في هذا الصندوق تحدد كثافة المادة وقوتها وليونتها. اختر بنية، واسحب لتدويرها، وانتقل إلى الأحجام الحقيقية للذرات لترى مدى تراصّها.</p>
+      </div>
+      <div class="pore">
+        <div class="pore-card"><canvas id="xt-canvas" width="720" height="540" role="img" aria-label="خلية وحدة ثلاثية الأبعاد تدور للبنية البلورية المختارة"></canvas></div>
+        <div class="pore-card">
+          <div class="chips" id="xt-str" role="group" aria-label="البنية البلورية">
+            <button class="chip" type="button" data-v="0" aria-pressed="false">مكعب بسيط</button>
+            <button class="chip" type="button" data-v="1" aria-pressed="false">مكعب متمركز الجسم</button>
+            <button class="chip" type="button" data-v="2" aria-pressed="true">مكعب متمركز الأوجه</button>
+            <button class="chip" type="button" data-v="3" aria-pressed="false">سداسي متراص</button>
+            <button class="chip" type="button" data-v="4" aria-pressed="false">الألماس</button>
+            <button class="chip" type="button" data-v="5" aria-pressed="false">ملح صخري</button>
+          </div>
+          <div class="chips"><button class="chip" type="button" id="xt-size" aria-pressed="false">الأحجام الحقيقية للذرات</button></div>
+          <p class="demo-read" id="xt-read" aria-live="polite"></p>
+          <p class="muted small">نسبة التراص هي حصة الخلية التي تملؤها الذرات باعتبارها كرات صلبة متلامسة. ويُرسم ملح الطعام بصوديوم صغير وكلور كبير.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="xrd">
+    <div class="wrap stack" style="gap:1.6rem">
+      <div class="stack">
+        <p class="label t">جرّبها</p>
+        <h2>قراءة البلورة بالأشعة السينية.</h2>
+        <p class="muted measure">ترتد الأشعة السينية عن مستويات الذرات في البلورة، ولا تتجمع في قمة ساطعة إلا عند الزوايا التي تتوافق فيها الانعكاسات. ولكل بنية بصمة خاصة من القمم، وهكذا يتعرف العلماء على المواد. اختر مادة، ثم مدّ شبكتها وشاهد كل القمم تتحرك.</p>
+      </div>
+      <div class="demo">
+        <div class="demo-card"><svg id="xr-plot" viewBox="0 0 520 300" role="img" aria-label="نمط حيود أشعة سينية محاكى: الشدة مقابل زاوية الحيود"></svg></div>
+        <div class="demo-card">
+          <div class="chips" id="xr-mat" role="group" aria-label="المادة">
+            <button class="chip" type="button" data-v="0" aria-pressed="false">البولونيوم</button>
+            <button class="chip" type="button" data-v="1" aria-pressed="false">الحديد</button>
+            <button class="chip" type="button" data-v="2" aria-pressed="true">النحاس</button>
+            <button class="chip" type="button" data-v="3" aria-pressed="false">الذهب</button>
+            <button class="chip" type="button" data-v="4" aria-pressed="false">السيليكون</button>
+            <button class="chip" type="button" data-v="5" aria-pressed="false">ملح الطعام</button>
+          </div>
+          <label class="demo-ctl">مدّ الشبكة <output id="xr-s-out">0.0%</output><input type="range" id="xr-s" min="-3" max="3" step="0.1" value="0"></label>
+          <p class="demo-read" id="xr-read" aria-live="polite"></p>
+          <p class="muted small">قانون براغ: λ = 2d sin θ، بأشعة سينية Kα من النحاس (λ = 1.5406 Å). تتبع القمم قواعد عامل البنية، وتشمل ارتفاعاتها التعددية وعامل لورنتز والاستقطاب مع تشتت ذري مبسط. ثوابت الشبكة قيم من الكتب الدراسية.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="stress">
+    <div class="wrap stack" style="gap:1.6rem">
+      <div class="stack">
+        <p class="label t">جرّبها</p>
+        <h2>اسحب المادة حتى تنكسر.</h2>
+        <p class="muted measure">يشدّ اختبار الشد قضيباً ويسجّل القوة. ويخبرك المنحنى بمدى صلابة المادة، ومتى تبدأ بالتشوه الدائم، ومدى قوتها، وكم من الطاقة تمتص قبل أن تنكسر. المعادن تتمدد وتتخصّر، والسيراميك ينكسر فجأة، والمطاط يتمدد إلى أضعاف طوله. اختر مادة واسحب.</p>
+      </div>
+      <div class="demo">
+        <div class="demo-card">
+          <svg id="ss-plot" viewBox="0 0 520 300" role="img" aria-label="الإجهاد مقابل الانفعال للمادة المختارة"></svg>
+          <svg id="ss-bar" viewBox="0 0 520 90" role="img" aria-label="قضيب الاختبار يتمدد تحت الحمل"></svg>
+        </div>
+        <div class="demo-card">
+          <div class="chips" id="ss-mat" role="group" aria-label="المادة">
+            <button class="chip" type="button" data-v="0" aria-pressed="true">فولاذ طري</button>
+            <button class="chip" type="button" data-v="1" aria-pressed="false">سبيكة ألومنيوم</button>
+            <button class="chip" type="button" data-v="2" aria-pressed="false">النحاس</button>
+            <button class="chip" type="button" data-v="3" aria-pressed="false">النايلون</button>
+            <button class="chip" type="button" data-v="4" aria-pressed="false">المطاط</button>
+            <button class="chip" type="button" data-v="5" aria-pressed="false">سيراميك الألومينا</button>
+            <button class="chip" type="button" data-v="6" aria-pressed="false">الزجاج</button>
+          </div>
+          <label class="demo-ctl">السحب <output id="ss-p-out">60%</output><input type="range" id="ss-p" min="0" max="100" step="1" value="60"></label>
+          <p class="demo-read" id="ss-read" aria-live="polite"></p>
+          <p class="muted small">الإجهاد والانفعال الهندسيان. قيم معتادة في درجة حرارة الغرفة، وتختلف العينات الحقيقية حسب السبيكة والمعالجة وسرعة الاختبار. والمتانة هي المساحة تحت المنحنى.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="phase">
+    <div class="wrap stack" style="gap:1.6rem">
+      <div class="stack">
+        <p class="label t">جرّبها</p>
+        <h2>مخطط الأطوار: ما الذي يتكوّن عندما تبرد مادة اللحام.</h2>
+        <p class="muted measure">مخطط الأطوار خريطة توضح الأطوار الموجودة عند كل نسبة خلط ودرجة حرارة. وهذا المخطط للرصاص والقصدير، مادة اللحام التقليدية. حرّك النقطة، أو اضغط على الخريطة، لترى الأطوار الموجودة، وما يحتويه كل طور، وكم من كل طور تتوقعه قاعدة الرافعة.</p>
+      </div>
+      <div class="demo">
+        <div class="demo-card"><svg id="ph-plot" viewBox="0 0 520 340" role="img" aria-label="مخطط أطوار الرصاص والقصدير مع النقطة المختارة وخط الربط"></svg></div>
+        <div class="demo-card">
+          <label class="demo-ctl">نسبة القصدير <output id="ph-c-out">40% وزناً</output><input type="range" id="ph-c" min="0" max="100" step="0.5" value="40"></label>
+          <label class="demo-ctl">درجة الحرارة <output id="ph-t-out">220 °C</output><input type="range" id="ph-t" min="0" max="350" step="1" value="220"></label>
+          <p class="demo-read" id="ph-read" aria-live="polite"></p>
+          <p class="muted small">قاعدة الرافعة: نسبة الطور تساوي المسافة من النقطة إلى الطرف الآخر من خط الربط، مقسومة على طول خط الربط. مخطط مبسط من الكتب الدراسية؛ نقطة اليوتكتيك عند 61.9% قصدير وزناً و183 °م.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="diffusion">
+    <div class="wrap stack" style="gap:1.6rem">
+      <div class="stack">
+        <p class="label t">جرّبها</p>
+        <h2>كيف تتسلل الذرات إلى داخل المادة الصلبة.</h2>
+        <p class="muted measure">تظل الذرات في المادة الصلبة الساخنة تقفز بين المواقع، فتنتشر ببطء من حيث تكثر إلى حيث تقل. وهكذا تُقسّى التروس: يُسخّن الفولاذ في غاز غني بالكربون فيتسرب الكربون إلى سطحه. غيّر درجة الحرارة والزمن وشاهد إلى أي عمق يصل.</p>
+      </div>
+      <div class="demo">
+        <div class="demo-card">
+          <svg id="df-plot" viewBox="0 0 520 300" role="img" aria-label="محتوى الكربون مقابل العمق تحت سطح الفولاذ"></svg>
+          <svg id="df-bar" viewBox="0 0 520 60" role="img" aria-label="مقطع عرضي للفولاذ مظلل حسب محتوى الكربون"></svg>
+        </div>
+        <div class="demo-card">
+          <label class="demo-ctl">درجة الحرارة <output id="df-t-out">950 °C</output><input type="range" id="df-t" min="800" max="1100" step="5" value="950"></label>
+          <label class="demo-ctl">الزمن <output id="df-h-out">4 h</output><input type="range" id="df-h" min="0" max="100" step="1" value="50"></label>
+          <p class="demo-read" id="df-read" aria-live="polite"></p>
+          <p class="muted small">قانون فيك الثاني لإمداد سطحي ثابت: C(x, t) = Cs − (Cs − C0) erf(x / 2√(Dt)). الكربون في الأوستنيت: D = 2.3 × 10⁻⁵ m²/s × exp(−148 kJ/mol ÷ RT). السطح 1.0% كربون وزناً والفولاذ في البداية 0.2%.</p>
         </div>
       </div>
     </div>
@@ -1594,8 +1719,8 @@ html[lang="ar"] .site-head .nav.end { -webkit-mask-image: none; mask-image: none
   </div>
 </footer>
 
-<script src="../content.js?v=20261225i"></script>
-<script src="../content.ar.js?v=20261225i"></script>
+<script src="../content.js?v=20261225j"></script>
+<script src="../content.ar.js?v=20261225j"></script>
 <script src="../bib.js?v=20261224a"></script>
 <script>
 (function () {
@@ -2406,6 +2531,284 @@ html[lang="ar"] .site-head .nav.end { -webkit-mask-image: none; mask-image: none
   // ---- Lab: menu and theme redraw ----
   document.getElementById("lab-menu").addEventListener("click", function (e) { var b = e.target.closest("[data-go]"); if (!b) return; var t = document.getElementById(b.getAttribute("data-go")); if (t) { t.scrollIntoView({ behavior: labReduce ? "auto" : "smooth" }); var h = t.querySelector("h2"); if (h) { h.setAttribute("tabindex", "-1"); h.focus({ preventScroll: true }); } } });
   document.getElementById("theme-btn").addEventListener("click", function () { setTimeout(function () { drawFR(); drawSN(); drawQD(); drawWT(); drawAD(); }, 30); });
+
+  // ---- Lab round 3: shared strings (Arabic build replaces this block) ----
+  var LT3 = { xtN: ["مكعب بسيط", "مكعب متمركز الجسم", "مكعب متمركز الأوجه", "سداسي متراص", "الألماس", "ملح صخري"],
+    xtEx: ["البولونيوم هو العنصر الوحيد الذي يتخذ هذه البنية.", "توجد في الحديد عند درجة حرارة الغرفة، وفي الكروم والتنغستن.", "توجد في النحاس والألومنيوم والذهب والفضة، وهي المعادن الطرية اللدنة.", "توجد في المغنيسيوم والتيتانيوم والزنك.", "توجد في الألماس والسيليكون والجرمانيوم.", "توجد في ملح الطعام وأكسيد المغنيسيوم."],
+    xtRead: "{n}: {a} ذرات في الخلية، كل ذرة تلامس {c} جيران، وتمتلئ {p}% من المساحة. {e}",
+    xrM: ["البولونيوم", "الحديد", "النحاس", "الذهب", "السيليكون", "ملح الطعام"], xrS: ["مكعب بسيط", "مكعب متمركز الجسم", "مكعب متمركز الأوجه", "مكعب متمركز الأوجه", "الألماس", "ملح صخري"],
+    xrRead: "{m} ({s}، a = {a} Å). أقوى قمة: ({h}) عند 2θ = {t}°، من مستويات تفصل بينها {d} Å.", xrMiss: "القمم الغائبة تلغيها الذرات الإضافية في الخلية، وهكذا تُعرف البنية.",
+    xrUp: "مدّ الشبكة يباعد بين المستويات، فتنتقل كل القمم إلى زوايا أصغر.", xrDn: "ضغط الشبكة يقرّب المستويات، فتنتقل كل القمم إلى زوايا أكبر.", xrX: "زاوية الحيود 2θ (درجات)", xrY: "الشدة",
+    ssM: ["فولاذ طري", "سبيكة ألومنيوم", "النحاس", "النايلون", "المطاط", "سيراميك الألومينا", "الزجاج"], ssX: "الانفعال، %", ssY: "الإجهاد، ميغاباسكال", gpa: "غيغاباسكال", mpa: "ميغاباسكال",
+    ssDuct: "{m}: الصلابة {E}، ومقاومة الخضوع {y} ميغاباسكال، ومقاومة الشد {u} ميغاباسكال، ويتمدد {f}% قبل الكسر، والمتانة {T} ميغاجول/م³.",
+    ssBrit: "{m}: الصلابة {E}، وينكسر عند {u} ميغاباسكال بعد تمدد {f}% فقط دون خضوع، والمتانة {T} ميغاجول/م³.",
+    ssRub: "{m}: الصلابة {E}، ويتمدد {f}% ويبلغ {u} ميغاباسكال قبل الكسر، والمتانة {T} ميغاجول/م³.",
+    ssNow: "الآن عند انفعال {s}% وإجهاد {p} ميغاباسكال:", ssSt: ["مرن، يعود إلى طوله إذا تُرك.", "لدن، يبقى ممدوداً بشكل دائم.", "تخصّر، القضيب يرقّ في موضع واحد.", "انكسر."],
+    phN: ["سائل", "صلب α (غني بالرصاص)", "صلب β (غني بالقصدير)"], phX: "القصدير، % وزناً", phY: "درجة الحرارة، °م",
+    ph1: "عند {T} °م و{C}% قصدير: الكل {p}.", ph2: "عند {T} °م و{C}% قصدير: {f1}% {p1} يحتوي {c1}% قصدير، و{f2}% {p2} يحتوي {c2}% قصدير.",
+    phEut: "قرب نقطة اليوتكتيك يتجمد السائل عند درجة حرارة واحدة إلى خليط دقيق من α و β. ولهذا تنصهر مادة اللحام 63/37 من القصدير والرصاص بحدّة.",
+    dfX: "العمق تحت السطح، مم", dfY: "الكربون، % وزناً", hr: "ساعة", min: "دقيقة", surface: "السطح", core: "اللب",
+    dfRead: "D = {D} m²/s. بعد {t} عند {T} °م، يصل الكربون إلى عمق نحو {x} مم بتركيز 0.5% وزناً، وهو هدف شائع للطبقة المقسّاة. ورفع الحرارة 100 °م سيجعل الانتشار أسرع بنحو {r} مرات.",
+    wt: "% وزناً", degC: " °م", copy: "نسخ الرابط", copied: "تم نسخ الرابط", dl: "تنزيل الصورة" };
+
+  // ---- Lab: crystal structures in 3D ----
+  var XTC = document.getElementById("xt-canvas");
+  if (XTC && XTC.getContext) {
+    var xtx = XTC.getContext("2d"), xtS = 2, xtTrue = false, xtYaw = 0.7, xtPitch = -0.38, xtDrag = null, xtVis = true;
+    var XTI = [[1, 6, 52], [2, 8, 68], [4, 12, 74], [6, 12, 74], [8, 4, 34], [8, 6, 67]];
+    var XTR = [[0.5], [0.433], [0.354], [0.5], [0.2165], [0.181, 0.321]];
+    function xtBuild(k) {
+      var A = [], Ed = [], seen = {};
+      function add(p, t) { var key = p.map(function (v) { return v.toFixed(3); }).join(","); if (!seen[key]) { seen[key] = 1; A.push([p[0], p[1], p[2], t]); } }
+      if (k === 3) {
+        var c = 1.633, s = 0.62;
+        [0, c].forEach(function (y) { add([0, (y - c / 2) * s, 0], 0); for (var i = 0; i < 6; i++) add([Math.cos(i * Math.PI / 3) * s, (y - c / 2) * s, Math.sin(i * Math.PI / 3) * s], 0); });
+        [30, 150, 270].forEach(function (d) { var r = d * Math.PI / 180; add([Math.cos(r) / Math.sqrt(3) * s, 0, Math.sin(r) / Math.sqrt(3) * s], 0); });
+        for (var i = 0; i < 6; i++) { var a1 = i * Math.PI / 3, a2 = (i + 1) * Math.PI / 3; [-c / 2, c / 2].forEach(function (y) { Ed.push([[Math.cos(a1) * s, y * s, Math.sin(a1) * s], [Math.cos(a2) * s, y * s, Math.sin(a2) * s]]); }); Ed.push([[Math.cos(a1) * s, -c / 2 * s, Math.sin(a1) * s], [Math.cos(a1) * s, c / 2 * s, Math.sin(a1) * s]]); }
+        return { A: A, E: Ed, sc: s };
+      }
+      var fcc = [[0, 0, 0], [0.5, 0.5, 0], [0.5, 0, 0.5], [0, 0.5, 0.5]], B;
+      if (k === 0) B = [[0, 0, 0, 0]]; else if (k === 1) B = [[0, 0, 0, 0], [0.5, 0.5, 0.5, 0]]; else if (k === 2) B = fcc.map(function (p) { return p.concat(0); });
+      else if (k === 4) B = fcc.map(function (p) { return p.concat(0); }).concat(fcc.map(function (p) { return [p[0] + 0.25, p[1] + 0.25, p[2] + 0.25, 0]; }));
+      else B = fcc.map(function (p) { return p.concat(0); }).concat(fcc.map(function (p) { return [p[0] + 0.5, p[1], p[2], 1]; }));
+      var S = 1.25;
+      B.forEach(function (b) { for (var i = -1; i <= 1; i++) for (var j = -1; j <= 1; j++) for (var l = -1; l <= 1; l++) { var p = [b[0] + i, b[1] + j, b[2] + l]; if (p.every(function (v) { return v > -0.001 && v < 1.001; })) add(p.map(function (v) { return (v - 0.5) * S; }), b[3]); } });
+      var V = [0, 1]; V.forEach(function (x) { V.forEach(function (y) { Ed.push([[x, y, 0], [x, y, 1]]); Ed.push([[x, 0, y], [x, 1, y]]); Ed.push([[0, x, y], [1, x, y]]); }); });
+      Ed = Ed.map(function (e) { return e.map(function (p) { return p.map(function (v) { return (v - 0.5) * S; }); }); });
+      return { A: A, E: Ed, sc: S };
+    }
+    var xtG = xtBuild(2);
+    function xtProj(p) {
+      var cy = Math.cos(xtYaw), sy = Math.sin(xtYaw), cp = Math.cos(xtPitch), sp = Math.sin(xtPitch);
+      var x = p[0] * cy - p[2] * sy, z = p[0] * sy + p[2] * cy, y = p[1] * cp - z * sp; z = p[1] * sp + z * cp;
+      var f = 2.8 / (3.6 + z), s = Math.min(XTC.width, XTC.height) * 0.36;
+      return [XTC.width / 2 + x * f * s, XTC.height / 2 - y * f * s, z, f * s];
+    }
+    function xtDraw() {
+      var dark = document.documentElement.getAttribute("data-theme") !== "light";
+      xtx.clearRect(0, 0, XTC.width, XTC.height);
+      xtx.strokeStyle = dark ? "rgba(170,190,195,0.45)" : "rgba(50,70,75,0.45)"; xtx.lineWidth = 2;
+      xtG.E.forEach(function (e) { var a = xtProj(e[0]), b = xtProj(e[1]); xtx.beginPath(); xtx.moveTo(a[0], a[1]); xtx.lineTo(b[0], b[1]); xtx.stroke(); });
+      var cols = [["#7FE3DD", "#1E8C87"], ["#B9F27E", "#4E8A1F"]], nacl = xtS === 5;
+      if (nacl) cols[0] = ["#C9BEFF", "#6A58C9"];
+      xtG.A.map(function (a) { return [xtProj(a), a[3]]; }).sort(function (p, q) { return q[0][2] - p[0][2]; }).forEach(function (o) {
+        var q = o[0], t = o[1], rr = xtTrue ? XTR[xtS][t] * (xtS === 3 ? 1 : 1) : (nacl ? (t ? 0.1 : 0.07) : 0.085), R = rr * xtG.sc * q[3];
+        if (xtS === 3 && xtTrue) R = 0.5 * xtG.sc * q[3];
+        var g = xtx.createRadialGradient(q[0] - R * 0.35, q[1] - R * 0.35, R * 0.1, q[0], q[1], R);
+        g.addColorStop(0, cols[t][0]); g.addColorStop(1, cols[t][1]);
+        xtx.globalAlpha = xtTrue ? 0.92 : 1; xtx.fillStyle = g; xtx.beginPath(); xtx.arc(q[0], q[1], Math.max(2, R), 0, Math.PI * 2); xtx.fill(); xtx.globalAlpha = 1;
+      });
+    }
+    function xtSay() { var i = XTI[xtS]; document.getElementById("xt-read").textContent = LT3.xtRead.replace("{n}", LT3.xtN[xtS]).replace("{a}", i[0]).replace("{c}", i[1]).replace("{p}", i[2]).replace("{e}", LT3.xtEx[xtS]); }
+    labPick("xt-str", function (v) { xtS = v; xtG = xtBuild(v); xtSay(); xtDraw(); });
+    document.getElementById("xt-size").addEventListener("click", function () { xtTrue = !xtTrue; this.setAttribute("aria-pressed", xtTrue ? "true" : "false"); xtDraw(); });
+    XTC.addEventListener("pointerdown", function (e) { xtDrag = [e.clientX, e.clientY]; XTC.setPointerCapture(e.pointerId); });
+    XTC.addEventListener("pointermove", function (e) { if (!xtDrag) return; xtYaw += (e.clientX - xtDrag[0]) * 0.01; xtPitch = Math.max(-1.4, Math.min(1.4, xtPitch + (e.clientY - xtDrag[1]) * 0.01)); xtDrag = [e.clientX, e.clientY]; xtDraw(); });
+    XTC.addEventListener("pointerup", function () { xtDrag = null; }); XTC.addEventListener("pointercancel", function () { xtDrag = null; });
+    XTC.style.touchAction = "none"; XTC.style.cursor = "grab";
+    if ("IntersectionObserver" in window) new IntersectionObserver(function (en) { xtVis = en[0].isIntersecting; }).observe(XTC);
+    (function spin() { if (!labReduce && xtVis && !xtDrag && XTC.offsetParent) { xtYaw += 0.004; xtDraw(); } requestAnimationFrame(spin); })();
+    xtSay(); xtDraw();
+  }
+
+  // ---- Lab: X-ray diffraction ----
+  var XRM = [[0, 3.359, [84]], [1, 2.8665, [26]], [2, 3.615, [29]], [2, 4.078, [79]], [4, 5.431, [14]], [5, 5.640, [11, 17]]], xrM = 2;
+  var xrS = document.getElementById("xr-s"), xrPlot = document.getElementById("xr-plot");
+  function xrPeaks() {
+    var m = XRM[xrM], a = m[1] * (1 + xrS.value / 100), lam = 1.5406, out = [];
+    for (var h = 0; h <= 7; h++) for (var k = 0; k <= h; k++) for (var l = 0; l <= k; l++) {
+      var N = h * h + k * k + l * l; if (!N) continue;
+      var d = a / Math.sqrt(N), sn = lam / (2 * d); if (sn >= 1) continue;
+      var th = Math.asin(sn), tt = 2 * th * 180 / Math.PI; if (tt < 20 || tt > 120) continue;
+      var s = sn / lam; function f(Z) { return Z * (0.3 + 0.7 * Math.exp(-8 * s * s)); }
+      var ev = h % 2 + k % 2 + l % 2, unmixed = ev === 0 || ev === 3, F2 = 0, st = m[0];
+      if (st === 0) F2 = f(m[2][0]) * f(m[2][0]);
+      else if (st === 1) F2 = (h + k + l) % 2 === 0 ? 4 * f(m[2][0]) * f(m[2][0]) : 0;
+      else if (st === 2) F2 = unmixed ? 16 * f(m[2][0]) * f(m[2][0]) : 0;
+      else if (st === 4) F2 = !unmixed ? 0 : ev === 3 ? 32 * f(m[2][0]) * f(m[2][0]) : (h + k + l) % 4 === 0 ? 64 * f(m[2][0]) * f(m[2][0]) : 0;
+      else if (st === 5) F2 = !unmixed ? 0 : ev === 0 ? 16 * Math.pow(f(m[2][0]) + f(m[2][1]), 2) : 16 * Math.pow(f(m[2][0]) - f(m[2][1]), 2);
+      if (F2 < 1e-6) continue;
+      var set = {}; [[h, k, l], [h, l, k], [k, h, l], [k, l, h], [l, h, k], [l, k, h]].forEach(function (p) { for (var sg = 0; sg < 8; sg++) set[[p[0] * (sg & 1 ? -1 : 1), p[1] * (sg & 2 ? -1 : 1), p[2] * (sg & 4 ? -1 : 1)].join(",")] = 1; });
+      var c2 = Math.cos(2 * th), LP = (1 + c2 * c2) / (sn * sn * Math.cos(th));
+      out.push({ hkl: "" + h + k + l, tt: tt, d: d, I: Object.keys(set).length * F2 * LP });
+    }
+    var mx = Math.max.apply(null, out.map(function (p) { return p.I; })); out.forEach(function (p) { p.I = p.I / mx * 100; });
+    return out;
+  }
+  function drawXR() {
+    var line = labCss("--line"), teal = labCss("--teal"), ink = labCss("--ink"), P = xrPeaks(), m = XRM[xrM];
+    document.getElementById("xr-s-out").textContent = (+xrS.value).toFixed(1) + "%";
+    labClear(xrPlot);
+    var L = 30, R = 505, T = 22, B = 254;
+    function X(t) { return L + (R - L) * (t - 20) / 100; } function Y(v) { return B - v / 112 * (B - T); }
+    for (var t = 20; t <= 120; t += 20) { xrPlot.appendChild(sv("line", { x1: X(t), x2: X(t), y1: T, y2: B, stroke: line })); svgTxt(xrPlot, X(t), B + 18, t, { "text-anchor": "middle" }); }
+    xrPlot.appendChild(sv("line", { x1: L, x2: R, y1: B, y2: B, stroke: line }));
+    svgTxt(xrPlot, (L + R) / 2, 294, LT3.xrX, { "text-anchor": "middle" }); svgTxt(xrPlot, 14, (T + B) / 2, LT3.xrY, { "text-anchor": "middle", transform: "rotate(-90 14 " + (T + B) / 2 + ")" });
+    var d = "M" + X(20) + "," + B;
+    for (var i = 0; i <= 1000; i++) { var tt = 20 + i / 10, y = 0; P.forEach(function (p) { var u = (tt - p.tt) / 0.22; y += p.I * Math.exp(-0.5 * u * u); }); d += " L" + X(tt).toFixed(1) + "," + Y(Math.min(y, 110)).toFixed(1); }
+    xrPlot.appendChild(sv("path", { d: d, fill: "none", stroke: teal, "stroke-width": 2, "stroke-linejoin": "round" }));
+    var placed = []; P.slice().sort(function (a, b) { return b.I - a.I; }).forEach(function (p) { if (p.I < 4 || placed.some(function (x) { return Math.abs(x - X(p.tt)) < 30; })) return; placed.push(X(p.tt)); svgTxt(xrPlot, X(p.tt), Y(p.I) - 6, "(" + p.hkl + ")", { "text-anchor": "middle", fill: ink, "font-size": "10" }); });
+    var top = P.reduce(function (a, b) { return b.I > a.I ? b : a; });
+    var s = +xrS.value, txt = LT3.xrRead.replace("{m}", LT3.xrM[xrM]).replace("{s}", LT3.xrS[xrM]).replace("{a}", (m[1] * (1 + s / 100)).toFixed(3)).replace("{h}", top.hkl).replace("{t}", top.tt.toFixed(2)).replace("{d}", top.d.toFixed(3));
+    if (m[0]) txt += " " + LT3.xrMiss; if (s > 0) txt += " " + LT3.xrUp; else if (s < 0) txt += " " + LT3.xrDn;
+    document.getElementById("xr-read").textContent = txt;
+  }
+  labPick("xr-mat", function (v) { xrM = v; drawXR(); }); xrS.addEventListener("input", drawXR); drawXR();
+
+  // ---- Lab: stress-strain ----
+  var SSM = [[200, 250, 400, 0.20, 0.30, 0], [69, 276, 310, 0.10, 0.17, 0], [117, 70, 220, 0.35, 0.45, 0], [2.8, 70, 75, 0.30, 0.60, 0], [0.0015, 0, 0, 0, 5.0, 2], [370, 0, 300, 0, 300 / 370000, 1], [70, 0, 50, 0, 50 / 70000, 1]], ssM = 0;
+  var ssP = document.getElementById("ss-p"), ssPlot = document.getElementById("ss-plot"), ssBar = document.getElementById("ss-bar");
+  function ssSig(e, m) {
+    if (m[5] === 1) return m[0] * 1000 * e;
+    if (m[5] === 2) { var lm = 1 + e, I = lm * lm + 2 / lm - 3; return 0.5 * (lm - 1 / (lm * lm)) / (1 - I / 40); }
+    var ey = m[1] / (m[0] * 1000); if (e < ey) return m[0] * 1000 * e;
+    if (e < m[3]) { var t = (e - ey) / (m[3] - ey); return m[1] + (m[2] - m[1]) * (1 - Math.pow(1 - t, 2.2)); }
+    var u = (e - m[3]) / (m[4] - m[3]); return m[2] * (1 - 0.22 * Math.pow(u, 1.6));
+  }
+  function nice(v) { var p = Math.pow(10, Math.floor(Math.log10(v))), r = v / p; return (r <= 1 ? 1 : r <= 2 ? 2 : r <= 2.5 ? 2.5 : r <= 5 ? 5 : 10) * p; }
+  function drawSS() {
+    var line = labCss("--line"), teal = labCss("--teal"), amber = labCss("--amber"), ink = labCss("--ink"), m = SSM[ssM], pf = +ssP.value / 100, ef = m[4], e0 = pf * ef, broke = pf >= 1;
+    document.getElementById("ss-p-out").textContent = ssP.value + "%";
+    var N = 300, pts = [], smax = 0, tough = 0, prev = 0;
+    for (var i = 0; i <= N; i++) { var e = ef * i / N, s = ssSig(e, m); pts.push([e, s]); smax = Math.max(smax, s); if (i) tough += (s + prev) / 2 * ef / N; prev = s; }
+    labClear(ssPlot);
+    var L = 56, R = 505, T = 14, B = 254, xm = nice(ef * 100 * 1.05), ym = nice(smax * 1.08);
+    function X(e) { return L + (R - L) * e * 100 / xm; } function Y(s) { return B - s / ym * (B - T); }
+    for (var k = 0; k <= 5; k++) { var xv = xm * k / 5, yv = ym * k / 5; ssPlot.appendChild(sv("line", { x1: L, x2: R, y1: Y(yv), y2: Y(yv), stroke: line })); svgTxt(ssPlot, L - 6, Y(yv) + 4, +yv.toPrecision(3), { "text-anchor": "end" }); svgTxt(ssPlot, X(xv / 100), B + 18, +xv.toPrecision(3), { "text-anchor": "middle" }); }
+    svgTxt(ssPlot, (L + R) / 2, 294, LT3.ssX, { "text-anchor": "middle" }); svgTxt(ssPlot, 14, (T + B) / 2, LT3.ssY, { "text-anchor": "middle", transform: "rotate(-90 14 " + (T + B) / 2 + ")" });
+    var area = "M" + X(0) + "," + B, path = "";
+    pts.forEach(function (p, i) { var c = X(p[0]).toFixed(1) + "," + Y(p[1]).toFixed(1); path += (i ? " L" : "M") + c; if (p[0] <= e0) area += " L" + c; });
+    area += " L" + X(e0).toFixed(1) + "," + Y(ssSig(e0, m)).toFixed(1) + " L" + X(e0).toFixed(1) + "," + B + " Z";
+    ssPlot.appendChild(sv("path", { d: area, fill: teal, "fill-opacity": "0.18" }));
+    ssPlot.appendChild(sv("path", { d: path, fill: "none", stroke: teal, "stroke-width": 3, "stroke-linejoin": "round" }));
+    var s0 = ssSig(e0, m);
+    if (broke) svgTxt(ssPlot, X(ef), Y(s0) - 8, "✕", { "text-anchor": "middle", fill: amber, "font-size": "18" }); else ssPlot.appendChild(sv("circle", { cx: X(e0), cy: Y(s0), r: 6, fill: amber }));
+    labClear(ssBar);
+    var vis = Math.min(0.5, e0 * 1.5), L0 = 240, Ld = L0 * (1 + vis), x0 = 20, gw = 60, th = 26, cy = 45;
+    var neck = m[5] === 0 && e0 > m[3] ? (e0 - m[3]) / (m[4] - m[3]) : 0, tc = th * (1 - 0.55 * neck), fill = "currentColor";
+    ssBar.appendChild(sv("rect", { x: x0, y: cy - 25, width: gw, height: 50, fill: fill, "fill-opacity": "0.35" }));
+    ssBar.appendChild(sv("rect", { x: x0 + gw + Ld, y: cy - 25, width: gw, height: 50, fill: fill, "fill-opacity": "0.35" }));
+    function half(xa, xb, left) {
+      var mid = (x0 + gw) + Ld / 2, a = left ? xa : xb, top = "M" + xa + "," + (cy - th / 2), bot = "";
+      var pth = "M" + xa + "," + (cy - th / 2) + " L" + xb + "," + (cy - th / 2) + " L" + xb + "," + (cy + th / 2) + " L" + xa + "," + (cy + th / 2) + " Z";
+      if (neck > 0) { var nx = left ? xb : xa, far = left ? xa : xb; pth = "M" + far + "," + (cy - th / 2) + " Q" + ((far + nx) / 2 + (left ? 30 : -30)) + "," + (cy - th / 2) + " " + nx + "," + (cy - tc / 2) + " L" + nx + "," + (cy + tc / 2) + " Q" + ((far + nx) / 2 + (left ? 30 : -30)) + "," + (cy + th / 2) + " " + far + "," + (cy + th / 2) + " Z"; }
+      ssBar.appendChild(sv("path", { d: pth, fill: teal, "fill-opacity": "0.75" }));
+    }
+    var mid = x0 + gw + Ld / 2, gap = broke ? 7 : 0;
+    half(x0 + gw, mid - gap, true); half(mid + gap, x0 + gw + Ld, false);
+    var mt = m[5] === 1 ? LT3.ssBrit : m[5] === 2 ? LT3.ssRub : LT3.ssDuct, Es = m[0] >= 1 ? m[0] + " " + LT3.gpa : (m[0] * 1000).toPrecision(2) + " " + LT3.mpa;
+    var st = broke ? 3 : m[5] === 0 ? (e0 <= m[1] / (m[0] * 1000) ? 0 : e0 <= m[3] ? 1 : 2) : 0;
+    document.getElementById("ss-read").textContent = mt.replace("{m}", LT3.ssM[ssM]).replace("{E}", Es).replace("{y}", m[1]).replace("{u}", Math.round(smax)).replace("{f}", +(ef * 100).toPrecision(3)).replace("{T}", +tough.toPrecision(2)) + " " + LT3.ssNow.replace("{s}", +(e0 * 100).toPrecision(3)).replace("{p}", Math.round(s0)) + " " + LT3.ssSt[st];
+  }
+  labPick("ss-mat", function (v) { ssM = v; drawSS(); }); ssP.addEventListener("input", drawSS); drawSS();
+
+  // ---- Lab: lead-tin phase diagram ----
+  var phC = document.getElementById("ph-c"), phT = document.getElementById("ph-t"), phPlot = document.getElementById("ph-plot");
+  function aV(T) { return 1.5 + 16.8 * Math.pow(Math.max(T, 0) / 183, 2); } function bV(T) { return 100 - (0.5 + 1.7 * Math.pow(Math.max(T, 0) / 183, 2)); }
+  function phState(C, T) {
+    if (T >= 183) {
+      var TL = C <= 61.9 ? 327 - 144 * C / 61.9 : 183 + 49 * (100 - C) / 38.1; if (T >= TL) return { p: [0] };
+      if (C <= 61.9) { if (C <= 18.3 && T <= 327 - 144 * C / 18.3) return { p: [1] }; return { p: [1, 0], c: [18.3 * (327 - T) / 144, 61.9 * (327 - T) / 144] }; }
+      if (C >= 97.8 && T <= 183 + 49 * (100 - C) / 2.2) return { p: [2] }; return { p: [0, 2], c: [100 - 38.1 * (T - 183) / 49, 100 - 2.2 * (T - 183) / 49] };
+    }
+    if (C <= aV(T)) return { p: [1] }; if (C >= bV(T)) return { p: [2] }; return { p: [1, 2], c: [aV(T), bV(T)] };
+  }
+  function drawPH() {
+    var line = labCss("--line"), teal = labCss("--teal"), amber = labCss("--amber"), ink = labCss("--ink"), C = +phC.value, T = +phT.value;
+    document.getElementById("ph-c-out").textContent = C + LT3.wt; document.getElementById("ph-t-out").textContent = T + LT3.degC;
+    labClear(phPlot);
+    var L = 56, R = 500, Tt = 16, B = 290;
+    function X(c) { return L + (R - L) * c / 100; } function Y(t) { return B - t / 350 * (B - Tt); }
+    for (var t = 0; t <= 350; t += 50) { phPlot.appendChild(sv("line", { x1: L, x2: R, y1: Y(t), y2: Y(t), stroke: line, "stroke-dasharray": "2 4" })); svgTxt(phPlot, L - 6, Y(t) + 4, t, { "text-anchor": "end" }); }
+    for (var c = 0; c <= 100; c += 20) svgTxt(phPlot, X(c), B + 18, c, { "text-anchor": "middle" });
+    svgTxt(phPlot, (L + R) / 2, 334, LT3.phX, { "text-anchor": "middle" }); svgTxt(phPlot, 14, (Tt + B) / 2, LT3.phY, { "text-anchor": "middle", transform: "rotate(-90 14 " + (Tt + B) / 2 + ")" });
+    svgTxt(phPlot, X(0), Tt - 2, "Pb", { "text-anchor": "start", fill: ink }); svgTxt(phPlot, X(100), Tt - 2, "Sn", { "text-anchor": "end", fill: ink });
+    phPlot.appendChild(sv("rect", { x: L, y: Tt, width: R - L, height: B - Tt, fill: "none", stroke: line }));
+    function poly(P, w) { phPlot.appendChild(sv("polyline", { points: P.map(function (p) { return X(p[0]).toFixed(1) + "," + Y(p[1]).toFixed(1); }).join(" "), fill: "none", stroke: ink, "stroke-width": w || 2, "stroke-opacity": "0.75" })); }
+    poly([[0, 327], [61.9, 183], [100, 232]]); poly([[0, 327], [18.3, 183]]); poly([[100, 232], [97.8, 183]]); poly([[18.3, 183], [97.8, 183]]);
+    var sa = [], sb = []; for (var tt = 183; tt >= 0; tt -= 6) { sa.push([aV(tt), tt]); sb.push([bV(tt), tt]); } sa.push([aV(0), 0]); sb.push([bV(0), 0]); poly(sa); poly(sb);
+    [["L", 45, 280], ["α", 5, 150], ["β", 98.6, 150], ["α + L", 25, 230], ["β + L", 84, 200], ["α + β", 55, 90]].forEach(function (g) { svgTxt(phPlot, X(g[1]), Y(g[2]), g[0], { "text-anchor": "middle", fill: ink, "font-size": "13" }); });
+    var st = phState(C, T);
+    if (st.c) { phPlot.appendChild(sv("line", { x1: X(st.c[0]), x2: X(st.c[1]), y1: Y(T), y2: Y(T), stroke: amber, "stroke-width": 2.5 })); st.c.forEach(function (cc) { phPlot.appendChild(sv("circle", { cx: X(cc), cy: Y(T), r: 4, fill: amber })); }); }
+    phPlot.appendChild(sv("circle", { cx: X(C), cy: Y(T), r: 7, fill: teal, stroke: ink, "stroke-width": 1.5 }));
+    var out;
+    if (!st.c) out = LT3.ph1.replace("{T}", T).replace("{C}", C).replace("{p}", LT3.phN[st.p[0]]);
+    else { var f2 = (C - st.c[0]) / (st.c[1] - st.c[0]); out = LT3.ph2.replace("{T}", T).replace("{C}", C).replace("{f1}", Math.round((1 - f2) * 100)).replace("{p1}", LT3.phN[st.p[0]]).replace("{c1}", st.c[0].toFixed(1)).replace("{f2}", Math.round(f2 * 100)).replace("{p2}", LT3.phN[st.p[1]]).replace("{c2}", st.c[1].toFixed(1)); }
+    if (Math.abs(C - 61.9) < 3 && T < 183 && T > 140) out += " " + LT3.phEut;
+    document.getElementById("ph-read").textContent = out;
+    phPlot._map = function (cx, cy) { return [Math.max(0, Math.min(100, (cx - L) / (R - L) * 100)), Math.max(0, Math.min(350, (B - cy) / (B - Tt) * 350))]; };
+  }
+  var phDown = false;
+  function phPoint(e) { var p = phPlot.createSVGPoint(); p.x = e.clientX; p.y = e.clientY; var q = p.matrixTransform(phPlot.getScreenCTM().inverse()), v = phPlot._map(q.x, q.y); phC.value = Math.round(v[0] * 2) / 2; phT.value = Math.round(v[1]); drawPH(); }
+  phPlot.addEventListener("pointerdown", function (e) { phDown = true; phPlot.setPointerCapture(e.pointerId); phPoint(e); });
+  phPlot.addEventListener("pointermove", function (e) { if (phDown) phPoint(e); });
+  phPlot.addEventListener("pointerup", function () { phDown = false; }); phPlot.addEventListener("pointercancel", function () { phDown = false; });
+  phPlot.style.touchAction = "none"; phPlot.style.cursor = "crosshair";
+  phC.addEventListener("input", drawPH); phT.addEventListener("input", drawPH); drawPH();
+
+  // ---- Lab: diffusion (carburizing steel) ----
+  var dfT = document.getElementById("df-t"), dfH = document.getElementById("df-h"), dfPlot = document.getElementById("df-plot"), dfBar = document.getElementById("df-bar");
+  function erf(x) { var s = x < 0 ? -1 : 1; x = Math.abs(x); var t = 1 / (1 + 0.3275911 * x), y = 1 - (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t * Math.exp(-x * x); return s * y; }
+  function dfD(T) { return 2.3e-5 * Math.exp(-148000 / (8.314 * (T + 273.15))); }
+  function drawDF() {
+    var line = labCss("--line"), teal = labCss("--teal"), amber = labCss("--amber"), T = +dfT.value, hrs = 0.1 * Math.pow(480, dfH.value / 100), D = dfD(T), Lm = Math.sqrt(D * hrs * 3600) * 1000;
+    var tl = hrs < 1 ? Math.round(hrs * 60) + " " + LT3.min : (hrs < 10 ? hrs.toFixed(1) : Math.round(hrs)) + " " + LT3.hr;
+    document.getElementById("df-t-out").textContent = T + LT3.degC; document.getElementById("df-h-out").textContent = tl;
+    function Cx(x) { return 1.0 - 0.8 * erf(x / (2 * Lm)); }
+    labClear(dfPlot);
+    var L = 56, R = 505, Tt = 14, B = 254, XM = 4;
+    function X(x) { return L + (R - L) * x / XM; } function Y(c) { return B - c / 1.2 * (B - Tt); }
+    for (var c = 0; c <= 1.2001; c += 0.2) { dfPlot.appendChild(sv("line", { x1: L, x2: R, y1: Y(c), y2: Y(c), stroke: line })); svgTxt(dfPlot, L - 6, Y(c) + 4, c.toFixed(1), { "text-anchor": "end" }); }
+    for (var x = 0; x <= XM; x++) svgTxt(dfPlot, X(x), B + 18, x, { "text-anchor": "middle" });
+    svgTxt(dfPlot, (L + R) / 2, 294, LT3.dfX, { "text-anchor": "middle" }); svgTxt(dfPlot, 14, (Tt + B) / 2, LT3.dfY, { "text-anchor": "middle", transform: "rotate(-90 14 " + (Tt + B) / 2 + ")" });
+    dfPlot.appendChild(sv("line", { x1: L, x2: R, y1: Y(0.5), y2: Y(0.5), stroke: amber, "stroke-dasharray": "5 5" }));
+    var pts = []; for (var i = 0; i <= 200; i++) { var xx = XM * i / 200; pts.push(X(xx).toFixed(1) + "," + Y(Cx(xx)).toFixed(1)); }
+    dfPlot.appendChild(sv("polyline", { points: pts.join(" "), fill: "none", stroke: teal, "stroke-width": 3, "stroke-linejoin": "round" }));
+    var lo = 0, hi = 5; for (var k = 0; k < 50; k++) { var md = (lo + hi) / 2; if (erf(md) < 0.625) lo = md; else hi = md; } var xc = 2 * lo * Lm;
+    if (xc <= XM) { dfPlot.appendChild(sv("line", { x1: X(xc), x2: X(xc), y1: Y(0.5), y2: B, stroke: amber, "stroke-width": 2 })); dfPlot.appendChild(sv("circle", { cx: X(xc), cy: Y(0.5), r: 5, fill: amber })); }
+    labClear(dfBar);
+    var gd = sv("linearGradient", { id: "df-grad", x1: "0", x2: "1", y1: "0", y2: "0" });
+    for (var j = 0; j <= 20; j++) { var cj = Cx(XM * j / 20); gd.appendChild(sv("stop", { offset: (j / 20).toFixed(2), "stop-color": "#F2B84B", "stop-opacity": ((cj - 0.2) / 0.8).toFixed(3) })); }
+    var defs = sv("defs", {}); defs.appendChild(gd); dfBar.appendChild(defs);
+    dfBar.appendChild(sv("rect", { x: L, y: 8, width: R - L, height: 30, fill: "#8A9BA0", "fill-opacity": "0.45" }));
+    dfBar.appendChild(sv("rect", { x: L, y: 8, width: R - L, height: 30, fill: "url(#df-grad)" }));
+    svgTxt(dfBar, L, 54, LT3.surface, { "text-anchor": "start" }); svgTxt(dfBar, R, 54, LT3.core, { "text-anchor": "end" });
+    var r = dfD(T + 100) / D;
+    document.getElementById("df-read").textContent = LT3.dfRead.replace("{D}", D.toExponential(1)).replace("{t}", tl).replace("{T}", T).replace("{x}", xc.toFixed(2)).replace("{r}", r.toFixed(1));
+  }
+  dfT.addEventListener("input", drawDF); dfH.addEventListener("input", drawDF); drawDF();
+
+  // ---- Lab: share link and image download on every demo ----
+  function labCopy(txt, btn) {
+    function done() { var o = btn.textContent; btn.textContent = LT3.copied; setTimeout(function () { btn.textContent = o; }, 1800); }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done, function () { fb(); }); else fb();
+    function fb() { var ta = document.createElement("textarea"); ta.value = txt; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0"; document.body.appendChild(ta); ta.select(); try { document.execCommand("copy"); done(); } catch (e) {} document.body.removeChild(ta); }
+  }
+  function labSave(url, name) { var a = document.createElement("a"); a.href = url; a.download = name; document.body.appendChild(a); a.click(); document.body.removeChild(a); }
+  function labShot(sec) {
+    var el = sec.querySelector(".demo svg, .film svg, .lab-wide svg, .pore canvas"); if (!el) return;
+    var name = "aalshuaibi-lab-" + sec.id + ".png";
+    if (el.tagName === "CANVAS") { var c0 = document.createElement("canvas"); c0.width = el.width; c0.height = el.height; var k0 = c0.getContext("2d"); k0.fillStyle = labCss("--surface") || "#0f1a1e"; k0.fillRect(0, 0, c0.width, c0.height); k0.drawImage(el, 0, 0); labSave(c0.toDataURL("image/png"), name); return; }
+    var cl = el.cloneNode(true), src = el.querySelectorAll("*"), dst = cl.querySelectorAll("*");
+    ["fill", "stroke", "stroke-width", "stroke-opacity", "fill-opacity", "opacity", "font-family", "font-size", "stroke-dasharray"].forEach(function () {});
+    for (var i = 0; i < src.length; i++) { var cs = getComputedStyle(src[i]); ["fill", "stroke", "stroke-width", "font-family", "font-size", "font-weight"].forEach(function (p) { var v = cs.getPropertyValue(p); if (v) dst[i].style.setProperty(p, v); }); }
+    var vb = el.viewBox.baseVal, W = vb.width * 2, H = vb.height * 2;
+    cl.setAttribute("width", W); cl.setAttribute("height", H); cl.setAttribute("xmlns", "http://www.w3.org/2000/svg"); cl.style.color = getComputedStyle(el).color;
+    var bg = document.createElementNS("http://www.w3.org/2000/svg", "rect"); bg.setAttribute("x", vb.x); bg.setAttribute("y", vb.y); bg.setAttribute("width", vb.width); bg.setAttribute("height", vb.height); bg.setAttribute("fill", labCss("--bg") || "#0b1215"); cl.insertBefore(bg, cl.firstChild);
+    var img = new Image(); img.onload = function () { var c = document.createElement("canvas"); c.width = W; c.height = H; c.getContext("2d").drawImage(img, 0, 0, W, H); labSave(c.toDataURL("image/png"), name); };
+    img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(new XMLSerializer().serializeToString(cl));
+  }
+  document.querySelectorAll("#view-lab section[id]").forEach(function (sec) {
+    var head = sec.querySelector(".wrap > .stack"); if (!head) return;
+    var box = document.createElement("div"); box.className = "chips demo-tools";
+    var b1 = document.createElement("button"); b1.type = "button"; b1.className = "chip"; b1.textContent = LT3.copy;
+    b1.addEventListener("click", function () { labCopy(location.origin + location.pathname + "?demo=" + sec.id + "#lab", b1); });
+    var b2 = document.createElement("button"); b2.type = "button"; b2.className = "chip"; b2.textContent = LT3.dl;
+    b2.addEventListener("click", function () { labShot(sec); });
+    box.appendChild(b1); box.appendChild(b2); head.appendChild(box);
+  });
+  (function () { var q = new URLSearchParams(location.search).get("demo"), t = q && document.getElementById(q); if (!t || !t.closest("#view-lab")) return; if (location.hash !== "#lab") location.hash = "lab"; setTimeout(function () { t.scrollIntoView(); }, 350); })();
+  document.getElementById("theme-btn").addEventListener("click", function () { setTimeout(function () { drawXR(); drawSS(); drawPH(); drawDF(); if (typeof xtDraw === "function") xtDraw(); }, 30); });
   show();
 })();
 </script>
