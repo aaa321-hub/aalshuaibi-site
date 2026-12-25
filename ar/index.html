@@ -512,10 +512,18 @@ h1:focus { outline: none; }
 .pore-card { background: var(--surface); padding: clamp(1.2rem, 3vw, 1.8rem); display: flex; flex-direction: column; gap: 0.9rem; }
 .pore canvas { width: 100%; aspect-ratio: 4 / 3; display: block; cursor: grab; touch-action: none; border-radius: 4px; }
 .pore canvas:active { cursor: grabbing; }
-/* @noflip */ #rx-plot, #rx-cc, #cap-svg { direction: ltr; }
-#rx-plot, #rx-cc, #cap-svg { width: 100%; height: auto; background: var(--bg); border: 1px solid var(--line); }
-#rx-plot text, #rx-cc text, #cap-svg text { font-family: var(--mono); font-size: 11px; fill: var(--muted); }
+/* @noflip */ #rx-plot, #rx-cc, #cap-svg, #fr-plot, #sn-svg, #qd-svg, #wt-svg, #ad-plot, #ad-strip { direction: ltr; }
+#rx-plot, #rx-cc, #cap-svg, #fr-plot, #sn-svg, #qd-svg, #wt-svg, #ad-plot, #ad-strip { width: 100%; height: auto; background: var(--bg); border: 1px solid var(--line); }
+#rx-plot text, #rx-cc text, #cap-svg text, #fr-plot text, #sn-svg text, #qd-svg text, #wt-svg text, #ad-plot text { font-family: var(--mono); font-size: 11px; fill: var(--muted); }
 #cap-svg { max-height: 460px; }
+.lab-wide { background: var(--surface); border: 1px solid var(--line); padding: clamp(1.2rem, 3vw, 1.8rem); display: flex; flex-direction: column; gap: 1.1rem; }
+.lab-ctl { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: 1.2rem 2rem; }
+@media (max-width: 900px) { .lab-ctl { grid-template-columns: minmax(0, 1fr); } }
+#qd-svg { max-width: 420px; margin-inline: auto; background: transparent; border: 0; }
+#ad-strip { margin-top: -1px; }
+.fr-scroll { overflow-x: auto; }
+@media (max-width: 640px) { #fr-plot { min-width: 680px; } }
+.lab-menu { display: flex; flex-wrap: wrap; gap: 0.5rem; }
 .pore-legend { display: flex; flex-wrap: wrap; gap: 1rem; font-size: 0.88rem; color: var(--muted); }
 .pore-legend i { display: inline-block; width: 11px; height: 11px; border-radius: 50%; margin-inline-end: 0.4rem; vertical-align: -1px; }
 @media (max-width: 900px) { .pore { grid-template-columns: minmax(0, 1fr); } }
@@ -890,7 +898,7 @@ html[lang="ar"] .site-head .nav.end { -webkit-mask-image: none; mask-image: none
     <div class="wrap">
       <h2>جرّب العلم بنفسك في المختبر.</h2>
       <div class="stack">
-        <p>ستة عروض تفاعلية صغيرة: الاستجابة العازلة، وألفة الأسطح، واسترخاء الجزيئات في المجال، ولون الغشاء الرقيق، وصعود السائل في أنبوب دقيق، ومادة مسامية ثلاثية الأبعاد يمكنك ملؤها.</p>
+        <p>عشرة عروض تفاعلية، من الطيف العازل الكامل ولون الغشاء الرقيق إلى النقاط الكمية والقطرات وامتزاز الغاز ومادة مسامية ثلاثية الأبعاد يمكنك ملؤها.</p>
         <div class="btn-row"><a class="btn" href="#lab">افتح المختبر</a></div>
       </div>
     </div>
@@ -945,10 +953,60 @@ html[lang="ar"] .site-head .nav.end { -webkit-mask-image: none; mask-image: none
     <div class="stack">
       <p class="label t">مجاني ومفتوح</p>
       <h1>المختبر</h1><h2 class="sr-only">عروض تفاعلية</h2>
-      <p class="lede measure">عروض تفاعلية صغيرة للعلم الذي أعمل عليه، مجانية لأي شخص يريد استخدامها في درس أو محاضرة. بلا تسجيل دخول ولا تثبيت. كل عرض يعتمد على فيزياء الكتب الدراسية ونماذج مبسطة، لا على بيانات قياس.</p>
+      <p class="lede measure">عشرة عروض تفاعلية للعلم الذي أعمل عليه، من العوازل والضوء إلى المواد النانوية والأسطح والمواد المسامية. مجانية لأي شخص يريد استخدامها في درس أو محاضرة. بلا تسجيل دخول ولا تثبيت. كل عرض يعتمد على فيزياء الكتب الدراسية ونماذج مبسطة، لا على بيانات قياس.</p>
+      <nav class="lab-menu" id="lab-menu" aria-label="عروض المختبر"><button class="chip" type="button" data-go="freq">أنظمة التردد</button><button class="chip" type="button" data-go="demo">العزل وهانسن</button><button class="chip" type="button" data-go="relax">الاسترخاء</button><button class="chip" type="button" data-go="film">لون الغشاء الرقيق</button><button class="chip" type="button" data-go="snell">انكسار الضوء</button><button class="chip" type="button" data-go="qdots">النقاط الكمية</button><button class="chip" type="button" data-go="capillary">الخاصية الشعرية</button><button class="chip" type="button" data-go="wetting">القطرات</button><button class="chip" type="button" data-go="adsorb">امتزاز الغاز</button><button class="chip" type="button" data-go="pores">الشبكة المسامية</button></nav>
       <div class="btn-row"><a class="btn ghost" href="#research">العودة إلى البحث</a></div>
     </div>
   </div>
+
+  <section id="freq">
+    <div class="wrap stack" style="gap:1.6rem">
+      <div class="stack">
+        <p class="label t">جرّبها</p>
+        <h2>من الهرتز إلى فوق البنفسجي: كيف تستجيب المادة للمجال.</h2>
+        <p class="muted measure">كل مادة تستجيب للمجال الكهربائي بتحريك الشحنات، وما يمكنه التحرك يعتمد على سرعة انقلاب المجال. المجالات البطيئة تسمح بتراكم الشحنات عند الأسطح الفاصلة وبدوران الجزيئات. والأسرع منها تهزّ الذرات فقط، أما مجالات الضوء فلا تحرك إلا الإلكترونات. طيف واحد وأربعة أنظمة. اختر مادة، وشغّل الآليات أو أوقفها، وغيّر درجة الحرارة.</p>
+      </div>
+      <div class="lab-wide">
+        <div class="fr-scroll"><svg id="fr-plot" viewBox="0 0 1040 400" role="img" aria-label="السماحية المخزّنة والمفقودة من 1 هرتز إلى فوق البنفسجي، مع تحديد أنظمة الاستقطاب الأربعة"></svg></div>
+        <div class="pore-legend"><span><i style="background:var(--teal)"></i>طاقة مخزّنة (ε′)</span><span><i style="background:var(--amber)"></i>مفقودة كحرارة (ε″)</span></div>
+        <div class="lab-ctl">
+          <div class="stack" style="gap:0.9rem">
+            <p class="label">المادة</p>
+            <div class="chips" id="fr-mat" role="group" aria-label="المادة">
+              <button class="chip" type="button" data-v="0" aria-pressed="true">الماء</button>
+              <button class="chip" type="button" data-v="1" aria-pressed="false">صخر مسامي رطب</button>
+              <button class="chip" type="button" data-v="2" aria-pressed="false">بوليمر</button>
+              <button class="chip" type="button" data-v="3" aria-pressed="false">سيراميك تيتانات الباريوم</button>
+              <button class="chip" type="button" data-v="4" aria-pressed="false">الزجاج</button>
+            </div>
+            <p class="label">الآليات</p>
+            <div class="chips" id="fr-mech" role="group" aria-label="الآليات">
+              <button class="chip" type="button" data-v="0" aria-pressed="true">الشحنة الفراغية</button>
+              <button class="chip" type="button" data-v="1" aria-pressed="true">ثنائيات القطب</button>
+              <button class="chip" type="button" data-v="2" aria-pressed="true">الذرات</button>
+              <button class="chip" type="button" data-v="3" aria-pressed="true">الإلكترونات</button>
+            </div>
+          </div>
+          <div class="stack" style="gap:0.9rem">
+            <label class="demo-ctl">درجة الحرارة <output id="fr-t-out">25 °C</output><input type="range" id="fr-t" min="-20" max="120" step="1" value="25"></label>
+            <p class="demo-read" id="fr-read" aria-live="polite"></p>
+          </div>
+        </div>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th>النظام</th><th>التردد المعتاد</th><th>ما الذي يتحرك</th><th>يُقاس بـ</th><th>أين تصادفه</th></tr></thead>
+            <tbody>
+              <tr><td>الشحنة الفراغية</td><td>أقل من نحو 100 كيلوهرتز</td><td>تتراكم الأيونات عند جدران الحبيبات والمسام</td><td>محللات الممانعة</td><td>حساسات رطوبة التربة، واختبار البطاريات</td></tr>
+              <tr><td>ثنائيات القطب</td><td>من الكيلوهرتز إلى عشرات الغيغاهرتز</td><td>تدور الجزيئات القطبية لتتبع المجال</td><td>محللات الممانعة والشبكات</td><td>أفران الميكروويف، وضعف الواي فاي عبر الجدران</td></tr>
+              <tr><td>الذرات</td><td>من التيراهرتز إلى الأشعة تحت الحمراء</td><td>تهتز الأيونات بعضها مقابل بعض</td><td>مطيافية التيراهرتز والأشعة تحت الحمراء</td><td>مصابيح التدفئة والكاميرات الحرارية</td></tr>
+              <tr><td>الإلكترونات</td><td>الضوء المرئي وفوق البنفسجي</td><td>تنزاح السحب الإلكترونية حول الأنوية</td><td>المطيافية الضوئية وفوق البنفسجية</td><td>معامل انكسار كل عدسة</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="muted small">مجموع استرخاءات كول-كول ومذبذبات لورنتز والتوصيل المستمر، مع قوانين أرهينيوس للحرارة. معاملات تقريبية من الكتب الدراسية؛ نموذج تعليمي وليس مطابقة لبيانات. قرب رنين قوي قد تصبح ε′ سالبة، فتظهر هبوطاً إلى أسفل الرسم.</p>
+      </div>
+    </div>
+  </section>
 
   <section id="demo">
     <div class="wrap stack" style="gap:1.6rem">
@@ -975,54 +1033,6 @@ html[lang="ar"] .site-head .nav.end { -webkit-mask-image: none; mask-image: none
           <div class="hs-meter"><div class="hs-bar" id="hs-bar"></div><span class="hs-mark" style="left:50%"></span></div>
           <p class="demo-read" id="hs-read" aria-live="polite"></p>
           <p class="muted small">المسافة في فضاء هانسن: Ra² = 4(ΔδD)² + (ΔδP)² + (ΔδH)². السائل الذي يقع داخل كرة السطح (Ra/R0 أقل من 1) يميل إلى ترطيبه.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="film">
-    <div class="wrap stack" style="gap:1.6rem">
-      <div class="stack">
-        <p class="label t">جرّبها</p>
-        <h2>لون الغشاء الرقيق.</h2>
-        <p class="muted measure">يتغير لون الغشاء الذي يبلغ سمكه بضع مئات من النانومترات كلما نما، لأن الضوء المنعكس عن سطحيه العلوي والسفلي يتداخل. إنها الفيزياء نفسها وراء ألوان فقاعات الصابون والزيت على الماء. حرّك المؤشر لتنمية الغشاء.</p>
-      </div>
-      <div class="film">
-        <div class="film-card film-look">
-          <div class="film-stack" aria-hidden="true"><div class="film-layer" id="tf-layer"></div><div class="film-sub" id="tf-sub"></div></div>
-          <div class="film-swatch" id="tf-swatch" aria-hidden="true"></div>
-          <p class="film-hex"><span id="tf-name">أكسيد على السيليكون</span> <span class="muted" id="tf-hex"></span></p>
-        </div>
-        <div class="film-card">
-          <div class="chips" id="tf-mat" role="group" aria-label="الغشاء والركيزة">
-            <button class="chip" type="button" data-m="0" aria-pressed="true">أكسيد على السيليكون</button>
-            <button class="chip" type="button" data-m="1" aria-pressed="false">نيتريد على السيليكون</button>
-            <button class="chip" type="button" data-m="2" aria-pressed="false">غشاء صابون</button>
-          </div>
-          <label class="demo-ctl">سمك الغشاء <output id="tf-d-out">300 نانومتر</output><input type="range" id="tf-d" min="0" max="1000" step="5" value="300"></label>
-          <svg id="tf-plot" viewBox="0 0 520 240" role="img" aria-label="الانعكاسية مقابل الطول الموجي للغشاء المختار"></svg>
-          <p class="demo-read" id="tf-read" aria-live="polite"></p>
-          <p class="muted small">سقوط عمودي، ومعاملات انكسار من الكتب المرجعية (الأكسيد 1.46، والنيتريد 2.0، والصابون 1.33، والسيليكون نحو 3.9). نموذج مبسّط، وليس قياساً.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="pores">
-    <div class="wrap stack" style="gap:1.6rem">
-      <div class="stack">
-        <p class="label t">جرّبها</p>
-        <h2>داخل مادة مسامية.</h2>
-        <p class="muted measure">المادة الصلبة المسامية متاهة من حجيرات صغيرة تصل بينها ممرات ضيقة. ونفاذ السائل خلالها يعتمد على مدى ترابط هذه الحجيرات، وهذا ما تقرؤه قياساتي من الخارج. اسحب لتدوير المتاهة، وغيّر درجة الترابط، ثم أدخل السائل من الأعلى.</p>
-      </div>
-      <div class="pore">
-        <div class="pore-card"><canvas id="pore-canvas" width="720" height="540" role="img" aria-label="شبكة ثلاثية الأبعاد دوّارة من المسام تصل بينها ممرات، مع سائل ينتشر من الأعلى"></canvas></div>
-        <div class="pore-card">
-          <label class="demo-ctl">ترابط المسام <output id="pore-c-out">50%</output><input type="range" id="pore-c" min="0" max="100" value="50"></label>
-          <div class="btn-row"><button class="btn" type="button" id="pore-go">أدخل السائل</button><button class="btn ghost" type="button" id="pore-reset">إعادة الضبط</button></div>
-          <p class="demo-read" id="pore-read" aria-live="polite"></p>
-          <div class="pore-legend"><span><i style="background:#3FD0C9"></i>سائل</span><span><i style="background:#8A9BA0"></i>مسام فارغة</span></div>
-          <p class="muted small">رسم توضيحي، وليس محاكاة لصخر حقيقي. الترابط المنخفض يترك جيوباً لا يصلها السائل أبداً، وفوق نقطة تحوّل معينة يعبر السائل المادة كلها.</p>
         </div>
       </div>
     </div>
@@ -1058,6 +1068,90 @@ html[lang="ar"] .site-head .nav.end { -webkit-mask-image: none; mask-image: none
     </div>
   </section>
 
+  <section id="film">
+    <div class="wrap stack" style="gap:1.6rem">
+      <div class="stack">
+        <p class="label t">جرّبها</p>
+        <h2>لون الغشاء الرقيق.</h2>
+        <p class="muted measure">يتغير لون الغشاء الذي يبلغ سمكه بضع مئات من النانومترات كلما نما، لأن الضوء المنعكس عن سطحيه العلوي والسفلي يتداخل. إنها الفيزياء نفسها وراء ألوان فقاعات الصابون والزيت على الماء. حرّك المؤشر لتنمية الغشاء.</p>
+      </div>
+      <div class="film">
+        <div class="film-card film-look">
+          <div class="film-stack" aria-hidden="true"><div class="film-layer" id="tf-layer"></div><div class="film-sub" id="tf-sub"></div></div>
+          <div class="film-swatch" id="tf-swatch" aria-hidden="true"></div>
+          <p class="film-hex"><span id="tf-name">أكسيد على السيليكون</span> <span class="muted" id="tf-hex"></span></p>
+        </div>
+        <div class="film-card">
+          <div class="chips" id="tf-mat" role="group" aria-label="الغشاء والركيزة">
+            <button class="chip" type="button" data-m="0" aria-pressed="true">أكسيد على السيليكون</button>
+            <button class="chip" type="button" data-m="1" aria-pressed="false">نيتريد على السيليكون</button>
+            <button class="chip" type="button" data-m="2" aria-pressed="false">غشاء صابون</button>
+          </div>
+          <label class="demo-ctl">سمك الغشاء <output id="tf-d-out">300 نانومتر</output><input type="range" id="tf-d" min="0" max="1000" step="5" value="300"></label>
+          <svg id="tf-plot" viewBox="0 0 520 240" role="img" aria-label="الانعكاسية مقابل الطول الموجي للغشاء المختار"></svg>
+          <p class="demo-read" id="tf-read" aria-live="polite"></p>
+          <p class="muted small">سقوط عمودي، ومعاملات انكسار من الكتب المرجعية (الأكسيد 1.46، والنيتريد 2.0، والصابون 1.33، والسيليكون نحو 3.9). نموذج مبسّط، وليس قياساً.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="snell">
+    <div class="wrap stack" style="gap:1.6rem">
+      <div class="stack">
+        <p class="label t">جرّبها</p>
+        <h2>كيف ينكسر الضوء، ومتى لا يستطيع الخروج.</h2>
+        <p class="muted measure">يتباطأ الضوء في المواد الكثيفة، وتغيّر السرعة هذا يكسره عند كل سطح. وعند انتقاله من مادة كثيفة إلى أخف منها، توجد زاوية لا يخرج بعدها أي ضوء على الإطلاق. هذا الحبس هو ما ينقل الإنترنت عبر الألياف البصرية، وما يجعل الألماس يتلألأ.</p>
+      </div>
+      <div class="demo">
+        <div class="demo-card"><svg id="sn-svg" viewBox="0 0 520 360" role="img" aria-label="شعاع ضوء يصطدم بسطح بين مادتين، مع الشعاعين المنعكس والمنكسر"></svg></div>
+        <div class="demo-card">
+          <p class="label">يبدأ الضوء في</p>
+          <div class="chips" id="sn-a" role="group" aria-label="يبدأ الضوء في">
+            <button class="chip" type="button" data-v="0" aria-pressed="false">الهواء</button>
+            <button class="chip" type="button" data-v="1" aria-pressed="false">الماء</button>
+            <button class="chip" type="button" data-v="2" aria-pressed="true">الزجاج</button>
+            <button class="chip" type="button" data-v="3" aria-pressed="false">الألماس</button>
+          </div>
+          <p class="label">ويدخل إلى</p>
+          <div class="chips" id="sn-b" role="group" aria-label="ويدخل إلى">
+            <button class="chip" type="button" data-v="0" aria-pressed="true">الهواء</button>
+            <button class="chip" type="button" data-v="1" aria-pressed="false">الماء</button>
+            <button class="chip" type="button" data-v="2" aria-pressed="false">الزجاج</button>
+            <button class="chip" type="button" data-v="3" aria-pressed="false">الألماس</button>
+          </div>
+          <label class="demo-ctl">زاوية الضوء <output id="sn-t-out">30°</output><input type="range" id="sn-t" min="0" max="89" step="1" value="30"></label>
+          <p class="demo-read" id="sn-read" aria-live="polite"></p>
+          <p class="muted small">قانون سنل: n₁ sin θ₁ = n₂ sin θ₂. والانعكاس من معادلات فرينل لضوء غير مستقطب. معاملات الانكسار: الهواء 1.00، الماء 1.33، الزجاج 1.50، الألماس 2.42.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="qdots">
+    <div class="wrap stack" style="gap:1.6rem">
+      <div class="stack">
+        <p class="label t">جرّبها</p>
+        <h2>المواد النانوية: بلورة أصغر، لون مختلف.</h2>
+        <p class="muted measure">صغّر بلورة شبه موصلة إلى بضعة نانومترات ويحدث أمران. تنضغط إلكتروناتها، فيتحول الضوء الذي تبعثه نحو الأزرق. وينتهي جزء كبير من ذراتها على السطح، حيث تحدث الكيمياء. هذه البلورات، المسماة النقاط الكمية، تضيء شاشات التلفاز الحديثة. غيّر الحجم والمادة.</p>
+      </div>
+      <div class="film">
+        <div class="film-card film-look"><svg id="qd-svg" viewBox="0 0 360 430" role="img" aria-label="بلورة نانوية مرسومة ذرةً ذرة، تتوهج باللون الذي تبعثه، وتحتها شريط الطيف"></svg></div>
+        <div class="film-card">
+          <div class="chips" id="qd-mat" role="group" aria-label="المادة">
+            <button class="chip" type="button" data-v="0" aria-pressed="false">كبريتيد الكادميوم</button>
+            <button class="chip" type="button" data-v="1" aria-pressed="true">سيلينيد الكادميوم</button>
+            <button class="chip" type="button" data-v="2" aria-pressed="false">كبريتيد الرصاص</button>
+          </div>
+          <label class="demo-ctl">قطر البلورة <output id="qd-d-out">4.0 نانومتر</output><input type="range" id="qd-d" min="0" max="100" step="1" value="40"></label>
+          <div class="pore-legend"><span><i style="background:#F2B84B"></i>ذرات السطح</span><span><i style="background:#8A9BA0"></i>ذرات داخلية</span></div>
+          <p class="demo-read" id="qd-read" aria-live="polite"></p>
+          <p class="muted small">الأحجام من منحنيات منشورة (Yu et al., Chemistry of Materials, 2003؛ Moreels et al., ACS Nano, 2009). لون التوهج مأخوذ بعد قمة الامتصاص الأولى بقليل. والبلورة مرسومة كشريحة مسطحة تمر بمنتصفها.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section id="capillary">
     <div class="wrap stack" style="gap:1.6rem">
       <div class="stack">
@@ -1082,6 +1176,89 @@ html[lang="ar"] .site-head .nav.end { -webkit-mask-image: none; mask-image: none
     </div>
   </section>
 
+  <section id="wetting">
+    <div class="wrap stack" style="gap:1.6rem">
+      <div class="stack">
+        <p class="label t">جرّبها</p>
+        <h2>هل تتكوّر القطرة أم تنتشر؟</h2>
+        <p class="muted measure">شكل القطرة شدّ وجذب بين السائل الذي يتماسك على نفسه والسطح الذي يسحبه ليتمدد. والزاوية التي تلتقي فيها بالسطح تخبرك من الفائز. أضف ملمساً دقيقاً فيكبر الأثر: هكذا تبقى ورقة اللوتس جافة. والفكرة نفسها عن طاقة السطح هي أساس عرض هانسن أعلاه.</p>
+      </div>
+      <div class="demo">
+        <div class="demo-card"><svg id="wt-svg" viewBox="0 0 520 300" role="img" aria-label="قطرة على سطح، تُظهر زاوية التلامس"></svg></div>
+        <div class="demo-card">
+          <p class="label">سائل</p>
+          <div class="chips" id="wt-liq" role="group" aria-label="السائل">
+            <button class="chip" type="button" data-v="0" aria-pressed="true">الماء</button>
+            <button class="chip" type="button" data-v="1" aria-pressed="false">زيت الزيتون</button>
+          </div>
+          <p class="label">السطح</p>
+          <div class="chips" id="wt-surf" role="group" aria-label="السطح">
+            <button class="chip" type="button" data-v="0" aria-pressed="false">زجاج نظيف</button>
+            <button class="chip" type="button" data-v="1" aria-pressed="false">الأكريليك</button>
+            <button class="chip" type="button" data-v="2" aria-pressed="false">البولي إيثيلين</button>
+            <button class="chip" type="button" data-v="3" aria-pressed="true">التفلون</button>
+            <button class="chip" type="button" data-v="4" aria-pressed="false">شمع الأوراق</button>
+          </div>
+          <div class="chips"><button class="chip" type="button" id="wt-rough" aria-pressed="false">أضف ملمساً دقيقاً</button></div>
+          <p class="demo-read" id="wt-read" aria-live="polite"></p>
+          <p class="muted small">معادلة يونغ مع تقدير أوينز-وندت: γL (1 + cos θ) = 2 (√(γS<sup>d</sup> γL<sup>d</sup>) + √(γS<sup>p</sup> γL<sup>p</sup>)). وأثر الملمس وفق نموذجَي وينزل وكاسي-باكستر. طاقات سطح تقريبية من الكتب الدراسية.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="adsorb">
+    <div class="wrap stack" style="gap:1.6rem">
+      <div class="stack">
+        <p class="label t">جرّبها</p>
+        <h2>كم من الغاز تستطيع المادة المسامية أن تحمل.</h2>
+        <p class="muted measure">للمواد المسامية أسطح داخلية هائلة، وتلتصق بها جزيئات الغاز. وقياس كمية الغاز الملتصقة مع ارتفاع الضغط هو الطريقة التي يقيس بها العلماء المساحة السطحية، وهو أساس مواد التقاط الكربون وأقنعة الغاز. اختر مادة وحرّك الضغط.</p>
+      </div>
+      <div class="demo">
+        <div class="demo-card">
+          <svg id="ad-plot" viewBox="0 0 520 300" role="img" aria-label="منحنى الامتزاز: الغاز المحتجز مقابل الضغط النسبي"></svg>
+          <svg id="ad-strip" viewBox="0 0 520 110" role="img" aria-label="جزيئات غاز تتراكم على سطح عند الضغط المختار"></svg>
+        </div>
+        <div class="demo-card">
+          <div class="chips" id="ad-mat" role="group" aria-label="المادة">
+            <button class="chip" type="button" data-v="0" aria-pressed="true">هلام السيليكا</button>
+            <button class="chip" type="button" data-v="1" aria-pressed="false">الكربون المنشّط</button>
+            <button class="chip" type="button" data-v="2" aria-pressed="false">الزيوليت</button>
+            <button class="chip" type="button" data-v="3" aria-pressed="false">إطار معدني عضوي</button>
+          </div>
+          <div class="chips" id="ad-mod" role="group" aria-label="النموذج">
+            <button class="chip" type="button" data-v="0" aria-pressed="false">لانغموير: طبقة واحدة</button>
+            <button class="chip" type="button" data-v="1" aria-pressed="true">BET: طبقات متعددة</button>
+          </div>
+          <label class="demo-ctl">المساحة السطحية <output id="ad-a-out">500 m²/g</output><input type="range" id="ad-a" min="50" max="4000" step="10" value="500"></label>
+          <label class="demo-ctl">قوة الارتباط <output id="ad-c-out">100</output><input type="range" id="ad-c" min="0" max="100" step="1" value="57"></label>
+          <label class="demo-ctl">ضغط الغاز (P/P₀) <output id="ad-x-out">0.30</output><input type="range" id="ad-x" min="0" max="0.95" step="0.01" value="0.3"></label>
+          <p class="demo-read" id="ad-read" aria-live="polite"></p>
+          <p class="muted small">لانغموير: n = n<sub>m</sub> K x / (1 + K x). BET: n = n<sub>m</sub> C x / ((1 − x)(1 − x + C x))، حيث x = P/P₀. الطبقة الأحادية محسوبة للنيتروجين بمساحة 0.162 نانومتر² لكل جزيء؛ وحجم الغاز في الظروف القياسية.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="pores">
+    <div class="wrap stack" style="gap:1.6rem">
+      <div class="stack">
+        <p class="label t">جرّبها</p>
+        <h2>داخل مادة مسامية.</h2>
+        <p class="muted measure">المادة الصلبة المسامية متاهة من حجيرات صغيرة تصل بينها ممرات ضيقة. ونفاذ السائل خلالها يعتمد على مدى ترابط هذه الحجيرات، وهذا ما تقرؤه قياساتي من الخارج. اسحب لتدوير المتاهة، وغيّر درجة الترابط، ثم أدخل السائل من الأعلى.</p>
+      </div>
+      <div class="pore">
+        <div class="pore-card"><canvas id="pore-canvas" width="720" height="540" role="img" aria-label="شبكة ثلاثية الأبعاد دوّارة من المسام تصل بينها ممرات، مع سائل ينتشر من الأعلى"></canvas></div>
+        <div class="pore-card">
+          <label class="demo-ctl">ترابط المسام <output id="pore-c-out">50%</output><input type="range" id="pore-c" min="0" max="100" value="50"></label>
+          <div class="btn-row"><button class="btn" type="button" id="pore-go">أدخل السائل</button><button class="btn ghost" type="button" id="pore-reset">إعادة الضبط</button></div>
+          <p class="demo-read" id="pore-read" aria-live="polite"></p>
+          <div class="pore-legend"><span><i style="background:#3FD0C9"></i>سائل</span><span><i style="background:#8A9BA0"></i>مسام فارغة</span></div>
+          <p class="muted small">رسم توضيحي، وليس محاكاة لصخر حقيقي. الترابط المنخفض يترك جيوباً لا يصلها السائل أبداً، وفوق نقطة تحوّل معينة يعبر السائل المادة كلها.</p>
+        </div>
+      </div>
+    </div>
+  </section>
 </div>
 
 <!-- PROJECTS -->
@@ -1417,8 +1594,8 @@ html[lang="ar"] .site-head .nav.end { -webkit-mask-image: none; mask-image: none
   </div>
 </footer>
 
-<script src="../content.js?v=20261225h"></script>
-<script src="../content.ar.js?v=20261225h"></script>
+<script src="../content.js?v=20261225i"></script>
+<script src="../content.ar.js?v=20261225i"></script>
 <script src="../bib.js?v=20261224a"></script>
 <script>
 (function () {
@@ -2025,6 +2202,210 @@ html[lang="ar"] .site-head .nav.end { -webkit-mask-image: none; mask-image: none
   capLiq.addEventListener("click", function (e) { var b = e.target.closest(".chip"); if (!b) return; this.querySelectorAll(".chip").forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); }); capL = +b.getAttribute("data-l"); capA.value = CAPL[capL][2]; drawCap(); });
   capD.addEventListener("input", drawCap); capA.addEventListener("input", drawCap); drawCap();
   document.getElementById("theme-btn").addEventListener("click", function () { setTimeout(function () { drawRX(); capDraw(capShown, capCalc()); }, 30); });
+
+  // ---- Lab: shared strings (Arabic build replaces this block) ----
+  var LT2 = { hz: ["1 هرتز", "1 كيلوهرتز", "1 ميغاهرتز", "1 غيغاهرتز", "1 تيراهرتز", "1 بيتاهرتز"], freq: "التردد", perm: "السماحية (مقياس لوغاريتمي)", visible: "مرئي", bands: ["الشحنة الفراغية", "ثنائيات القطب", "الذرات", "الإلكترونات"],
+    frRead: "عند 1 كيلوهرتز: ε′ = {a}. وعند 2.45 غيغاهرتز، حيث تعمل أفران الميكروويف: ε′ = {b} و ε″ = {c}. وفي الضوء المرئي يبلغ معامل الانكسار نحو {n}.",
+    frMat: ["تدور جزيئات الماء بحرية، فيخزّن كثيراً من الشحنة حتى نحو 20 غيغاهرتز. سخّنه فتتحرك القمة إلى الأعلى.", "تتراكم الشحنات عند جدران المسام فتعطي قيمة ظاهرية هائلة لـ ε′ عند الترددات المنخفضة. وهذا هو النظام الذي يقرؤه عملي على المواد المسامية.", "ثنائيات القطب في السلاسل بطيئة وشديدة الحساسية للحرارة. سخّنه نحو نقطة ليونته فتندفع قمة الفقد إلى ترددات أعلى.", "تنزاح الأيونات داخل البلورة فتعطي ε′ بالآلاف. ولهذا يملأ هذا السيراميك معظم المكثفات الخزفية في الهواتف.", "لا ثنائيات قطب حرة ولا شحنات حرة تقريباً، فتبقى ε′ منخفضة وثابتة حتى رنين الأشعة تحت الحمراء وفوق البنفسجية."],
+    deg: "°م", air: "الهواء", water: "الماء", glass: "الزجاج", diamond: "الألماس",
+    snRead: "ينكسر الشعاع من {a}° إلى {b}°، وينعكس {r}% من الضوء.", snTIR: "انعكاس داخلي كلي: بعد {c}° لا يخرج أي ضوء، وينعكس 100%. هكذا تحبس الألياف البصرية الضوء.", snCrit: "من هذه المادة، يُحبس الضوء في الداخل بعد زاوية {c}°.", snBrew: "عند {b}° (زاوية بروستر) يكون الضوء المنعكس مستقطباً تماماً، ولهذا تقلل النظارات المستقطبة الوهج.", snSame: "المادة نفسها على الجانبين، فيمر الضوء مستقيماً.",
+    qdRead: "بلورة قطرها {d} نانومتر تمتص قرب {l} نانومتر وتتوهج عند نحو {e} نانومتر: {c}. تحتوي نحو {N} ذرة، و{s}% منها على السطح.", qdIR: "هذه أشعة تحت حمراء لا تراها العين، وتُستخدم في الرؤية الليلية والاتصالات.",
+    col: ["قريب من فوق البنفسجي", "بنفسجي", "أزرق", "أخضر", "أصفر", "برتقالي", "أحمر", "أشعة تحت حمراء"], uv: "فوق البنفسجي", vis: "مرئي", ir: "تحت الأحمر", nm: "نانومتر",
+    liq: ["الماء", "زيت الزيتون"], surf: ["الزجاج النظيف", "الأكريليك", "البولي إيثيلين", "التفلون", "شمع الأوراق"], wtRead: "{L} على {S}: زاوية التلامس {t}°.",
+    wtV: ["ينتشر في طبقة رقيقة. السطح يحب هذا السائل.", "يبلل السطح.", "يتكوّر. السطح يطرده.", "يتدحرج مثل كرة: سطح فائق الطرد للماء، مثل ورقة اللوتس."], wtTex: "الملمس يضخّم ما يفعله السطح المستوي أصلاً.",
+    adX: "الضغط النسبي، P/P₀", adY: "الغاز المحتجز، سم³/غ", adRead: "عند P/P₀ = {x} يحتجز نحو {v} سم³ من الغاز لكل غرام، بعمق {L} طبقة. والغرام الواحد فيه {A} م² من السطح، أي نحو {t} ملعب تنس.", adMod: ["لانغموير يتوقف عند طبقة واحدة، وهذا معتاد في المسام الدقيقة للزيوليت والأطر والكربون.", "BET يواصل تكديس الطبقات، وهذا معتاد في الأسطح المفتوحة مثل السيليكا."] };
+  function labPick(id, cb) { var g = document.getElementById(id); g.addEventListener("click", function (e) { var b = e.target.closest(".chip"); if (!b) return; g.querySelectorAll(".chip").forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); }); cb(+b.getAttribute("data-v")); }); }
+  function labCss(n) { return getComputedStyle(document.documentElement).getPropertyValue(n).trim(); }
+  function labClear(s) { while (s.firstChild) s.removeChild(s.firstChild); }
+  function labNum(v) { var a = Math.abs(v); return a >= 1000 ? Math.round(v).toLocaleString("en-US") : a >= 10 ? v.toFixed(1) : a >= 0.01 ? v.toFixed(2) : v.toExponential(1); }
+  var labReduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // ---- Lab: frequency regimes, 1 Hz to ultraviolet ----
+  // [sigma S/m, space charge [de, tau, alpha] | null, dipoles [de, tau, alpha, Ea J/mol] | null, atoms [de, f0, gamma], electrons [de, f0, gamma], Ea of conduction]
+  var FRM = [[1e-3, null, [75, 8.3e-12, 0, 16e3], [1.5, 5e12, 5e12], [0.78, 2.2e15, 2.2e15], 20e3],
+             [1e-2, [3000, 1e-5, 0.4], [12, 8.3e-12, 0, 16e3], [3, 3e13, 3e13], [1.25, 2.5e15, 2.5e15], 20e3],
+             [1e-12, null, [5, 1e-4, 0.5, 120e3], [0.5, 3e13, 3e13], [1.2, 2.5e15, 2.5e15], 80e3],
+             [1e-9, null, [800, 1e-10, 0.3, 5e3], [500, 3e12, 3e12], [3.9, 1.7e15, 6e14], 60e3],
+             [1e-13, null, null, [1.7, 3e13, 2e13], [1.1, 2.8e15, 2.8e15], 80e3]];
+  var frM = 0, frOn = [1, 1, 1, 1], frT = document.getElementById("fr-t"), frPlot = document.getElementById("fr-plot");
+  function frEps(f, m, T) {
+    var w = 2 * Math.PI * f, re = 1, im = 0, k = 1 / 8.314 * (1 / (T + 273.15) - 1 / 298.15);
+    var sig = m[0] * Math.exp(-m[5] * k);
+    function cc(p, tau) { var x = Math.pow(w * tau, 1 - p[2]), ph = (1 - p[2]) * Math.PI / 2, a = 1 + x * Math.cos(ph), b = x * Math.sin(ph), D = a * a + b * b; re += p[0] * a / D; im += p[0] * b / D; }
+    function lor(p) { var w0 = 2 * Math.PI * p[1], g = 2 * Math.PI * p[2], u = w0 * w0 - w * w, D = u * u + g * g * w * w; re += p[0] * w0 * w0 * u / D; im += p[0] * w0 * w0 * g * w / D; }
+    if (frOn[0]) { im += sig / (8.854e-12 * w); if (m[1]) cc(m[1], m[1][1] * m[0] / sig); }
+    if (frOn[1] && m[2]) cc(m[2], m[2][1] * Math.exp(m[2][3] * k));
+    if (frOn[2]) lor(m[3]);
+    if (frOn[3]) lor(m[4]);
+    return [re, im];
+  }
+  function drawFR() {
+    var line = labCss("--line"), teal = labCss("--teal"), amber = labCss("--amber"), m = FRM[frM], T = +frT.value;
+    document.getElementById("fr-t-out").textContent = T + " " + LT2.deg;
+    labClear(frPlot);
+    var L = 64, R = 1020, Tp = 30, B = 340, F1 = 16, Y0 = -3, Y1 = 5;
+    function X(lf) { return L + (R - L) * lf / F1; } function Y(v) { var l = Math.log10(Math.max(v, 1e-3)); return B - (Math.min(l, Y1) - Y0) / (Y1 - Y0) * (B - Tp); }
+    [[0, 5], [5, 11], [11, 14.3], [14.3, 16]].forEach(function (b, i) { frPlot.appendChild(sv("rect", { x: X(b[0]), y: Tp, width: X(b[1]) - X(b[0]), height: B - Tp, fill: i % 2 ? "currentColor" : "none", "fill-opacity": "0.04" })); svgTxt(frPlot, (X(b[0]) + X(b[1])) / 2, Tp - 10, LT2.bands[i], { "text-anchor": "middle" }); });
+    var gd = sv("linearGradient", { id: "fr-rain", x1: "0", x2: "1", y1: "0", y2: "0" });
+    [[0, "#7a00c8"], [0.2, "#2b4bff"], [0.45, "#1fbf3f"], [0.65, "#e8d800"], [0.82, "#ff8a00"], [1, "#e8100a"]].forEach(function (g) { gd.appendChild(sv("stop", { offset: g[0], "stop-color": g[1] })); });
+    var defs = sv("defs", {}); defs.appendChild(gd); frPlot.appendChild(defs);
+    var v0 = Math.log10(3.8e14), v1 = Math.log10(7.9e14);
+    frPlot.appendChild(sv("rect", { x: X(v0), y: B - 6, width: X(v1) - X(v0), height: 6, fill: "url(#fr-rain)" }));
+    for (var d = 0; d <= 15; d += 3) { frPlot.appendChild(sv("line", { x1: X(d), x2: X(d), y1: Tp, y2: B, stroke: line })); svgTxt(frPlot, X(d), B + 18, LT2.hz[d / 3], { "text-anchor": d === 0 ? "start" : "middle" }); }
+    for (var y = Y0; y <= Y1; y += 2) { frPlot.appendChild(sv("line", { x1: L, x2: R, y1: Y(Math.pow(10, y)), y2: Y(Math.pow(10, y)), stroke: line, "stroke-dasharray": "2 4" })); svgTxt(frPlot, L - 8, Y(Math.pow(10, y)) + 4, y === 0 ? "1" : "10" + (y < 0 ? "⁻" : "") + "⁰¹²³⁴⁵⁶⁷⁸⁹"[Math.abs(y)], { "text-anchor": "end" }); }
+    frPlot.appendChild(sv("line", { x1: L, x2: R, y1: B, y2: B, stroke: line }));
+    svgTxt(frPlot, (L + R) / 2, 392, LT2.freq, { "text-anchor": "middle" });
+    svgTxt(frPlot, 16, (Tp + B) / 2, LT2.perm, { "text-anchor": "middle", transform: "rotate(-90 16 " + (Tp + B) / 2 + ")" });
+    var p1 = [], p2 = [];
+    for (var i = 0; i <= 640; i++) { var lf = F1 * i / 640, e = frEps(Math.pow(10, lf), m, T); p1.push(X(lf).toFixed(1) + "," + Y(e[0]).toFixed(1)); p2.push(X(lf).toFixed(1) + "," + Y(e[1]).toFixed(1)); }
+    frPlot.appendChild(sv("polyline", { points: p1.join(" "), fill: "none", stroke: teal, "stroke-width": 3, "stroke-linejoin": "round" }));
+    frPlot.appendChild(sv("polyline", { points: p2.join(" "), fill: "none", stroke: amber, "stroke-width": 3, "stroke-linejoin": "round" }));
+    var e1 = frEps(1e3, m, T), e2 = frEps(2.45e9, m, T), e3 = frEps(5.45e14, m, T), n = Math.sqrt((Math.sqrt(e3[0] * e3[0] + e3[1] * e3[1]) + e3[0]) / 2);
+    document.getElementById("fr-read").textContent = LT2.frRead.replace("{a}", labNum(e1[0])).replace("{b}", labNum(e2[0])).replace("{c}", labNum(e2[1])).replace("{n}", n.toFixed(2)) + " " + LT2.frMat[frM];
+  }
+  labPick("fr-mat", function (v) { frM = v; drawFR(); });
+  document.getElementById("fr-mech").addEventListener("click", function (e) { var b = e.target.closest(".chip"); if (!b) return; var on = b.getAttribute("aria-pressed") !== "true"; b.setAttribute("aria-pressed", on ? "true" : "false"); frOn[+b.getAttribute("data-v")] = on ? 1 : 0; drawFR(); });
+  frT.addEventListener("input", drawFR); drawFR();
+
+  // ---- Lab: Snell's law and total internal reflection ----
+  var SNN = [1.0, 1.33, 1.5, 2.42], snA = 2, snB = 0, snT = document.getElementById("sn-t"), snSvg = document.getElementById("sn-svg");
+  function drawSN() {
+    var ink = labCss("--ink"), line = labCss("--line"), amber = labCss("--amber"), n1 = SNN[snA], n2 = SNN[snB], t1 = +snT.value * Math.PI / 180;
+    document.getElementById("sn-t-out").textContent = snT.value + "°";
+    var s2 = n1 / n2 * Math.sin(t1), tir = s2 > 1, t2 = tir ? 0 : Math.asin(s2), c1 = Math.cos(t1), c2 = Math.cos(t2);
+    var rs = tir ? 1 : Math.pow((n1 * c1 - n2 * c2) / (n1 * c1 + n2 * c2), 2), rp = tir ? 1 : Math.pow((n1 * c2 - n2 * c1) / (n1 * c2 + n2 * c1), 2), Rf = (rs + rp) / 2;
+    labClear(snSvg);
+    var cx = 260, cy = 180, Lr = 170, names = [LT2.air, LT2.water, LT2.glass, LT2.diamond];
+    snSvg.appendChild(sv("rect", { x: 0, y: 0, width: 520, height: cy, fill: "#7FB2E6", "fill-opacity": ((n1 - 1) * 0.18).toFixed(2) }));
+    snSvg.appendChild(sv("rect", { x: 0, y: cy, width: 520, height: 180, fill: "#7FB2E6", "fill-opacity": ((n2 - 1) * 0.18).toFixed(2) }));
+    snSvg.appendChild(sv("line", { x1: 0, x2: 520, y1: cy, y2: cy, stroke: ink, "stroke-opacity": "0.5" }));
+    snSvg.appendChild(sv("line", { x1: cx, x2: cx, y1: 10, y2: 350, stroke: line, "stroke-dasharray": "5 5" }));
+    svgTxt(snSvg, 12, 22, names[snA] + "  n = " + n1.toFixed(2)); svgTxt(snSvg, 12, 346, names[snB] + "  n = " + n2.toFixed(2));
+    function ray(x2, y2, op, w) { snSvg.appendChild(sv("line", { x1: cx, y1: cy, x2: x2, y2: y2, stroke: amber, "stroke-width": w, "stroke-opacity": op.toFixed(2), "stroke-linecap": "round" })); }
+    snSvg.appendChild(sv("line", { x1: cx - Lr * Math.sin(t1), y1: cy - Lr * Math.cos(t1), x2: cx, y2: cy, stroke: amber, "stroke-width": 4, "stroke-linecap": "round" }));
+    ray(cx + Lr * Math.sin(t1), cy - Lr * Math.cos(t1), 0.15 + 0.85 * Rf, 1 + 3 * Rf);
+    if (!tir) ray(cx + Lr * Math.sin(t2), cy + Lr * Math.cos(t2), Math.max(0.15, 1 - Rf), 1 + 3 * (1 - Rf));
+    svgTxt(snSvg, cx - 18, cy - 46, "θ₁", { "text-anchor": "end" }); if (!tir) svgTxt(snSvg, cx + 18, cy + 56, "θ₂");
+    var out, crit = n1 > n2 ? Math.asin(n2 / n1) * 180 / Math.PI : null, brew = Math.atan(n2 / n1) * 180 / Math.PI;
+    if (n1 === n2) out = LT2.snSame;
+    else if (tir) out = LT2.snTIR.replace("{c}", crit.toFixed(1));
+    else out = LT2.snRead.replace("{a}", snT.value).replace("{b}", (t2 * 180 / Math.PI).toFixed(1)).replace("{r}", (Rf * 100).toFixed(1)) + " " + (crit ? LT2.snCrit.replace("{c}", crit.toFixed(1)) : LT2.snBrew.replace("{b}", brew.toFixed(1)));
+    document.getElementById("sn-read").textContent = out;
+  }
+  labPick("sn-a", function (v) { snA = v; drawSN(); }); labPick("sn-b", function (v) { snB = v; drawSN(); });
+  snT.addEventListener("input", drawSN); drawSN();
+
+  // ---- Lab: quantum dots, size and surface ----
+  function yuCdSe(l) { return 1.6122e-9 * Math.pow(l, 4) - 2.6575e-6 * Math.pow(l, 3) + 1.6242e-3 * l * l - 0.4277 * l + 41.57; }
+  function yuCdS(l) { return -6.6521e-8 * Math.pow(l, 3) + 1.9557e-4 * l * l - 9.2352e-2 * l + 13.29; }
+  function invert(fn, d, lo, hi) { for (var i = 0; i < 50; i++) { var mid = (lo + hi) / 2; if (fn(mid) < d) lo = mid; else hi = mid; } return (lo + hi) / 2; }
+  var QDM = [{ r: [2.1, 5.2], lam: function (d) { return invert(yuCdS, d, 330, 470); }, stokes: 12, rho: 40.6 },
+             { r: [2.0, 7.5], lam: function (d) { return invert(yuCdSe, d, 440, 660); }, stokes: 15, rho: 36.6 },
+             { r: [2.5, 9.0], lam: function (d) { return 1240 / (0.41 + 1 / (0.0252 * d * d + 0.283 * d)); }, stokes: 40, rho: 38.2 }];
+  var qdM = 1, qdD = document.getElementById("qd-d"), qdSvg = document.getElementById("qd-svg");
+  function specRGB(l) {
+    if (l < 380 || l > 780) return null;
+    var c = cmf(l), r = 3.2406 * c[0] - 1.5372 * c[1] - 0.4986 * c[2], g = -0.9689 * c[0] + 1.8758 * c[1] + 0.0415 * c[2], b = 0.0557 * c[0] - 0.2040 * c[1] + 1.0570 * c[2];
+    r = Math.max(0, r); g = Math.max(0, g); b = Math.max(0, b); var mx = Math.max(r, g, b, 1e-6), fade = l < 420 ? 0.35 + 0.65 * (l - 380) / 40 : l > 700 ? 0.35 + 0.65 * (780 - l) / 80 : 1;
+    return "rgb(" + [r, g, b].map(function (v) { return gam(v / mx * fade); }).join(",") + ")";
+  }
+  function drawQD() {
+    var q = QDM[qdM], d = q.r[0] + (q.r[1] - q.r[0]) * qdD.value / 100, la = q.lam(d), le = la + q.stokes, col = specRGB(le);
+    document.getElementById("qd-d-out").textContent = d.toFixed(1) + " " + LT2.nm;
+    labClear(qdSvg);
+    var cx = 180, cy = 170, Rp = d * 16, sp = 0.42 * 16, defs = sv("defs", {}), rg = sv("radialGradient", { id: "qd-glow" });
+    rg.appendChild(sv("stop", { offset: "0.45", "stop-color": col || "#6b3a3a", "stop-opacity": col ? "0.85" : "0.5" }));
+    rg.appendChild(sv("stop", { offset: "1", "stop-color": col || "#6b3a3a", "stop-opacity": "0" }));
+    defs.appendChild(rg); qdSvg.appendChild(defs);
+    qdSvg.appendChild(sv("circle", { cx: cx, cy: cy, r: Rp * 1.65, fill: "url(#qd-glow)" }));
+    var g = sv("g", {}), row = 0;
+    for (var y = -Rp; y <= Rp; y += sp * 0.866, row++) {
+      for (var x = -Rp + (row % 2 ? sp / 2 : 0); x <= Rp; x += sp) {
+        var r = Math.sqrt(x * x + y * y); if (r > Rp) continue;
+        var surf = r > Rp - sp * 0.95, kind = (Math.round((x + Rp) / sp) + row) % 2;
+        g.appendChild(sv("circle", { cx: (cx + x).toFixed(1), cy: (cy + y).toFixed(1), r: (sp * (kind ? 0.36 : 0.44)).toFixed(1), fill: surf ? "#F2B84B" : kind ? "#C9D3D8" : "#8A9BA0" }));
+      }
+    }
+    qdSvg.appendChild(g);
+    var bx0 = 20, bx1 = 340, by = 372, l0 = 300, l1 = 2000;
+    function BX(l) { return bx0 + (bx1 - bx0) * (Math.min(Math.max(l, l0), l1) - l0) / (l1 - l0); }
+    var gd = sv("linearGradient", { id: "qd-rain", x1: "0", x2: "1", y1: "0", y2: "0" });
+    [[0, "#7a00c8"], [0.2, "#2b4bff"], [0.45, "#1fbf3f"], [0.65, "#e8d800"], [0.82, "#ff8a00"], [1, "#e8100a"]].forEach(function (s) { gd.appendChild(sv("stop", { offset: s[0], "stop-color": s[1] })); });
+    defs.appendChild(gd);
+    qdSvg.appendChild(sv("rect", { x: bx0, y: by, width: bx1 - bx0, height: 14, fill: "currentColor", "fill-opacity": "0.12" }));
+    qdSvg.appendChild(sv("rect", { x: BX(380), y: by, width: BX(780) - BX(380), height: 14, fill: "url(#qd-rain)" }));
+    svgTxt(qdSvg, BX(330), by + 32, LT2.uv, { "text-anchor": "middle" }); svgTxt(qdSvg, BX(580), by + 32, LT2.vis, { "text-anchor": "middle" }); svgTxt(qdSvg, BX(1400), by + 32, LT2.ir, { "text-anchor": "middle" });
+    var mx = BX(le); qdSvg.appendChild(sv("path", { d: "M" + mx + "," + (by - 2) + " l-7,-12 l14,0 Z", fill: labCss("--ink") }));
+    var vol = Math.PI / 6 * d * d * d, N = Math.round(q.rho * vol), inner = Math.max(0, d - 0.6), sfrac = 1 - Math.pow(inner / d, 3);
+    var ci = le < 400 ? 0 : le < 450 ? 1 : le < 495 ? 2 : le < 570 ? 3 : le < 590 ? 4 : le < 620 ? 5 : le < 750 ? 6 : 7;
+    document.getElementById("qd-read").textContent = LT2.qdRead.replace("{d}", d.toFixed(1)).replace("{l}", la.toFixed(0)).replace("{e}", le.toFixed(0)).replace("{c}", LT2.col[ci]).replace("{N}", N.toLocaleString("en-US")).replace("{s}", (sfrac * 100).toFixed(0)) + (ci === 7 ? " " + LT2.qdIR : "");
+  }
+  labPick("qd-mat", function (v) { qdM = v; drawQD(); }); qdD.addEventListener("input", drawQD); drawQD();
+
+  // ---- Lab: droplets, contact angle and texture ----
+  var WTL = [[72.8, 21.8, 51.0], [32, 30, 2]], WTS = [[30, 45], [35.9, 5.4], [33, 0], [18, 0], [25, 0]], wtL = 0, wtS = 3, wtR = false, wtSvg = document.getElementById("wt-svg");
+  function drawWT() {
+    var l = WTL[wtL], s = WTS[wtS], c = 2 * (Math.sqrt(s[0] * l[1]) + Math.sqrt(s[1] * l[2])) / l[0] - 1; c = Math.max(-1, Math.min(1, c));
+    var flat = Math.acos(c), cr = c;
+    if (wtR) cr = flat < Math.PI / 2 ? Math.min(1, 1.8 * c) : 0.12 * (c + 1) - 1;
+    var th = Math.acos(Math.max(-1, Math.min(1, cr))), deg = th * 180 / Math.PI, thd = Math.max(5, Math.min(175, deg)) * Math.PI / 180;
+    var ink = labCss("--ink"), line = labCss("--line"), amber = labCss("--amber"), liq = wtL ? "#E3C26A" : "#3FD0C9";
+    labClear(wtSvg);
+    var ys = wtR ? 222 : 230, cx = 260, r0 = 50, V = 4 / 3 * Math.PI * r0 * r0 * r0, k = Math.cos(thd), Rr = Math.pow(3 * V / (Math.PI * (2 - 3 * k + k * k * k)), 1 / 3), a = Rr * Math.sin(thd);
+    wtSvg.appendChild(sv("rect", { x: 0, y: 230, width: 520, height: 70, fill: "currentColor", "fill-opacity": "0.14" }));
+    if (wtR && deg < 90) wtSvg.appendChild(sv("rect", { x: cx - a, y: 222, width: 2 * a, height: 8, fill: liq, "fill-opacity": "0.8" }));
+    if (wtR) for (var x = 4; x < 520; x += 14) wtSvg.appendChild(sv("rect", { x: x, y: 222, width: 6, height: 8, fill: "currentColor", "fill-opacity": "0.35" }));
+    wtSvg.appendChild(sv("path", { d: "M" + (cx - a).toFixed(1) + "," + ys + " A" + Rr.toFixed(1) + "," + Rr.toFixed(1) + " 0 " + (thd > Math.PI / 2 ? 1 : 0) + " 1 " + (cx + a).toFixed(1) + "," + ys + " Z", fill: liq, "fill-opacity": "0.8", stroke: liq }));
+    var tx = cx + a, ty = ys;
+    wtSvg.appendChild(sv("line", { x1: tx, y1: ty, x2: tx - 46 * Math.cos(thd), y2: ty - 46 * Math.sin(thd), stroke: amber, "stroke-width": 2.5 }));
+    wtSvg.appendChild(sv("line", { x1: tx, y1: ty, x2: tx - 46, y2: ty, stroke: amber, "stroke-width": 2.5 }));
+    wtSvg.appendChild(sv("path", { d: "M" + (tx - 26) + "," + ty + " A26,26 0 0 1 " + (tx - 26 * Math.cos(thd)).toFixed(1) + "," + (ty - 26 * Math.sin(thd)).toFixed(1), fill: "none", stroke: ink, "stroke-width": 1.5 }));
+    var lx = thd < 0.5 ? tx + 10 : tx - 46 * Math.cos(thd / 2), ly = thd < 0.5 ? ty - 14 : ty - 46 * Math.sin(thd / 2); svgTxt(wtSvg, lx, ly, Math.round(deg) + "°", { "font-size": "14", fill: ink, "text-anchor": thd < 0.5 ? "start" : "middle" });
+    var v = deg < 10 ? 0 : deg < 90 ? 1 : deg < 150 ? 2 : 3;
+    document.getElementById("wt-read").textContent = LT2.wtRead.replace("{L}", LT2.liq[wtL]).replace("{S}", LT2.surf[wtS]).replace("{t}", Math.round(deg)) + " " + LT2.wtV[v] + (wtR ? " " + LT2.wtTex : "");
+  }
+  labPick("wt-liq", function (v) { wtL = v; drawWT(); }); labPick("wt-surf", function (v) { wtS = v; drawWT(); });
+  document.getElementById("wt-rough").addEventListener("click", function () { wtR = !wtR; this.setAttribute("aria-pressed", wtR ? "true" : "false"); drawWT(); });
+  drawWT();
+
+  // ---- Lab: gas adsorption, Langmuir and BET ----
+  var ADP = [[1, 500, 100], [0, 1200, 200], [0, 700, 2000], [0, 3000, 100]], adMod = 1;
+  var adA = document.getElementById("ad-a"), adC = document.getElementById("ad-c"), adX = document.getElementById("ad-x"), adPlot = document.getElementById("ad-plot"), adStrip = document.getElementById("ad-strip");
+  function adK() { return Math.round(Math.pow(10, 0.3 + 3 * adC.value / 100)); }
+  function adN(x, K) { return adMod ? K * x / ((1 - x) * (1 - x + K * x)) : K * x / (1 + K * x); }
+  function drawAD() {
+    var line = labCss("--line"), teal = labCss("--teal"), amber = labCss("--amber"), A = +adA.value, K = adK(), x0 = +adX.value, nm = A * 0.22976;
+    document.getElementById("ad-a-out").textContent = A + " m²/g"; document.getElementById("ad-c-out").textContent = K; document.getElementById("ad-x-out").textContent = x0.toFixed(2);
+    labClear(adPlot);
+    var L = 56, R = 505, T = 14, B = 254, top = 0;
+    for (var i = 0; i <= 95; i++) top = Math.max(top, nm * adN(i / 100, K));
+    var step = [10, 20, 50, 100, 200, 500, 1000, 2000, 5000].filter(function (s) { return top / s <= 5; })[0] || 10000, ymax = Math.ceil(top / step) * step;
+    function X(x) { return L + (R - L) * x; } function Y(v) { return B - v / ymax * (B - T); }
+    for (var v = 0; v <= ymax; v += step) { adPlot.appendChild(sv("line", { x1: L, x2: R, y1: Y(v), y2: Y(v), stroke: line })); svgTxt(adPlot, L - 6, Y(v) + 4, v, { "text-anchor": "end" }); }
+    [0, 0.2, 0.4, 0.6, 0.8, 1].forEach(function (x) { svgTxt(adPlot, X(x), B + 18, x.toFixed(1), { "text-anchor": "middle" }); });
+    svgTxt(adPlot, (L + R) / 2, 294, LT2.adX, { "text-anchor": "middle" });
+    svgTxt(adPlot, 14, (T + B) / 2, LT2.adY, { "text-anchor": "middle", transform: "rotate(-90 14 " + (T + B) / 2 + ")" });
+    adPlot.appendChild(sv("line", { x1: L, x2: R, y1: Y(nm), y2: Y(nm), stroke: amber, "stroke-dasharray": "5 5" }));
+    var pts = []; for (var j = 0; j <= 190; j++) { var x = j / 200; pts.push(X(x).toFixed(1) + "," + Y(nm * adN(x, K)).toFixed(1)); }
+    adPlot.appendChild(sv("polyline", { points: pts.join(" "), fill: "none", stroke: teal, "stroke-width": 3, "stroke-linejoin": "round" }));
+    var n0 = adN(x0, K), lay = n0;
+    adPlot.appendChild(sv("circle", { cx: X(x0), cy: Y(nm * n0), r: 6, fill: amber }));
+    labClear(adStrip);
+    adStrip.appendChild(sv("rect", { x: 0, y: 96, width: 520, height: 14, fill: "currentColor", "fill-opacity": "0.25" }));
+    for (var c = 0; c < 43; c++) {
+      var h = ((c * 7919) % 97) / 97, full = Math.floor(lay), frac = lay - full, cnt = Math.min(7, full + (h < frac ? 1 : 0));
+      for (var s = 0; s < cnt; s++) adStrip.appendChild(sv("circle", { cx: 8 + c * 12, cy: 90 - s * 12, r: 5, fill: teal, "fill-opacity": (0.95 - s * 0.1).toFixed(2) }));
+    }
+    document.getElementById("ad-read").textContent = LT2.adRead.replace("{x}", x0.toFixed(2)).replace("{v}", Math.round(nm * n0).toLocaleString("en-US")).replace("{L}", lay.toFixed(lay < 10 ? 2 : 0)).replace("{A}", A.toLocaleString("en-US")).replace("{t}", (A / 261).toFixed(A < 2610 ? 1 : 0)) + " " + LT2.adMod[adMod];
+  }
+  function adSetModel(v) { adMod = v; document.querySelectorAll("#ad-mod .chip").forEach(function (b) { b.setAttribute("aria-pressed", +b.getAttribute("data-v") === v ? "true" : "false"); }); }
+  labPick("ad-mat", function (v) { var p = ADP[v]; adSetModel(p[0]); adA.value = p[1]; adC.value = Math.round((Math.log10(p[2]) - 0.3) / 3 * 100); drawAD(); });
+  labPick("ad-mod", function (v) { adMod = v; drawAD(); });
+  [adA, adC, adX].forEach(function (c) { c.addEventListener("input", drawAD); }); drawAD();
+
+  // ---- Lab: menu and theme redraw ----
+  document.getElementById("lab-menu").addEventListener("click", function (e) { var b = e.target.closest("[data-go]"); if (!b) return; var t = document.getElementById(b.getAttribute("data-go")); if (t) { t.scrollIntoView({ behavior: labReduce ? "auto" : "smooth" }); var h = t.querySelector("h2"); if (h) { h.setAttribute("tabindex", "-1"); h.focus({ preventScroll: true }); } } });
+  document.getElementById("theme-btn").addEventListener("click", function () { setTimeout(function () { drawFR(); drawSN(); drawQD(); drawWT(); drawAD(); }, 30); });
   show();
 })();
 </script>

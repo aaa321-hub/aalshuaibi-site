@@ -115,5 +115,5 @@ open(os.path.join(ROOT, 'ar', 'index.html'), 'w', encoding='utf-8').write(out)
 m = sorted(set(x for x in missing if 'MENU' not in x))
 unused_js = [a for a, b in A.JS if a not in used_js]
 print('ar/index.html written,', len(out) // 1024, 'KB')
-print('untranslated text (%d):' % len(m)); [print('  -', x[:120]) for x in m]
+print('untranslated text (%d):' % len(m)); [print('  -', x[:120]) for x in m]; open('/tmp/ar_missing.json','w').write(json.dumps(m, ensure_ascii=False))
 print('script replacements not found (%d):' % len(unused_js)); [print('  -', x[:120]) for x in unused_js]
