@@ -27,3 +27,6 @@ Personal website of Abdullah AlShuaibi. Static site served by GitHub Pages.
 ## Role-tailored links, case studies, kit
 - `?for=process`, `?for=optics`, `?for=materials` reorder the home page and projects (data in `content.js` → `roles`).
 - Case studies: `content.js` → `cases`. Bios: `content.js` → `bios`. BibTeX: `tools/bib-data.txt` + `python3 tools/make-bib.py` → `bib.js`.
+
+## Publishing
+Pages publishes through `.github/workflows/deploy.yml`: the checks run first and the site goes live only if they pass. Monthly link check and Wayback archive: `monthly.yml`. Uptime: `uptime.yml`. Weekly snapshot tag: `snapshot.yml`. Dependabot keeps the actions current. IndexNow key file: the 32-character .txt file at the root.
