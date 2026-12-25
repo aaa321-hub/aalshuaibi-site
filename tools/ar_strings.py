@@ -4,6 +4,28 @@
 # JS: exact replacements inside the page scripts. RAW: exact replacements in the page markup, applied first.
 
 TEXT = {
+    'Explain it simply': 'اشرحها ببساطة',
+    'I figure out what happens where two materials touch, and I build new ways to measure it. That work has led to published papers, two inventions reported to Cornell, and new ventures.': 'أبحث فيما يحدث حيث تتلامس مادتان، وأبتكر طرقاً جديدة لقياسه. وقد أثمر هذا العمل أوراقاً منشورة، واختراعين قُدّم الإفصاح عنهما إلى كورنيل، ومشاريع ريادية جديدة.',
+    "Liquids moving through tiny holes inside solid materials decide how well batteries, fuel cells and underground storage work, but you usually can't see inside. I found a way to tell how the holes connect, and what their surfaces are like, by measuring from the outside.": 'حركة السوائل داخل الثقوب الدقيقة في المواد الصلبة تحدد كفاءة البطاريات وخلايا الوقود والتخزين تحت الأرض، لكن رؤية ما بداخلها صعبة عادة. وجدتُ طريقة لمعرفة كيف تترابط هذه الثقوب وطبيعة أسطحها، بالقياس من الخارج.',
+    'Some tiny particles collect where oil meets water and hold the mixture steady, like a much stronger version of what keeps mayonnaise from separating. With my Cornell lab I worked on particles designed to do this well.': 'بعض الجسيمات الدقيقة تتجمع حيث يلتقي الزيت بالماء وتُبقي الخليط ثابتاً، كنسخة أقوى بكثير مما يمنع المايونيز من الانفصال. عملتُ مع مختبري في كورنيل على جسيمات مصممة لتؤدي ذلك بكفاءة.',
+    'I started in electronics: building encryption circuits on reprogrammable chips, then making new kinds of transistors in a cleanroom at KAUST. Recent work with collaborators applies this to keeping connected devices and next-generation wireless networks secure.': 'بدأتُ في الإلكترونيات: بناء دوائر للتشفير على شرائح قابلة لإعادة البرمجة، ثم صنع أنواع جديدة من الترانزستورات في غرفة نظيفة في كاوست. ويطبّق عملي الأحدث مع متعاونين ذلك على حماية الأجهزة المتصلة وشبكات الاتصال اللاسلكي من الجيل القادم.',
+    'Inside a porous material.': 'داخل مادة مسامية.',
+    'A porous solid is a maze of small chambers joined by narrow throats. Whether a liquid gets through depends on how well those chambers connect, which is what my measurements read from the outside. Drag to turn the maze, change the connectivity, and let the liquid in from the top.': 'المادة الصلبة المسامية متاهة من حجيرات صغيرة تصل بينها ممرات ضيقة. ونفاذ السائل خلالها يعتمد على مدى ترابط هذه الحجيرات، وهذا ما تقرؤه قياساتي من الخارج. اسحب لتدوير المتاهة، وغيّر درجة الترابط، ثم أدخل السائل من الأعلى.',
+    'Let the liquid in': 'أدخل السائل',
+    'Reset': 'إعادة الضبط',
+    'Liquid': 'سائل',
+    'Empty pore': 'مسام فارغة',
+    'An illustration, not a simulation of a real rock. Low connectivity leaves pockets the liquid never reaches; above a tipping point it flows straight through.': 'رسم توضيحي، وليس محاكاة لصخر حقيقي. الترابط المنخفض يترك جيوباً لا يصلها السائل أبداً، وفوق نقطة تحوّل معينة يعبر السائل المادة كلها.',
+    'Publications by year and topic': 'المنشورات حسب السنة والموضوع',
+    'Keyboard shortcuts': 'اختصارات لوحة المفاتيح',
+    'Search the site': 'البحث في الموقع',
+    'Show this list': 'عرض هذه القائمة',
+    'Close': 'إغلاق',
+    'Engineering work': 'العمل الهندسي',
+    'Projects': 'المشاريع',
+    'Contact': 'تواصل',
+    'Research': 'الأبحاث',
+    'Home': 'الرئيسية',
     'Privacy': 'الخصوصية',
     'Download QR code': 'تنزيل رمز QR',
     'The color of a thin film.': 'لون الغشاء الرقيق.',
@@ -268,6 +290,7 @@ TEXT = {
 }
 
 ATTR = {
+    'Rotating 3D network of pores joined by throats, with liquid spreading from the top': 'شبكة ثلاثية الأبعاد دوّارة من المسام تصل بينها ممرات، مع سائل ينتشر من الأعلى',
     'Film and substrate': 'الغشاء والركيزة',
     'Reflectance against wavelength for the chosen film': 'الانعكاسية مقابل الطول الموجي للغشاء المختار',
  "Abdullah AlShuaibi, Ph.D. (Cornell): materials scientist and hardware engineer working on thin film process at Intel. Research, papers, and ventures.": "عبدالله الشعيبي، دكتوراه من جامعة كورنيل: عالم مواد ومهندس أجهزة يعمل في عمليات الأغشية الرقيقة في إنتل. أبحاث وأوراق علمية ومشاريع ريادية.",
@@ -307,6 +330,17 @@ KEEP = {
 
 # Exact replacements inside the page scripts (left: English page, right: Arabic page).
 JS = [
+    ('pb.textContent = on ? "Show the scientific version" : "Explain it simply";', 'pb.textContent = on ? "اعرض النسخة العلمية" : "اشرحها ببساطة";'),
+    ('["Materials and interfaces",', '["المواد والأسطح البينية",'),
+    ('["Energy and power",', '["الطاقة والقدرة الكهربائية",'),
+    ('["Security and networks",', '["الأمن والشبكات",'),
+    ('["Computing hardware",', '["عتاد الحوسبة",'),
+    ('var TYPEN = { journals: "Journal article", conferences: "Conference paper", chapters: "Book chapter", preprints: "Preprint", dissertation: "Dissertation" };', 'var TYPEN = { journals: "ورقة في مجلة", conferences: "ورقة مؤتمر", chapters: "فصل في كتاب", preprints: "مسودة بحثية", dissertation: "أطروحة" };'),
+    ('"aria-label": "Publications by year and topic. Each dot is a paper and links to it."', '"aria-label": "المنشورات حسب السنة والموضوع. كل نقطة ورقة بحثية ورابط إليها."'),
+    ('rd.textContent = "Press the button to let liquid in from the top.";', 'rd.textContent = "اضغط الزر لإدخال السائل من الأعلى.";'),
+    ('"Liquid is spreading: " + pct + "% of pores filled."', '"السائل ينتشر: امتلأ " + pct + "% من المسام."'),
+    ('"The liquid made it all the way through. " + pct + "% of pores filled."', '"عبر السائل المادة كلها. امتلأ " + pct + "% من المسام."'),
+    ('"The liquid got stuck. Only " + pct + "% of pores filled, and it never reached the bottom."', '"توقف السائل. امتلأ " + pct + "% فقط من المسام، ولم يصل إلى الأسفل."'),
     ("' citations on Google Scholar</a> · h-index '", "' استشهاداً على Google Scholar</a> · مؤشر h \u200f'"),
     ("' · updated '", "' · آخر تحديث '"),
     ('d + " nm"', 'd + " نانومتر"'),

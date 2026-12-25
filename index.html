@@ -26,6 +26,8 @@
 <meta name="twitter:description" content="Abdullah AlShuaibi, Ph.D. (Cornell): materials scientist and hardware engineer working on thin film process at Intel. Research, papers, and ventures.">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#091317">
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Abdullah AlShuaibi", "honorificSuffix": "Ph.D.", "url": "https://aalshuaibi.com/", "image": "https://aalshuaibi.com/img/headshot.jpg", "jobTitle": "Experienced Module Engineer", "worksFor": {"@type": "Organization", "name": "Intel"}, "alumniOf": [{"@type": "CollegeOrUniversity", "name": "Cornell University"}, {"@type": "CollegeOrUniversity", "name": "King Abdullah University of Science and Technology"}, {"@type": "CollegeOrUniversity", "name": "King Faisal University"}], "knowsAbout": ["Materials science", "Thin films", "Dielectric spectroscopy", "Semiconductor process", "Augmented reality optics"], "sameAs": ["https://www.linkedin.com/in/abdullah-alshuaibi", "https://scholar.google.com/citations?user=Laf-2dgAAAAJ", "https://github.com/aaa321-hub", "https://orcid.org/0000-0001-9073-5956", "https://www.researchgate.net/profile/Abdullah-Alshuaibi"]}</script>
@@ -492,6 +494,42 @@ h1:focus { outline: none; }
 .orgs { margin-top: clamp(1.6rem, 4vw, 2.4rem); padding-top: 1.2rem; border-top: 1px solid var(--line); display: grid; gap: 0.8rem; }
 .org-list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem 1.6rem; }
 .org-list li { font-family: var(--display); font-weight: 600; font-size: clamp(0.98rem, 1.6vw, 1.12rem); color: var(--muted); }
+/* thin-film shimmer behind the home hero */
+.hero { position: relative; isolation: isolate; }
+.hero::before { content: ""; position: absolute; inset: -10% 0 auto 0; height: 120%; z-index: -1; pointer-events: none; opacity: 0.24;
+  background: radial-gradient(40% 55% at 15% 30%, #6C93E4 0%, transparent 70%), radial-gradient(35% 50% at 55% 15%, #6DB3C3 0%, transparent 70%), radial-gradient(40% 55% at 85% 45%, #DAB8C2 0%, transparent 70%), radial-gradient(30% 45% at 40% 70%, #FABA87 0%, transparent 70%);
+  background-size: 140% 140%; animation: filmshift 28s ease-in-out infinite alternate; filter: blur(8px); }
+[data-theme="light"] .hero::before { opacity: 0.3; }
+@keyframes filmshift { 0% { background-position: 0% 0%; } 50% { background-position: 60% 40%; } 100% { background-position: 100% 100%; } }
+@media (prefers-reduced-motion: reduce) { .hero::before { animation: none; } }
+/* plain-language switch */
+.plain { display: none; }
+.plainmode .plain { display: block; }
+.plainmode .sci { display: none; }
+/* 3D pore explorer */
+.pore { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); gap: 1px; background: var(--line); border: 1px solid var(--line); }
+.pore-card { background: var(--surface); padding: clamp(1.2rem, 3vw, 1.8rem); display: flex; flex-direction: column; gap: 0.9rem; }
+.pore canvas { width: 100%; aspect-ratio: 4 / 3; display: block; cursor: grab; touch-action: none; border-radius: 4px; }
+.pore canvas:active { cursor: grabbing; }
+.pore-legend { display: flex; flex-wrap: wrap; gap: 1rem; font-size: 0.88rem; color: var(--muted); }
+.pore-legend i { display: inline-block; width: 11px; height: 11px; border-radius: 50%; margin-inline-end: 0.4rem; vertical-align: -1px; }
+@media (max-width: 900px) { .pore { grid-template-columns: minmax(0, 1fr); } }
+/* publication map */
+.pubmap { margin: 0 0 1.4rem; border: 1px solid var(--line); background: var(--surface); padding: 0.8rem 0.8rem 0.4rem; }
+/* @noflip */ .pubmap svg { width: 100%; height: auto; display: block; direction: ltr; }
+.pubmap text { font-family: var(--mono); font-size: 11px; fill: var(--muted); }
+.pubmap a circle { transition: r 0.15s; }
+.pubmap a:hover circle, .pubmap a:focus circle { r: 8; }
+.pubmap a:focus { outline: none; }
+.pubmap a:focus circle { stroke: var(--ink); stroke-width: 2; }
+/* keyboard shortcuts help */
+.keys[hidden] { display: none; }
+.keys { position: fixed; inset: 0; z-index: 60; background: rgba(0,0,0,.55); display: grid; place-items: center; padding: 1rem; }
+.keys-box { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 1.4rem 1.6rem; width: min(420px, 100%); }
+.keys-box h2 { font-size: 1.2rem; margin: 0 0 0.8rem; }
+.keys-box dl { display: grid; grid-template-columns: auto 1fr; gap: 0.45rem 1rem; margin: 0 0 1rem; }
+.keys-box dt { font-family: var(--mono); }
+.keys-box kbd { font-family: var(--mono); font-size: 0.85rem; border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 4px; padding: 0.05rem 0.4rem; background: var(--bg); }
 .scholar-line { margin: -0.4rem 0 1rem; }
 .film { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 1px; background: var(--line); border: 1px solid var(--line); }
 .film-card { background: var(--surface); padding: clamp(1.2rem, 3vw, 1.8rem); display: flex; flex-direction: column; gap: 0.9rem; }
@@ -785,8 +823,9 @@ h1:focus { outline: none; }
     <div class="stack">
       <p class="label t">Science</p>
       <h1>Research</h1><h2 class="sr-only">Research themes</h2>
-      <p class="lede measure">I study how materials behave at interfaces, and I invent the methods that reveal it. My work runs from nanoparticles and porous solids to semiconductor devices and secure hardware, and it has produced papers, two invention disclosures, and ventures.</p>
-      <div class="btn-row"><a class="btn ghost" href="https://scholar.google.com/citations?user=Laf-2dgAAAAJ&hl=en">Google Scholar profile</a></div>
+      <p class="lede measure sci">I study how materials behave at interfaces, and I invent the methods that reveal it. My work runs from nanoparticles and porous solids to semiconductor devices and secure hardware, and it has produced papers, two invention disclosures, and ventures.</p>
+      <p class="lede measure plain">I figure out what happens where two materials touch, and I build new ways to measure it. That work has led to published papers, two inventions reported to Cornell, and new ventures.</p>
+      <div class="btn-row"><a class="btn ghost" href="https://scholar.google.com/citations?user=Laf-2dgAAAAJ&hl=en">Google Scholar profile</a><button class="btn ghost" type="button" id="plain-btn" aria-pressed="false">Explain it simply</button></div>
     </div>
   </div>
 
@@ -796,19 +835,22 @@ h1:focus { outline: none; }
         <li>
           <p class="label t">Theme 1</p>
           <h3>Seeing inside porous materials</h3>
-          <p>How a liquid wets and moves through a porous solid controls batteries, fuel cells, and underground storage, yet it is hard to observe directly. I combined dielectric spectroscopy with Hansen affinity parameters to give a practical readout of pore connectivity and surface chemistry.</p>
+          <p class="sci">How a liquid wets and moves through a porous solid controls batteries, fuel cells, and underground storage, yet it is hard to observe directly. I combined dielectric spectroscopy with Hansen affinity parameters to give a practical readout of pore connectivity and surface chemistry.</p>
+          <p class="plain">Liquids moving through tiny holes inside solid materials decide how well batteries, fuel cells and underground storage work, but you usually can't see inside. I found a way to tell how the holes connect, and what their surfaces are like, by measuring from the outside.</p>
           <a href="https://doi.org/10.1021/acs.energyfuels.5c02258">Read the paper</a>
         </li>
         <li>
           <p class="label t">Theme 2</p>
           <h3>Nanoparticles that organize at interfaces</h3>
-          <p>Particles designed to gather where two liquids meet can lock an emulsion in place. With colleagues in the Giannelis Lab I worked on polymer-brush nanoparticles that form structures from bijels to strong Pickering emulsions.</p>
+          <p class="sci">Particles designed to gather where two liquids meet can lock an emulsion in place. With colleagues in the Giannelis Lab I worked on polymer-brush nanoparticles that form structures from bijels to strong Pickering emulsions.</p>
+          <p class="plain">Some tiny particles collect where oil meets water and hold the mixture steady, like a much stronger version of what keeps mayonnaise from separating. With my Cornell lab I worked on particles designed to do this well.</p>
           <a href="https://doi.org/10.1016/j.polymer.2025.128699">Read the paper</a>
         </li>
         <li>
           <p class="label t">Theme 3</p>
           <h3>Devices and secure hardware</h3>
-          <p>My electrical engineering work started with FPGA implementations of RSA and modular arithmetic, and continued at KAUST with liquid-gate transistors on silicon. Recent collaborations extend this to security for IoT networks and 6G systems.</p>
+          <p class="sci">My electrical engineering work started with FPGA implementations of RSA and modular arithmetic, and continued at KAUST with liquid-gate transistors on silicon. Recent collaborations extend this to security for IoT networks and 6G systems.</p>
+          <p class="plain">I started in electronics: building encryption circuits on reprogrammable chips, then making new kinds of transistors in a cleanroom at KAUST. Recent work with collaborators applies this to keeping connected devices and next-generation wireless networks secure.</p>
         </li>
       </ul>
     </div>
@@ -886,10 +928,31 @@ h1:focus { outline: none; }
     </div>
   </section>
 
+  <section id="pores">
+    <div class="wrap stack" style="gap:1.6rem">
+      <div class="stack">
+        <p class="label t">Try it</p>
+        <h2>Inside a porous material.</h2>
+        <p class="muted measure">A porous solid is a maze of small chambers joined by narrow throats. Whether a liquid gets through depends on how well those chambers connect, which is what my measurements read from the outside. Drag to turn the maze, change the connectivity, and let the liquid in from the top.</p>
+      </div>
+      <div class="pore">
+        <div class="pore-card"><canvas id="pore-canvas" width="720" height="540" role="img" aria-label="Rotating 3D network of pores joined by throats, with liquid spreading from the top"></canvas></div>
+        <div class="pore-card">
+          <label class="demo-ctl">Pore connectivity <output id="pore-c-out">50%</output><input type="range" id="pore-c" min="0" max="100" value="50"></label>
+          <div class="btn-row"><button class="btn" type="button" id="pore-go">Let the liquid in</button><button class="btn ghost" type="button" id="pore-reset">Reset</button></div>
+          <p class="demo-read" id="pore-read" aria-live="polite"></p>
+          <div class="pore-legend"><span><i style="background:#3FD0C9"></i>Liquid</span><span><i style="background:#8A9BA0"></i>Empty pore</span></div>
+          <p class="muted small">An illustration, not a simulation of a real rock. Low connectivity leaves pockets the liquid never reaches; above a tipping point it flows straight through.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section>
     <div class="wrap">
       <h2>Publications</h2>
       <p class="muted small scholar-line" id="scholar-line"></p>
+      <figure class="pubmap" id="pubmap"><figcaption class="sr-only">Publications by year and topic</figcaption></figure>
       <div class="tools">
         <input class="search" type="search" id="pub-search" placeholder="Search titles, venues, or years" aria-label="Search publications">
         <div class="chips" id="pub-chips" role="group" aria-label="Filter by type">
@@ -1235,6 +1298,22 @@ h1:focus { outline: none; }
 <button class="to-top" type="button" id="to-top" aria-label="Back to top" hidden>↑</button>
 <div class="progress" id="progress"></div>
 
+<div class="keys" id="keys" role="dialog" aria-modal="true" aria-labelledby="keys-title" hidden>
+  <div class="keys-box">
+    <h2 id="keys-title">Keyboard shortcuts</h2>
+    <dl>
+      <dt><kbd>/</kbd></dt><dd>Search the site</dd>
+      <dt><kbd>g</kbd> <kbd>h</kbd></dt><dd>Home</dd>
+      <dt><kbd>g</kbd> <kbd>w</kbd></dt><dd>Engineering work</dd>
+      <dt><kbd>g</kbd> <kbd>r</kbd></dt><dd>Research</dd>
+      <dt><kbd>g</kbd> <kbd>p</kbd></dt><dd>Projects</dd>
+      <dt><kbd>g</kbd> <kbd>c</kbd></dt><dd>Contact</dd>
+      <dt><kbd>?</kbd></dt><dd>Show this list</dd>
+    </dl>
+    <button class="btn" type="button" id="keys-close">Close</button>
+  </div>
+</div>
+
 <footer>
   <div class="wrap">
     <span>© 2027 Abdullah AlShuaibi</span>
@@ -1243,7 +1322,7 @@ h1:focus { outline: none; }
   </div>
 </footer>
 
-<script src="content.js?v=20261225e"></script>
+<script src="content.js?v=20261225f"></script>
 <script src="bib.js?v=20261224a"></script>
 <script>
 (function () {
@@ -1775,6 +1854,160 @@ h1:focus { outline: none; }
   tfD.addEventListener("input", drawTF);
   drawTF();
   show();
+})();
+</script>
+<script>
+(function () {
+  var SITE = window.SITE || {}, NS = "http://www.w3.org/2000/svg";
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function sv(tag, at) { var e = document.createElementNS(NS, tag); for (var k in at) e.setAttribute(k, at[k]); return e; }
+
+  // ---- Plain-language switch on Research ----
+  var pb = document.getElementById("plain-btn"), rv = document.getElementById("view-research");
+  if (pb && rv) pb.addEventListener("click", function () {
+    var on = !rv.classList.contains("plainmode");
+    rv.classList.toggle("plainmode", on); pb.setAttribute("aria-pressed", on ? "true" : "false");
+    pb.textContent = on ? "Show the scientific version" : "Explain it simply";
+  });
+
+  // ---- Publication map: papers by year and topic ----
+  var pm = document.getElementById("pubmap");
+  if (pm && SITE.pubs) {
+    var TOPICS = [["Materials and interfaces", /porous|emulsion|nanoparticle|dielectric|polymer|bijel|pickering|drill|metal|hansen|surface|brush/i],
+                  ["Energy and power", /wind|dfig|bioenergy|energy conversion|power system|battery|fuel cell/i],
+                  ["Security and networks", /6g|iot|darknet|cyber|zero trust|attack|security|secure|extremist|ai |artificial|regulat|network|digital/i],
+                  ["Computing hardware", /fpga|rsa\b|modular|hardware|circuit|transistor|pseudo.?random|frequency analysis/i]];
+    var TYPEC = { journals: "#3FD0C9", conferences: "#F2B84B", chapters: "#B49CFF", preprints: "#8A9BA0", dissertation: "#FF8A7A" };
+    var TYPEN = { journals: "Journal article", conferences: "Conference paper", chapters: "Book chapter", preprints: "Preprint", dissertation: "Dissertation" };
+    var items = [];
+    Object.keys(SITE.pubs).forEach(function (k) { (SITE.pubs[k] || []).forEach(function (p) {
+      var title = String(p[1]).replace(/<[^>]+>/g, ""), t = TOPICS.length - 1;
+      var ORDER = [3, 1, 0, 2], hit = -1;
+      ORDER.forEach(function (i) { if (hit < 0 && TOPICS[i][1].test(title)) hit = i; });
+      if (hit < 0) ORDER.forEach(function (i) { if (hit < 0 && TOPICS[i][1].test(p[3] || "")) hit = i; });
+      if (hit >= 0) t = hit;
+      items.push({ y: +p[0], title: title, url: p[2], type: k, t: t });
+    }); });
+    if (items.length) {
+      var y0 = Math.min.apply(null, items.map(function (d) { return d.y; })), y1 = Math.max.apply(null, items.map(function (d) { return d.y; }));
+      var W = 760, L = 170, R = 16, T = 10, rowH = 34, H = T + TOPICS.length * rowH + 30;
+      var svg = sv("svg", { viewBox: "0 0 " + W + " " + H, role: "group", "aria-label": "Publications by year and topic. Each dot is a paper and links to it." });
+      var span = Math.max(1, y1 - y0), xs = function (y) { return L + (y - y0) / span * (W - L - R - 20) + 10; };
+      TOPICS.forEach(function (tp, i) {
+        var cy = T + i * rowH + rowH / 2;
+        svg.appendChild(sv("line", { x1: L, x2: W - R, y1: cy, y2: cy, stroke: "currentColor", "stroke-opacity": "0.12" }));
+        var tx = sv("text", { x: L - 10, y: cy + 4, "text-anchor": "end" }); tx.textContent = tp[0]; svg.appendChild(tx);
+      });
+      for (var y = y0; y <= y1; y++) { var t2 = sv("text", { x: xs(y), y: H - 8, "text-anchor": "middle" }); t2.textContent = y; svg.appendChild(t2); }
+      var slot = {};
+      items.sort(function (a, b) { return a.y - b.y; }).forEach(function (d) {
+        var key = d.y + "-" + d.t, n = slot[key] = (slot[key] || 0) + 1;
+        var cx = xs(d.y) + (n - 1) * 13 - (n > 1 ? 0 : 0), cy = T + d.t * rowH + rowH / 2;
+        var a = sv("a", d.url ? { href: d.url } : {}); var c = sv("circle", { cx: cx, cy: cy, r: 6, fill: TYPEC[d.type] || "#8A9BA0" });
+        var tt = sv("title", {}); tt.textContent = d.y + " · " + TYPEN[d.type] + " · " + d.title; a.appendChild(tt); a.appendChild(c);
+        a.setAttribute("aria-label", tt.textContent); svg.appendChild(a);
+      });
+      pm.appendChild(svg);
+      var lg = document.createElement("p"); lg.className = "pore-legend";
+      Object.keys(TYPEC).forEach(function (k) { if (SITE.pubs[k] && SITE.pubs[k].length) { var s = document.createElement("span"); s.innerHTML = '<i style="background:' + TYPEC[k] + '"></i>' + TYPEN[k]; lg.appendChild(s); } });
+      pm.appendChild(lg);
+    }
+  }
+
+  // ---- 3D pore explorer ----
+  var cv = document.getElementById("pore-canvas");
+  if (cv && cv.getContext) {
+    var ctx = cv.getContext("2d"), cIn = document.getElementById("pore-c"), cOut = document.getElementById("pore-c-out"), rd = document.getElementById("pore-read");
+    var seed = 20261225; function rnd() { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; } for (var w = 0; w < 25; w++) rnd();
+    var P = []; for (var i = 0; i < 90; i++) P.push([rnd() * 2 - 1, rnd() * 2 - 1, rnd() * 2 - 1, 0.6 + rnd() * 0.8]);
+    var E = [], wet = {}, front = [], yaw = 0.6, pitch = -0.35, running = false, last = 0, visible = true, drag = null;
+    function build() {
+      var c = +cIn.value / 100, r = 0.32 + c * 0.42; E = []; var adj = P.map(function () { return []; });
+      for (var i = 0; i < P.length; i++) for (var j = i + 1; j < P.length; j++) {
+        var dx = P[i][0] - P[j][0], dy = P[i][1] - P[j][1], dz = P[i][2] - P[j][2];
+        if (dx * dx + dy * dy + dz * dz < r * r) { E.push([i, j]); adj[i].push(j); adj[j].push(i); }
+      }
+      P.adj = adj; cOut.textContent = cIn.value + "%"; reset();
+    }
+    function reset() { wet = {}; front = []; running = false; say(); draw(); }
+    function start() { reset(); P.forEach(function (p, i) { if (p[1] > 0.78) { wet[i] = 1; front.push(i); } }); running = true; last = 0; say(); }
+    function step() {
+      var nf = []; front.forEach(function (i) { P.adj[i].forEach(function (j) { if (!wet[j]) { wet[j] = 1; nf.push(j); } }); });
+      front = nf; if (!front.length) running = false; say();
+    }
+    function say() {
+      var n = Object.keys(wet).length, through = Object.keys(wet).some(function (i) { return P[i][1] < -0.78; });
+      if (!n) { rd.textContent = "Press the button to let liquid in from the top."; return; }
+      var pct = Math.round(n / P.length * 100);
+      rd.textContent = running ? "Liquid is spreading: " + pct + "% of pores filled."
+        : (through ? "The liquid made it all the way through. " + pct + "% of pores filled." : "The liquid got stuck. Only " + pct + "% of pores filled, and it never reached the bottom.");
+    }
+    function proj(p) {
+      var cy = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
+      var x = p[0] * cy - p[2] * sy, z = p[0] * sy + p[2] * cy, y = p[1] * cp - z * sp; z = p[1] * sp + z * cp;
+      var f = 2.8 / (3.6 + z), s = Math.min(cv.width, cv.height) * 0.36;
+      return [cv.width / 2 + x * f * s, cv.height / 2 - y * f * s, z, f];
+    }
+    function draw() {
+      var dark = document.documentElement.getAttribute("data-theme") !== "light";
+      ctx.clearRect(0, 0, cv.width, cv.height);
+      var Q = P.map(proj);
+      E.forEach(function (e) {
+        var a = Q[e[0]], b = Q[e[1]], w = wet[e[0]] && wet[e[1]];
+        ctx.strokeStyle = w ? "rgba(63,208,201,0.85)" : (dark ? "rgba(160,180,185,0.28)" : "rgba(60,80,85,0.3)");
+        ctx.lineWidth = w ? 3 * a[3] : 1.4 * a[3]; ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke();
+      });
+      Q.map(function (q, i) { return [q, i]; }).sort(function (a, b) { return b[0][2] - a[0][2]; }).forEach(function (o) {
+        var q = o[0], i = o[1]; ctx.beginPath(); ctx.arc(q[0], q[1], 7 * q[3] * P[i][3], 0, 6.283);
+        ctx.fillStyle = wet[i] ? "#3FD0C9" : "#8A9BA0"; ctx.globalAlpha = 0.55 + 0.45 * (1 - (q[2] + 1.6) / 3.2); ctx.fill(); ctx.globalAlpha = 1;
+      });
+    }
+    function loop(t) {
+      if (visible) {
+        if (!drag && !reduce) yaw += 0.0025;
+        if (running && t - last > 260) { step(); last = t; }
+        draw();
+      }
+      requestAnimationFrame(loop);
+    }
+    cv.addEventListener("pointerdown", function (e) { drag = [e.clientX, e.clientY, yaw, pitch]; cv.setPointerCapture(e.pointerId); });
+    cv.addEventListener("pointermove", function (e) { if (!drag) return; yaw = drag[2] + (e.clientX - drag[0]) * 0.01; pitch = Math.max(-1.3, Math.min(1.3, drag[3] + (e.clientY - drag[1]) * 0.01)); if (reduce) draw(); });
+    cv.addEventListener("pointerup", function () { drag = null; });
+    cIn.addEventListener("input", build);
+    document.getElementById("pore-go").addEventListener("click", function () { start(); if (reduce) { while (running) step(); draw(); } });
+    document.getElementById("pore-reset").addEventListener("click", reset);
+    if ("IntersectionObserver" in window) new IntersectionObserver(function (en) { visible = en[0].isIntersecting; }).observe(cv);
+    build(); requestAnimationFrame(loop);
+  }
+
+  // ---- Keyboard shortcuts ----
+  var keys = document.getElementById("keys"), kc = document.getElementById("keys-close"), gPending = 0, lastFocus = null;
+  function openKeys() { lastFocus = document.activeElement; keys.hidden = false; kc.focus(); }
+  function closeKeys() { keys.hidden = true; if (lastFocus && lastFocus.focus) lastFocus.focus(); }
+  if (keys) {
+    kc.addEventListener("click", closeKeys);
+    keys.addEventListener("click", function (e) { if (e.target === keys) closeKeys(); });
+    document.addEventListener("keydown", function (e) {
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      var tag = (document.activeElement || {}).tagName || "";
+      if (/INPUT|TEXTAREA|SELECT/.test(tag)) return;
+      if (!keys.hidden) { if (e.key === "Escape" || e.key === "?") { e.preventDefault(); closeKeys(); } else if (e.key === "Tab") { e.preventDefault(); kc.focus(); } return; }
+      var qs = document.getElementById("qs"), lb = document.getElementById("lb");
+      if ((qs && !qs.hidden) || (lb && !lb.hidden)) return;
+      if (e.key === "?") { e.preventDefault(); openKeys(); return; }
+      if (e.key === "g") { gPending = Date.now(); return; }
+      if (gPending && Date.now() - gPending < 1200) {
+        var map = { h: "#home", w: "#work", r: "#research", p: "#projects", c: "#contact" };
+        if (map[e.key]) { e.preventDefault(); location.hash = map[e.key]; }
+        gPending = 0;
+      }
+    });
+  }
+
+  // ---- Installable app (works offline after the first visit) ----
+  if ("serviceWorker" in navigator && location.protocol === "https:") {
+    window.addEventListener("load", function () { navigator.serviceWorker.register("/sw.js").catch(function () {}); });
+  }
 })();
 </script>
 <script>
