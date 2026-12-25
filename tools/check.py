@@ -30,6 +30,13 @@ for page in pages:
         if target == '.': target = 'index.html'
         if not os.path.exists(target): problems.append('%s: broken %s="%s"' % (page, attr, url))
 
+# 1b. images named in the data files (news photos are opened as "img/" + name, thumbnails as img/t/<name>.webp)
+for js in ['content.js', 'content.ar.js']:
+    for n in set(re.findall(r'"([A-Za-z0-9_-]+\.(?:jpg|jpeg|png|webp))"', open(js, encoding='utf-8').read())):
+        if not os.path.exists('img/' + n): problems.append('%s: image img/%s is missing' % (js, n))
+        t = 'img/t/' + re.sub(r'\.(jpg|jpeg|png)$', '.webp', n)
+        if not os.path.exists(t): problems.append('%s: thumbnail %s is missing' % (js, t))
+
 # 2. structured data
 for page in pages:
     for block in re.findall(r'<script type="application/ld\+json">(.*?)</script>', open(page, encoding='utf-8').read(), re.S):
