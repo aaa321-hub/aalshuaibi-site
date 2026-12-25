@@ -526,6 +526,20 @@ h1:focus { outline: none; }
 .demo-tools .chip { font-size: 0.7rem; }
 #xt-canvas { width: 100%; height: auto; display: block; }
 .lab-menu { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.method-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); }
+.method-cell { background: var(--surface); padding: clamp(1rem, 2.5vw, 1.5rem); display: flex; flex-direction: column; gap: 0.8rem; }
+.method-cell h3 { font-size: 1.1rem; }
+@media (max-width: 900px) { .method-grid { grid-template-columns: minmax(0, 1fr); } }
+#mt-canvas, #hf-bench, #hf-space { width: 100%; height: auto; display: block; background: var(--bg); border: 1px solid var(--line); }
+.meter-row { display: flex; flex-direction: column; gap: 0.35rem; }
+.meter-row .label { display: flex; justify-content: space-between; }
+.meter-row output { text-transform: none; color: var(--ink); }
+.meter { height: 10px; border-radius: 5px; background: var(--line); overflow: hidden; }
+.meter i { display: block; height: 100%; background: var(--teal); transition: width .2s; }
+/* @noflip */ #mt-wave, #mt-spec, #mt-scale { direction: ltr; }
+#mt-wave, #mt-spec, #mt-scale { width: 100%; height: auto; }
+#mt-wave, #mt-spec { background: var(--bg); border: 1px solid var(--line); }
+#mt-spec text, #mt-scale text { font-family: var(--mono); font-size: 11px; fill: var(--muted); }
 .pore-legend { display: flex; flex-wrap: wrap; gap: 1rem; font-size: 0.88rem; color: var(--muted); }
 .pore-legend i { display: inline-block; width: 11px; height: 11px; border-radius: 50%; margin-inline-end: 0.4rem; vertical-align: -1px; }
 @media (max-width: 900px) { .pore { grid-template-columns: minmax(0, 1fr); } }
@@ -896,6 +910,185 @@ html[lang="ar"] .site-head .nav.end { -webkit-mask-image: none; mask-image: none
     </div>
   </section>
 
+  <section id="method">
+    <div class="wrap stack" style="gap:1.6rem">
+      <div class="stack">
+        <p class="label t">جرّبها: طريقتي</p>
+        <h2>من مجال كهربائي إلى حجم عناقيد الماء.</h2>
+        <p class="muted measure">هكذا يقرأ عملي في العزل الكهربائي باطن الصخر المسامي. جهد متناوب صغير عبر العينة يجعل البروتونات تقفز خلال الماء المحتجز في مسامها. المجالات البطيئة تسمح لها بالقفز بين عناقيد الماء، أما السريعة فلا تسمح إلا بالقفز داخل عنقود واحد. والتردد الذي يحدث عنده هذا التحول، أي تردد التقاطع، يعطي حجم العنقود. تابع اللوحات الأربع، وغيّر العينة والرطوبة والتردد.</p>
+      </div>
+      <div class="lab-wide">
+        <div class="lab-ctl">
+          <div class="stack" style="gap:0.9rem">
+            <p class="label">العينة</p>
+            <div class="chips" id="mt-sam" role="group" aria-label="العينة">
+              <button class="chip" type="button" data-v="0" aria-pressed="false">كالسيت مبلل بالماء</button>
+              <button class="chip" type="button" data-v="1" aria-pressed="true">كالسيت مبلل بالنفط</button>
+            </div>
+            <label class="demo-ctl">الرطوبة النسبية <output id="mt-rh-out">45%</output><input type="range" id="mt-rh" min="10" max="90" step="1" value="45"></label>
+          </div>
+          <div class="stack" style="gap:0.9rem">
+            <label class="demo-ctl">تردد المجال <output id="mt-f-out">1 هرتز</output><input type="range" id="mt-f" min="-3" max="6" step="0.05" value="0"></label>
+            <p class="muted small">يمسح القياس الترددات من الميلي هرتز إلى الميغاهرتز بجهد 1 فولت عبر خلية ذات لوحين متوازيين. وتحريك هذا المؤشر يعادل نقطة واحدة من ذلك المسح.</p>
+          </div>
+        </div>
+        <div class="method-grid">
+          <div class="method-cell">
+            <h3>1. طبّق المجال</h3>
+            <canvas id="mt-canvas" width="720" height="460" role="img" aria-label="حبيبات كالسيت بين قطبين، مع عناقيد ماء في المسام وبروتونات تقفز كلما انقلب المجال"></canvas>
+            <p class="demo-read" id="mt-a-read" aria-live="polite"></p>
+          </div>
+          <div class="method-cell">
+            <h3>2. قِس الاستجابة</h3>
+            <svg id="mt-wave" viewBox="0 0 520 200" role="img" aria-label="الجهد المطبّق والتيار المقاس، مع فرق الطور بينهما"></svg>
+            <div class="pore-legend"><span><i style="background:var(--ink)"></i>الجهد المطبّق</span><span><i style="background:var(--amber)"></i>التيار المقاس</span></div>
+            <p class="demo-read" id="mt-b-read" aria-live="polite"></p>
+          </div>
+          <div class="method-cell">
+            <h3>3. اقرأ الطيف</h3>
+            <svg id="mt-spec" viewBox="0 0 520 300" role="img" aria-label="القابلية الحقيقية والتخيلية مقابل التردد، مع قانونَي القوة وتردد التقاطع"></svg>
+            <div class="pore-legend"><span><i style="background:var(--teal)"></i>المخزّن، χ′</span><span><i style="background:var(--amber)"></i>المفقود، χ″</span></div>
+          </div>
+          <div class="method-cell">
+            <h3>4. فسّر</h3>
+            <div class="meter-row"><p class="label">تفاوت أحجام العناقيد، p <output id="mt-p-out"></output></p><div class="meter"><i id="mt-p-bar"></i></div><p class="small muted" id="mt-p-read"></p></div>
+            <div class="meter-row"><p class="label">الانتظام داخل العناقيد، n <output id="mt-n-out"></output></p><div class="meter"><i id="mt-n-bar"></i></div><p class="small muted" id="mt-n-read"></p></div>
+            <div class="meter-row"><p class="label">حجم العنقود، ξc <output id="mt-x-out"></output></p><svg id="mt-scale" viewBox="0 0 520 70" role="img" aria-label="حجم العنقود مقارنة بحجم المسام"></svg><p class="small muted" id="mt-x-read"></p></div>
+          </div>
+        </div>
+        <p class="muted small">النموذج: التشتت الشاذ عند الترددات المنخفضة حيث χ ∝ ω<sup>−p</sup> تحت تردد التقاطع ωc و χ ∝ ω<sup>n−1</sup> فوقه (نموذج عناقيد ديسادو-هيل). حجم العنقود من ξc² = 2 D / ωc مع معامل انتشار الماء في درجة حرارة الغرفة D = 5.4 × 10⁻¹¹ m²/s. الكالسيت المبلل بالنفط عند رطوبة 45% يعيد النتيجة المنشورة (p = 0.8، n = 0.8، تقاطع عند 10 هرتز، ξc ≈ 3 ميكرومتر)، والإعدادات الأخرى تتبع الاتجاهات المنشورة وهي توضيحية. لا يظهر ميل −1، ما يستبعد التوصيل المستمر واستقطاب ماكسويل-فاغنر. من AlShuaibi et al., Energy &amp; Fuels, 2025.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="hansen-flow">
+    <div class="wrap stack" style="gap:1.6rem">
+      <div class="stack">
+        <p class="label t">جرّبها: طريقتي</p>
+        <h2>من المسحوق والمذيبات إلى كرات هانسن.</h2>
+        <p class="muted measure">هكذا أقيس ما إذا كان السطح يحب الماء أم النفط. يُرجّ المسحوق في صف من المذيبات، لكل منها بصمة هانسن معروفة. ثم يدوّرها جهاز الطرد المركزي LUMiSizer بينما يمر الضوء خلالها، فيتضح أي المعلقات تبقى معكّرة وأيها يترسب بسرعة. والمذيبات التي تُبقي الجسيمات منتشرة هي الجيدة، وأصغر كرة تحتويها في فضاء هانسن هي بصمة السطح. شغّل التجربة، أو تنقّل بين خطواتها.</p>
+      </div>
+      <div class="lab-wide">
+        <div class="lab-ctl">
+          <div class="stack" style="gap:0.9rem">
+            <p class="label">العينة</p>
+            <div class="chips" id="hf-sam" role="group" aria-label="العينة">
+              <button class="chip" type="button" data-v="0" aria-pressed="true">كالسيت مبلل بالماء</button>
+              <button class="chip" type="button" data-v="1" aria-pressed="false">معتّق بالنفط عند 25 °م</button>
+              <button class="chip" type="button" data-v="2" aria-pressed="false">معتّق بالنفط عند 50 °م</button>
+              <button class="chip" type="button" data-v="3" aria-pressed="false">معتّق بالنفط عند 75 °م</button>
+              <button class="chip" type="button" data-v="4" aria-pressed="false">معتّق بالنفط عند 110 °م</button>
+              <button class="chip" type="button" data-v="5" aria-pressed="false">معتّق بالنفط عند 150 °م</button>
+            </div>
+          </div>
+          <div class="stack" style="gap:0.9rem">
+            <p class="label">الخطوة</p>
+            <div class="chips" id="hf-step" role="group" aria-label="الخطوة">
+              <button class="chip" type="button" data-v="0" aria-pressed="false">1. الخلط</button>
+              <button class="chip" type="button" data-v="1" aria-pressed="false">2. الطرد المركزي</button>
+              <button class="chip" type="button" data-v="2" aria-pressed="false">3. الفرز</button>
+              <button class="chip" type="button" data-v="3" aria-pressed="false">4. التمثيل</button>
+              <button class="chip" type="button" data-v="4" aria-pressed="true">5. ملاءمة الكرات</button>
+            </div>
+            <div class="btn-row"><button class="btn" type="button" id="hf-run">شغّل التجربة</button></div>
+          </div>
+        </div>
+        <div class="method-grid">
+          <div class="method-cell">
+            <h3>طاولة المختبر: القوارير وجهاز الطرد المركزي</h3>
+            <canvas id="hf-bench" width="720" height="520" role="img" aria-label="ست عشرة قارورة من المسحوق في مذيبات مختلفة، تصفو أثناء الدوران، مع منحنى نفاذ الضوء للمذيب المختار"></canvas>
+            <div class="chips" id="hf-sol" role="group" aria-label="المذيب المراد فحصه"></div>
+          </div>
+          <div class="method-cell">
+            <h3>فضاء هانسن</h3>
+            <canvas id="hf-space" width="720" height="560" role="img" aria-label="المذيبات ممثلة بمعاملات التشتت والقطبية والروابط الهيدروجينية، مع الكرتين الكارهة والمحبة للماء"></canvas>
+            <div class="pore-legend"><span><i style="background:#3FD0C9"></i>مذيب جيد</span><span><i style="background:#8A9BA0"></i>مذيب سيئ</span><span><i style="background:#F2B84B"></i>الكرة الكارهة للماء</span><span><i style="background:#5B8CFF"></i>الكرة المحبة للماء</span></div>
+          </div>
+        </div>
+        <p class="demo-read" id="hf-read" aria-live="polite"></p>
+        <p class="muted small">ستة عشر مذيباً بمعاملات هانسن المجدولة (δD و δP و δH، بوحدة MPa½). يُعدّ المذيب جيداً إذا وقع داخل كرة، باستخدام مسافة هانسن Ra² = 4(ΔδD)² + (ΔδP)² + (ΔδH)²، ويُرسم محور δD مضاعفاً لتبدو الكرات مستديرة. مراكز الكرات وأنصاف أقطارها هي القيم المنشورة، ومنحنيات الطرد المركزي توضيحية (0.1% كالسيت وزناً، ضوء 870 نانومتر، نحو 50 دقيقة). ومقياس حب الماء هو المسافة من الكرة المحبة للماء إلى الماء (15.5، 16، 42.3): كلما صغرت زاد حب الماء. من AlShuaibi et al., Energy &amp; Fuels, 2025، ومن أطروحتي في كورنيل.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="demo">
+    <div class="wrap stack" style="gap:1.6rem">
+      <div class="stack">
+        <p class="label t">جرّبها</p>
+        <h2>العب بالفكرة.</h2>
+        <p class="muted measure">توضيح مبسّط للقياسين. حرّك المؤشرات لترى كيف تغيّر بنية المسام الاستجابة العازلة، واختر سائلاً لترى هل يرحّب به السطح. قيم من الكتب المرجعية، وليست بيانات من الورقة.</p>
+      </div>
+      <div class="demo">
+        <div class="demo-card">
+          <h3>الاستجابة العازلة</h3>
+          <svg id="ds-plot" viewBox="0 0 520 300" role="img" aria-label="مخطط الفقد العازل مقابل التردد"></svg>
+          <label class="demo-ctl">ترابط المسام <output id="ds-c-out">50%</output><input type="range" id="ds-c" min="0" max="100" value="50"></label>
+          <label class="demo-ctl">الماء في المسام <output id="ds-w-out">60%</output><input type="range" id="ds-w" min="5" max="100" value="60"></label>
+          <p class="demo-read" id="ds-read" aria-live="polite"></p>
+        </div>
+        <div class="demo-card">
+          <h3>ألفة السطح (هانسن)</h3>
+          <div class="chips" id="hs-surf" role="group" aria-label="نوع السطح">
+            <button class="chip" type="button" data-s="0" aria-pressed="true">سطح محب للماء</button>
+            <button class="chip" type="button" data-s="1" aria-pressed="false">سطح محب للزيت</button>
+          </div>
+          <div class="chips" id="hs-liq" role="group" aria-label="السائل المختبَر"></div>
+          <div class="hs-meter"><div class="hs-bar" id="hs-bar"></div><span class="hs-mark" style="left:50%"></span></div>
+          <p class="demo-read" id="hs-read" aria-live="polite"></p>
+          <p class="muted small">المسافة في فضاء هانسن: Ra² = 4(ΔδD)² + (ΔδP)² + (ΔδH)². السائل الذي يقع داخل كرة السطح (Ra/R0 أقل من 1) يميل إلى ترطيبه.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="film">
+    <div class="wrap stack" style="gap:1.6rem">
+      <div class="stack">
+        <p class="label t">جرّبها</p>
+        <h2>لون الغشاء الرقيق.</h2>
+        <p class="muted measure">يتغير لون الغشاء الذي يبلغ سمكه بضع مئات من النانومترات كلما نما، لأن الضوء المنعكس عن سطحيه العلوي والسفلي يتداخل. إنها الفيزياء نفسها وراء ألوان فقاعات الصابون والزيت على الماء. حرّك المؤشر لتنمية الغشاء.</p>
+      </div>
+      <div class="film">
+        <div class="film-card film-look">
+          <div class="film-stack" aria-hidden="true"><div class="film-layer" id="tf-layer"></div><div class="film-sub" id="tf-sub"></div></div>
+          <div class="film-swatch" id="tf-swatch" aria-hidden="true"></div>
+          <p class="film-hex"><span id="tf-name">أكسيد على السيليكون</span> <span class="muted" id="tf-hex"></span></p>
+        </div>
+        <div class="film-card">
+          <div class="chips" id="tf-mat" role="group" aria-label="الغشاء والركيزة">
+            <button class="chip" type="button" data-m="0" aria-pressed="true">أكسيد على السيليكون</button>
+            <button class="chip" type="button" data-m="1" aria-pressed="false">نيتريد على السيليكون</button>
+            <button class="chip" type="button" data-m="2" aria-pressed="false">غشاء صابون</button>
+          </div>
+          <label class="demo-ctl">سمك الغشاء <output id="tf-d-out">300 نانومتر</output><input type="range" id="tf-d" min="0" max="1000" step="5" value="300"></label>
+          <svg id="tf-plot" viewBox="0 0 520 240" role="img" aria-label="الانعكاسية مقابل الطول الموجي للغشاء المختار"></svg>
+          <p class="demo-read" id="tf-read" aria-live="polite"></p>
+          <p class="muted small">سقوط عمودي، ومعاملات انكسار من الكتب المرجعية (الأكسيد 1.46، والنيتريد 2.0، والصابون 1.33، والسيليكون نحو 3.9). نموذج مبسّط، وليس قياساً.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="pores">
+    <div class="wrap stack" style="gap:1.6rem">
+      <div class="stack">
+        <p class="label t">جرّبها</p>
+        <h2>داخل مادة مسامية.</h2>
+        <p class="muted measure">المادة الصلبة المسامية متاهة من حجيرات صغيرة تصل بينها ممرات ضيقة. ونفاذ السائل خلالها يعتمد على مدى ترابط هذه الحجيرات، وهذا ما تقرؤه قياساتي من الخارج. اسحب لتدوير المتاهة، وغيّر درجة الترابط، ثم أدخل السائل من الأعلى.</p>
+      </div>
+      <div class="pore">
+        <div class="pore-card"><canvas id="pore-canvas" width="720" height="540" role="img" aria-label="شبكة ثلاثية الأبعاد دوّارة من المسام تصل بينها ممرات، مع سائل ينتشر من الأعلى"></canvas></div>
+        <div class="pore-card">
+          <label class="demo-ctl">ترابط المسام <output id="pore-c-out">50%</output><input type="range" id="pore-c" min="0" max="100" value="50"></label>
+          <div class="btn-row"><button class="btn" type="button" id="pore-go">أدخل السائل</button><button class="btn ghost" type="button" id="pore-reset">إعادة الضبط</button></div>
+          <p class="demo-read" id="pore-read" aria-live="polite"></p>
+          <div class="pore-legend"><span><i style="background:#3FD0C9"></i>سائل</span><span><i style="background:#8A9BA0"></i>مسام فارغة</span></div>
+          <p class="muted small">رسم توضيحي، وليس محاكاة لصخر حقيقي. الترابط المنخفض يترك جيوباً لا يصلها السائل أبداً، وفوق نقطة تحوّل معينة يعبر السائل المادة كلها.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="band">
     <div class="wrap">
       <h2>جرّب العلم بنفسك في المختبر.</h2>
@@ -1010,36 +1203,6 @@ html[lang="ar"] .site-head .nav.end { -webkit-mask-image: none; mask-image: none
     </div>
   </section>
 
-  <section id="demo">
-    <div class="wrap stack" style="gap:1.6rem">
-      <div class="stack">
-        <p class="label t">جرّبها</p>
-        <h2>العب بالفكرة.</h2>
-        <p class="muted measure">توضيح مبسّط للقياسين. حرّك المؤشرات لترى كيف تغيّر بنية المسام الاستجابة العازلة، واختر سائلاً لترى هل يرحّب به السطح. قيم من الكتب المرجعية، وليست بيانات من الورقة.</p>
-      </div>
-      <div class="demo">
-        <div class="demo-card">
-          <h3>الاستجابة العازلة</h3>
-          <svg id="ds-plot" viewBox="0 0 520 300" role="img" aria-label="مخطط الفقد العازل مقابل التردد"></svg>
-          <label class="demo-ctl">ترابط المسام <output id="ds-c-out">50%</output><input type="range" id="ds-c" min="0" max="100" value="50"></label>
-          <label class="demo-ctl">الماء في المسام <output id="ds-w-out">60%</output><input type="range" id="ds-w" min="5" max="100" value="60"></label>
-          <p class="demo-read" id="ds-read" aria-live="polite"></p>
-        </div>
-        <div class="demo-card">
-          <h3>ألفة السطح (هانسن)</h3>
-          <div class="chips" id="hs-surf" role="group" aria-label="نوع السطح">
-            <button class="chip" type="button" data-s="0" aria-pressed="true">سطح محب للماء</button>
-            <button class="chip" type="button" data-s="1" aria-pressed="false">سطح محب للزيت</button>
-          </div>
-          <div class="chips" id="hs-liq" role="group" aria-label="السائل المختبَر"></div>
-          <div class="hs-meter"><div class="hs-bar" id="hs-bar"></div><span class="hs-mark" style="left:50%"></span></div>
-          <p class="demo-read" id="hs-read" aria-live="polite"></p>
-          <p class="muted small">المسافة في فضاء هانسن: Ra² = 4(ΔδD)² + (ΔδP)² + (ΔδH)². السائل الذي يقع داخل كرة السطح (Ra/R0 أقل من 1) يميل إلى ترطيبه.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <section id="relax">
     <div class="wrap stack" style="gap:1.6rem">
       <div class="stack">
@@ -1065,34 +1228,6 @@ html[lang="ar"] .site-head .nav.end { -webkit-mask-image: none; mask-image: none
           <label class="demo-ctl">توزّع الأزمنة <output id="rx-a-out">0.00</output><input type="range" id="rx-a" min="0" max="0.6" step="0.01" value="0"></label>
           <p class="demo-read" id="rx-read" aria-live="polite"></p>
           <p class="muted small">نموذج كول-كول: ε* = ε∞ + Δε / (1 + (iωτ)<sup>1−α</sup>). التوزّع α = 0 هو حالة ديباي البسيطة. قيم تقريبية من الكتب الدراسية، وليست قياسات.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="film">
-    <div class="wrap stack" style="gap:1.6rem">
-      <div class="stack">
-        <p class="label t">جرّبها</p>
-        <h2>لون الغشاء الرقيق.</h2>
-        <p class="muted measure">يتغير لون الغشاء الذي يبلغ سمكه بضع مئات من النانومترات كلما نما، لأن الضوء المنعكس عن سطحيه العلوي والسفلي يتداخل. إنها الفيزياء نفسها وراء ألوان فقاعات الصابون والزيت على الماء. حرّك المؤشر لتنمية الغشاء.</p>
-      </div>
-      <div class="film">
-        <div class="film-card film-look">
-          <div class="film-stack" aria-hidden="true"><div class="film-layer" id="tf-layer"></div><div class="film-sub" id="tf-sub"></div></div>
-          <div class="film-swatch" id="tf-swatch" aria-hidden="true"></div>
-          <p class="film-hex"><span id="tf-name">أكسيد على السيليكون</span> <span class="muted" id="tf-hex"></span></p>
-        </div>
-        <div class="film-card">
-          <div class="chips" id="tf-mat" role="group" aria-label="الغشاء والركيزة">
-            <button class="chip" type="button" data-m="0" aria-pressed="true">أكسيد على السيليكون</button>
-            <button class="chip" type="button" data-m="1" aria-pressed="false">نيتريد على السيليكون</button>
-            <button class="chip" type="button" data-m="2" aria-pressed="false">غشاء صابون</button>
-          </div>
-          <label class="demo-ctl">سمك الغشاء <output id="tf-d-out">300 نانومتر</output><input type="range" id="tf-d" min="0" max="1000" step="5" value="300"></label>
-          <svg id="tf-plot" viewBox="0 0 520 240" role="img" aria-label="الانعكاسية مقابل الطول الموجي للغشاء المختار"></svg>
-          <p class="demo-read" id="tf-read" aria-live="polite"></p>
-          <p class="muted small">سقوط عمودي، ومعاملات انكسار من الكتب المرجعية (الأكسيد 1.46، والنيتريد 2.0، والصابون 1.33، والسيليكون نحو 3.9). نموذج مبسّط، وليس قياساً.</p>
         </div>
       </div>
     </div>
@@ -1365,25 +1500,6 @@ html[lang="ar"] .site-head .nav.end { -webkit-mask-image: none; mask-image: none
     </div>
   </section>
 
-  <section id="pores">
-    <div class="wrap stack" style="gap:1.6rem">
-      <div class="stack">
-        <p class="label t">جرّبها</p>
-        <h2>داخل مادة مسامية.</h2>
-        <p class="muted measure">المادة الصلبة المسامية متاهة من حجيرات صغيرة تصل بينها ممرات ضيقة. ونفاذ السائل خلالها يعتمد على مدى ترابط هذه الحجيرات، وهذا ما تقرؤه قياساتي من الخارج. اسحب لتدوير المتاهة، وغيّر درجة الترابط، ثم أدخل السائل من الأعلى.</p>
-      </div>
-      <div class="pore">
-        <div class="pore-card"><canvas id="pore-canvas" width="720" height="540" role="img" aria-label="شبكة ثلاثية الأبعاد دوّارة من المسام تصل بينها ممرات، مع سائل ينتشر من الأعلى"></canvas></div>
-        <div class="pore-card">
-          <label class="demo-ctl">ترابط المسام <output id="pore-c-out">50%</output><input type="range" id="pore-c" min="0" max="100" value="50"></label>
-          <div class="btn-row"><button class="btn" type="button" id="pore-go">أدخل السائل</button><button class="btn ghost" type="button" id="pore-reset">إعادة الضبط</button></div>
-          <p class="demo-read" id="pore-read" aria-live="polite"></p>
-          <div class="pore-legend"><span><i style="background:#3FD0C9"></i>سائل</span><span><i style="background:#8A9BA0"></i>مسام فارغة</span></div>
-          <p class="muted small">رسم توضيحي، وليس محاكاة لصخر حقيقي. الترابط المنخفض يترك جيوباً لا يصلها السائل أبداً، وفوق نقطة تحوّل معينة يعبر السائل المادة كلها.</p>
-        </div>
-      </div>
-    </div>
-  </section>
 </div>
 
 <!-- PROJECTS -->
@@ -1719,8 +1835,8 @@ html[lang="ar"] .site-head .nav.end { -webkit-mask-image: none; mask-image: none
   </div>
 </footer>
 
-<script src="../content.js?v=20261225j"></script>
-<script src="../content.ar.js?v=20261225j"></script>
+<script src="../content.js?v=20261225k"></script>
+<script src="../content.ar.js?v=20261225k"></script>
 <script src="../bib.js?v=20261224a"></script>
 <script>
 (function () {
@@ -2529,7 +2645,7 @@ html[lang="ar"] .site-head .nav.end { -webkit-mask-image: none; mask-image: none
   [adA, adC, adX].forEach(function (c) { c.addEventListener("input", drawAD); }); drawAD();
 
   // ---- Lab: menu and theme redraw ----
-  document.getElementById("lab-menu").addEventListener("click", function (e) { var b = e.target.closest("[data-go]"); if (!b) return; var t = document.getElementById(b.getAttribute("data-go")); if (t) { t.scrollIntoView({ behavior: labReduce ? "auto" : "smooth" }); var h = t.querySelector("h2"); if (h) { h.setAttribute("tabindex", "-1"); h.focus({ preventScroll: true }); } } });
+  document.getElementById("lab-menu").addEventListener("click", function (e) { var b = e.target.closest("[data-go]"); if (!b) return; var t = document.getElementById(b.getAttribute("data-go")); if (t && !t.closest("#view-lab")) { location.hash = "research"; setTimeout(function () { t.scrollIntoView({ behavior: "auto" }); }, 300); return; } if (t) { t.scrollIntoView({ behavior: labReduce ? "auto" : "smooth" }); var h = t.querySelector("h2"); if (h) { h.setAttribute("tabindex", "-1"); h.focus({ preventScroll: true }); } } });
   document.getElementById("theme-btn").addEventListener("click", function () { setTimeout(function () { drawFR(); drawSN(); drawQD(); drawWT(); drawAD(); }, 30); });
 
   // ---- Lab round 3: shared strings (Arabic build replaces this block) ----
@@ -2786,7 +2902,7 @@ html[lang="ar"] .site-head .nav.end { -webkit-mask-image: none; mask-image: none
   }
   function labSave(url, name) { var a = document.createElement("a"); a.href = url; a.download = name; document.body.appendChild(a); a.click(); document.body.removeChild(a); }
   function labShot(sec) {
-    var el = sec.querySelector(".demo svg, .film svg, .lab-wide svg, .pore canvas"); if (!el) return;
+    var el = sec.querySelector(".demo svg, .film svg, .lab-wide svg, .pore canvas, .method-cell canvas"); if (!el) return;
     var name = "aalshuaibi-lab-" + sec.id + ".png";
     if (el.tagName === "CANVAS") { var c0 = document.createElement("canvas"); c0.width = el.width; c0.height = el.height; var k0 = c0.getContext("2d"); k0.fillStyle = labCss("--surface") || "#0f1a1e"; k0.fillRect(0, 0, c0.width, c0.height); k0.drawImage(el, 0, 0); labSave(c0.toDataURL("image/png"), name); return; }
     var cl = el.cloneNode(true), src = el.querySelectorAll("*"), dst = cl.querySelectorAll("*");
@@ -2798,17 +2914,249 @@ html[lang="ar"] .site-head .nav.end { -webkit-mask-image: none; mask-image: none
     var img = new Image(); img.onload = function () { var c = document.createElement("canvas"); c.width = W; c.height = H; c.getContext("2d").drawImage(img, 0, 0, W, H); labSave(c.toDataURL("image/png"), name); };
     img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(new XMLSerializer().serializeToString(cl));
   }
-  document.querySelectorAll("#view-lab section[id]").forEach(function (sec) {
+  document.querySelectorAll("#view-lab section[id], #view-research section[id]").forEach(function (sec) {
     var head = sec.querySelector(".wrap > .stack"); if (!head) return;
     var box = document.createElement("div"); box.className = "chips demo-tools";
     var b1 = document.createElement("button"); b1.type = "button"; b1.className = "chip"; b1.textContent = LT3.copy;
-    b1.addEventListener("click", function () { labCopy(location.origin + location.pathname + "?demo=" + sec.id + "#lab", b1); });
+    b1.addEventListener("click", function () { labCopy(location.origin + location.pathname + "?demo=" + sec.id + "#" + sec.closest(".view").id.replace("view-", ""), b1); });
     var b2 = document.createElement("button"); b2.type = "button"; b2.className = "chip"; b2.textContent = LT3.dl;
     b2.addEventListener("click", function () { labShot(sec); });
     box.appendChild(b1); box.appendChild(b2); head.appendChild(box);
   });
-  (function () { var q = new URLSearchParams(location.search).get("demo"), t = q && document.getElementById(q); if (!t || !t.closest("#view-lab")) return; if (location.hash !== "#lab") location.hash = "lab"; setTimeout(function () { t.scrollIntoView(); }, 350); })();
+  (function () { var q = new URLSearchParams(location.search).get("demo"), t = q && document.getElementById(q); var vw = t && t.closest(".view"); if (!vw) return; var vn = vw.id.replace("view-", ""); if (location.hash !== "#" + vn) location.hash = vn; setTimeout(function () { t.scrollIntoView(); }, 350); })();
   document.getElementById("theme-btn").addEventListener("click", function () { setTimeout(function () { drawXR(); drawSS(); drawPH(); drawDF(); if (typeof xtDraw === "function") xtDraw(); }, 30); });
+
+  // ---- Research method simulations: strings (Arabic build replaces this block) ----
+  var LT4 = { hz: "هرتز", khz: "كيلوهرتز", mhz: "ميغاهرتز", mhzl: "ميلي هرتز", um: "ميكرومتر",
+    aLow: "تحت تردد التقاطع ({c})، ينقلب المجال ببطء، فتجد البروتونات وقتاً للقفز بين عناقيد الماء عبر المسام.",
+    aHigh: "فوق تردد التقاطع ({c})، ينقلب المجال بسرعة لا تسمح بالقفزات الطويلة، فلا تقفز البروتونات إلا داخل عنقودها.",
+    bRead: "عند {f} يسبق التيار الجهد بزاوية {t}°، فتكون زاوية الفقد {d}°. المخزّن χ′ = {a} والمفقود χ″ = {b} (وحدات نسبية).",
+    between: "بين العناقيد", within: "داخل عنقود واحد", freq: "التردد، هرتز", chi: "القابلية (نسبية)", slopeP: "الميل −p = −{v}", slopeN: "الميل n − 1 = {v}",
+    pr: ["أحجام عناقيد متقاربة إلى حد ما.", "تفاوت متوسط في أحجام العناقيد.", "تفاوت كبير في أحجام العناقيد: نظام شديد التعدد في الأحجام."],
+    nr: ["عناقيد غير منتظمة وضعيفة الترابط، أقرب إلى البخار منها إلى الجليد.", "روابط هيدروجينية منتظمة جزئياً داخل العناقيد.", "روابط هيدروجينية منتظمة جيداً داخل كل عنقود، أقرب إلى الجليد."],
+    xr: "نحو {n} مسام عرضاً (حجم المسام 0.2 ميكرومتر من قياس مسامية الزئبق): العناقيد شبكات متصلة تمتد عبر مسام كثيرة.", pore: "مسام 0.2 ميكرومتر", plus: "+", minus: "−",
+    sol: ["ماء", "EtOH", "IPA", "Acetone", "DMA", "DMSO", "NMP", "Toluene", "Xylene", "Cyclohexane", "THF", "Hexane", "Chloroform", "DCM", "MeOH", "Acetonitrile"],
+    sam: ["كالسيت مبلل بالماء", "معتّق بالنفط عند 25 °م", "معتّق بالنفط عند 50 °م", "معتّق بالنفط عند 75 °م", "معتّق بالنفط عند 110 °م", "معتّق بالنفط عند 150 °م"],
+    s0: "الخطوة 1: يوضع نحو 0.1% وزناً من مسحوق الكالسيت في كل من 16 مذيباً، من الماء والكحولات إلى زيوت مثل الهكسان والتولوين، ويُرجّ حتى يصبح معلقاً معكّراً.",
+    s1: "الخطوة 2: يدوّر جهاز LUMiSizer القوارير بينما يمر ضوء بطول 870 نانومتر خلالها. وعندما تترسب الجسيمات يمر ضوء أكثر، فالمنحنى الذي يرتفع بسرعة يعني معلقاً غير مستقر. {s}: {v}.",
+    stable: "يبقى منتشراً، مذيب جيد", unstable: "يترسب بسرعة، مذيب سيئ",
+    s2: "الخطوة 3: المذيبات الجيدة تُبقي المسحوق منتشراً: {g}. المذيبات السيئة: {b}.",
+    s3: "الخطوة 4: يصبح كل مذيب نقطة عند (δD، δP، δH). وتتجمع المذيبات الجيدة في مناطق خاصة بها من فضاء هانسن.",
+    sph: "الكرة {k} عند ({D}، {P}، {H}) بنصف قطر R = {R}", kind: ["الكارهة للماء", "المحبة للماء"], wd: "المسافة من الكرة المحبة للماء إلى الماء: {w}.",
+    note: ["كرتان: الكالسيت محب للماء في الغالب، مع جانب أصغر محب للنفط.", "بعد التعتيق بالنفط عند 25 °م يحتفظ بالطابعين، والكرة المحبة للماء ما زالت أكبر.", "عند 50 °م يميل السطح نحو حب النفط.", "عند 75 °م يكبر الجانب الكاره للماء على حساب الجانب المحب له.", "عند 110 °م تنكمش الكرة المحبة للماء إلى بقية صغيرة.", "عند 150 °م لا تبقى إلا كرة كارهة للماء: السطح مبلل بالنفط تماماً، قريب من النفط الخام نفسه."],
+    time: "الزمن، دقيقة", trans: "الضوء النافذ، %", dD: "δD", dP: "δP", dH: "δH" };
+
+  // ---- Method 1: field, response, spectrum, interpretation ----
+  var MTC = document.getElementById("mt-canvas");
+  if (MTC && MTC.getContext) {
+    var mtx = MTC.getContext("2d"), mtS = 1, mtRH = document.getElementById("mt-rh"), mtF = document.getElementById("mt-f"), mtVis = true, mtT0 = performance.now();
+    var mtSeed = 7; function mtR() { mtSeed = (mtSeed * 16807) % 2147483647; return (mtSeed - 1) / 2147483646; }
+    var G = []; for (var gi = 0; gi < 60 && G.length < 24; gi++) { var gx = 40 + mtR() * 640, gy = 80 + mtR() * 300, gr = 26 + mtR() * 26; if (G.every(function (g) { return Math.hypot(g[0] - gx, g[1] - gy) > (g[2] + gr) * 0.82; })) G.push([gx, gy, gr, mtR()]); }
+    var SITES = []; for (var si = 0; si < 900 && SITES.length < 160; si++) { var sx = 30 + mtR() * 660, sy = 72 + mtR() * 316; if (G.every(function (g) { return Math.hypot(g[0] - sx, g[1] - sy) > g[2] + 6; })) SITES.push([sx, sy]); }
+    var mtCl = [], mtPr = [];
+    function mtPar() {
+      var rh = +mtRH.value, d = rh - 45, o = mtS === 1;
+      var p = o ? 0.8 + 0.03 * Math.sin(rh / 7) : 0.35 + 0.02 * Math.sin(rh / 9), n = o ? Math.max(0.4, Math.min(0.9, 0.8 - 0.006 * d)) : Math.max(0.15, Math.min(0.6, 0.35 - 0.003 * d));
+      var lfc = (o ? 1 : 1.6) + 0.03 * d, A = (o ? 1 : 0.5) * Math.pow(rh / 45, 1.3), fc = Math.pow(10, lfc), xi = Math.sqrt(2 * 5.4e-11 / fc) * 1e6;
+      return { p: p, n: n, fc: fc, A: A, xi: xi };
+    }
+    function mtChi(f, P) { var l = Math.log(f / P.fc), w = 1 / (1 + Math.exp(-l / 0.6)), c2 = Math.exp(Math.log(P.A) + (1 - w) * (-P.p * l) + w * ((P.n - 1) * l)), r = Math.pow(Math.tan(Math.PI * P.p / 2), 1 - w) * Math.pow(Math.tan(Math.PI * (1 - P.n) / 2), w); return [c2 / r, c2]; }
+    function mtFmt(f) { return f >= 1e6 ? +(f / 1e6).toPrecision(2) + " " + LT4.mhz : f >= 1e3 ? +(f / 1e3).toPrecision(2) + " " + LT4.khz : f >= 1 ? +f.toPrecision(2) + " " + LT4.hz : +(f * 1e3).toPrecision(2) + " " + LT4.mhzl; }
+    function mtLayout() {
+      var P = mtPar(), rh = +mtRH.value, K = Math.round(5 + 14 * (rh - 10) / 80) + (mtS === 0 ? 4 : 0), r0 = 14 + 5 * Math.log2(Math.max(P.xi, 0.35) / 0.35);
+      mtSeed = 99 + mtS; mtCl = []; var tries = 0;
+      while (mtCl.length < K && tries++ < 600) { var s = SITES[Math.floor(mtR() * SITES.length)], r = r0 * (1 + P.p * (mtR() - 0.5) * 1.4); if (mtCl.every(function (c) { return Math.hypot(c[0] - s[0], c[1] - s[1]) > (c[2] + r) * 0.9; })) mtCl.push([s[0], s[1], Math.max(8, Math.min(r, 52)), []]); }
+      mtCl.forEach(function (c) { var sp = 8, j = (1 - P.n) * 4, row = 0; for (var y = -c[2]; y <= c[2]; y += sp * 0.87, row++) for (var x = -c[2] + (row % 2) * sp / 2; x <= c[2]; x += sp) if (x * x + y * y < c[2] * c[2] * 0.8) c[3].push([x + (mtR() - 0.5) * 2 * j, y + (mtR() - 0.5) * 2 * j]); });
+      mtPr = []; mtCl.forEach(function (c, i) { var best = -1, bd = 1e9; mtCl.forEach(function (o, k) { if (k === i) return; var dd = Math.hypot(o[0] - c[0], o[1] - c[1]); if (dd < bd) { bd = dd; best = k; } }); for (var q = 0; q < 2; q++) mtPr.push([i, best, (mtR() - 0.5) * c[2] * 0.8, mtR() * 6.28]); });
+    }
+    function mtFrame(now) {
+      var P = mtPar(), f = Math.pow(10, +mtF.value), lf = +mtF.value, fd = 0.15 + 2.05 * (lf + 3) / 9, t = labReduce ? 0.2 : (now - mtT0) / 1000, E = labReduce ? 0.8 : Math.sin(2 * Math.PI * fd * t);
+      var dark = document.documentElement.getAttribute("data-theme") !== "light", W = MTC.width, H = MTC.height;
+      mtx.clearRect(0, 0, W, H);
+      var top = E >= 0 ? "#E8635A" : "#5B8CFF", bot = E >= 0 ? "#5B8CFF" : "#E8635A";
+      mtx.fillStyle = top; mtx.fillRect(14, 22, W - 28, 22); mtx.fillStyle = bot; mtx.fillRect(14, H - 44, W - 28, 22);
+      mtx.fillStyle = "#fff"; mtx.font = "bold 18px IBM Plex Mono, monospace"; mtx.textAlign = "center";
+      mtx.fillText(E >= 0 ? LT4.plus : LT4.minus, W / 2, 39); mtx.fillText(E >= 0 ? LT4.minus : LT4.plus, W / 2, H - 27);
+      mtx.strokeStyle = dark ? "rgba(255,255,255," + (0.12 + 0.25 * Math.abs(E)) + ")" : "rgba(0,0,0," + (0.1 + 0.2 * Math.abs(E)) + ")"; mtx.lineWidth = 2;
+      for (var ax = 60; ax < W; ax += 120) { var y1 = 56, y2 = H - 56, dir = E >= 0 ? 1 : -1, ya = dir > 0 ? y2 : y1; mtx.beginPath(); mtx.moveTo(ax, y1); mtx.lineTo(ax, y2); mtx.stroke(); mtx.beginPath(); mtx.moveTo(ax - 7, ya - 12 * dir); mtx.lineTo(ax, ya); mtx.lineTo(ax + 7, ya - 12 * dir); mtx.stroke(); }
+      G.forEach(function (g) { mtx.fillStyle = dark ? "rgba(150,160,170," + (0.55 + 0.2 * g[3]) + ")" : "rgba(120,128,138," + (0.5 + 0.2 * g[3]) + ")"; mtx.beginPath(); for (var k = 0; k < 7; k++) { var a = k / 7 * 6.283, rr = g[2] * (0.85 + 0.15 * Math.sin(k * 2.3 + g[3] * 9)); mtx.lineTo(g[0] + Math.cos(a) * rr, g[1] + Math.sin(a) * rr); } mtx.closePath(); mtx.fill(); });
+      var inter = f < P.fc;
+      if (inter) { mtx.setLineDash([4, 5]); mtx.strokeStyle = "rgba(63,208,201,0.5)"; mtx.lineWidth = 1.5; mtPr.forEach(function (q, i) { if (i % 2) return; var a = mtCl[q[0]], b = mtCl[q[1]]; if (!b) return; mtx.beginPath(); mtx.moveTo(a[0], a[1]); mtx.lineTo(b[0], b[1]); mtx.stroke(); }); mtx.setLineDash([]); }
+      mtCl.forEach(function (c) { mtx.fillStyle = "rgba(63,208,201,0.16)"; mtx.beginPath(); mtx.arc(c[0], c[1], c[2], 0, 6.283); mtx.fill(); mtx.fillStyle = "rgba(63,208,201,0.85)"; c[3].forEach(function (m) { mtx.beginPath(); mtx.arc(c[0] + m[0], c[1] + m[1], 2.1, 0, 6.283); mtx.fill(); }); });
+      var travel = Math.min(1, 0.35 + 0.3 * Math.log10(P.fc / f)), jig = Math.max(0.08, 1 - 0.25 * Math.log10(f / P.fc));
+      mtx.fillStyle = "#F2B84B";
+      mtPr.forEach(function (q) {
+        var a = mtCl[q[0]], b = mtCl[q[1]] || a, x, y, ph = Math.sin(2 * Math.PI * fd * t + q[3] * 0.15);
+        if (inter) { var k = 0.5 + 0.5 * (labReduce ? 0.8 : ph) * travel; x = a[0] + (b[0] - a[0]) * k * 0.9 + q[2] * 0.2; y = a[1] + (b[1] - a[1]) * k * 0.9; }
+        else { x = a[0] + q[2]; y = a[1] + a[2] * 0.55 * jig * (labReduce ? 0.8 : ph); }
+        mtx.beginPath(); mtx.arc(x, y, 4.2, 0, 6.283); mtx.fill();
+      });
+    }
+    var mtWave = document.getElementById("mt-wave"), mtSpec = document.getElementById("mt-spec"), mtScale = document.getElementById("mt-scale");
+    function mtDraw() {
+      var P = mtPar(), lf = +mtF.value, f = Math.pow(10, lf), ch = mtChi(f, P), line = labCss("--line"), teal = labCss("--teal"), amber = labCss("--amber"), ink = labCss("--ink");
+      document.getElementById("mt-rh-out").textContent = mtRH.value + "%"; document.getElementById("mt-f-out").textContent = mtFmt(f);
+      document.getElementById("mt-a-read").textContent = (f < P.fc ? LT4.aLow : LT4.aHigh).replace("{c}", mtFmt(P.fc));
+      var del = Math.atan2(ch[1], ch[0]), th = 90 - del * 180 / Math.PI;
+      labClear(mtWave);
+      var L = 20, R = 500, cy = 100, amp = 70;
+      mtWave.appendChild(sv("line", { x1: L, x2: R, y1: cy, y2: cy, stroke: line }));
+      var pv = [], pi = []; for (var i = 0; i <= 200; i++) { var x = L + (R - L) * i / 200, ang = i / 200 * 4 * Math.PI; pv.push(x.toFixed(1) + "," + (cy - amp * Math.sin(ang)).toFixed(1)); pi.push(x.toFixed(1) + "," + (cy - amp * 0.7 * Math.sin(ang + th * Math.PI / 180)).toFixed(1)); }
+      mtWave.appendChild(sv("polyline", { points: pv.join(" "), fill: "none", stroke: ink, "stroke-width": 2.5 }));
+      mtWave.appendChild(sv("polyline", { points: pi.join(" "), fill: "none", stroke: amber, "stroke-width": 2.5 }));
+      document.getElementById("mt-b-read").textContent = LT4.bRead.replace("{f}", mtFmt(f)).replace("{t}", th.toFixed(0)).replace("{d}", (del * 180 / Math.PI).toFixed(0)).replace("{a}", labNum(ch[0])).replace("{b}", labNum(ch[1]));
+      labClear(mtSpec);
+      var Ls = 56, Rs = 505, T = 26, B = 254, X0 = -3, X1 = 6, ys = [];
+      for (var j = 0; j <= 180; j++) { var c = mtChi(Math.pow(10, X0 + (X1 - X0) * j / 180), P); ys.push(Math.log10(c[0]), Math.log10(c[1])); }
+      var y0 = Math.floor(Math.min.apply(null, ys)), y1 = Math.ceil(Math.max.apply(null, ys));
+      function X(v) { return Ls + (Rs - Ls) * (v - X0) / (X1 - X0); } function Y(v) { return B - (v - y0) / (y1 - y0) * (B - T); }
+      var xc = X(Math.log10(P.fc));
+      mtSpec.appendChild(sv("rect", { x: Ls, y: T, width: xc - Ls, height: B - T, fill: "currentColor", "fill-opacity": "0.04" }));
+      svgTxt(mtSpec, (Ls + xc) / 2, T - 8, LT4.between, { "text-anchor": "middle" }); svgTxt(mtSpec, (xc + Rs) / 2, T - 8, LT4.within, { "text-anchor": "middle" });
+      for (var d = X0; d <= X1; d += 3) { mtSpec.appendChild(sv("line", { x1: X(d), x2: X(d), y1: T, y2: B, stroke: line })); svgTxt(mtSpec, X(d), B + 18, "10" + ["⁻³", "⁰", "³", "⁶"][(d + 3) / 3], { "text-anchor": "middle" }); }
+      for (var yy = y0; yy <= y1; yy++) svgTxt(mtSpec, Ls - 6, Y(yy) + 4, "10" + (yy < 0 ? "⁻" : "") + "⁰¹²³⁴⁵⁶⁷⁸⁹"[Math.abs(yy)], { "text-anchor": "end" });
+      mtSpec.appendChild(sv("line", { x1: Ls, x2: Rs, y1: B, y2: B, stroke: line }));
+      svgTxt(mtSpec, (Ls + Rs) / 2, 294, LT4.freq, { "text-anchor": "middle" }); svgTxt(mtSpec, 14, (T + B) / 2, LT4.chi, { "text-anchor": "middle", transform: "rotate(-90 14 " + (T + B) / 2 + ")" });
+      var p1 = [], p2 = []; for (var k = 0; k <= 180; k++) { var lv = X0 + (X1 - X0) * k / 180, cc = mtChi(Math.pow(10, lv), P); p1.push(X(lv).toFixed(1) + "," + Y(Math.log10(cc[0])).toFixed(1)); p2.push(X(lv).toFixed(1) + "," + Y(Math.log10(cc[1])).toFixed(1)); }
+      mtSpec.appendChild(sv("polyline", { points: p1.join(" "), fill: "none", stroke: teal, "stroke-width": 3 })); mtSpec.appendChild(sv("polyline", { points: p2.join(" "), fill: "none", stroke: amber, "stroke-width": 3 }));
+      mtSpec.appendChild(sv("line", { x1: xc, x2: xc, y1: T, y2: B, stroke: ink, "stroke-dasharray": "5 4", "stroke-opacity": "0.6" })); svgTxt(mtSpec, xc + 5, B - 8, "ωc", { fill: ink });
+      var lo = mtChi(P.fc / 300, P), hi = mtChi(P.fc * 300, P);
+      svgTxt(mtSpec, X(Math.log10(P.fc / 300)), Y(Math.log10(lo[1])) - 10, LT4.slopeP.replace("{v}", P.p.toFixed(2)), { "text-anchor": "middle", fill: ink, "font-size": "10" });
+      svgTxt(mtSpec, X(Math.min(5.5, Math.log10(P.fc * 300))), Y(Math.log10(hi[1])) - 10, LT4.slopeN.replace("{v}", (P.n - 1).toFixed(2)), { "text-anchor": "middle", fill: ink, "font-size": "10" });
+      mtSpec.appendChild(sv("circle", { cx: X(lf), cy: Y(Math.log10(ch[0])), r: 5, fill: teal, stroke: ink })); mtSpec.appendChild(sv("circle", { cx: X(lf), cy: Y(Math.log10(ch[1])), r: 5, fill: amber, stroke: ink }));
+      document.getElementById("mt-p-out").textContent = P.p.toFixed(2); document.getElementById("mt-n-out").textContent = P.n.toFixed(2);
+      document.getElementById("mt-p-bar").style.width = (P.p * 100) + "%"; document.getElementById("mt-n-bar").style.width = (P.n * 100) + "%";
+      document.getElementById("mt-p-read").textContent = LT4.pr[P.p < 0.4 ? 0 : P.p < 0.7 ? 1 : 2]; document.getElementById("mt-n-read").textContent = LT4.nr[P.n < 0.4 ? 0 : P.n < 0.7 ? 1 : 2];
+      document.getElementById("mt-x-out").textContent = "≈ " + P.xi.toFixed(1) + " " + LT4.um;
+      labClear(mtScale);
+      var px = 480 / 12, len = Math.min(480, P.xi * px), pr = 0.2 * px;
+      mtScale.appendChild(sv("rect", { x: 20, y: 14, width: len, height: 16, rx: 8, fill: teal, "fill-opacity": "0.35", stroke: teal }));
+      for (var q = 0; q * pr < len - 1; q++) mtScale.appendChild(sv("circle", { cx: 20 + pr / 2 + q * pr, cy: 22, r: pr / 2 - 0.6, fill: "none", stroke: ink, "stroke-opacity": "0.4" }));
+      svgTxt(mtScale, 20, 54, "ξc " + P.xi.toFixed(1) + " " + LT4.um, { fill: ink }); svgTxt(mtScale, 500, 54, LT4.pore, { "text-anchor": "end" });
+      document.getElementById("mt-x-read").textContent = LT4.xr.replace("{n}", Math.round(P.xi / 0.2));
+      mtFrame(performance.now());
+    }
+    labPick("mt-sam", function (v) { mtS = v; mtLayout(); mtDraw(); });
+    mtRH.addEventListener("input", function () { mtLayout(); mtDraw(); }); mtF.addEventListener("input", mtDraw);
+    if ("IntersectionObserver" in window) new IntersectionObserver(function (en) { mtVis = en[0].isIntersecting; }).observe(MTC);
+    (function loop(now) { if (!labReduce && mtVis && MTC.offsetParent) mtFrame(now); requestAnimationFrame(loop); })(performance.now());
+    mtLayout(); mtDraw();
+    document.getElementById("theme-btn").addEventListener("click", function () { setTimeout(mtDraw, 30); });
+  }
+
+  // ---- Method 2: Hansen workflow from vials to spheres ----
+  var HFB = document.getElementById("hf-bench"), HFS = document.getElementById("hf-space");
+  if (HFB && HFB.getContext && HFS) {
+    var SOLV = [[15.5, 16, 42.3], [15.8, 8.8, 19.4], [15.8, 6.1, 16.4], [15.5, 10.4, 7], [16.8, 11.5, 9.4], [18.4, 16.4, 10.2], [18, 12.3, 7.2], [18, 1.4, 2], [17.8, 1, 3.1], [16.8, 0, 0.2], [16.8, 5.7, 8], [14.9, 0, 0], [17.8, 3.1, 5.7], [17, 7.3, 7.1], [14.7, 12.3, 22.3], [15.3, 18, 6.1]];
+    var HSAM = [[[16.1, 2.4, 0.6, 5.4, 0], [16.4, 8.1, 20.6, 7.6, 1]], [[16.9, 0.7, 2.7, 4.8, 0], [16.8, 12.9, 14.5, 7.7, 1]], [[16.3, 2.1, 2.1, 4.4, 0], [17.2, 11.2, 13.6, 7.3, 1]], [[17, 4, 1.1, 6.9, 0], [15.8, 14.6, 11, 5.9, 1]], [[15.3, 6.8, 1, 7.2, 0], [15, 12.2, 20.9, 3.4, 1]], [[16, 3.6, 3.5, 5.6, 0]]];
+    var hfS = 0, hfStep = 4, hfT = 1, hfSel = 7, hfYaw = 0.95, hfPitch = -0.3, hfDrag = null, hfAnim = 0, hfVis = true, bx = HFB.getContext("2d"), hx = HFS.getContext("2d");
+    function hfRa(s, q) { return Math.sqrt(4 * Math.pow(s[0] - q[0], 2) + Math.pow(s[1] - q[1], 2) + Math.pow(s[2] - q[2], 2)); }
+    function hfGood(i) { return HSAM[hfS].some(function (q) { return hfRa(SOLV[i], q) < q[3]; }); }
+    function hfRed(i) { return Math.min.apply(null, HSAM[hfS].map(function (q) { return hfRa(SOLV[i], q) / q[3]; })); }
+    function hfTrans(i, tmin) { var red = hfRed(i), k = hfGood(i) ? 0.006 + 0.01 * red : 0.05 + 0.03 * Math.min(red - 1, 2); return 6 + 88 * (1 - Math.exp(-k * tmin)); }
+    var solBox = document.getElementById("hf-sol");
+    LT4.sol.forEach(function (nm, i) { var b = document.createElement("button"); b.type = "button"; b.className = "chip"; b.textContent = nm; b.setAttribute("data-v", i); b.setAttribute("aria-pressed", i === hfSel ? "true" : "false"); solBox.appendChild(b); });
+    labPick("hf-sol", function (v) { hfSel = v; hfDraw(); });
+    function hfBench() {
+      var dark = document.documentElement.getAttribute("data-theme") !== "light", W = HFB.width, ink = dark ? "#E6EEF0" : "#14232A", mut = dark ? "rgba(200,215,220,0.7)" : "rgba(40,60,70,0.7)";
+      bx.clearRect(0, 0, W, HFB.height);
+      var spin = hfStep === 0 ? 0 : hfStep === 1 ? hfT : 1, fill = hfStep === 0 ? hfT : 1;
+      for (var i = 0; i < 16; i++) {
+        var col = i % 8, row = Math.floor(i / 8), x = 26 + col * 86, y = 24 + row * 172, w = 58, h = 128, good = hfGood(i);
+        bx.strokeStyle = hfStep >= 2 ? (good ? "#3FD0C9" : "#8A9BA0") : mut; bx.lineWidth = hfStep >= 2 ? 3 : 2;
+        bx.fillStyle = dark ? "rgba(120,170,220,0.12)" : "rgba(120,170,220,0.18)"; bx.fillRect(x, y + 14, w, h - 14);
+        var settle = spin * (good ? 0.22 : 0.92) * Math.min(1, 1.3 / Math.max(0.4, hfRed(i))), clear = (h - 14) * Math.min(0.92, settle);
+        var cloudy = fill * 0.75, sedH = 4 + (good ? 3 : 12) * spin;
+        bx.fillStyle = "rgba(225,225,215," + cloudy + ")"; bx.fillRect(x, y + 14 + clear, w, h - 14 - clear - sedH);
+        bx.fillStyle = "rgba(235,232,220," + (0.9 * fill) + ")"; bx.fillRect(x, y + h - sedH, w, sedH);
+        if (hfStep === 0 && hfT < 1) { bx.fillStyle = "rgba(235,232,220,0.9)"; for (var k = 0; k < 6; k++) { var py = y + (hfT * 1.6 - k * 0.12) * h; if (py > y && py < y + h) { bx.beginPath(); bx.arc(x + 10 + k * 8, py, 2.5, 0, 6.283); bx.fill(); } } }
+        bx.strokeRect(x, y, w, h); if (i === hfSel) { bx.strokeStyle = "#F2B84B"; bx.lineWidth = 3; bx.strokeRect(x - 5, y - 5, w + 10, h + 10); }
+        bx.fillStyle = ink; bx.font = "12px IBM Plex Mono, monospace"; bx.textAlign = "center"; bx.fillText(LT4.sol[i].slice(0, 8), x + w / 2, y + h + 16);
+        if (hfStep >= 2) { bx.fillStyle = good ? "#3FD0C9" : "#8A9BA0"; bx.font = "bold 18px IBM Plex Mono, monospace"; bx.fillText(good ? "✓" : "✕", x + w / 2, y + 12); }
+      }
+      var cx0 = 70, cx1 = 690, cy0 = 380, cy1 = 500;
+      bx.strokeStyle = mut; bx.lineWidth = 1; bx.strokeRect(cx0, cy0, cx1 - cx0, cy1 - cy0);
+      bx.fillStyle = mut; bx.font = "11px IBM Plex Mono, monospace"; bx.textAlign = "center"; bx.fillText(LT4.time, (cx0 + cx1) / 2, 516); bx.textAlign = "end"; bx.fillText("100", cx0 - 6, cy0 + 8); bx.fillText("0", cx0 - 6, cy1); bx.save(); bx.translate(16, (cy0 + cy1) / 2); bx.rotate(-Math.PI / 2); bx.textAlign = "center"; bx.fillText(LT4.trans, 0, 0); bx.restore();
+      [0, 10, 20, 30, 40, 50].forEach(function (m) { bx.textAlign = "center"; bx.fillText(m, cx0 + (cx1 - cx0) * m / 50, cy1 + 14 > 512 ? 512 : cy1 + 13); });
+      var tmax = 50 * spin;
+      for (var j = 0; j < 16; j++) {
+        var sel = j === hfSel; if (!sel && hfStep < 1) continue;
+        bx.strokeStyle = sel ? "#F2B84B" : (hfGood(j) ? "rgba(63,208,201,0.35)" : "rgba(138,155,160,0.35)"); bx.lineWidth = sel ? 3 : 1.5; bx.beginPath();
+        for (var s = 0; s <= 100; s++) { var tm = tmax * s / 100, X = cx0 + (cx1 - cx0) * tm / 50, Y = cy1 - (cy1 - cy0) * hfTrans(j, tm) / 100; if (s) bx.lineTo(X, Y); else bx.moveTo(X, Y); }
+        bx.stroke();
+      }
+    }
+    function hfProj(p) {
+      var x = (2 * p[0] - 33) / 24, y = (p[2] - 21) / 24, z = (p[1] - 10) / 24;
+      var cy = Math.cos(hfYaw), sy = Math.sin(hfYaw), cp = Math.cos(hfPitch), sp = Math.sin(hfPitch);
+      var X = x * cy - z * sy, Z = x * sy + z * cy, Y = y * cp - Z * sp; Z = y * sp + Z * cp;
+      var f = 2.8 / (3.6 + Z), s = Math.min(HFS.width, HFS.height) * 0.54;
+      return [HFS.width / 2 + X * f * s, HFS.height / 2 - Y * f * s, Z, f * s / 24];
+    }
+    function hfSpace() {
+      var dark = document.documentElement.getAttribute("data-theme") !== "light", ink = dark ? "#E6EEF0" : "#14232A", mut = dark ? "rgba(170,190,195,0.45)" : "rgba(50,70,75,0.45)";
+      hx.clearRect(0, 0, HFS.width, HFS.height);
+      var D = [14, 19], P = [0, 20], Hh = [0, 45], C = [];
+      [D[0], D[1]].forEach(function (a) { [P[0], P[1]].forEach(function (b) { [Hh[0], Hh[1]].forEach(function (c) { C.push([a, b, c]); }); }); });
+      hx.strokeStyle = mut; hx.lineWidth = 1.2;
+      [[0, 1], [0, 2], [0, 4], [1, 3], [1, 5], [2, 3], [2, 6], [3, 7], [4, 5], [4, 6], [5, 7], [6, 7]].forEach(function (e) { var a = hfProj(C[e[0]]), b = hfProj(C[e[1]]); hx.beginPath(); hx.moveTo(a[0], a[1]); hx.lineTo(b[0], b[1]); hx.stroke(); });
+      hx.fillStyle = ink; hx.font = "14px IBM Plex Mono, monospace"; hx.textAlign = "center";
+      var la = hfProj([19.6, 0, 0]), lp = hfProj([14, 22, 0]), lh = hfProj([14, 0, 48]); hx.fillText(LT4.dD, la[0], la[1]); hx.fillText(LT4.dP, lp[0], lp[1]); hx.fillText(LT4.dH, lh[0], lh[1]);
+      hx.font = "10px IBM Plex Mono, monospace"; hx.fillStyle = mut;
+      [[14, 0, 0, "14"], [19, 0, 0, "19"], [14, 20, 0, "20"], [14, 0, 45, "45"]].forEach(function (t) { var q = hfProj([t[0], t[1], t[2]]); hx.fillText(t[3], q[0], q[1] + 14); });
+      var showPts = hfStep >= 3 ? (hfStep === 3 ? hfT : 1) : 0, grow = hfStep === 4 ? hfT : 0;
+      var items = [];
+      if (grow > 0) HSAM[hfS].forEach(function (q) { var c = hfProj(q); items.push({ z: c[2], sph: q, c: c }); });
+      if (showPts > 0) SOLV.forEach(function (s, i) { var c = hfProj(s); items.push({ z: c[2] - 0.001, pt: i, c: c }); });
+      items.sort(function (a, b) { return b.z - a.z; }).forEach(function (o) {
+        var c = o.c;
+        if (o.sph) {
+          var R = o.sph[3] * c[3] * grow, col = o.sph[4] ? [91, 140, 255] : [242, 184, 75], g = hx.createRadialGradient(c[0] - R * 0.35, c[1] - R * 0.35, R * 0.1, c[0], c[1], R);
+          g.addColorStop(0, "rgba(" + col.join(",") + ",0.55)"); g.addColorStop(1, "rgba(" + col.join(",") + ",0.18)");
+          hx.fillStyle = g; hx.beginPath(); hx.arc(c[0], c[1], Math.max(1, R), 0, 6.283); hx.fill(); hx.strokeStyle = "rgba(" + col.join(",") + ",0.9)"; hx.lineWidth = 1.5; hx.stroke();
+          if (grow > 0.95) { hx.fillStyle = "rgba(" + col.join(",") + ",1)"; hx.font = "bold 13px IBM Plex Sans, sans-serif"; hx.fillText(LT4.kind[o.sph[4]], c[0], c[1] - R - 8); }
+        } else {
+          var good = hfGood(o.pt), r = 6 * showPts;
+          hx.globalAlpha = showPts; hx.fillStyle = good ? "#3FD0C9" : "#8A9BA0"; hx.beginPath(); hx.arc(c[0], c[1], r, 0, 6.283); hx.fill(); hx.strokeStyle = ink; hx.lineWidth = 1; hx.stroke();
+          hx.fillStyle = ink; hx.font = "10px IBM Plex Mono, monospace"; if (o.pt === 0 || o.pt === hfSel) hx.fillText(LT4.sol[o.pt], c[0], c[1] - 10); hx.globalAlpha = 1;
+        }
+      });
+    }
+    function hfSay() {
+      var g = [], b = []; for (var i = 0; i < 16; i++) (hfGood(i) ? g : b).push(LT4.sol[i]);
+      var out;
+      if (hfStep === 0) out = LT4.s0;
+      else if (hfStep === 1) out = LT4.s1.replace("{s}", LT4.sol[hfSel]).replace("{v}", hfGood(hfSel) ? LT4.stable : LT4.unstable);
+      else if (hfStep === 2) out = LT4.s2.replace("{g}", g.join(", ")).replace("{b}", b.join(", "));
+      else if (hfStep === 3) out = LT4.s3;
+      else {
+        out = LT4.sam[hfS] + ". " + HSAM[hfS].map(function (q) { return LT4.sph.replace("{k}", LT4.kind[q[4]]).replace("{D}", q[0]).replace("{P}", q[1]).replace("{H}", q[2]).replace("{R}", q[3]); }).join("; ") + ". ";
+        var hy = HSAM[hfS].filter(function (q) { return q[4] === 1; })[0];
+        if (hy) out += LT4.wd.replace("{w}", Math.sqrt(Math.pow(hy[0] - 15.5, 2) + Math.pow(hy[1] - 16, 2) + Math.pow(hy[2] - 42.3, 2)).toFixed(1)) + " ";
+        out += LT4.note[hfS];
+      }
+      document.getElementById("hf-read").textContent = out;
+    }
+    function hfDraw() { hfBench(); hfSpace(); hfSay(); }
+    function hfSetStep(v) { document.querySelectorAll("#hf-step .chip").forEach(function (x) { x.setAttribute("aria-pressed", +x.getAttribute("data-v") === v ? "true" : "false"); }); hfStep = v; }
+    function hfPlay(v, chain) {
+      cancelAnimationFrame(hfAnim); hfSetStep(v);
+      if (labReduce) { hfT = 1; hfDraw(); if (chain && v < 4) hfPlay(v + 1, true); return; }
+      var dur = v === 1 ? 3200 : 1500, t0 = performance.now();
+      (function st(now) { hfT = Math.min(1, (now - t0) / dur); hfDraw(); if (hfT < 1) hfAnim = requestAnimationFrame(st); else if (chain && v < 4) setTimeout(function () { hfPlay(v + 1, true); }, 500); })(t0);
+    }
+    labPick("hf-step", function (v) { hfPlay(v, false); });
+    labPick("hf-sam", function (v) { hfS = v; hfDraw(); });
+    document.getElementById("hf-run").addEventListener("click", function () { hfPlay(0, true); });
+    HFS.addEventListener("pointerdown", function (e) { hfDrag = [e.clientX, e.clientY]; HFS.setPointerCapture(e.pointerId); });
+    HFS.addEventListener("pointermove", function (e) { if (!hfDrag) return; hfYaw += (e.clientX - hfDrag[0]) * 0.01; hfPitch = Math.max(-1.3, Math.min(1.3, hfPitch + (e.clientY - hfDrag[1]) * 0.01)); hfDrag = [e.clientX, e.clientY]; hfSpace(); });
+    HFS.addEventListener("pointerup", function () { hfDrag = null; }); HFS.addEventListener("pointercancel", function () { hfDrag = null; });
+    HFS.style.touchAction = "none"; HFS.style.cursor = "grab";
+    if ("IntersectionObserver" in window) new IntersectionObserver(function (en) { hfVis = en[0].isIntersecting; }).observe(HFS);
+    (function spin() { if (!labReduce && hfVis && !hfDrag && hfStep === 4 && hfT >= 1 && HFS.offsetParent) { hfYaw += 0.003; hfSpace(); } requestAnimationFrame(spin); })();
+    hfDraw();
+    document.getElementById("theme-btn").addEventListener("click", function () { setTimeout(hfDraw, 30); });
+  }
   show();
 })();
 </script>
