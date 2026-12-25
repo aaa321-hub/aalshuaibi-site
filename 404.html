@@ -1,1 +1,58 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Page not found | Abdullah AlShuaibi</title><meta name="robots" content="noindex"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#091317;color:#E9F0EE;font-family:Helvetica,Arial,sans-serif;text-align:center;padding:2rem}a{color:#3FD0C9;font-weight:600}</style></head><body><main><h1>Page not found</h1><p>This page may have moved when the site was rebuilt.</p><p><a href="/">Go to the home page</a></p></main></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page not found | Abdullah AlShuaibi</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/fonts/fonts.css?v=20261224">
+<style>
+@font-face{font-family:'IBM Plex Sans Arabic';font-style:normal;font-display:swap;font-weight:400;src:url(/fonts/plex-arabic-400.woff2) format('woff2');}
+@font-face{font-family:'IBM Plex Sans Arabic';font-style:normal;font-display:swap;font-weight:700;src:url(/fonts/plex-arabic-700.woff2) format('woff2');}
+:root { --bg: #091317; --ink: #E9F0EE; --muted: #9FB2B0; --line: #1E3236; --teal: #3FD0C9; --amber: #F2B84B; color-scheme: dark light; }
+@media (prefers-color-scheme: light) { :root { --bg: #F5F8F7; --ink: #0C1B20; --muted: #4E6266; --line: #CAD7D4; --teal: #0A7671; --amber: #A3600A; } }
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: var(--bg); color: var(--ink); font-family: "IBM Plex Sans", "Segoe UI", Arial, sans-serif; padding: 2rem 1.2rem; }
+main { width: min(880px, 100%); display: grid; grid-template-columns: 1fr 1fr; gap: 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.code { grid-column: 1 / -1; font-family: "Archivo", Arial, sans-serif; font-weight: 800; font-size: clamp(4.5rem, 16vw, 9rem); line-height: 1; margin: 1.6rem 0 0.4rem; color: var(--teal); letter-spacing: -0.02em; }
+.code span { color: var(--amber); }
+section { padding: 1.4rem 0 1.8rem; }
+section + section { border-inline-start: 1px solid var(--line); padding-inline-start: 1.6rem; }
+section:first-of-type { padding-inline-end: 1.6rem; }
+h1 { font-family: "Archivo", "IBM Plex Sans Arabic", Arial, sans-serif; font-size: 1.5rem; margin: 0 0 0.6rem; }
+p { color: var(--muted); line-height: 1.6; margin: 0 0 1rem; }
+[lang="ar"] { font-family: "IBM Plex Sans Arabic", Tahoma, Arial, sans-serif; }
+[lang="ar"] h1 { font-family: "IBM Plex Sans Arabic", Tahoma, Arial, sans-serif; }
+ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.55rem; }
+a { color: var(--teal); font-weight: 600; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+a:focus-visible { outline: 2px solid var(--amber); outline-offset: 3px; }
+@media (max-width: 640px) { main { grid-template-columns: 1fr; } section + section { border-inline-start: 0; padding-inline-start: 0; border-top: 1px solid var(--line); } section:first-of-type { padding-inline-end: 0; } }
+</style>
+</head>
+<body>
+<main>
+  <p class="code" aria-hidden="true">4<span>0</span>4</p>
+  <section>
+    <h1>This page isn't here.</h1>
+    <p>It may have moved when the site was rebuilt, or the link has a typo.</p>
+    <ul>
+      <li><a href="/">Home</a></li>
+      <li><a href="/#research">Research</a></li>
+      <li><a href="/#projects">Projects</a></li>
+      <li><a href="/#contact">Contact</a></li>
+    </ul>
+  </section>
+  <section lang="ar" dir="rtl">
+    <h1>هذه الصفحة غير موجودة.</h1>
+    <p>ربما نُقلت عند إعادة بناء الموقع، أو أن في الرابط خطأً مطبعياً.</p>
+    <ul>
+      <li><a href="/ar/">الرئيسية</a></li>
+      <li><a href="/ar/#research">الأبحاث</a></li>
+      <li><a href="/ar/#projects">المشاريع</a></li>
+      <li><a href="/ar/#contact">تواصل</a></li>
+    </ul>
+  </section>
+</main>
+</body>
+</html>

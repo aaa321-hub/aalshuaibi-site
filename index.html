@@ -500,7 +500,7 @@ h1:focus { outline: none; }
   .ticker, .photos, #news-grid img { display: none !important; }
   .view { break-before: page; } #view-home { break-before: auto; }
   .case .body[hidden] { display: grid !important; }
-  .note-toggle, .lang-menu, #places .map-grid, #places .map-legend, #places .map-list, #map-chips, .demo, .kit .btn-row, .bio .copy, .fit .ncard a { display: none !important; }
+  .note-toggle, .lang-menu, #places .map-grid, #places .map-legend, #places .map-list, #map-chips, .demo, .film, .kit .btn-row, .bio .copy, .fit .ncard a { display: none !important; }
   .pubs a[href]::after { content: " " attr(href); font-size: 8.5pt; color: #333; word-break: break-all; }
   footer::after { content: "aalshuaibi.com"; display: block; margin-top: 0.5rem; }
 }
@@ -527,6 +527,24 @@ h1:focus { outline: none; }
 .hs-bar { height: 100%; width: 0; background: linear-gradient(90deg, var(--teal), var(--amber)); transition: width 0.35s ease; }
 .hs-mark { position: absolute; top: -2px; bottom: -2px; width: 2px; background: var(--ink); opacity: 0.7; }
 @media (max-width: 900px) { .demo { grid-template-columns: minmax(0, 1fr); } }
+.orgs { margin-top: clamp(1.6rem, 4vw, 2.4rem); padding-top: 1.2rem; border-top: 1px solid var(--line); display: grid; gap: 0.8rem; }
+.org-list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem 1.6rem; }
+.org-list li { font-family: var(--display); font-weight: 600; font-size: clamp(0.98rem, 1.6vw, 1.12rem); color: var(--muted); }
+.scholar-line { margin: -0.4rem 0 1rem; }
+.film { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 1px; background: var(--line); border: 1px solid var(--line); }
+.film-card { background: var(--surface); padding: clamp(1.2rem, 3vw, 1.8rem); display: flex; flex-direction: column; gap: 0.9rem; }
+.film-look { justify-content: center; align-items: stretch; }
+.film-swatch { aspect-ratio: 1 / 1; width: 100%; max-width: 260px; margin-inline: auto; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(0,0,0,.12), 0 10px 30px rgba(0,0,0,.18); transition: background-color .15s; }
+.film-stack { display: flex; flex-direction: column; height: 64px; border: 1px solid var(--line); }
+.film-layer { background: linear-gradient(90deg, rgba(120,170,220,.35), rgba(120,170,220,.6)); transition: height .15s; }
+.film-sub { flex: 1; background: repeating-linear-gradient(135deg, #5c6470 0 6px, #6b7380 6px 12px); }
+/* @noflip */ #tf-hex { direction: ltr; unicode-bidi: isolate; }
+/* @noflip */ #tf-plot { direction: ltr; }
+.film-hex { text-align: center; font-family: var(--mono); font-size: 0.85rem; margin: 0; }
+#tf-plot { width: 100%; height: auto; }
+#tf-plot text { font-family: var(--mono); font-size: 11px; fill: var(--muted); }
+@media (max-width: 900px) { .film { grid-template-columns: minmax(0, 1fr); } .film-swatch { max-width: 180px; } }
+
 .lang-btn { text-decoration: none; font-family: inherit; font-size: 0.9rem; letter-spacing: 0; text-transform: none; }
 @media (min-width: 901px) { .lang-btn { margin-left: auto; } .qs-btn { margin-left: 0 !important; } }
 @media (max-width: 1199px) { .lang-btn { order: 2; margin-left: auto; } .qs-btn { margin-left: 0 !important; } .site-head .nav { mask-image: linear-gradient(90deg, #000 85%, transparent); -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent); } .site-head .nav.end { mask-image: none; -webkit-mask-image: none; } }
@@ -609,6 +627,7 @@ h1:focus { outline: none; }
   <section>
     <div class="wrap">
       <ul class="proof" id="numbers"></ul>
+      <div class="orgs"><p class="label">Worked, presented and recognized with</p><ul class="org-list"><li>Cornell University</li><li>Intel</li><li>Meta Reality Labs</li><li>Magic Leap</li><li>KAUST</li><li>IEEE</li><li>NSF I-Corps</li><li>NASA I-Corps</li><li>American Physical Society</li><li>Materials Research Society</li><li>American Chemical Society</li></ul></div>
     </div>
   </section>
 
@@ -898,9 +917,38 @@ h1:focus { outline: none; }
     </div>
   </section>
 
+  <section id="film">
+    <div class="wrap stack" style="gap:1.6rem">
+      <div class="stack">
+        <p class="label t">Try it</p>
+        <h2>The color of a thin film.</h2>
+        <p class="muted measure">A film a few hundred nanometers thick changes color as it grows, because light reflecting off its top and bottom surfaces interferes. It is the same physics behind soap bubbles and oil on water, and the reason a quick look at a wafer can tell you roughly how thick its film is. Move the slider to grow the film.</p>
+      </div>
+      <div class="film">
+        <div class="film-card film-look">
+          <div class="film-stack" aria-hidden="true"><div class="film-layer" id="tf-layer"></div><div class="film-sub" id="tf-sub"></div></div>
+          <div class="film-swatch" id="tf-swatch" aria-hidden="true"></div>
+          <p class="film-hex"><span id="tf-name">Oxide on silicon</span> <span class="muted" id="tf-hex"></span></p>
+        </div>
+        <div class="film-card">
+          <div class="chips" id="tf-mat" role="group" aria-label="Film and substrate">
+            <button class="chip" type="button" data-m="0" aria-pressed="true">Oxide on silicon</button>
+            <button class="chip" type="button" data-m="1" aria-pressed="false">Nitride on silicon</button>
+            <button class="chip" type="button" data-m="2" aria-pressed="false">Soap film</button>
+          </div>
+          <label class="demo-ctl">Film thickness <output id="tf-d-out">300 nm</output><input type="range" id="tf-d" min="0" max="1000" step="5" value="300"></label>
+          <svg id="tf-plot" viewBox="0 0 520 240" role="img" aria-label="Reflectance against wavelength for the chosen film"></svg>
+          <p class="demo-read" id="tf-read" aria-live="polite"></p>
+          <p class="muted small">Normal incidence, textbook refractive indices (oxide 1.46, nitride 2.0, soap 1.33, silicon about 3.9). A simplified model, not a measurement.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section>
     <div class="wrap">
       <h2>Publications</h2>
+      <p class="muted small scholar-line" id="scholar-line"></p>
       <div class="tools">
         <input class="search" type="search" id="pub-search" placeholder="Search titles, venues, or years" aria-label="Search publications">
         <div class="chips" id="pub-chips" role="group" aria-label="Filter by type">
@@ -1253,7 +1301,7 @@ h1:focus { outline: none; }
   </div>
 </footer>
 
-<script src="content.js?v=20261224q"></script>
+<script src="content.js?v=20261225a"></script>
 <script src="bib.js?v=20261224a"></script>
 <script>
 (function () {
@@ -1380,6 +1428,9 @@ h1:focus { outline: none; }
     });
   }
   chipGroup("pub-chips", function (f) { pubType = f; applyPubs(); });
+  var sl = document.getElementById("scholar-line");
+  var SCH = (window.SITE || {}).scholar;
+  if (SCH && sl) { sl.innerHTML = '<a href="https://scholar.google.com/citations?user=Laf-2dgAAAAJ">' + SCH.cites + ' citations on Google Scholar</a> · h-index ' + SCH.h + ' · updated ' + new Date(SCH.asof + '-15').toLocaleDateString(document.documentElement.lang === 'ar' ? 'ar-SA-u-nu-latn-ca-gregory' : 'en-US', { month: 'short', year: 'numeric' }); } else if (sl) { sl.hidden = true; }
 
   // ---- Project filter ----
   chipGroup("proj-chips", function (f) {
@@ -1725,6 +1776,62 @@ h1:focus { outline: none; }
   chipGroup("hs-liq", function (f) { lIdx = +f; drawHS(); });
   document.getElementById("hs-surf").addEventListener("click", function (e) { var b = e.target.closest(".chip"); if (!b) return; this.querySelectorAll(".chip").forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); }); sIdx = +b.getAttribute("data-s"); drawHS(); });
   drawHS();
+
+  // ---- Thin film color: normal-incidence interference, spectrum to sRGB ----
+  var TF = [[1.46, 3.9], [2.0, 3.9], [1.33, 1.0]], tfM = 0;
+  var tfD = document.getElementById("tf-d"), tfPlot = document.getElementById("tf-plot");
+  function lobe(l, m, a, b) { var t = (l - m) / (l < m ? a : b); return Math.exp(-0.5 * t * t); }
+  function cmf(l) {
+    return [1.056 * lobe(l, 599.8, 37.9, 31.0) + 0.362 * lobe(l, 442.0, 16.0, 26.7) - 0.065 * lobe(l, 501.1, 20.4, 26.2),
+            0.821 * lobe(l, 568.8, 46.9, 40.5) + 0.286 * lobe(l, 530.9, 16.3, 31.1),
+            1.217 * lobe(l, 437.0, 11.8, 36.0) + 0.681 * lobe(l, 459.0, 26.0, 13.8)];
+  }
+  function refl(l, d, n1, n2) {
+    var r01 = (1 - n1) / (1 + n1), r12 = (n1 - n2) / (n1 + n2), ph = 4 * Math.PI * n1 * d / l;
+    var c = Math.cos(ph), sn = -Math.sin(ph);
+    var nr = r01 + r12 * c, ni = r12 * sn, dr = 1 + r01 * r12 * c, di = r01 * r12 * sn;
+    return (nr * nr + ni * ni) / (dr * dr + di * di);
+  }
+  function gam(u) { u = Math.max(0, Math.min(1, u)); return Math.round(255 * (u <= 0.0031308 ? 12.92 * u : 1.055 * Math.pow(u, 1 / 2.4) - 0.055)); }
+  function drawTF() {
+    var d = +tfD.value, n1 = TF[tfM][0], n2 = TF[tfM][1], X = 0, Y = 0, Z = 0, Xw = 0, Yw = 0, Zw = 0, pts = [], hi = [0, 0], lo = [0, 9];
+    for (var l = 380; l <= 780; l += 5) {
+      var R = refl(l, d, n1, n2), c = cmf(l);
+      X += R * c[0]; Y += R * c[1]; Z += R * c[2]; Xw += c[0]; Yw += c[1]; Zw += c[2];
+      pts.push([l, R]);
+      if (l >= 400 && l <= 700) { if (R > hi[1]) hi = [l, R]; if (R < lo[1]) lo = [l, R]; }
+    }
+    var k = tfM === 2 ? 9 : 2.2;
+    X = X / Xw * 0.9505 * k; Y = Y / Yw * k; Z = Z / Zw * 1.089 * k;
+    var rgb = [gam(3.2406 * X - 1.5372 * Y - 0.4986 * Z), gam(-0.9689 * X + 1.8758 * Y + 0.0415 * Z), gam(0.0557 * X - 0.2040 * Y + 1.0570 * Z)];
+    var hex = "#" + rgb.map(function (v) { return ("0" + v.toString(16)).slice(-2); }).join("");
+    document.getElementById("tf-swatch").style.backgroundColor = hex;
+    document.getElementById("tf-hex").textContent = hex.toUpperCase();
+    document.getElementById("tf-d-out").textContent = d + " nm";
+    document.getElementById("tf-layer").style.height = Math.max(2, d / 1000 * 40) + "px";
+    document.getElementById("tf-sub").style.background = tfM === 2 ? "#14181d" : "";
+    var on = tfMat.querySelector('[aria-pressed="true"]'); document.getElementById("tf-name").textContent = on ? on.textContent : "";
+    var mx = tfM === 2 ? 0.25 : 0.7, W = 520, H = 240, L = 46, B = 40, T = 12, Rr = 10;
+    function px(l) { return L + (l - 380) / 400 * (W - L - Rr); } function py(r) { return H - B - Math.min(r, mx) / mx * (H - B - T); }
+    while (tfPlot.firstChild) tfPlot.removeChild(tfPlot.firstChild);
+    var gd = sv("linearGradient", { id: "tf-rain", x1: "0", x2: "1", y1: "0", y2: "0" });
+    [[0, "#6a00a8"], [0.18, "#2b4bff"], [0.33, "#00a6c8"], [0.45, "#1fbf3f"], [0.55, "#d8d800"], [0.68, "#ff8a00"], [0.85, "#e8100a"], [1, "#7a0000"]].forEach(function (g) { gd.appendChild(sv("stop", { offset: g[0], "stop-color": g[1] })); });
+    var defs = sv("defs", {}); defs.appendChild(gd); tfPlot.appendChild(defs);
+    var dpath = "M" + px(380) + "," + py(0);
+    pts.forEach(function (q) { dpath += " L" + px(q[0]).toFixed(1) + "," + py(q[1]).toFixed(1); });
+    tfPlot.appendChild(sv("path", { d: dpath + " L" + px(780) + "," + py(0) + "Z", fill: "url(#tf-rain)", opacity: "0.55" }));
+    tfPlot.appendChild(sv("path", { d: dpath.replace(/^M[^L]*L/, "M"), fill: "none", stroke: "currentColor", "stroke-width": "2" }));
+    tfPlot.appendChild(sv("line", { x1: L, x2: W - Rr, y1: H - B, y2: H - B, stroke: "currentColor", "stroke-opacity": "0.4" }));
+    [400, 500, 600, 700].forEach(function (l) { var t = sv("text", { x: px(l), y: H - B + 16, "text-anchor": "middle" }); t.textContent = l; tfPlot.appendChild(t); });
+    var ax = sv("text", { x: W - Rr, y: H - 2, "text-anchor": "end" }); ax.textContent = "Wavelength, nm"; tfPlot.appendChild(ax);
+    var ay = sv("text", { x: 4, y: T + 4 }); ay.textContent = "Reflectance"; tfPlot.appendChild(ay);
+    document.getElementById("tf-read").textContent = d === 0 ? "No film yet: you are looking at the bare surface."
+      : "Brightest reflection near " + hi[0] + " nm, darkest near " + lo[0] + " nm.";
+  }
+  var tfMat = document.getElementById("tf-mat");
+  tfMat.addEventListener("click", function (e) { var b = e.target.closest(".chip"); if (!b) return; this.querySelectorAll(".chip").forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); }); tfM = +b.getAttribute("data-m"); drawTF(); });
+  tfD.addEventListener("input", drawTF);
+  drawTF();
   show();
 })();
 </script>

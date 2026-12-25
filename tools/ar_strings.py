@@ -4,6 +4,26 @@
 # JS: exact replacements inside the page scripts. RAW: exact replacements in the page markup, applied first.
 
 TEXT = {
+    'The color of a thin film.': 'لون الغشاء الرقيق.',
+    'A film a few hundred nanometers thick changes color as it grows, because light reflecting off its top and bottom surfaces interferes. It is the same physics behind soap bubbles and oil on water, and the reason a quick look at a wafer can tell you roughly how thick its film is. Move the slider to grow the film.': 'يتغير لون الغشاء الذي يبلغ سمكه بضع مئات من النانومترات كلما نما، لأن الضوء المنعكس عن سطحيه العلوي والسفلي يتداخل. إنها الفيزياء نفسها وراء ألوان فقاعات الصابون والزيت على الماء، وهي السبب في أن نظرة سريعة إلى رقاقة تكفي لمعرفة سمك غشائها تقريباً. حرّك المؤشر لتنمية الغشاء.',
+    'Oxide on silicon': 'أكسيد على السيليكون',
+    'Nitride on silicon': 'نيتريد على السيليكون',
+    'Soap film': 'غشاء صابون',
+    'Film thickness': 'سمك الغشاء',
+    '300 nm': '300 نانومتر',
+    'Normal incidence, textbook refractive indices (oxide 1.46, nitride 2.0, soap 1.33, silicon about 3.9). A simplified model, not a measurement.': 'سقوط عمودي، ومعاملات انكسار من الكتب المرجعية (الأكسيد 1.46، والنيتريد 2.0، والصابون 1.33، والسيليكون نحو 3.9). نموذج مبسّط، وليس قياساً.',
+    'Worked, presented and recognized with': 'عملتُ وقدّمتُ ونلتُ التقدير مع',
+    'Cornell University': 'جامعة كورنيل',
+    'Intel': 'إنتل',
+    'Meta Reality Labs': 'ميتا ريالِتي لابز',
+    'Magic Leap': 'ماجيك ليب',
+    'KAUST': 'كاوست',
+    'IEEE': 'IEEE',
+    'NSF I-Corps': 'برنامج I‑Corps من NSF',
+    'NASA I-Corps': 'برنامج I‑Corps من ناسا',
+    'American Physical Society': 'الجمعية الفيزيائية الأمريكية',
+    'Materials Research Society': 'جمعية أبحاث المواد',
+    'American Chemical Society': 'الجمعية الكيميائية الأمريكية',
  "For this role": "لهذا الدور",
  "Most relevant for this role": "الأكثر صلة بهذا الدور",
  "Case studies": "دراسات حالة",
@@ -246,6 +266,8 @@ TEXT = {
 }
 
 ATTR = {
+    'Film and substrate': 'الغشاء والركيزة',
+    'Reflectance against wavelength for the chosen film': 'الانعكاسية مقابل الطول الموجي للغشاء المختار',
  "Abdullah AlShuaibi, Ph.D. (Cornell): materials scientist and hardware engineer working on thin film process at Intel. Research, papers, and ventures.": "عبدالله الشعيبي، دكتوراه من جامعة كورنيل: عالم مواد ومهندس أجهزة يعمل في عمليات الأغشية الرقيقة في إنتل. أبحاث وأوراق علمية ومشاريع ريادية.",
  "Abdullah AlShuaibi": "عبدالله الشعيبي",
  "Abdullah AlShuaibi, Ph.D.": "عبدالله الشعيبي، دكتوراه",
@@ -282,6 +304,13 @@ KEEP = {"Energy & Fuels", "AlShuaibi et al.,", "2025, 39 (31), 15074–15087. Co
 
 # Exact replacements inside the page scripts (left: English page, right: Arabic page).
 JS = [
+    ("' citations on Google Scholar</a> · h-index '", "' استشهاداً على Google Scholar</a> · مؤشر h \u200f'"),
+    ("' · updated '", "' · آخر تحديث '"),
+    ('d + " nm"', 'd + " نانومتر"'),
+    ('ax.textContent = "Wavelength, nm"', 'ax.textContent = "الطول الموجي، نانومتر"'),
+    ('ay.textContent = "Reflectance"', 'ay.textContent = "الانعكاسية"'),
+    ('"No film yet: you are looking at the bare surface."', '"لا غشاء بعد: أنت ترى السطح العاري."'),
+    ('"Brightest reflection near " + hi[0] + " nm, darkest near " + lo[0] + " nm."', '"أقوى انعكاس قرب " + hi[0] + " نانومتر، وأضعفه قرب " + lo[0] + " نانومتر."'),
  ('el("button", "note-toggle", "Read the case study")', 'el("button", "note-toggle", "اقرأ دراسة الحالة")'),
  ('b.textContent = open ? "Show less" : "Read the case study";', 'b.textContent = open ? "عرض أقل" : "اقرأ دراسة الحالة";'),
  ('el("a", "go", c[6] + " \\u2192")', 'el("a", "go", c[6] + " \\u2190")'),

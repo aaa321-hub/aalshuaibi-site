@@ -16,6 +16,7 @@
   Photos go in the img folder; use only the file name here.
 */
 window.SITE = {
+  "scholar": {"cites": 49, "h": 4, "i10": 2, "asof": "2026-12"},
   "numbers": [
     ["25+", "publications and conference talks"],
     ["4", "degrees, from electrical engineering to materials science"],
