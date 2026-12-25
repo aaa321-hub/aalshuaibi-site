@@ -484,7 +484,7 @@ h1:focus { outline: none; }
 #ds-plot { width: 100%; height: auto; background: var(--bg); border: 1px solid var(--line); }
 .demo-ctl { display: grid; grid-template-columns: 1fr auto; gap: 0.3rem 1rem; font-family: var(--mono); font-size: 0.8rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
 .demo-ctl input { grid-column: 1 / -1; width: 100%; accent-color: var(--teal); min-height: 28px; }
-.demo-ctl output { color: var(--ink); }
+.demo-ctl output { color: var(--ink); text-transform: none; }
 .demo-read { color: var(--ink); min-height: 3em; }
 .small { font-size: 0.86rem; }
 .hs-meter { position: relative; height: 14px; background: var(--bg); border: 1px solid var(--line); border-radius: 999px; overflow: hidden; }
@@ -511,6 +511,10 @@ h1:focus { outline: none; }
 .pore-card { background: var(--surface); padding: clamp(1.2rem, 3vw, 1.8rem); display: flex; flex-direction: column; gap: 0.9rem; }
 .pore canvas { width: 100%; aspect-ratio: 4 / 3; display: block; cursor: grab; touch-action: none; border-radius: 4px; }
 .pore canvas:active { cursor: grabbing; }
+/* @noflip */ #rx-plot, #rx-cc, #cap-svg { direction: ltr; }
+#rx-plot, #rx-cc, #cap-svg { width: 100%; height: auto; background: var(--bg); border: 1px solid var(--line); }
+#rx-plot text, #rx-cc text, #cap-svg text { font-family: var(--mono); font-size: 11px; fill: var(--muted); }
+#cap-svg { max-height: 460px; }
 .pore-legend { display: flex; flex-wrap: wrap; gap: 1rem; font-size: 0.88rem; color: var(--muted); }
 .pore-legend i { display: inline-block; width: 11px; height: 11px; border-radius: 50%; margin-inline-end: 0.4rem; vertical-align: -1px; }
 @media (max-width: 900px) { .pore { grid-template-columns: minmax(0, 1fr); } }
@@ -874,7 +878,7 @@ h1:focus { outline: none; }
     <div class="wrap">
       <h2>Play with the science in the Lab.</h2>
       <div class="stack">
-        <p>Four small interactive demos: a dielectric response, surface affinity, the color of a thin film, and a 3D porous material you can fill with liquid.</p>
+        <p>Six small interactive demos: a dielectric response, surface affinity, molecules relaxing in a field, the color of a thin film, liquid climbing a tiny tube, and a 3D porous material you can fill.</p>
         <div class="btn-row"><a class="btn" href="#lab">Open the Lab</a></div>
       </div>
     </div>
@@ -1007,6 +1011,60 @@ h1:focus { outline: none; }
           <p class="demo-read" id="pore-read" aria-live="polite"></p>
           <div class="pore-legend"><span><i style="background:#3FD0C9"></i>Liquid</span><span><i style="background:#8A9BA0"></i>Empty pore</span></div>
           <p class="muted small">An illustration, not a simulation of a real rock. Low connectivity leaves pockets the liquid never reaches; above a tipping point it flows straight through.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="relax">
+    <div class="wrap stack" style="gap:1.6rem">
+      <div class="stack">
+        <p class="label t">Try it</p>
+        <h2>How molecules keep up with a field.</h2>
+        <p class="muted measure">Polar molecules try to turn with an alternating electric field. At low frequency they keep up and store energy. At high frequency they cannot follow at all. In between, they lag behind and lose energy as heat, which shows up as a loss peak. That peak is what dielectric spectroscopy reads. Pick a material or move the sliders.</p>
+      </div>
+      <div class="demo">
+        <div class="demo-card">
+          <h3>Permittivity across frequency</h3>
+          <svg id="rx-plot" viewBox="0 0 520 300" role="img" aria-label="Stored and lost permittivity against frequency"></svg>
+          <div class="pore-legend"><span><i style="background:var(--teal)"></i>Stored energy (ε′)</span><span><i style="background:var(--amber)"></i>Lost as heat (ε″)</span></div>
+          <svg id="rx-cc" viewBox="0 0 520 270" role="img" aria-label="Cole-Cole plot: lost against stored permittivity"></svg>
+        </div>
+        <div class="demo-card">
+          <div class="chips" id="rx-mat" role="group" aria-label="Material">
+            <button class="chip" type="button" data-m="0" aria-pressed="true">Water</button>
+            <button class="chip" type="button" data-m="1" aria-pressed="false">Ice</button>
+            <button class="chip" type="button" data-m="2" aria-pressed="false">Polymer</button>
+          </div>
+          <label class="demo-ctl">Relaxation time <output id="rx-t-out">8.3 ps</output><input type="range" id="rx-t" min="-12" max="-1" step="0.02" value="-11.08"></label>
+          <label class="demo-ctl">Relaxation strength <output id="rx-s-out">73</output><input type="range" id="rx-s" min="1" max="100" step="1" value="73"></label>
+          <label class="demo-ctl">Spread of times <output id="rx-a-out">0.00</output><input type="range" id="rx-a" min="0" max="0.6" step="0.01" value="0"></label>
+          <p class="demo-read" id="rx-read" aria-live="polite"></p>
+          <p class="muted small">Cole-Cole model: ε* = ε∞ + Δε / (1 + (iωτ)<sup>1−α</sup>). The spread α = 0 is the simple Debye case. Approximate textbook values, not measurements.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="capillary">
+    <div class="wrap stack" style="gap:1.6rem">
+      <div class="stack">
+        <p class="label t">Try it</p>
+        <h2>Why tiny pores drink liquid.</h2>
+        <p class="muted measure">Dip a thin glass tube in water and the water climbs up by itself. Surface tension pulls it up the walls, and the narrower the tube, the higher it goes. Pores in a solid are thousands of times narrower, which is why sponges, paper and rocks soak up liquid. Pick a liquid and change the tube width.</p>
+      </div>
+      <div class="film">
+        <div class="film-card"><svg id="cap-svg" viewBox="0 0 320 360" role="img" aria-label="A thin tube standing in a dish of liquid, showing the liquid level inside the tube"></svg></div>
+        <div class="film-card">
+          <div class="chips" id="cap-liq" role="group" aria-label="Liquid">
+            <button class="chip" type="button" data-l="0" aria-pressed="true">Water</button>
+            <button class="chip" type="button" data-l="1" aria-pressed="false">Ethanol</button>
+            <button class="chip" type="button" data-l="2" aria-pressed="false">Mercury</button>
+          </div>
+          <label class="demo-ctl">Tube diameter <output id="cap-d-out">1.0 mm</output><input type="range" id="cap-d" min="0" max="100" step="1" value="59"></label>
+          <label class="demo-ctl">Contact angle <output id="cap-a-out">0°</output><input type="range" id="cap-a" min="0" max="180" step="1" value="0"></label>
+          <p class="demo-read" id="cap-read" aria-live="polite"></p>
+          <p class="muted small">Jurin's law: h = 2γ cos θ / (ρ g r), with surface tension γ, contact angle θ, density ρ and tube radius r. Textbook values at room temperature on clean glass.</p>
         </div>
       </div>
     </div>
@@ -1347,7 +1405,7 @@ h1:focus { outline: none; }
   </div>
 </footer>
 
-<script src="content.js?v=20261225g"></script>
+<script src="content.js?v=20261225h"></script>
 <script src="bib.js?v=20261224a"></script>
 <script>
 (function () {
@@ -1878,6 +1936,82 @@ h1:focus { outline: none; }
   tfMat.addEventListener("click", function (e) { var b = e.target.closest(".chip"); if (!b) return; this.querySelectorAll(".chip").forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); }); tfM = +b.getAttribute("data-m"); drawTF(); });
   tfD.addEventListener("input", drawTF);
   drawTF();
+
+  // ---- Lab: dielectric relaxation (Cole-Cole) ----
+  var LT = { hz: ["Hz", "kHz", "MHz", "GHz", "THz"], tu: ["ps", "ns", "µs", "ms", "s"], freq: "Frequency", perm: "Permittivity", ccx: "Stored, ε′", ccy: "Lost, ε″",
+    peak: "The loss peak sits at {f}.", debye: "One relaxation time, so the peak is sharp and the Cole-Cole plot is a perfect half circle.", spread: "A spread of relaxation times widens and lowers the peak, and the half circle flattens.",
+    mat: ["Water at room temperature peaks near 19 GHz. Microwave ovens run at 2.45 GHz, on the low side of this peak.", "Freezing slows the turning molecules millions of times, so the ice peak drops to a few kilohertz.", "Polymers relax through many chain motions at once, so their peak is broad and low."],
+    mm: "mm", liq: ["Water", "Ethanol", "Mercury"], up: "{L} climbs {h} mm in a {d} mm tube.", down: "{L} is pushed {h} mm below the dish level in a {d} mm tube.", flat: "{L} barely moves at this contact angle.",
+    deepUp: "In a pore 1 micrometer wide, the same pull could lift it about {x} m.", deepDown: "Forcing it into a pore 1 micrometer wide takes about {x} atmospheres. That is how mercury porosimetry measures pore sizes." };
+  var RXM = [[-11.08, 73, 0, 5.2], [-4.52, 96, 0.02, 3.2], [-3, 4, 0.45, 2.8]], rxM = 0, rxInf = 5.2;
+  var rxT = document.getElementById("rx-t"), rxS = document.getElementById("rx-s"), rxA = document.getElementById("rx-a"), rxPlot = document.getElementById("rx-plot"), rxCC = document.getElementById("rx-cc"), rxMat = document.getElementById("rx-mat");
+  function fmtU(v, list, base) { var k = Math.max(0, Math.min(list.length - 1, Math.floor(Math.log10(v) / 3 - base))); var x = v / Math.pow(1000, k + base); return (x >= 100 ? x.toFixed(0) : x >= 10 ? x.toFixed(1) : x.toFixed(2).replace(/0$/, "")) + " " + list[k]; }
+  function svgTxt(svg, x, y, t, at) { var e = sv("text", Object.assign({ x: x, y: y }, at || {})); e.textContent = t; svg.appendChild(e); }
+  function drawRX() {
+    var css = getComputedStyle(document.documentElement), line = css.getPropertyValue("--line").trim(), teal = css.getPropertyValue("--teal").trim(), amber = css.getPropertyValue("--amber").trim();
+    var tau = Math.pow(10, +rxT.value), de = +rxS.value, al = +rxA.value, phi = (1 - al) * Math.PI / 2, top = rxInf + de;
+    document.getElementById("rx-t-out").textContent = fmtU(tau, LT.tu, -4);
+    document.getElementById("rx-s-out").textContent = de; document.getElementById("rx-a-out").textContent = al.toFixed(2);
+    function eps(lf) { var x = Math.pow(2 * Math.PI * Math.pow(10, lf) * tau, 1 - al), a = 1 + x * Math.cos(phi), b = x * Math.sin(phi), D = a * a + b * b; return [rxInf + de * a / D, de * b / D]; }
+    while (rxPlot.firstChild) rxPlot.removeChild(rxPlot.firstChild);
+    var L = 46, R = 505, T = 16, B = 254, F0 = 0, F1 = 12;
+    function X(lf) { return L + (R - L) * (lf - F0) / (F1 - F0); } function Y(v) { return B - v / (top * 1.08) * (B - T); }
+    for (var d = 0; d <= 12; d += 3) { rxPlot.appendChild(sv("line", { x1: X(d), x2: X(d), y1: T, y2: B, stroke: line })); svgTxt(rxPlot, X(d), B + 18, "1 " + LT.hz[d / 3], { "text-anchor": d === 0 ? "start" : d === 12 ? "end" : "middle" }); }
+    rxPlot.appendChild(sv("line", { x1: L, x2: R, y1: B, y2: B, stroke: line }));
+    svgTxt(rxPlot, (L + R) / 2, 294, LT.freq, { "text-anchor": "middle" }); svgTxt(rxPlot, 14, (T + B) / 2, LT.perm, { "text-anchor": "middle", transform: "rotate(-90 14 " + (T + B) / 2 + ")" }); svgTxt(rxPlot, L - 6, Y(top) + 4, top.toFixed(0), { "text-anchor": "end" }); svgTxt(rxPlot, L - 6, B + 4, "0", { "text-anchor": "end" });
+    var p1 = [], p2 = [], cc = [];
+    for (var i = 0; i <= 240; i++) { var lf = F0 + (F1 - F0) * i / 240, e = eps(lf); p1.push(X(lf).toFixed(1) + "," + Y(e[0]).toFixed(1)); p2.push(X(lf).toFixed(1) + "," + Y(e[1]).toFixed(1)); }
+    rxPlot.appendChild(sv("polyline", { points: p1.join(" "), fill: "none", stroke: teal, "stroke-width": 3, "stroke-linejoin": "round" }));
+    rxPlot.appendChild(sv("polyline", { points: p2.join(" "), fill: "none", stroke: amber, "stroke-width": 3, "stroke-linejoin": "round" }));
+    var fp = 1 / (2 * Math.PI * tau), lfp = Math.log10(fp);
+    if (lfp >= F0 && lfp <= F1) rxPlot.appendChild(sv("circle", { cx: X(lfp), cy: Y(eps(lfp)[1]), r: 5, fill: amber }));
+    while (rxCC.firstChild) rxCC.removeChild(rxCC.firstChild);
+    var cL = 40, cR = 500, cB = 240, s = (cR - cL) / de;
+    rxCC.appendChild(sv("line", { x1: cL, x2: cR, y1: cB, y2: cB, stroke: line }));
+    for (var k = -6; k <= 18; k += 0.05) { var ee = eps(Math.log10(Math.pow(10, k) / (2 * Math.PI * tau))); cc.push((cL + (ee[0] - rxInf) * s).toFixed(1) + "," + (cB - ee[1] * s).toFixed(1)); }
+    rxCC.appendChild(sv("polyline", { points: cc.join(" "), fill: "none", stroke: amber, "stroke-width": 3, "stroke-linejoin": "round" }));
+    svgTxt(rxCC, cL, cB + 18, "ε∞ " + rxInf, { "text-anchor": "start" }); svgTxt(rxCC, cR, cB + 18, "εs " + top.toFixed(0), { "text-anchor": "end" });
+    svgTxt(rxCC, (cL + cR) / 2, cB + 18, LT.ccx, { "text-anchor": "middle" }); svgTxt(rxCC, cL, 16, LT.ccy, { "text-anchor": "start" });
+    var on = rxMat.querySelector('[aria-pressed="true"]');
+    document.getElementById("rx-read").textContent = LT.peak.replace("{f}", fmtU(fp, LT.hz, 0)) + " " + (on ? LT.mat[+on.getAttribute("data-m")] + " " : "") + (al < 0.05 ? LT.debye : LT.spread);
+  }
+  rxMat.addEventListener("click", function (e) { var b = e.target.closest(".chip"); if (!b) return; this.querySelectorAll(".chip").forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); }); var m = RXM[+b.getAttribute("data-m")]; rxT.value = m[0]; rxS.value = m[1]; rxA.value = m[2]; rxInf = m[3]; drawRX(); });
+  [rxT, rxS, rxA].forEach(function (c) { c.addEventListener("input", function () { rxMat.querySelectorAll(".chip").forEach(function (x) { x.setAttribute("aria-pressed", "false"); }); drawRX(); }); });
+  drawRX();
+
+  // ---- Lab: capillary rise (Jurin's law) ----
+  var CAPL = [[0.072, 997, 0, "#3FD0C9"], [0.022, 789, 0, "#7FB2E6"], [0.485, 13534, 140, "#A9B3BC"]], capL = 0, capShown = null, capAnim = 0;
+  var capD = document.getElementById("cap-d"), capA = document.getElementById("cap-a"), capSvg = document.getElementById("cap-svg"), capLiq = document.getElementById("cap-liq");
+  var capReduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function capCalc() { var d = 0.1 * Math.pow(50, capD.value / 100), th = +capA.value * Math.PI / 180, q = CAPL[capL]; return { d: d, th: th, h: 2 * q[0] * Math.cos(th) / (q[1] * 9.81 * d / 2000) * 1000 }; }
+  function capDraw(hmm, c) {
+    var css = getComputedStyle(document.documentElement), line = css.getPropertyValue("--line").trim(), ink = css.getPropertyValue("--ink").trim(), bg = css.getPropertyValue("--bg").trim(), col = CAPL[capL][3];
+    var S = [10, 20, 50, 100, 200, 500, 1000].filter(function (v) { return Math.abs(c.h) <= v * 0.95; })[0] || 1000, ppm = (c.h >= 0 ? 180 : 110) / S, surf = 210, cx = 120;
+    var w = 4 + (c.d - 0.1) / 4.9 * 60, yTop = surf - hmm * ppm, m = Math.min(w / 2, 14) * Math.cos(c.th) * 0.9;
+    while (capSvg.firstChild) capSvg.removeChild(capSvg.firstChild);
+    capSvg.appendChild(sv("rect", { x: 20, y: surf, width: 200, height: 125, fill: col, opacity: "0.55" }));
+    capSvg.appendChild(sv("path", { d: "M20," + (surf - 20) + " L20,336 L220,336 L220," + (surf - 20), fill: "none", stroke: ink, "stroke-width": 2 }));
+    capSvg.appendChild(sv("rect", { x: cx - w / 2, y: 20, width: w, height: 310, fill: bg }));
+    capSvg.appendChild(sv("path", { d: "M" + (cx - w / 2) + "," + (yTop - m) + " Q" + cx + "," + (yTop + m) + " " + (cx + w / 2) + "," + (yTop - m) + " L" + (cx + w / 2) + ",330 L" + (cx - w / 2) + ",330 Z", fill: col, opacity: "0.85" }));
+    capSvg.appendChild(sv("line", { x1: cx - w / 2 - 1, x2: cx - w / 2 - 1, y1: 20, y2: 330, stroke: ink, "stroke-width": 2 }));
+    capSvg.appendChild(sv("line", { x1: cx + w / 2 + 1, x2: cx + w / 2 + 1, y1: 20, y2: 330, stroke: ink, "stroke-width": 2 }));
+    var rx = 248, ticks = c.h >= 0 ? [0, S / 2, S] : [0, -S / 2, -S];
+    capSvg.appendChild(sv("line", { x1: rx, x2: rx, y1: surf - ticks[2] * ppm, y2: surf, stroke: line, "stroke-width": 2 }));
+    ticks.forEach(function (t) { var y = surf - t * ppm; capSvg.appendChild(sv("line", { x1: rx - 5, x2: rx + 5, y1: y, y2: y, stroke: line, "stroke-width": 2 })); svgTxt(capSvg, rx + 9, y + 4, (t > 0 ? "+" : "") + t + " " + LT.mm); });
+    capSvg.appendChild(sv("line", { x1: cx + w / 2 + 4, x2: rx - 6, y1: yTop, y2: yTop, stroke: line, "stroke-dasharray": "4 4" }));
+  }
+  function drawCap() {
+    var c = capCalc(), name = LT.liq[capL], ds = c.d < 1 ? c.d.toFixed(2) : c.d.toFixed(1), ah = Math.abs(c.h), hs = ah >= 100 ? ah.toFixed(0) : ah.toFixed(1);
+    document.getElementById("cap-d-out").textContent = ds + " " + LT.mm; document.getElementById("cap-a-out").textContent = capA.value + "°";
+    var deep = 2 * CAPL[capL][0] * Math.cos(c.th) / 0.5e-6;
+    document.getElementById("cap-read").textContent = ah < 0.05 ? LT.flat.replace("{L}", name)
+      : (c.h > 0 ? LT.up : LT.down).replace("{L}", name).replace("{h}", hs).replace("{d}", ds) + " " + (c.h > 0 ? LT.deepUp.replace("{x}", (deep / (CAPL[capL][1] * 9.81)).toFixed(0)) : LT.deepDown.replace("{x}", (-deep / 101325).toFixed(0)));
+    var from = capShown === null || capReduce ? c.h : capShown, t0 = performance.now(); cancelAnimationFrame(capAnim);
+    (function step(now) { var k = Math.min(1, (now - t0) / 450), e = 1 - Math.pow(1 - k, 3); capShown = from + (c.h - from) * e; capDraw(capShown, c); if (k < 1) capAnim = requestAnimationFrame(step); })(from === c.h ? t0 + 450 : t0);
+  }
+  capLiq.addEventListener("click", function (e) { var b = e.target.closest(".chip"); if (!b) return; this.querySelectorAll(".chip").forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); }); capL = +b.getAttribute("data-l"); capA.value = CAPL[capL][2]; drawCap(); });
+  capD.addEventListener("input", drawCap); capA.addEventListener("input", drawCap); drawCap();
+  document.getElementById("theme-btn").addEventListener("click", function () { setTimeout(function () { drawRX(); capDraw(capShown, capCalc()); }, 30); });
   show();
 })();
 </script>

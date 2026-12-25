@@ -4,6 +4,29 @@
 # JS: exact replacements inside the page scripts. RAW: exact replacements in the page markup, applied first.
 
 TEXT = {
+    'How molecules keep up with a field.': 'كيف تواكب الجزيئات المجال الكهربائي.',
+    'Polar molecules try to turn with an alternating electric field. At low frequency they keep up and store energy. At high frequency they cannot follow at all. In between, they lag behind and lose energy as heat, which shows up as a loss peak. That peak is what dielectric spectroscopy reads. Pick a material or move the sliders.': 'تحاول الجزيئات القطبية أن تدور مع مجال كهربائي متناوب. عند التردد المنخفض تواكبه وتخزّن الطاقة. وعند التردد العالي لا تستطيع اللحاق به أبداً. وفي ما بينهما تتأخر عنه وتفقد الطاقة على شكل حرارة، فتظهر قمة فقد. وهذه القمة هي ما تقرؤه مطيافية العزل الكهربائي. اختر مادة أو حرّك المؤشرات.',
+    'Permittivity across frequency': 'السماحية عبر الترددات',
+    'Stored energy (ε′)': 'طاقة مخزّنة (ε′)',
+    'Lost as heat (ε″)': 'مفقودة كحرارة (ε″)',
+    'Water': 'الماء',
+    'Ice': 'الجليد',
+    'Polymer': 'بوليمر',
+    'Ethanol': 'الإيثانول',
+    'Mercury': 'الزئبق',
+    'Relaxation time': 'زمن الاسترخاء',
+    'Relaxation strength': 'شدة الاسترخاء',
+    'Spread of times': 'توزّع الأزمنة',
+    '8.3 ps': '8.3 بيكوثانية',
+    '1.0 mm': '1.0 مم',
+    'Cole-Cole model: ε* = ε∞ + Δε / (1 + (iωτ)': 'نموذج كول-كول: ε* = ε∞ + Δε / (1 + (iωτ)',
+    '). The spread α = 0 is the simple Debye case. Approximate textbook values, not measurements.': '). التوزّع α = 0 هو حالة ديباي البسيطة. قيم تقريبية من الكتب الدراسية، وليست قياسات.',
+    'Why tiny pores drink liquid.': 'لماذا تشرب المسام الدقيقة السوائل.',
+    'Dip a thin glass tube in water and the water climbs up by itself. Surface tension pulls it up the walls, and the narrower the tube, the higher it goes. Pores in a solid are thousands of times narrower, which is why sponges, paper and rocks soak up liquid. Pick a liquid and change the tube width.': 'اغمس أنبوباً زجاجياً رفيعاً في الماء وسيصعد الماء فيه من تلقاء نفسه. يسحبه التوتر السطحي على الجدران، وكلما ضاق الأنبوب ارتفع أكثر. والمسام في المواد الصلبة أضيق بآلاف المرات، ولهذا تمتص الإسفنجة والورق والصخور السوائل. اختر سائلاً وغيّر عرض الأنبوب.',
+    'Tube diameter': 'قطر الأنبوب',
+    'Contact angle': 'زاوية التلامس',
+    "Jurin's law: h = 2γ cos θ / (ρ g r), with surface tension γ, contact angle θ, density ρ and tube radius r. Textbook values at room temperature on clean glass.": 'قانون جورين: h = 2γ cos θ / (ρ g r)، حيث γ التوتر السطحي و θ زاوية التلامس و ρ الكثافة و r نصف قطر الأنبوب. قيم من الكتب الدراسية في درجة حرارة الغرفة على زجاج نظيف.',
+    'Six small interactive demos: a dielectric response, surface affinity, molecules relaxing in a field, the color of a thin film, liquid climbing a tiny tube, and a 3D porous material you can fill.': 'ستة عروض تفاعلية صغيرة: الاستجابة العازلة، وألفة الأسطح، واسترخاء الجزيئات في المجال، ولون الغشاء الرقيق، وصعود السائل في أنبوب دقيق، ومادة مسامية ثلاثية الأبعاد يمكنك ملؤها.',
     'Explain it simply': 'اشرحها ببساطة',
     'I figure out what happens where two materials touch, and I build new ways to measure it. That work has led to published papers, two inventions reported to Cornell, and new ventures.': 'أبحث فيما يحدث حيث تتلامس مادتان، وأبتكر طرقاً جديدة لقياسه. وقد أثمر هذا العمل أوراقاً منشورة، واختراعين قُدّم الإفصاح عنهما إلى كورنيل، ومشاريع ريادية جديدة.',
     "Liquids moving through tiny holes inside solid materials decide how well batteries, fuel cells and underground storage work, but you usually can't see inside. I found a way to tell how the holes connect, and what their surfaces are like, by measuring from the outside.": 'حركة السوائل داخل الثقوب الدقيقة في المواد الصلبة تحدد كفاءة البطاريات وخلايا الوقود والتخزين تحت الأرض، لكن رؤية ما بداخلها صعبة عادة. وجدتُ طريقة لمعرفة كيف تترابط هذه الثقوب وطبيعة أسطحها، بالقياس من الخارج.',
@@ -298,6 +321,11 @@ TEXT = {
 }
 
 ATTR = {
+    'Stored and lost permittivity against frequency': 'السماحية المخزّنة والمفقودة مقابل التردد',
+    'Cole-Cole plot: lost against stored permittivity': 'مخطط كول-كول: السماحية المفقودة مقابل المخزّنة',
+    'Material': 'المادة',
+    'Liquid': 'السائل',
+    'A thin tube standing in a dish of liquid, showing the liquid level inside the tube': 'أنبوب رفيع قائم في وعاء سائل، يُظهر مستوى السائل داخل الأنبوب',
     'Rotating 3D network of pores joined by throats, with liquid spreading from the top': 'شبكة ثلاثية الأبعاد دوّارة من المسام تصل بينها ممرات، مع سائل ينتشر من الأعلى',
     'Film and substrate': 'الغشاء والركيزة',
     'Reflectance against wavelength for the chosen film': 'الانعكاسية مقابل الطول الموجي للغشاء المختار',
@@ -338,6 +366,8 @@ KEEP = {
 
 # Exact replacements inside the page scripts (left: English page, right: Arabic page).
 JS = [
+    ('  var LT = { hz: ["Hz", "kHz", "MHz", "GHz", "THz"], tu: ["ps", "ns", "µs", "ms", "s"], freq: "Frequency", perm: "Permittivity", ccx: "Stored, ε′", ccy: "Lost, ε″",\n    peak: "The loss peak sits at {f}.", debye: "One relaxation time, so the peak is sharp and the Cole-Cole plot is a perfect half circle.", spread: "A spread of relaxation times widens and lowers the peak, and the half circle flattens.",\n    mat: ["Water at room temperature peaks near 19 GHz. Microwave ovens run at 2.45 GHz, on the low side of this peak.", "Freezing slows the turning molecules millions of times, so the ice peak drops to a few kilohertz.", "Polymers relax through many chain motions at once, so their peak is broad and low."],\n    mm: "mm", liq: ["Water", "Ethanol", "Mercury"], up: "{L} climbs {h} mm in a {d} mm tube.", down: "{L} is pushed {h} mm below the dish level in a {d} mm tube.", flat: "{L} barely moves at this contact angle.",\n    deepUp: "In a pore 1 micrometer wide, the same pull could lift it about {x} m.", deepDown: "Forcing it into a pore 1 micrometer wide takes about {x} atmospheres. That is how mercury porosimetry measures pore sizes." };',
+     '  var LT = { hz: ["هرتز", "كيلوهرتز", "ميغاهرتز", "غيغاهرتز", "تيراهرتز"], tu: ["بيكوثانية", "نانوثانية", "ميكروثانية", "ملي ثانية", "ثانية"], freq: "التردد", perm: "السماحية", ccx: "المخزّن، ε′", ccy: "المفقود، ε″",\n    peak: "تقع قمة الفقد عند {f}.", debye: "زمن استرخاء واحد، لذا القمة حادة ومخطط كول-كول نصف دائرة كاملة.", spread: "توزّع أزمنة الاسترخاء يجعل القمة أعرض وأقل ارتفاعاً، ويجعل نصف الدائرة مسطحاً.",\n    mat: ["يبلغ الماء في درجة حرارة الغرفة قمته قرب 19 غيغاهرتز. وتعمل أفران الميكروويف عند 2.45 غيغاهرتز، على الجانب المنخفض من هذه القمة.", "التجمد يبطئ دوران الجزيئات ملايين المرات، فتنزل قمة الجليد إلى بضعة كيلوهرتز.", "تسترخي البوليمرات عبر حركات كثيرة لسلاسلها في آن واحد، لذا قمتها عريضة ومنخفضة."],\n    mm: "مم", liq: ["الماء", "الإيثانول", "الزئبق"], up: "يصعد {L} مسافة {h} مم في أنبوب قطره {d} مم.", down: "ينخفض {L} مسافة {h} مم تحت مستوى الوعاء في أنبوب قطره {d} مم.", flat: "{L} لا يكاد يتحرك عند زاوية التلامس هذه.",\n    deepUp: "في مسام عرضها ميكرومتر واحد، يمكن لهذا الشد أن يرفعه نحو {x} متراً.", deepDown: "إدخاله في مسام عرضها ميكرومتر واحد يحتاج إلى نحو {x} ضغطاً جوياً. وهكذا يقيس جهاز مسامية الزئبق أحجام المسام." };'),
     ('pb.textContent = on ? "Show the scientific version" : "Explain it simply";', 'pb.textContent = on ? "اعرض النسخة العلمية" : "اشرحها ببساطة";'),
     ('["Materials and interfaces",', '["المواد والأسطح البينية",'),
     ('["Energy and power",', '["الطاقة والقدرة الكهربائية",'),
