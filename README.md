@@ -26,3 +26,6 @@ Personal website of Abdullah AlShuaibi. Static site served by GitHub Pages.
 
 ## Publishing
 Pages publishes through `.github/workflows/deploy.yml`: the checks run first and the site goes live only if they pass. Monthly link check and Wayback archive: `monthly.yml`. Uptime: `uptime.yml`. Weekly snapshot tag: `snapshot.yml`. Dependabot keeps the actions current. IndexNow key file: the 32-character .txt file at the root.
+
+## CV
+`AlShuaibi_CV.pdf` is built by `tools/make-cv.py` (edit the text there, run it, commit). It must stay one page.
