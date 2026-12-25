@@ -1,0 +1,41 @@
+name: Uptime watch
+# Every 15 minutes, checks that the live site answers. If a page is down, it opens one
+# GitHub issue (the repo owner gets an email and app notification) and closes it again
+# when the site is back. Free for public repositories; uses no Claude usage.
+on:
+  schedule:
+    - cron: "7,22,37,52 * * * *"
+  workflow_dispatch:
+permissions:
+  issues: write
+  contents: read
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check pages
+        id: ping
+        run: |
+          fail=""
+          for u in https://aalshuaibi.com/ https://www.aalshuaibi.com/ https://aalshuaibi.com/ar/ https://aalshuaibi.com/nanocapture/ https://aalshuaibi.com/AlShuaibi_CV.pdf; do
+            code=$(curl -sSL -o /dev/null -w "%{http_code}" --max-time 20 --retry 2 --retry-delay 10 "$u?up=$(date +%s)" || echo "no answer")
+            echo "$u $code"
+            [ "$code" = "200" ] || fail="$fail\n- $u answered: $code"
+          done
+          echo "fail<<EOF" >> $GITHUB_OUTPUT; printf "%b" "$fail" >> $GITHUB_OUTPUT; echo "" >> $GITHUB_OUTPUT; echo "EOF" >> $GITHUB_OUTPUT
+      - name: Open or close the alert issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          FAIL: ${{ steps.ping.outputs.fail }}
+        run: |
+          open=$(gh issue list -R "$GITHUB_REPOSITORY" --label site-down --state open --json number -q '.[0].number')
+          if [ -n "$(echo "$FAIL" | tr -d '[:space:]')" ]; then
+            if [ -z "$open" ]; then
+              gh label create site-down -R "$GITHUB_REPOSITORY" --color B60205 --description "Live site is down" 2>/dev/null || true
+              body=$(printf "The uptime watch found a problem at %s UTC:\n%s\n\nIf only https://aalshuaibi.com/ fails while www works, the Porkbun DNS record ALIAS (host blank) -> aaa321-hub.github.io is probably missing.\nThis issue closes by itself when the site is back." "$(date -u +'%Y-%m-%d %H:%M')" "$FAIL")
+              gh issue create -R "$GITHUB_REPOSITORY" --label site-down --title "Website down: aalshuaibi.com" --body "$body" --assignee aaa321-hub || gh issue create -R "$GITHUB_REPOSITORY" --label site-down --title "Website down: aalshuaibi.com" --body "$body"
+            fi
+          elif [ -n "$open" ]; then
+            gh issue close "$open" -R "$GITHUB_REPOSITORY" --comment "Back up at $(date -u +'%Y-%m-%d %H:%M') UTC."
+          fi

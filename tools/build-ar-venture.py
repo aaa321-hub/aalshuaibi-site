@@ -92,7 +92,7 @@ for VNAME, D in AV.V.items():
     s = s.replace('<meta property="og:url" content="%s">' % base, '<meta property="og:url" content="%sar/">\n<meta property="og:locale" content="ar_SA">' % base, 1)
     # language link: Arabic page points back to English
     s = re.sub(r'<a class="vlang" href="ar/" lang="ar" hreflang="ar">.*?</a>',
-               '<a class="vlang" href="\x01EN\x01" lang="en" hreflang="en">' + FLAG.replace('src="%s"', 'src="../../img/flags/us.svg"') + 'English</a>', s, count=1)
+               '<a class="vlang" href="\x01EN\x01" lang="en" hreflang="en">' + FLAG.replace('src="%s"', 'src="\x02USFLAG\x02"') + 'English</a>', s, count=1)
 
     parts, pos = [], 0
     for m in re.finditer(r'(<style[^>]*>)([\s\S]*?)(</style>)|(<script[^>]*>)([\s\S]*?)(</script>)', s):
@@ -105,7 +105,7 @@ for VNAME, D in AV.V.items():
             parts.append(ot + body + m.group(6))
         pos = m.end()
     parts.append(markup(s[pos:]))
-    out = ''.join(parts).replace('\x01EN\x01', '../')
+    out = ''.join(parts).replace('\x01EN\x01', '../').replace('\x02USFLAG\x02', '../../img/flags/us.svg')
     os.makedirs(os.path.join(ROOT, VNAME, 'ar'), exist_ok=True)
     open(os.path.join(ROOT, VNAME, 'ar', 'index.html'), 'w', encoding='utf-8').write(out)
     miss = sorted(set(missing)); nf = [a for a, b in JS if a not in used]

@@ -18,7 +18,7 @@ COMMON = {
  "© 2027 Abdullah AlShuaibi": "© 2027 عبدالله الشعيبي",
  "Main": "الرئيسية",
 }
-COMMON_KEEP = {"abalshuaibi@gmail.com", "linkedin.com/in/abdullah-alshuaibi", "English", "عربي", "website", "summary",
+COMMON_KEEP = {"default-src 'self'; script-src 'self' 'unsafe-inline' https://gc.zgo.at; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://aalshuaibi.goatcounter.com; connect-src 'self' https://aalshuaibi.goatcounter.com; font-src 'self'; frame-src https://www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self'", "abalshuaibi@gmail.com", "linkedin.com/in/abdullah-alshuaibi", "English", "عربي", "website", "summary",
                "strict-origin-when-cross-origin", "width=device-width, initial-scale=1", "PFAS", "CO₂"}
 
 # Contact form script, the same on all three sites.

@@ -4,6 +4,7 @@
 # JS: exact replacements inside the page scripts. RAW: exact replacements in the page markup, applied first.
 
 TEXT = {
+    'Download QR code': 'تنزيل رمز QR',
     'The color of a thin film.': 'لون الغشاء الرقيق.',
     'A film a few hundred nanometers thick changes color as it grows, because light reflecting off its top and bottom surfaces interferes. It is the same physics behind soap bubbles and oil on water, and the reason a quick look at a wafer can tell you roughly how thick its film is. Move the slider to grow the film.': 'يتغير لون الغشاء الذي يبلغ سمكه بضع مئات من النانومترات كلما نما، لأن الضوء المنعكس عن سطحيه العلوي والسفلي يتداخل. إنها الفيزياء نفسها وراء ألوان فقاعات الصابون والزيت على الماء، وهي السبب في أن نظرة سريعة إلى رقاقة تكفي لمعرفة سمك غشائها تقريباً. حرّك المؤشر لتنمية الغشاء.',
     'Oxide on silicon': 'أكسيد على السيليكون',
@@ -298,7 +299,8 @@ ATTR = {
  "Back to top": "العودة إلى الأعلى",
 }
 
-KEEP = {"Energy & Fuels", "AlShuaibi et al.,", "2025, 39 (31), 15074–15087. Copyright 2025 American Chemical Society.", "أُنشئ الرسم باستخدام BioRender.", "abalshuaibi@gmail.com", "linkedin.com/in/abdullah-alshuaibi", "GitHub", "github.com/aaa321-hub",
+KEEP = {
+    "default-src 'self'; script-src 'self' 'unsafe-inline' https://gc.zgo.at; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://aalshuaibi.goatcounter.com; connect-src 'self' https://aalshuaibi.goatcounter.com; font-src 'self'; frame-src https://www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self'","Energy & Fuels", "AlShuaibi et al.,", "2025, 39 (31), 15074–15087. Copyright 2025 American Chemical Society.", "أُنشئ الرسم باستخدام BioRender.", "abalshuaibi@gmail.com", "linkedin.com/in/abdullah-alshuaibi", "GitHub", "github.com/aaa321-hub",
         "ORCID", "ResearchGate", "Abdullah-Alshuaibi", "English", "profile", "summary_large_image",
         "strict-origin-when-cross-origin", "width=device-width, initial-scale=1"}
 

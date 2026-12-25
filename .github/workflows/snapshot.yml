@@ -1,0 +1,22 @@
+name: Weekly backup snapshot
+# Every Monday, tags the current version as snapshot-YYYY-MM-DD if anything changed
+# since the last snapshot, so any earlier version can be restored in one step.
+on:
+  schedule:
+    - cron: "17 9 * * 1"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  tag:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Tag if changed
+        run: |
+          last=$(git tag -l 'snapshot-*' --sort=-creatordate | head -1)
+          if [ -n "$last" ] && [ "$(git rev-parse "$last^{commit}")" = "$(git rev-parse HEAD)" ]; then echo "No changes since $last"; exit 0; fi
+          t="snapshot-$(date -u +%Y-%m-%d)"
+          git tag "$t" && git push origin "$t"

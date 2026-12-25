@@ -1,8 +1,43 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://aalshuaibi.com/</loc><lastmod>2026-12-24</lastmod></url>
-  <url><loc>https://aalshuaibi.com/nanocapture/</loc><lastmod>2026-12-24</lastmod></url>
-  <url><loc>https://aalshuaibi.com/energetech/</loc><lastmod>2026-12-24</lastmod></url>
-  <url><loc>https://aalshuaibi.com/aquapurge/</loc><lastmod>2026-12-24</lastmod></url>
-  <url><loc>https://aalshuaibi.com/ar/</loc><lastmod>2026-12-24</lastmod></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url><loc>https://aalshuaibi.com/</loc><lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aalshuaibi.com/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://aalshuaibi.com/ar/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aalshuaibi.com/"/>
+  </url>
+  <url><loc>https://aalshuaibi.com/ar/</loc><lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aalshuaibi.com/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://aalshuaibi.com/ar/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aalshuaibi.com/"/>
+  </url>
+  <url><loc>https://aalshuaibi.com/nanocapture/</loc><lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aalshuaibi.com/nanocapture/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://aalshuaibi.com/nanocapture/ar/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aalshuaibi.com/nanocapture/"/>
+  </url>
+  <url><loc>https://aalshuaibi.com/nanocapture/ar/</loc><lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aalshuaibi.com/nanocapture/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://aalshuaibi.com/nanocapture/ar/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aalshuaibi.com/nanocapture/"/>
+  </url>
+  <url><loc>https://aalshuaibi.com/energetech/</loc><lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aalshuaibi.com/energetech/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://aalshuaibi.com/energetech/ar/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aalshuaibi.com/energetech/"/>
+  </url>
+  <url><loc>https://aalshuaibi.com/energetech/ar/</loc><lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aalshuaibi.com/energetech/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://aalshuaibi.com/energetech/ar/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aalshuaibi.com/energetech/"/>
+  </url>
+  <url><loc>https://aalshuaibi.com/aquapurge/</loc><lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aalshuaibi.com/aquapurge/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://aalshuaibi.com/aquapurge/ar/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aalshuaibi.com/aquapurge/"/>
+  </url>
+  <url><loc>https://aalshuaibi.com/aquapurge/ar/</loc><lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aalshuaibi.com/aquapurge/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://aalshuaibi.com/aquapurge/ar/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aalshuaibi.com/aquapurge/"/>
+  </url>
 </urlset>

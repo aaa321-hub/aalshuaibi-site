@@ -1,0 +1,8 @@
+{
+  "private": true,
+  "description": "Tools used only by the site checks and the Arabic build. Not loaded by the site.",
+  "devDependencies": {
+    "axe-core": "^4.10.0",
+    "cssjanus": "^2.3.0"
+  }
+}
