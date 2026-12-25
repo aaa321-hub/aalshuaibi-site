@@ -67,7 +67,7 @@ if '--a11y' in sys.argv:
         def log_message(self, *a): pass
     srv = http.server.ThreadingHTTPServer(('127.0.0.1', 8799), functools.partial(Quiet, directory=ROOT))
     threading.Thread(target=srv.serve_forever, daemon=True).start()
-    views = ['#home', '#research', '#projects', '#contact']
+    views = ['#home', '#research', '#lab', '#projects', '#contact']
     with sync_playwright() as p:
         b = p.chromium.launch()
         for u in ['/', '/ar/', '/nanocapture/', '/nanocapture/ar/', '/aquapurge/', '/aquapurge/ar/', '/energetech/', '/energetech/ar/', '/404.html', '/privacy/']:

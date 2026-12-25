@@ -882,80 +882,12 @@ html[lang="ar"] .site-head .nav.end { -webkit-mask-image: none; mask-image: none
     </div>
   </section>
 
-  <section id="demo">
-    <div class="wrap stack" style="gap:1.6rem">
+  <section class="band">
+    <div class="wrap">
+      <h2>جرّب العلم بنفسك في المختبر.</h2>
       <div class="stack">
-        <p class="label t">جرّبها</p>
-        <h2>العب بالفكرة.</h2>
-        <p class="muted measure">توضيح مبسّط للقياسين. حرّك المؤشرات لترى كيف تغيّر بنية المسام الاستجابة العازلة، واختر سائلاً لترى هل يرحّب به السطح. قيم من الكتب المرجعية، وليست بيانات من الورقة.</p>
-      </div>
-      <div class="demo">
-        <div class="demo-card">
-          <h3>الاستجابة العازلة</h3>
-          <svg id="ds-plot" viewBox="0 0 520 300" role="img" aria-label="مخطط الفقد العازل مقابل التردد"></svg>
-          <label class="demo-ctl">ترابط المسام <output id="ds-c-out">50%</output><input type="range" id="ds-c" min="0" max="100" value="50"></label>
-          <label class="demo-ctl">الماء في المسام <output id="ds-w-out">60%</output><input type="range" id="ds-w" min="5" max="100" value="60"></label>
-          <p class="demo-read" id="ds-read" aria-live="polite"></p>
-        </div>
-        <div class="demo-card">
-          <h3>ألفة السطح (هانسن)</h3>
-          <div class="chips" id="hs-surf" role="group" aria-label="نوع السطح">
-            <button class="chip" type="button" data-s="0" aria-pressed="true">سطح محب للماء</button>
-            <button class="chip" type="button" data-s="1" aria-pressed="false">سطح محب للزيت</button>
-          </div>
-          <div class="chips" id="hs-liq" role="group" aria-label="السائل المختبَر"></div>
-          <div class="hs-meter"><div class="hs-bar" id="hs-bar"></div><span class="hs-mark" style="left:50%"></span></div>
-          <p class="demo-read" id="hs-read" aria-live="polite"></p>
-          <p class="muted small">المسافة في فضاء هانسن: Ra² = 4(ΔδD)² + (ΔδP)² + (ΔδH)². السائل الذي يقع داخل كرة السطح (Ra/R0 أقل من 1) يميل إلى ترطيبه.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="film">
-    <div class="wrap stack" style="gap:1.6rem">
-      <div class="stack">
-        <p class="label t">جرّبها</p>
-        <h2>لون الغشاء الرقيق.</h2>
-        <p class="muted measure">يتغير لون الغشاء الذي يبلغ سمكه بضع مئات من النانومترات كلما نما، لأن الضوء المنعكس عن سطحيه العلوي والسفلي يتداخل. إنها الفيزياء نفسها وراء ألوان فقاعات الصابون والزيت على الماء، وهي السبب في أن نظرة سريعة إلى رقاقة تكفي لمعرفة سمك غشائها تقريباً. حرّك المؤشر لتنمية الغشاء.</p>
-      </div>
-      <div class="film">
-        <div class="film-card film-look">
-          <div class="film-stack" aria-hidden="true"><div class="film-layer" id="tf-layer"></div><div class="film-sub" id="tf-sub"></div></div>
-          <div class="film-swatch" id="tf-swatch" aria-hidden="true"></div>
-          <p class="film-hex"><span id="tf-name">أكسيد على السيليكون</span> <span class="muted" id="tf-hex"></span></p>
-        </div>
-        <div class="film-card">
-          <div class="chips" id="tf-mat" role="group" aria-label="الغشاء والركيزة">
-            <button class="chip" type="button" data-m="0" aria-pressed="true">أكسيد على السيليكون</button>
-            <button class="chip" type="button" data-m="1" aria-pressed="false">نيتريد على السيليكون</button>
-            <button class="chip" type="button" data-m="2" aria-pressed="false">غشاء صابون</button>
-          </div>
-          <label class="demo-ctl">سمك الغشاء <output id="tf-d-out">300 نانومتر</output><input type="range" id="tf-d" min="0" max="1000" step="5" value="300"></label>
-          <svg id="tf-plot" viewBox="0 0 520 240" role="img" aria-label="الانعكاسية مقابل الطول الموجي للغشاء المختار"></svg>
-          <p class="demo-read" id="tf-read" aria-live="polite"></p>
-          <p class="muted small">سقوط عمودي، ومعاملات انكسار من الكتب المرجعية (الأكسيد 1.46، والنيتريد 2.0، والصابون 1.33، والسيليكون نحو 3.9). نموذج مبسّط، وليس قياساً.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="pores">
-    <div class="wrap stack" style="gap:1.6rem">
-      <div class="stack">
-        <p class="label t">جرّبها</p>
-        <h2>داخل مادة مسامية.</h2>
-        <p class="muted measure">المادة الصلبة المسامية متاهة من حجيرات صغيرة تصل بينها ممرات ضيقة. ونفاذ السائل خلالها يعتمد على مدى ترابط هذه الحجيرات، وهذا ما تقرؤه قياساتي من الخارج. اسحب لتدوير المتاهة، وغيّر درجة الترابط، ثم أدخل السائل من الأعلى.</p>
-      </div>
-      <div class="pore">
-        <div class="pore-card"><canvas id="pore-canvas" width="720" height="540" role="img" aria-label="شبكة ثلاثية الأبعاد دوّارة من المسام تصل بينها ممرات، مع سائل ينتشر من الأعلى"></canvas></div>
-        <div class="pore-card">
-          <label class="demo-ctl">ترابط المسام <output id="pore-c-out">50%</output><input type="range" id="pore-c" min="0" max="100" value="50"></label>
-          <div class="btn-row"><button class="btn" type="button" id="pore-go">أدخل السائل</button><button class="btn ghost" type="button" id="pore-reset">إعادة الضبط</button></div>
-          <p class="demo-read" id="pore-read" aria-live="polite"></p>
-          <div class="pore-legend"><span><i style="background:#3FD0C9"></i>سائل</span><span><i style="background:#8A9BA0"></i>مسام فارغة</span></div>
-          <p class="muted small">رسم توضيحي، وليس محاكاة لصخر حقيقي. الترابط المنخفض يترك جيوباً لا يصلها السائل أبداً، وفوق نقطة تحوّل معينة يعبر السائل المادة كلها.</p>
-        </div>
+        <p>أربعة عروض تفاعلية صغيرة: الاستجابة العازلة، وألفة الأسطح، ولون الغشاء الرقيق، ومادة مسامية ثلاثية الأبعاد يمكنك ملؤها بالسائل.</p>
+        <div class="btn-row"><a class="btn" href="#lab">افتح المختبر</a></div>
       </div>
     </div>
   </section>
@@ -1001,6 +933,97 @@ html[lang="ar"] .site-head .nav.end { -webkit-mask-image: none; mask-image: none
       </div>
     </div>
   </section>
+</div>
+
+<!-- LAB -->
+<div class="view" id="view-lab" hidden>
+  <div class="wrap page-head">
+    <div class="stack">
+      <p class="label t">مجاني ومفتوح</p>
+      <h1>المختبر</h1><h2 class="sr-only">عروض تفاعلية</h2>
+      <p class="lede measure">عروض تفاعلية صغيرة للعلم الذي أعمل عليه، مجانية لأي شخص يريد استخدامها في درس أو محاضرة. بلا تسجيل دخول ولا تثبيت. كل عرض يعتمد على فيزياء الكتب الدراسية ونماذج مبسطة، لا على بيانات قياس.</p>
+      <div class="btn-row"><a class="btn ghost" href="#research">العودة إلى البحث</a></div>
+    </div>
+  </div>
+
+  <section id="demo">
+    <div class="wrap stack" style="gap:1.6rem">
+      <div class="stack">
+        <p class="label t">جرّبها</p>
+        <h2>العب بالفكرة.</h2>
+        <p class="muted measure">توضيح مبسّط للقياسين. حرّك المؤشرات لترى كيف تغيّر بنية المسام الاستجابة العازلة، واختر سائلاً لترى هل يرحّب به السطح. قيم من الكتب المرجعية، وليست بيانات من الورقة.</p>
+      </div>
+      <div class="demo">
+        <div class="demo-card">
+          <h3>الاستجابة العازلة</h3>
+          <svg id="ds-plot" viewBox="0 0 520 300" role="img" aria-label="مخطط الفقد العازل مقابل التردد"></svg>
+          <label class="demo-ctl">ترابط المسام <output id="ds-c-out">50%</output><input type="range" id="ds-c" min="0" max="100" value="50"></label>
+          <label class="demo-ctl">الماء في المسام <output id="ds-w-out">60%</output><input type="range" id="ds-w" min="5" max="100" value="60"></label>
+          <p class="demo-read" id="ds-read" aria-live="polite"></p>
+        </div>
+        <div class="demo-card">
+          <h3>ألفة السطح (هانسن)</h3>
+          <div class="chips" id="hs-surf" role="group" aria-label="نوع السطح">
+            <button class="chip" type="button" data-s="0" aria-pressed="true">سطح محب للماء</button>
+            <button class="chip" type="button" data-s="1" aria-pressed="false">سطح محب للزيت</button>
+          </div>
+          <div class="chips" id="hs-liq" role="group" aria-label="السائل المختبَر"></div>
+          <div class="hs-meter"><div class="hs-bar" id="hs-bar"></div><span class="hs-mark" style="left:50%"></span></div>
+          <p class="demo-read" id="hs-read" aria-live="polite"></p>
+          <p class="muted small">المسافة في فضاء هانسن: Ra² = 4(ΔδD)² + (ΔδP)² + (ΔδH)². السائل الذي يقع داخل كرة السطح (Ra/R0 أقل من 1) يميل إلى ترطيبه.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="film">
+    <div class="wrap stack" style="gap:1.6rem">
+      <div class="stack">
+        <p class="label t">جرّبها</p>
+        <h2>لون الغشاء الرقيق.</h2>
+        <p class="muted measure">يتغير لون الغشاء الذي يبلغ سمكه بضع مئات من النانومترات كلما نما، لأن الضوء المنعكس عن سطحيه العلوي والسفلي يتداخل. إنها الفيزياء نفسها وراء ألوان فقاعات الصابون والزيت على الماء. حرّك المؤشر لتنمية الغشاء.</p>
+      </div>
+      <div class="film">
+        <div class="film-card film-look">
+          <div class="film-stack" aria-hidden="true"><div class="film-layer" id="tf-layer"></div><div class="film-sub" id="tf-sub"></div></div>
+          <div class="film-swatch" id="tf-swatch" aria-hidden="true"></div>
+          <p class="film-hex"><span id="tf-name">أكسيد على السيليكون</span> <span class="muted" id="tf-hex"></span></p>
+        </div>
+        <div class="film-card">
+          <div class="chips" id="tf-mat" role="group" aria-label="الغشاء والركيزة">
+            <button class="chip" type="button" data-m="0" aria-pressed="true">أكسيد على السيليكون</button>
+            <button class="chip" type="button" data-m="1" aria-pressed="false">نيتريد على السيليكون</button>
+            <button class="chip" type="button" data-m="2" aria-pressed="false">غشاء صابون</button>
+          </div>
+          <label class="demo-ctl">سمك الغشاء <output id="tf-d-out">300 نانومتر</output><input type="range" id="tf-d" min="0" max="1000" step="5" value="300"></label>
+          <svg id="tf-plot" viewBox="0 0 520 240" role="img" aria-label="الانعكاسية مقابل الطول الموجي للغشاء المختار"></svg>
+          <p class="demo-read" id="tf-read" aria-live="polite"></p>
+          <p class="muted small">سقوط عمودي، ومعاملات انكسار من الكتب المرجعية (الأكسيد 1.46، والنيتريد 2.0، والصابون 1.33، والسيليكون نحو 3.9). نموذج مبسّط، وليس قياساً.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="pores">
+    <div class="wrap stack" style="gap:1.6rem">
+      <div class="stack">
+        <p class="label t">جرّبها</p>
+        <h2>داخل مادة مسامية.</h2>
+        <p class="muted measure">المادة الصلبة المسامية متاهة من حجيرات صغيرة تصل بينها ممرات ضيقة. ونفاذ السائل خلالها يعتمد على مدى ترابط هذه الحجيرات، وهذا ما تقرؤه قياساتي من الخارج. اسحب لتدوير المتاهة، وغيّر درجة الترابط، ثم أدخل السائل من الأعلى.</p>
+      </div>
+      <div class="pore">
+        <div class="pore-card"><canvas id="pore-canvas" width="720" height="540" role="img" aria-label="شبكة ثلاثية الأبعاد دوّارة من المسام تصل بينها ممرات، مع سائل ينتشر من الأعلى"></canvas></div>
+        <div class="pore-card">
+          <label class="demo-ctl">ترابط المسام <output id="pore-c-out">50%</output><input type="range" id="pore-c" min="0" max="100" value="50"></label>
+          <div class="btn-row"><button class="btn" type="button" id="pore-go">أدخل السائل</button><button class="btn ghost" type="button" id="pore-reset">إعادة الضبط</button></div>
+          <p class="demo-read" id="pore-read" aria-live="polite"></p>
+          <div class="pore-legend"><span><i style="background:#3FD0C9"></i>سائل</span><span><i style="background:#8A9BA0"></i>مسام فارغة</span></div>
+          <p class="muted small">رسم توضيحي، وليس محاكاة لصخر حقيقي. الترابط المنخفض يترك جيوباً لا يصلها السائل أبداً، وفوق نقطة تحوّل معينة يعبر السائل المادة كلها.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
 </div>
 
 <!-- PROJECTS -->
@@ -1318,6 +1341,7 @@ html[lang="ar"] .site-head .nav.end { -webkit-mask-image: none; mask-image: none
       <dt><kbd>g</kbd> <kbd>h</kbd></dt><dd>الرئيسية</dd>
       <dt><kbd>g</kbd> <kbd>w</kbd></dt><dd>العمل الهندسي</dd>
       <dt><kbd>g</kbd> <kbd>r</kbd></dt><dd>البحث</dd>
+      <dt><kbd>g</kbd> <kbd>l</kbd></dt><dd>المختبر</dd>
       <dt><kbd>g</kbd> <kbd>p</kbd></dt><dd>المشاريع</dd>
       <dt><kbd>g</kbd> <kbd>c</kbd></dt><dd>تواصل</dd>
       <dt><kbd>?</kbd></dt><dd>عرض هذه القائمة</dd>
@@ -1330,23 +1354,24 @@ html[lang="ar"] .site-head .nav.end { -webkit-mask-image: none; mask-image: none
   <div class="wrap">
     <span>© 2027 عبدالله الشعيبي</span>
     <span>المواد والبصريات والأجهزة.</span>
+    <a href="#lab">المختبر</a>
     <a href="/privacy/">الخصوصية</a>
   </div>
 </footer>
 
-<script src="../content.js?v=20261225f"></script>
-<script src="../content.ar.js?v=20261225f"></script>
+<script src="../content.js?v=20261225g"></script>
+<script src="../content.ar.js?v=20261225g"></script>
 <script src="../bib.js?v=20261224a"></script>
 <script>
 (function () {
-  var views = ["home", "work", "research", "projects", "ventures", "leadership", "teaching", "honors", "news", "notes", "contact"];
+  var views = ["home", "work", "research", "lab", "projects", "ventures", "leadership", "teaching", "honors", "news", "notes", "contact"];
   var first = true;
   function show() {
     var name = (location.hash || "").replace("#", "");
     if (views.indexOf(name) === -1) name = "home";
     views.forEach(function (v) { document.getElementById("view-" + v).hidden = v !== name; });
     document.querySelectorAll("[data-nav]").forEach(function (a) {
-      if (a.getAttribute("data-nav") === name) a.setAttribute("aria-current", "page");
+      if (a.getAttribute("data-nav") === (name === "lab" ? "research" : name)) a.setAttribute("aria-current", "page");
       else a.removeAttribute("aria-current");
     });
     var act = document.querySelector(".site-head [aria-current=page]"); if (act) { var nv = act.parentNode; var r1 = act.getBoundingClientRect(), r2 = nv.getBoundingClientRect(); nv.scrollLeft += (r1.left + r1.width / 2) - (r2.left + r2.width / 2); }
@@ -1620,7 +1645,7 @@ html[lang="ar"] .site-head .nav.end { -webkit-mask-image: none; mask-image: none
 
   // ---- Quick search ----
   var qs = document.getElementById("qs"), qi = document.getElementById("qs-input"), qr = document.getElementById("qs-results"), idx = [], sel = 0, hits = [];
-  var names = { home: "الرئيسية", work: "الخبرة", research: "البحث", projects: "المشاريع", ventures: "المشاريع الريادية", leadership: "القيادة", teaching: "التدريس", honors: "الجوائز", news: "الأخبار", notes: "مقالات", contact: "تواصل" };
+  var names = { home: "الرئيسية", work: "الخبرة", research: "البحث", lab: "المختبر", projects: "المشاريع", ventures: "المشاريع الريادية", leadership: "القيادة", teaching: "التدريس", honors: "الجوائز", news: "الأخبار", notes: "مقالات", contact: "تواصل" };
   function txt(n) { return [].map.call(n.childNodes, function (c) { return c.nodeType === 3 ? c.textContent : (c.tagName === "BUTTON" ? "" : " " + txt(c) + " "); }).join(""); }
   function buildIdx() {
     idx = [];
@@ -2010,7 +2035,7 @@ html[lang="ar"] .site-head .nav.end { -webkit-mask-image: none; mask-image: none
       if (e.key === "?") { e.preventDefault(); openKeys(); return; }
       if (e.key === "g") { gPending = Date.now(); return; }
       if (gPending && Date.now() - gPending < 1200) {
-        var map = { h: "#home", w: "#work", r: "#research", p: "#projects", c: "#contact" };
+        var map = { h: "#home", w: "#work", r: "#research", l: "#lab", p: "#projects", c: "#contact" };
         if (map[e.key]) { e.preventDefault(); location.hash = map[e.key]; }
         gPending = 0;
       }
