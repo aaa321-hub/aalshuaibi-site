@@ -539,6 +539,10 @@ h1:focus { outline: none; }
 #mt-wave, #mt-spec, #mt-scale { width: 100%; height: auto; }
 #mt-wave, #mt-spec { background: var(--bg); border: 1px solid var(--line); }
 #mt-spec text, #mt-scale text { font-family: var(--mono); font-size: 11px; fill: var(--muted); }
+#gr-canvas, #mi-canvas, #pk-canvas { width: 100%; height: auto; display: block; background: var(--bg); border: 1px solid var(--line); }
+/* @noflip */ #mi-plot, #pk-svg { direction: ltr; }
+#mi-plot, #pk-svg { width: 100%; height: auto; background: var(--bg); border: 1px solid var(--line); }
+#mi-plot text { font-family: var(--mono); font-size: 11px; fill: var(--muted); }
 .pore-legend { display: flex; flex-wrap: wrap; gap: 1rem; font-size: 0.88rem; color: var(--muted); }
 .pore-legend i { display: inline-block; width: 11px; height: 11px; border-radius: 50%; margin-inline-end: 0.4rem; vertical-align: -1px; }
 @media (max-width: 900px) { .pore { grid-template-columns: minmax(0, 1fr); } }
@@ -949,6 +953,26 @@ h1:focus { outline: none; }
     </div>
   </section>
 
+  <section id="proton">
+    <div class="wrap stack" style="gap:1.6rem">
+      <div class="stack">
+        <p class="label t">Try it: my method</p>
+        <h2>Zoom into a water cluster: how a proton travels.</h2>
+        <p class="muted measure">Inside each water cluster, charge moves by a relay. An extra proton jumps to the next water molecule, which passes one of its own protons along, and so on down the chain of hydrogen bonds. Each proton only moves a fraction of a nanometer, but the charge races across the cluster. A well-ordered network (high n in my measurements) gives the relay an unbroken path; a disordered one breaks it. Change the order and watch.</p>
+      </div>
+      <div class="pore">
+        <div class="pore-card"><canvas id="gr-canvas" width="720" height="420" role="img" aria-label="A network of water molecules joined by hydrogen bonds, with an extra proton relaying from molecule to molecule"></canvas></div>
+        <div class="pore-card">
+          <label class="demo-ctl">Order of the hydrogen-bond network <output id="gr-o-out">0.80</output><input type="range" id="gr-o" min="0.2" max="1" step="0.01" value="0.8"></label>
+          <div class="btn-row"><button class="btn" type="button" id="gr-go">Release a proton</button></div>
+          <p class="demo-read" id="gr-read" aria-live="polite"></p>
+          <div class="pore-legend"><span><i style="background:#E8635A"></i>Oxygen</span><span><i style="background:#E6EEF0"></i>Hydrogen</span><span><i style="background:#F2B84B"></i>Extra proton (the charge)</span></div>
+          <p class="muted small">The Grotthuss mechanism, drawn in two dimensions. Neighboring oxygens sit about 0.28 nm apart; a hydrogen bond counts only when two molecules are close and well aligned. An illustration of the idea, not a molecular dynamics simulation.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section id="hansen-flow">
     <div class="wrap stack" style="gap:1.6rem">
       <div class="stack">
@@ -995,6 +1019,49 @@ h1:focus { outline: none; }
         </div>
         <p class="demo-read" id="hf-read" aria-live="polite"></p>
         <p class="muted small">Sixteen solvents with tabulated Hansen parameters (δD, δP, δH, in MPa½). A solvent counts as good when it sits inside a sphere, using the Hansen distance Ra² = 4(ΔδD)² + (ΔδP)² + (ΔδH)²; the δD axis is drawn doubled so the spheres look round. Sphere centers and radii are the published values; centrifuge curves are illustrative (0.1 wt% calcite, 870 nm light, about 50 minutes). Hydrophilicity is the distance from the hydrophilic sphere to water (15.5, 16, 42.3): smaller is more water-loving. From AlShuaibi et al., Energy &amp; Fuels, 2025, and my Cornell dissertation.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="mip">
+    <div class="wrap stack" style="gap:1.6rem">
+      <div class="stack">
+        <p class="label t">Try it: my method</p>
+        <h2>How the pores were measured: pushing mercury in.</h2>
+        <p class="muted measure">Mercury does not wet rock, so it only enters a pore when pushed. The harder you push, the smaller the pores it can force its way into. Recording how much mercury goes in at each pressure gives the pore sizes. For my pressed calcite this showed one family of pores around 0.2 µm. Raise the pressure and watch the pores fill.</p>
+      </div>
+      <div class="demo">
+        <div class="demo-card"><canvas id="mi-canvas" width="720" height="460" role="img" aria-label="Cross-section of a calcite pellet whose pores fill with mercury as the pressure rises"></canvas></div>
+        <div class="demo-card">
+          <svg id="mi-plot" viewBox="0 0 520 300" role="img" aria-label="Mercury pushed into the sample against pressure, with the pore size distribution"></svg>
+          <div class="pore-legend"><span><i style="background:var(--teal)"></i>Mercury in, cm³/g</span><span><i style="background:var(--amber)"></i>Pore sizes</span></div>
+          <label class="demo-ctl">Mercury pressure <output id="mi-p-out"></output><input type="range" id="mi-p" min="-2.9" max="2.3" step="0.02" value="0.8"></label>
+          <p class="demo-read" id="mi-read" aria-live="polite"></p>
+          <p class="muted small">Washburn equation: D = −4γ cos θ / P, with mercury's surface tension γ = 0.485 N/m and contact angle θ = 140°. Pressure range 0.0013 to 207 MPa as measured. Pore size about 0.2 µm and pore volume 0.12 cm³/g from my Energy &amp; Fuels paper; nitrogen sorption gave only 9 m²/g, so almost no tiny mesopores. The pellet drawing is schematic.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="pickering">
+    <div class="wrap stack" style="gap:1.6rem">
+      <div class="stack">
+        <p class="label t">Try it: my method</p>
+        <h2>Particles that hold oil and water together.</h2>
+        <p class="muted measure">Oil and water separate, but the right particles can stop them. Particles that sit at the oil-water boundary act like armor around each droplet: a Pickering emulsion. How much they prefer water or oil decides which liquid ends up inside the drops, and near perfect balance they can freeze a sponge-like mix called a bijel. This is the physics behind my work on polymer-brush nanoparticles. Tune the particle's surface and size.</p>
+      </div>
+      <div class="demo">
+        <div class="demo-card">
+          <svg id="pk-svg" viewBox="0 0 520 260" role="img" aria-label="A single particle sitting at the oil-water boundary, showing its contact angle"></svg>
+          <canvas id="pk-canvas" width="720" height="360" role="img" aria-label="The emulsion that forms: oil drops in water, water drops in oil, or a bicontinuous bijel"></canvas>
+        </div>
+        <div class="demo-card">
+          <label class="demo-ctl">Particle surface: water-loving to oil-loving (contact angle) <output id="pk-t-out">60°</output><input type="range" id="pk-t" min="15" max="165" step="1" value="60"></label>
+          <label class="demo-ctl">Particle diameter <output id="pk-d-out"></output><input type="range" id="pk-d" min="0" max="100" step="1" value="40"></label>
+          <div class="pore-legend"><span><i style="background:#7FB2E6"></i>Water</span><span><i style="background:#E3C26A"></i>Oil</span><span><i style="background:#8A9BA0"></i>Particles</span></div>
+          <p class="demo-read" id="pk-read" aria-live="polite"></p>
+          <p class="muted small">Energy to pull one particle off the boundary: E = π r² γ (1 − |cos θ|)², with an oil-water tension γ = 50 mN/m, compared with thermal energy kT at room temperature. Contact angle measured through water. Polymer brushes grafted on the particles tune that angle. Textbook physics, not data from the paper.</p>
+        </div>
       </div>
     </div>
   </section>
@@ -1823,7 +1890,7 @@ h1:focus { outline: none; }
   </div>
 </footer>
 
-<script src="content.js?v=20261225k"></script>
+<script src="content.js?v=20261225l"></script>
 <script src="bib.js?v=20261224a"></script>
 <script>
 (function () {
@@ -3143,6 +3210,136 @@ h1:focus { outline: none; }
     (function spin() { if (!labReduce && hfVis && !hfDrag && hfStep === 4 && hfT >= 1 && HFS.offsetParent) { hfYaw += 0.003; hfSpace(); } requestAnimationFrame(spin); })();
     hfDraw();
     document.getElementById("theme-btn").addEventListener("click", function () { setTimeout(hfDraw, 30); });
+  }
+
+  // ---- Research sims round 2: strings (Arabic build replaces this block) ----
+  var LT5 = { grRun: "The charge has relayed across {h} molecules, about {d} nm, while each proton moved only about 0.1 nm.", grDone: "It crossed the whole cluster: {h} hops, about {d} nm.", grStuck: "The relay broke after {h} hops (about {d} nm): a gap in the hydrogen-bond network. To go further the charge needs a slow field to jump to the next cluster.", grIdle: "Press the button to release an extra proton on the left.",
+    mpa: "MPa", um: "µm", nm: "nm", miX: "Pressure, MPa", miY: "Mercury in, cm³/g", miRead: "At {p}, mercury forces its way into pores down to {d} wide. {f}% of the pore volume is filled, {v} cm³/g.",
+    pkO: "Mostly in water (θ below 90°): the particles curve the boundary around the oil, so oil drops form in water.", pkW: "Mostly in oil (θ above 90°): the boundary curves the other way, so water drops form in oil.", pkB: "Almost perfectly balanced: the particles sit evenly in both liquids and can jam a sponge-like, bicontinuous bijel.",
+    pkE: "Holding energy ≈ {e} kT: {v}", pkV: ["weakly held, heat alone can knock it off.", "held firmly.", "effectively locked in place for good."], water: "Water", oil: "Oil" };
+
+  // ---- Proton relay (Grotthuss) ----
+  var GRC = document.getElementById("gr-canvas");
+  if (GRC && GRC.getContext) {
+    var gx = GRC.getContext("2d"), grO = document.getElementById("gr-o"), grMol = [], grAdj = [], grPath = [], grK = -1, grDone = false, grTimer = 0, grLast = 0, grVis = true;
+    function grBuild() {
+      var o = +grO.value, sp = 64, cols = 11, rows = 6, sd = 3; grMol = []; document.getElementById("gr-o-out").textContent = o.toFixed(2);
+      for (var r = 0; r < rows; r++) for (var c = 0; c < cols; c++) { sd = (sd * 16807 + r * 31 + c) % 2147483647; var j1 = (sd % 1000) / 1000 - 0.5; sd = (sd * 16807) % 2147483647; var j2 = (sd % 1000) / 1000 - 0.5; sd = (sd * 16807) % 2147483647; var j3 = (sd % 1000) / 1000;
+        grMol.push([40 + c * sp + (r % 2) * sp / 2 + j1 * (1 - o) * sp * 0.9, 50 + r * sp * 0.87 + j2 * (1 - o) * sp * 0.9, j3 * 6.283, j3]); }
+      grAdj = grMol.map(function () { return []; });
+      for (var i = 0; i < grMol.length; i++) for (var k = i + 1; k < grMol.length; k++) { var d = Math.hypot(grMol[i][0] - grMol[k][0], grMol[i][1] - grMol[k][1]), hsh = ((i * 7919 + k * 104729) % 1000) / 1000; if (d < sp * 1.16 && hsh > Math.pow(1 - o, 0.8) * 0.95) { grAdj[i].push(k); grAdj[k].push(i); } }
+      var start = 2 * cols + 0, prev = {}, seen = {}, q = [start]; seen[start] = 1; var best = start;
+      while (q.length) { var u = q.shift(); if (grMol[u][0] > grMol[best][0]) best = u; grAdj[u].forEach(function (v) { if (!seen[v]) { seen[v] = 1; prev[v] = u; q.push(v); } }); }
+      grPath = []; for (var x = best; x !== undefined; x = prev[x]) grPath.unshift(x);
+      grK = -1; grDone = false; grSay(); grDraw(0);
+    }
+    function grSay() {
+      var rd = document.getElementById("gr-read"), h = Math.max(0, grK), d = (h * 0.28).toFixed(1), full = grMol[grPath[grPath.length - 1]][0] > 600;
+      if (grK < 0) rd.textContent = LT5.grIdle; else if (!grDone) rd.textContent = LT5.grRun.replace("{h}", h).replace("{d}", d); else rd.textContent = (full ? LT5.grDone : LT5.grStuck).replace("{h}", h).replace("{d}", d);
+    }
+    function grDraw(fr) {
+      var dark = document.documentElement.getAttribute("data-theme") !== "light", hc = dark ? "#E6EEF0" : "#F4F7F8";
+      gx.clearRect(0, 0, GRC.width, GRC.height);
+      gx.setLineDash([3, 5]); gx.strokeStyle = dark ? "rgba(170,190,195,0.45)" : "rgba(50,70,75,0.45)"; gx.lineWidth = 1.5;
+      grAdj.forEach(function (a, i) { a.forEach(function (k) { if (k > i) { gx.beginPath(); gx.moveTo(grMol[i][0], grMol[i][1]); gx.lineTo(grMol[k][0], grMol[k][1]); gx.stroke(); } }); }); gx.setLineDash([]);
+      if (grK > 0) { gx.strokeStyle = "rgba(242,184,75,0.7)"; gx.lineWidth = 4; gx.beginPath(); for (var p = 0; p <= Math.min(grK, grPath.length - 1); p++) { var m = grMol[grPath[p]]; if (p) gx.lineTo(m[0], m[1]); else gx.moveTo(m[0], m[1]); } gx.stroke(); }
+      grMol.forEach(function (m, i) {
+        var hot = grK >= 0 && grPath[Math.min(grK, grPath.length - 1)] === i;
+        if (hot) { var g = gx.createRadialGradient(m[0], m[1], 4, m[0], m[1], 34); g.addColorStop(0, "rgba(242,184,75,0.75)"); g.addColorStop(1, "rgba(242,184,75,0)"); gx.fillStyle = g; gx.beginPath(); gx.arc(m[0], m[1], 34, 0, 6.283); gx.fill(); }
+        var a = m[2]; [a - 0.95, a + 0.95].concat(hot ? [a + 3.14] : []).forEach(function (b) { gx.fillStyle = hc; gx.beginPath(); gx.arc(m[0] + Math.cos(b) * 15, m[1] + Math.sin(b) * 15, 6, 0, 6.283); gx.fill(); gx.strokeStyle = "rgba(0,0,0,0.25)"; gx.lineWidth = 1; gx.stroke(); });
+        gx.fillStyle = "#E8635A"; gx.beginPath(); gx.arc(m[0], m[1], 11, 0, 6.283); gx.fill();
+      });
+      if (grK >= 0 && !grDone && grK < grPath.length - 1 && fr > 0) { var A = grMol[grPath[grK]], B = grMol[grPath[grK + 1]]; gx.fillStyle = "#F2B84B"; gx.beginPath(); gx.arc(A[0] + (B[0] - A[0]) * fr, A[1] + (B[1] - A[1]) * fr, 6, 0, 6.283); gx.fill(); }
+    }
+    function grTick(now) {
+      if (grK >= 0 && !grDone) {
+        if (!grLast) grLast = now; var fr = (now - grLast) / 550;
+        if (fr >= 1) { grK++; grLast = now; fr = 0; if (grK >= grPath.length - 1) { grK = grPath.length - 1; grDone = true; } grSay(); }
+        if (grVis) grDraw(fr);
+      }
+      grTimer = requestAnimationFrame(grTick);
+    }
+    document.getElementById("gr-go").addEventListener("click", function () { grLast = 0; if (labReduce) { grK = grPath.length - 1; grDone = true; grSay(); grDraw(0); return; } grK = 0; grDone = false; grSay(); });
+    grO.addEventListener("input", grBuild);
+    if ("IntersectionObserver" in window) new IntersectionObserver(function (en) { grVis = en[0].isIntersecting; }).observe(GRC);
+    grBuild(); grTimer = requestAnimationFrame(grTick);
+    document.getElementById("theme-btn").addEventListener("click", function () { setTimeout(function () { grDraw(0); }, 30); });
+  }
+
+  // ---- Mercury intrusion porosimetry ----
+  var MIC = document.getElementById("mi-canvas");
+  if (MIC && MIC.getContext) {
+    var mx = MIC.getContext("2d"), miP = document.getElementById("mi-p"), miPlot = document.getElementById("mi-plot"), MIS = 0.22, MIV = 0.12;
+    function miD(Pmpa) { return 1.486 / (Pmpa * 1e6) * 1e6; }
+    function miFrac(D) { return 0.5 * (1 - erf((Math.log10(D) - Math.log10(0.2)) / (MIS * Math.SQRT2))); }
+    var miSeed = 11; function miR() { miSeed = (miSeed * 16807) % 2147483647; return (miSeed - 1) / 2147483646; }
+    var MIG = [], MIPO = [];
+    for (var a = 0; a < 400 && MIG.length < 40; a++) { var x = 30 + miR() * 660, y = 30 + miR() * 400, r = 30 + miR() * 22; if (MIG.every(function (g) { return Math.hypot(g[0] - x, g[1] - y) > (g[2] + r) * 0.9; })) MIG.push([x, y, r, miR()]); }
+    for (var b = 0; b < 3000 && MIPO.length < 70; b++) { var px = 20 + miR() * 680, py = 20 + miR() * 420; var u1 = miR(), u2 = miR(), z = Math.sqrt(-2 * Math.log(u1 + 1e-9)) * Math.cos(6.283 * u2), D = Math.pow(10, Math.log10(0.2) + MIS * z), rr = Math.max(3, Math.min(26, 13 + 18 * (Math.log10(D) - Math.log10(0.2)))); if (MIG.every(function (g) { return Math.hypot(g[0] - px, g[1] - py) > g[2] - 2; }) && MIPO.every(function (q) { return Math.hypot(q[0] - px, q[1] - py) > q[2] + rr; })) MIPO.push([px, py, rr, D]); }
+    function drawMI() {
+      var line = labCss("--line"), teal = labCss("--teal"), amber = labCss("--amber"), ink = labCss("--ink"), lp = +miP.value, P = Math.pow(10, lp), Dc = miD(P), F = miFrac(Dc);
+      var dark = document.documentElement.getAttribute("data-theme") !== "light";
+      document.getElementById("mi-p-out").textContent = +P.toPrecision(2) + " " + LT5.mpa;
+      mx.clearRect(0, 0, MIC.width, MIC.height);
+      mx.fillStyle = dark ? "rgba(63,208,201,0.06)" : "rgba(63,208,201,0.08)"; mx.fillRect(0, 0, MIC.width, MIC.height);
+      MIPO.forEach(function (q) { var full = q[3] >= Dc; if (full) { var g = mx.createRadialGradient(q[0] - q[2] * 0.3, q[1] - q[2] * 0.3, 1, q[0], q[1], q[2]); g.addColorStop(0, "#F4F6F8"); g.addColorStop(1, "#8D98A3"); mx.fillStyle = g; } else mx.fillStyle = dark ? "rgba(10,18,22,0.9)" : "rgba(255,255,255,0.9)"; mx.beginPath(); mx.arc(q[0], q[1], q[2], 0, 6.283); mx.fill(); mx.strokeStyle = dark ? "rgba(170,190,195,0.4)" : "rgba(60,80,85,0.4)"; mx.lineWidth = 1; mx.stroke(); });
+      MIG.forEach(function (g) { mx.fillStyle = dark ? "rgba(150,160,170," + (0.75 + 0.2 * g[3]) + ")" : "rgba(160,166,174," + (0.8 + 0.15 * g[3]) + ")"; mx.beginPath(); for (var k = 0; k < 8; k++) { var an = k / 8 * 6.283, rr = g[2] * (0.86 + 0.14 * Math.sin(k * 2.1 + g[3] * 7)); mx.lineTo(g[0] + Math.cos(an) * rr, g[1] + Math.sin(an) * rr); } mx.closePath(); mx.fill(); });
+      labClear(miPlot);
+      var L = 56, R = 505, T = 14, B = 254, X0 = -3, X1 = 2.5;
+      function X(v) { return L + (R - L) * (v - X0) / (X1 - X0); } function Y(v) { return B - v / 0.14 * (B - T); }
+      for (var d = -3; d <= 2; d++) { miPlot.appendChild(sv("line", { x1: X(d), x2: X(d), y1: T, y2: B, stroke: line })); svgTxt(miPlot, X(d), B + 18, d === -3 ? "0.001" : d === -2 ? "0.01" : d === -1 ? "0.1" : String(Math.pow(10, d)), { "text-anchor": "middle" }); }
+      for (var v = 0; v <= 0.1201; v += 0.04) { miPlot.appendChild(sv("line", { x1: L, x2: R, y1: Y(v), y2: Y(v), stroke: line, "stroke-dasharray": "2 4" })); svgTxt(miPlot, L - 6, Y(v) + 4, v.toFixed(2), { "text-anchor": "end" }); }
+      svgTxt(miPlot, (L + R) / 2, 294, LT5.miX, { "text-anchor": "middle" }); svgTxt(miPlot, 14, (T + B) / 2, LT5.miY, { "text-anchor": "middle", transform: "rotate(-90 14 " + (T + B) / 2 + ")" });
+      var pc = [], pd = [], pk = 0;
+      for (var i = 0; i <= 220; i++) { var l = X0 + (X1 - X0) * i / 220, Dd = miD(Math.pow(10, l)), zz = (Math.log10(Dd) - Math.log10(0.2)) / MIS, dens = Math.exp(-0.5 * zz * zz); pc.push(X(l).toFixed(1) + "," + Y(MIV * miFrac(Dd)).toFixed(1)); pd.push(X(l).toFixed(1) + "," + (B - dens * (B - T) * 0.55).toFixed(1)); }
+      miPlot.appendChild(sv("polyline", { points: pd.join(" "), fill: "none", stroke: amber, "stroke-width": 2, "stroke-dasharray": "5 3" }));
+      miPlot.appendChild(sv("polyline", { points: pc.join(" "), fill: "none", stroke: teal, "stroke-width": 3 }));
+      miPlot.appendChild(sv("line", { x1: X(lp), x2: X(lp), y1: T, y2: B, stroke: ink, "stroke-opacity": "0.5" }));
+      miPlot.appendChild(sv("circle", { cx: X(lp), cy: Y(MIV * F), r: 6, fill: teal, stroke: ink }));
+      var Dtxt = Dc >= 1 ? +Dc.toPrecision(2) + " " + LT5.um : Dc >= 0.01 ? +(Dc).toPrecision(2) + " " + LT5.um : +(Dc * 1000).toPrecision(2) + " " + LT5.nm;
+      document.getElementById("mi-read").textContent = LT5.miRead.replace("{p}", +P.toPrecision(2) + " " + LT5.mpa).replace("{d}", Dtxt).replace("{f}", Math.round(F * 100)).replace("{v}", (MIV * F).toFixed(3));
+    }
+    miP.addEventListener("input", drawMI); drawMI();
+    document.getElementById("theme-btn").addEventListener("click", function () { setTimeout(drawMI, 30); });
+  }
+
+  // ---- Pickering emulsions and bijels ----
+  var PKC = document.getElementById("pk-canvas");
+  if (PKC && PKC.getContext) {
+    var pkx = PKC.getContext("2d"), pkT = document.getElementById("pk-t"), pkD = document.getElementById("pk-d"), pkSvg = document.getElementById("pk-svg");
+    function drawPK() {
+      var th = +pkT.value, t = th * Math.PI / 180, dnm = 5 * Math.pow(400, pkD.value / 100), r = dnm / 2 * 1e-9, ink = labCss("--ink"), amber = labCss("--amber");
+      document.getElementById("pk-t-out").textContent = th + "°"; document.getElementById("pk-d-out").textContent = dnm >= 1000 ? +(dnm / 1000).toPrecision(2) + " " + LT5.um : Math.round(dnm) + " " + LT5.nm;
+      labClear(pkSvg);
+      var yI = 130, cx = 260, R = 62, cy = yI + R * Math.cos(t);
+      pkSvg.appendChild(sv("rect", { x: 0, y: 0, width: 520, height: yI, fill: "#E3C26A", "fill-opacity": "0.45" }));
+      pkSvg.appendChild(sv("rect", { x: 0, y: yI, width: 520, height: 260 - yI, fill: "#7FB2E6", "fill-opacity": "0.45" }));
+      svgTxt(pkSvg, 16, 26, LT5.oil, { fill: ink, "font-size": "14" }); svgTxt(pkSvg, 16, 244, LT5.water, { fill: ink, "font-size": "14" });
+      var g = sv("radialGradient", { id: "pk-g", cx: "0.35", cy: "0.35" }); g.appendChild(sv("stop", { offset: "0", "stop-color": "#D7DEE2" })); g.appendChild(sv("stop", { offset: "1", "stop-color": "#6E7C84" })); var defs = sv("defs", {}); defs.appendChild(g); pkSvg.appendChild(defs);
+      for (var k = 0; k < 20; k++) { var an = k / 20 * 6.283; pkSvg.appendChild(sv("line", { x1: cx + Math.cos(an) * R, y1: cy + Math.sin(an) * R, x2: cx + Math.cos(an) * (R + 10), y2: cy + Math.sin(an) * (R + 10), stroke: ink, "stroke-opacity": "0.45", "stroke-width": 1.5 })); }
+      pkSvg.appendChild(sv("circle", { cx: cx, cy: cy, r: R, fill: "url(#pk-g)" }));
+      pkSvg.appendChild(sv("line", { x1: 0, x2: 520, y1: yI, y2: yI, stroke: ink, "stroke-opacity": "0.6", "stroke-width": 1.5 }));
+      var hx = Math.sqrt(Math.max(0, R * R - (yI - cy) * (yI - cy))), px = cx + hx;
+      var tx = Math.sin(t) === 0 ? 0 : (cy - yI) / R, ty = hx / R;
+      pkSvg.appendChild(sv("line", { x1: px, y1: yI, x2: px + 70 * Math.cos(t), y2: yI + 70 * Math.sin(t), stroke: amber, "stroke-width": 2.5 }));
+      pkSvg.appendChild(sv("line", { x1: px, y1: yI, x2: px + 70, y2: yI, stroke: amber, "stroke-width": 2.5 }));
+      svgTxt(pkSvg, px + 74, yI + 34, "θ = " + th + "°", { fill: ink, "font-size": "13" });
+      var W = PKC.width, H = PKC.height, dark = document.documentElement.getAttribute("data-theme") !== "light";
+      pkx.clearRect(0, 0, W, H);
+      var bij = Math.abs(th - 90) <= 10, oilDrops = th < 90, cont = oilDrops ? "rgba(127,178,230,0.55)" : "rgba(227,194,106,0.55)", drop = oilDrops ? "rgba(227,194,106,0.85)" : "rgba(127,178,230,0.85)";
+      if (bij) {
+        var cs = 6; for (var yy = 0; yy < H; yy += cs) for (var xx = 0; xx < W; xx += cs) { var f = Math.sin(xx / 34) + Math.sin(yy / 29) + Math.sin((xx + yy) / 47) + 0.6 * Math.sin((xx - 1.7 * yy) / 23); pkx.fillStyle = Math.abs(f) < 0.16 ? "#8A9BA0" : f > 0 ? "rgba(227,194,106,0.75)" : "rgba(127,178,230,0.75)"; pkx.fillRect(xx, yy, cs, cs); }
+      } else {
+        pkx.fillStyle = cont; pkx.fillRect(0, 0, W, H);
+        var s = 5; function rnd() { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; }
+        var drops = []; for (var i = 0; i < 300 && drops.length < 26; i++) { var dx = 30 + rnd() * (W - 60), dy = 30 + rnd() * (H - 60), dr = 22 + rnd() * 30; if (drops.every(function (q) { return Math.hypot(q[0] - dx, q[1] - dy) > q[2] + dr + 4; })) drops.push([dx, dy, dr]); }
+        drops.forEach(function (q) { pkx.fillStyle = drop; pkx.beginPath(); pkx.arc(q[0], q[1], q[2], 0, 6.283); pkx.fill(); var n = Math.round(q[2] * 6.283 / 7); pkx.fillStyle = "#8A9BA0"; for (var k = 0; k < n; k++) { var an = k / n * 6.283; pkx.beginPath(); pkx.arc(q[0] + Math.cos(an) * q[2], q[1] + Math.sin(an) * q[2], 3, 0, 6.283); pkx.fill(); } });
+      }
+      var E = Math.PI * r * r * 0.05 * Math.pow(1 - Math.abs(Math.cos(t)), 2) / 4.11e-21, eTxt = E >= 1000 ? Math.round(E).toLocaleString("en-US") : E >= 10 ? Math.round(E) : E.toFixed(1);
+      document.getElementById("pk-read").textContent = (bij ? LT5.pkB : oilDrops ? LT5.pkO : LT5.pkW) + " " + LT5.pkE.replace("{e}", eTxt).replace("{v}", LT5.pkV[E < 10 ? 0 : E < 1000 ? 1 : 2]);
+    }
+    pkT.addEventListener("input", drawPK); pkD.addEventListener("input", drawPK); drawPK();
+    document.getElementById("theme-btn").addEventListener("click", function () { setTimeout(drawPK, 30); });
   }
   show();
 })();
