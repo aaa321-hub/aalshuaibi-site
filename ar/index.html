@@ -303,45 +303,6 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
 :root { --head: rgba(9, 19, 23, 0.88); --on-teal: #05201F; }
 
 /* Map */
-.map-tools { display: flex; flex-wrap: wrap; gap: 0.5rem; }
-.map-grid { display: grid; grid-template-columns: minmax(0, 63fr) minmax(0, 37fr); gap: 1rem; }
-.map-panel { margin: 0; background: var(--surface); border: 1px solid var(--line); position: relative; }
-.map-panel figcaption { padding: 0.6rem 0.9rem 0; border-bottom: 0; font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
-.map-panel svg { display: block; width: 100%; height: auto; }
-.map-panel .land { fill: var(--raised); }
-.map-panel .near { fill: var(--surface); stroke: var(--line); stroke-width: 0.8; }
-.map-panel .borders { fill: none; stroke: var(--line); stroke-width: 0.9; }
-.map-panel .sa-land { fill: var(--raised); stroke: var(--line); stroke-width: 1; }
-.pin { cursor: pointer; }
-.pin circle.dot { stroke: var(--bg); stroke-width: 2; transition: r 0.15s; }
-.pin.work circle.dot { fill: var(--teal); }
-.pin.event circle.dot { fill: var(--amber); }
-.pin circle.hit { fill: transparent; }
-.pin circle.ring { fill: none; stroke-width: 2; opacity: 0; }
-.pin.work circle.ring { stroke: var(--teal); }
-.pin.event circle.ring { stroke: var(--amber); }
-.pin text { font-family: var(--body); font-size: 15px; font-weight: 600; fill: var(--ink); paint-order: stroke; stroke: var(--bg); stroke-width: 4px; stroke-linejoin: round; opacity: 0; pointer-events: none; transition: opacity 0.15s; }
-.pin:hover text, .pin.on text { opacity: 1; }
-.pin.on circle.ring { opacity: 1; animation: pinpulse 1.8s ease-out infinite; transform-box: fill-box; transform-origin: center; }
-.pin.off { display: none; }
-@keyframes pinpulse { 0% { transform: scale(0.6); opacity: 1; } 100% { transform: scale(1.8); opacity: 0; } }
-@media (prefers-reduced-motion: reduce) { .pin.on circle.ring { animation: none; } }
-.map-legend { display: flex; flex-wrap: wrap; gap: 1.2rem; font-size: 0.9rem; color: var(--muted); }
-.map-legend i { display: inline-block; width: 11px; height: 11px; border-radius: 50%; margin-inline-end: 0.45rem; vertical-align: -1px; }
-.map-legend .w { background: var(--teal); } .map-legend .e { background: var(--amber); }
-.map-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); border-top: 1px solid var(--line); border-right: 1px solid var(--line); }
-.map-list li { background: var(--bg); border-left: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-.map-list li[hidden] { display: none; }
-.map-list button { all: unset; box-sizing: border-box; cursor: pointer; display: flex; gap: 0.7rem; align-items: flex-start; width: 100%; padding: 0.75rem 0.9rem; }
-.map-list button i { flex: none; width: 10px; height: 10px; border-radius: 50%; margin-top: 0.35rem; }
-.map-list .work i { background: var(--teal); } .map-list .event i { background: var(--amber); }
-.map-list span { display: flex; flex-direction: column; gap: 0.1rem; }
-.map-list strong { font-weight: 600; line-height: 1.25; }
-.map-list small { color: var(--muted); font-size: 0.85rem; }
-.map-list button:hover strong, .map-list button[aria-pressed="true"] strong { color: var(--teal); }
-.map-list button[aria-pressed="true"] { background: var(--surface); }
-.map-list button:focus-visible { outline: 3px solid var(--amber); outline-offset: -3px; }
-@media (max-width: 760px) { .map-grid { grid-template-columns: minmax(0, 1fr); } }
 
 /* Role-tailored strip, case studies, bios */
 .fit { border-top: 1px solid var(--line); }
@@ -502,7 +463,7 @@ h1:focus { outline: none; }
   .ticker, .photos, #news-grid img { display: none !important; }
   .view { break-before: page; } #view-home { break-before: auto; }
   .case .body[hidden] { display: grid !important; }
-  .note-toggle, .lang-menu, #places .map-grid, #places .map-legend, #places .map-list, #map-chips, .demo, .film, .kit .btn-row, .bio .copy, .fit .ncard a { display: none !important; }
+  .note-toggle, .lang-menu, .demo, .film, .kit .btn-row, .bio .copy, .fit .ncard a { display: none !important; }
   .pubs a[href]::after { content: " " attr(href); font-size: 8.5pt; color: #333; word-break: break-all; }
   footer::after { content: "aalshuaibi.com"; display: block; margin-top: 0.5rem; }
 }
@@ -718,27 +679,6 @@ html[lang="ar"] .site-head .nav.end { -webkit-mask-image: none; mask-image: none
     </div>
   </section>
 
-  <section id="places">
-    <div class="wrap stack" style="gap:1.6rem">
-      <div class="stack">
-        <p class="label">الخريطة</p>
-        <h2>أين جرى العمل.</h2>
-        <p class="measure muted">الأماكن التي درستُ وعملتُ فيها، والمدن التي قدّمتُ فيها أبحاثاً أو شاركتُ في برامج. اختر مكاناً على الخريطة أو من القائمة.</p>
-      </div>
-      <div class="map-tools chips" id="map-chips" role="group" aria-label="عرض الأماكن">
-        <button type="button" class="chip" data-k="all" aria-pressed="true">الكل</button>
-        <button type="button" class="chip" data-k="work" aria-pressed="false">عمل ودراسة</button>
-        <button type="button" class="chip" data-k="event" aria-pressed="false">محاضرات وبرامج</button>
-      </div>
-      <div class="map-grid" aria-hidden="true">
-        <figure class="map-panel" id="map-us"><figcaption>الولايات المتحدة</figcaption></figure>
-        <figure class="map-panel" id="map-sa"><figcaption>المملكة العربية السعودية</figcaption></figure>
-      </div>
-      <div class="map-legend" aria-hidden="true"><span><i class="w"></i>عمل ودراسة</span><span><i class="e"></i>محاضرات وبرامج</span></div>
-      <div class="path-detail" id="map-detail" aria-live="polite"></div>
-      <ul class="map-list" id="map-list" aria-label="الأماكن"></ul>
-    </div>
-  </section>
 
   <section class="band">
     <div class="wrap">
@@ -1315,8 +1255,8 @@ html[lang="ar"] .site-head .nav.end { -webkit-mask-image: none; mask-image: none
   </div>
 </footer>
 
-<script src="../content.js?v=20261225d"></script>
-<script src="../content.ar.js?v=20261225d"></script>
+<script src="../content.js?v=20261225e"></script>
+<script src="../content.ar.js?v=20261225e"></script>
 <script src="../bib.js?v=20261224a"></script>
 <script>
 (function () {
@@ -1848,97 +1788,6 @@ html[lang="ar"] .site-head .nav.end { -webkit-mask-image: none; mask-image: none
   tfD.addEventListener("input", drawTF);
   drawTF();
   show();
-})();
-</script>
-<script src="../map-data.js?v=20261224a"></script>
-<script>
-(function () {
-  var M = window.MAPDATA, S = window.SITE || {}, P = S.places || [];
-  if (!M || !P.length) return;
-  var NS = "http://www.w3.org/2000/svg";
-  function el(tag, attrs) { var e = document.createElementNS(NS, tag); for (var k in attrs) e.setAttribute(k, attrs[k]); return e; }
-  var svgs = {};
-  ["us", "sa"].forEach(function (r) {
-    var d = M[r], svg = el("svg", { viewBox: "0 0 " + d.w + " " + d.h, role: "presentation", focusable: "false" });
-    if (r === "us") { svg.appendChild(el("path", { d: d.land, "class": "land" })); svg.appendChild(el("path", { d: d.borders, "class": "borders" })); }
-    else { svg.appendChild(el("path", { d: d.near, "class": "near" })); svg.appendChild(el("path", { d: d.land, "class": "sa-land" })); }
-    svgs[r] = svg; document.getElementById("map-" + r).appendChild(svg);
-    svg.addEventListener("click", function (ev) {
-      var box = svg.getBoundingClientRect(), k = d.w / box.width;
-      var px = (ev.clientX - box.left) * k, py = (ev.clientY - box.top) * k, best = null, bd = 1e9;
-      svg.querySelectorAll(".pin:not(.off)").forEach(function (g) {
-        var c = g.querySelector("circle.dot"), dx = +c.getAttribute("cx") - px, dy = +c.getAttribute("cy") - py, dd = dx * dx + dy * dy;
-        if (dd < bd) { bd = dd; best = g; }
-      });
-      if (best && Math.sqrt(bd) / k <= 24) pick(best.getAttribute("data-id"), true);
-    });
-  });
-  var list = document.getElementById("map-list"), detail = document.getElementById("map-detail");
-  var pins = {}, items = {}, cur = null;
-  P.forEach(function (p) {
-    var id = p[0], m = M.pts[id]; if (!m) return;
-    var region = m[0], kind = m[1], x = m[2], y = m[3];
-    var g = el("g", { "class": "pin " + kind, "data-id": id });
-    var big = region === "sa" ? 1.25 : 1;
-    g.appendChild(el("circle", { "class": "hit", cx: x, cy: y, r: 16 * big }));
-    g.appendChild(el("circle", { "class": "ring", cx: x, cy: y, r: 13 * big }));
-    g.appendChild(el("circle", { "class": "dot", cx: x, cy: y, r: (kind === "work" ? 7 : 5.5) * big }));
-    var t = el("text", { x: x + 12 * big, y: y + 5 }); t.textContent = p[3];
-    var vb = M[region].w; if (x > vb * 0.72) { t.setAttribute("text-anchor", "end"); t.setAttribute("x", x - 12 * big); }
-    g.appendChild(t);
-    svgs[region].appendChild(g); pins[id] = g;
-    var li = document.createElement("li"), b = document.createElement("button");
-    b.type = "button"; b.className = kind; b.setAttribute("aria-pressed", "false"); b.setAttribute("aria-controls", "map-detail");
-    b.innerHTML = '<i aria-hidden="true"></i><span><strong></strong><small></small></span>';
-    b.querySelector("strong").textContent = p[3];
-    b.querySelector("small").textContent = p[1] + " \u00b7 " + p[2];
-    b.addEventListener("click", function () { pick(id, false); });
-    li.appendChild(b); list.appendChild(li); items[id] = { li: li, b: b, p: p, kind: kind };
-  });
-  function pick(id, fromMap) {
-    var it = items[id]; if (!it) return;
-    if (cur && items[cur]) { items[cur].b.setAttribute("aria-pressed", "false"); pins[cur].classList.remove("on"); }
-    cur = id; it.b.setAttribute("aria-pressed", "true");
-    var g = pins[id]; g.classList.add("on"); g.parentNode.appendChild(g);
-    var p = it.p;
-    detail.innerHTML = '<p class="label"></p><h3></h3><p></p>';
-    detail.querySelector(".label").textContent = p[2] + " \u00b7 " + p[1];
-    detail.querySelector("h3").textContent = p[3];
-    detail.querySelectorAll("p")[1].textContent = p[4];
-  }
-  var chips = document.querySelectorAll("#map-chips .chip");
-  chips.forEach(function (c) {
-    c.addEventListener("click", function () {
-      var k = c.getAttribute("data-k");
-      chips.forEach(function (o) { o.setAttribute("aria-pressed", o === c ? "true" : "false"); });
-      Object.keys(items).forEach(function (id) {
-        var show = k === "all" || items[id].kind === k;
-        items[id].li.hidden = !show; pins[id].classList.toggle("off", !show);
-      });
-      sizePins();
-      if (cur && items[cur].li.hidden) { var first = Object.keys(items).filter(function (id) { return !items[id].li.hidden; })[0]; if (first) pick(first, false); }
-    });
-  });
-  function sizePins() {
-    ["us", "sa"].forEach(function (r) {
-      var w = svgs[r].getBoundingClientRect().width; if (!w) return;
-      var k = M[r].w / w;
-      svgs[r].querySelectorAll(".pin").forEach(function (g) {
-        var work = g.classList.contains("work"), c = g.querySelectorAll("circle"), t = g.querySelector("text");
-        var x = +c[0].getAttribute("cx"), y = +c[0].getAttribute("cy");
-        var near = 99; svgs[r].querySelectorAll(".pin:not(.off) circle.dot").forEach(function (o) { if (o === c[2]) return; var dx = (+o.getAttribute("cx") - x) / k, dy = (+o.getAttribute("cy") - y) / k, d = Math.sqrt(dx * dx + dy * dy); if (d < near) near = d; });
-        c[0].setAttribute("r", Math.max(7, Math.min(15, near / 2)) * k); c[1].setAttribute("r", 11 * k); c[2].setAttribute("r", (work ? 6 : 4.8) * k);
-        c[2].style.strokeWidth = (1.6 * k) + "px";
-        t.style.fontSize = (13 * k) + "px"; t.style.strokeWidth = (3.5 * k) + "px";
-        var end = x > M[r].w * 0.72; t.setAttribute("text-anchor", end ? "end" : "start");
-        t.setAttribute("x", end ? x - 10 * k : x + 10 * k); t.setAttribute("y", y + 4.5 * k);
-      });
-    });
-  }
-  sizePins();
-  var rt; window.addEventListener("resize", function () { clearTimeout(rt); rt = setTimeout(sizePins, 120); });
-  window.addEventListener("hashchange", function () { setTimeout(sizePins, 60); });
-  pick("intel", false);
 })();
 </script>
 <script>
