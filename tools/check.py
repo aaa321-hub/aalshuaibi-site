@@ -70,7 +70,7 @@ if '--a11y' in sys.argv:
     views = ['#home', '#research', '#projects', '#contact']
     with sync_playwright() as p:
         b = p.chromium.launch()
-        for u in ['/', '/ar/', '/nanocapture/', '/nanocapture/ar/', '/aquapurge/', '/aquapurge/ar/', '/energetech/', '/energetech/ar/', '/404.html']:
+        for u in ['/', '/ar/', '/nanocapture/', '/nanocapture/ar/', '/aquapurge/', '/aquapurge/ar/', '/energetech/', '/energetech/ar/', '/404.html', '/privacy/']:
             pg = b.new_page(); errs = []
             pg.on('pageerror', lambda e: errs.append(str(e)))
             pg.route(re.compile(r'goatcounter|gc\.zgo\.at'), lambda r: r.abort())

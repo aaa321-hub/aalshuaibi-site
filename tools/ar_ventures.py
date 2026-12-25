@@ -16,7 +16,7 @@ COMMON = {
  ", or open it in your email app.": "، أو افتحها في تطبيق البريد.", "Copy message": "نسخ الرسالة", "Open in email app": "فتح في تطبيق البريد",
  "LinkedIn": "لينكدإن", "Funders and partners.": "الممولون والشركاء.", "Tell us what you would like to see next.": "أخبرنا بما تودّ أن تراه لاحقاً.",
  "© 2027 Abdullah AlShuaibi": "© 2027 عبدالله الشعيبي",
- "Main": "الرئيسية",
+ "Main": "الرئيسية", "© 2027 Abdullah AlShuaibi ·": "© 2027 عبدالله الشعيبي ·", "Privacy": "الخصوصية", "· Privacy": "· الخصوصية",
 }
 COMMON_KEEP = {"default-src 'self'; script-src 'self' 'unsafe-inline' https://gc.zgo.at; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://aalshuaibi.goatcounter.com; connect-src 'self' https://aalshuaibi.goatcounter.com; font-src 'self'; frame-src https://www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self'", "abalshuaibi@gmail.com", "linkedin.com/in/abdullah-alshuaibi", "English", "عربي", "website", "summary",
                "strict-origin-when-cross-origin", "width=device-width, initial-scale=1", "PFAS", "CO₂"}

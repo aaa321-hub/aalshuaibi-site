@@ -4,6 +4,7 @@
 # JS: exact replacements inside the page scripts. RAW: exact replacements in the page markup, applied first.
 
 TEXT = {
+    'Privacy': 'الخصوصية',
     'Download QR code': 'تنزيل رمز QR',
     'The color of a thin film.': 'لون الغشاء الرقيق.',
     'A film a few hundred nanometers thick changes color as it grows, because light reflecting off its top and bottom surfaces interferes. It is the same physics behind soap bubbles and oil on water, and the reason a quick look at a wafer can tell you roughly how thick its film is. Move the slider to grow the film.': 'يتغير لون الغشاء الذي يبلغ سمكه بضع مئات من النانومترات كلما نما، لأن الضوء المنعكس عن سطحيه العلوي والسفلي يتداخل. إنها الفيزياء نفسها وراء ألوان فقاعات الصابون والزيت على الماء، وهي السبب في أن نظرة سريعة إلى رقاقة تكفي لمعرفة سمك غشائها تقريباً. حرّك المؤشر لتنمية الغشاء.',

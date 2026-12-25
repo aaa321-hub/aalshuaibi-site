@@ -1,0 +1,65 @@
+name: Check and publish
+# Every change is tested first. The site is published only if every check passes,
+# so a broken change never goes live. After publishing, search engines that use
+# IndexNow (Bing and others) are told which pages changed.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install tools
+        run: |
+          npm install --no-audit --no-fund
+          pip install playwright
+          python -m playwright install --with-deps chromium
+      - name: Arabic pages are up to date
+        run: |
+          NODE_PATH=$PWD/node_modules python tools/build-ar.py
+          NODE_PATH=$PWD/node_modules python tools/build-ar-venture.py
+          git diff --stat --exit-code -- ar nanocapture aquapurge energetech || (echo "The Arabic pages are out of date. Run the two build-ar scripts and commit."; exit 1)
+      - name: Links, data, site rules, accessibility
+        run: python tools/check.py --a11y
+  deploy:
+    needs: check
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Collect the site files
+        run: |
+          mkdir -p _site
+          rsync -a --exclude '.git' --exclude '.github' --exclude 'node_modules' --exclude 'tools' --exclude 'package.json' --exclude 'README.md' ./ _site/
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v4
+      - name: Tell search engines what changed (IndexNow)
+        continue-on-error: true
+        run: |
+          sleep 20
+          urls=$(grep -o '<loc>[^<]*</loc>' sitemap.xml | sed 's/<[^>]*>//g' | python3 -c "import sys,json;print(json.dumps([l.strip() for l in sys.stdin if l.strip()]))")
+          curl -sS -X POST https://api.indexnow.org/indexnow -H 'Content-Type: application/json; charset=utf-8'             -d "{\"host\":\"aalshuaibi.com\",\"key\":\"b042ab325594cab6d5e7934d6d08aee1\",\"keyLocation\":\"https://aalshuaibi.com/b042ab325594cab6d5e7934d6d08aee1.txt\",\"urlList\":$urls}" -w "\nIndexNow answered %{http_code}\n"

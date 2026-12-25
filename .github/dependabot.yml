@@ -1,0 +1,8 @@
+# Keeps the GitHub workflow actions up to date (free). Opens a small pull request
+# when a newer version exists; the site checks run on it before anything changes.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly

@@ -1299,10 +1299,11 @@ h1:focus { outline: none; }
   <div class="wrap">
     <span>© 2027 Abdullah AlShuaibi</span>
     <span>Materials, optics, and hardware.</span>
+    <a href="/privacy/">Privacy</a>
   </div>
 </footer>
 
-<script src="content.js?v=20261225c"></script>
+<script src="content.js?v=20261225d"></script>
 <script src="bib.js?v=20261224a"></script>
 <script>
 (function () {
@@ -1926,6 +1927,11 @@ h1:focus { outline: none; }
   window.addEventListener("hashchange", function () { setTimeout(sizePins, 60); });
   pick("intel", false);
 })();
+</script>
+<script>
+window.addEventListener("error", function (e) {
+  try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: "js-error: " + String(e.message || "error").slice(0, 80) + " @ " + location.pathname, title: String((e.filename || "") + ":" + (e.lineno || "")).slice(-80), event: true }); } catch (x) {}
+});
 </script>
 <script data-goatcounter="https://aalshuaibi.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 

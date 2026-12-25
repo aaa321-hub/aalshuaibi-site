@@ -1,0 +1,48 @@
+name: Monthly link check and archive
+# First day of each month: checks every outside link on the site (papers, profiles)
+# and opens one issue if any is broken, then saves dated copies of the main pages
+# to the Internet Archive (Wayback Machine). Free; uses no Claude usage.
+on:
+  schedule:
+    - cron: "23 14 1 * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check outside links
+        id: lychee
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: >-
+            --no-progress --max-retries 3 --timeout 30
+            --accept 200,201,202,203,204,206,301,302,303,307,308,403,429,999
+            --exclude-path node_modules --exclude-path tools
+            --exclude 'goatcounter|zgo\.at|youtube-nocookie|schema\.org|w3\.org|sitemaps\.org'
+            --exclude 'linkedin\.com|researchgate\.net|scholar\.google\.com|meetings-archive\.aps\.org'
+            --exclude '^https?://(www\.)?aalshuaibi\.com'
+            './**/*.html' content.js bib.js
+          fail: false
+          output: lychee-report.md
+      - name: Open an issue if something broke
+        if: steps.lychee.outputs.exit_code != 0
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh label create broken-link -R "$GITHUB_REPOSITORY" --color D93F0B --description "An outside link on the site is broken" 2>/dev/null || true
+          open=$(gh issue list -R "$GITHUB_REPOSITORY" --label broken-link --state open --json number -q '.[0].number')
+          if [ -n "$open" ]; then gh issue comment "$open" -R "$GITHUB_REPOSITORY" --body-file lychee-report.md
+          else gh issue create -R "$GITHUB_REPOSITORY" --label broken-link --title "Broken outside link on aalshuaibi.com" --body-file lychee-report.md; fi
+  archive:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Save to the Wayback Machine
+        run: |
+          for u in https://aalshuaibi.com/ https://aalshuaibi.com/ar/ https://aalshuaibi.com/nanocapture/ https://aalshuaibi.com/aquapurge/ https://aalshuaibi.com/energetech/ https://aalshuaibi.com/AlShuaibi_CV.pdf; do
+            code=$(curl -s -o /dev/null -w "%{http_code}" --max-time 120 "https://web.archive.org/save/$u" || echo fail)
+            echo "$u -> $code"; sleep 15
+          done
