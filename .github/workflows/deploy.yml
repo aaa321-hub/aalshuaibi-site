@@ -11,9 +11,6 @@ permissions:
   contents: read
   pages: write
   id-token: write
-concurrency:
-  group: pages
-  cancel-in-progress: false
 jobs:
   check:
     runs-on: ubuntu-latest
@@ -41,6 +38,9 @@ jobs:
   deploy:
     needs: check
     if: github.event_name != 'pull_request'
+    concurrency:
+      group: pages-deploy
+      cancel-in-progress: false
     runs-on: ubuntu-latest
     environment:
       name: github-pages
