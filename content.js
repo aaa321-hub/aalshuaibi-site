@@ -64,7 +64,7 @@ window.SITE = {
   ],
   "projects": [
     ["Surface analysis pipeline", "Python tools that turn raw 3D surface scans into standard surface metrics automatically, replacing manual per-scan analysis.", "Python · Automation", "Software"],
-    ["Tool qualification dashboard", "An interactive dashboard for tracking tool qualification and drift across a production line, adopted by the process engineering team.", "Data · Quality", "Software"],
+    ["Tool stability dashboards", "Control-chart dashboards for tracking tool qualification and drift on a production line.", "Data · Quality", "Software"],
     ["A new way to read porous materials", "A method that combines dielectric spectroscopy with Hansen affinity parameters to reveal pore connectivity and surface chemistry. The core of my Ph.D.", "Materials · Method", "Materials"],
     ["Nanoparticles for carbon storage", "The science behind NanoCapture Technologies: particles that wrap CO2 droplets so stored carbon moves less underground.", "Invention · Climate", "Ventures"],
     ["AquaPurge: PFAS removal from water", "A low-energy route to pull \"forever chemicals\" out of water with nanoparticles that jam at a liquid interface.", "Invention · Water", "Ventures"],
@@ -163,10 +163,10 @@ window.SITE = {
   "roles": {
     "process": {
       "name": "process engineering",
-      "kicker": "Thin film process · Semiconductor fabrication · Ph.D., Cornell",
+      "kicker": "Thin film process · Process control and quality · Ph.D., Cornell",
       "tagline": "I make processes measurable, stable, and repeatable.",
       "items": [
-        ["Now", "Thin film process at Intel", "Experienced Module Engineer in thin film process engineering for semiconductor technology development.", "#work"],
+        ["Now", "Thin film process at Intel", "Experienced Module Engineer in thin film process engineering.", "#work"],
         ["Production", "Qualified a production line", "At Magic Leap I led Gage R&R qualification for more than 15 tools and built a long-term stability program with control charts that catches drift before it reaches product.", "#work"],
         ["Fab and quality", "Cleanroom hands and SPC habits", "Lithography, etch, and deposition at KAUST and Cornell, plus SPC, Cpk, DMAIC, and a Lean Six Sigma Green Belt.", "#work"]
       ],
@@ -178,7 +178,7 @@ window.SITE = {
       "tagline": "I build and characterize optical hardware, and write the software that reads it.",
       "items": [
         ["Meta Reality Labs", "AR waveguide characterization", "Owned optical and process characterization for AR waveguide builds, from surface and thin-film measurements to optical performance.", "#work"],
-        ["Magic Leap", "Eyepiece factory line", "Qualified more than 15 production tools and built the GRR and stability dashboard the process engineering team adopted.", "#work"],
+        ["Magic Leap", "Eyepiece factory line", "Qualified more than 15 production tools and built control-chart dashboards to track tool stability.", "#work"],
         ["Software", "Analysis that runs itself", "Python pipelines that batch-process 3D surface scans into standard metrics, with root-cause reports for optical design, process, and manufacturing teams.", "#projects"]
       ],
       "order": ["Software", "Materials", "Ventures", "Security", "Leadership"]
@@ -207,7 +207,7 @@ window.SITE = {
      "Making sure every tool on an eyepiece line measured the same way, and kept doing so.",
      [["The problem", "Process changes on a production line can only be trusted if every tool measures consistently, day after day."],
       ["What I did", "I led Gage R&R qualification for more than 15 tools on the eyepiece production line, designed a long-term stability program with control charts and KPI dashboards, and investigated failure modes with the tool engineers until root causes were closed."],
-      ["The result", "Drift is caught before it reaches product, and the interactive GRR and stability dashboard I built was adopted by the process engineering team."],
+      ["The result", "Drift is caught before it reaches product, and the control-chart dashboards I built made tool stability easy to track."],
       ["My role", "Optical Process Engineer, owning tool qualification and the stability program."]],
      "#work", "See the full role"],
     ["venture", "NanoCapture Technologies · 2025 to now", "From invention disclosure to customer discovery",
@@ -221,6 +221,6 @@ window.SITE = {
   "bios": [
     ["Short, about 50 words", "Abdullah AlShuaibi, Ph.D., is an Experienced Module Engineer working on thin film process at Intel. He earned his Ph.D. in Materials Science and Engineering at Cornell, where he developed a new way to read porous materials, and built optical hardware at Meta Reality Labs and Magic Leap. He chairs the IEEE Ithaca Section."],
     ["Medium, about 100 words", "Abdullah AlShuaibi, Ph.D., is a materials scientist and hardware engineer. He is an Experienced Module Engineer in thin film process at Intel in Chandler, Arizona. Before Intel, he owned optical and process characterization for augmented reality waveguides at Meta Reality Labs and qualified more than 15 production tools at Magic Leap. At Cornell, where he earned his Ph.D. in Materials Science and Engineering, he combined dielectric spectroscopy with Hansen affinity parameters to read the inside of porous materials, work published in Energy & Fuels. He is an IEEE Senior Member, chairs the IEEE Ithaca Section, and is an ACS Bridge Fellow."],
-    ["Long, about 250 words", "Abdullah AlShuaibi, Ph.D., works where materials, optics, and hardware meet. He is an Experienced Module Engineer in thin film process engineering at Intel in Chandler, Arizona, supporting semiconductor technology development.\n\nBefore Intel, he was an Optical and Process Engineer at Meta Reality Labs, where he owned optical and process characterization for augmented reality waveguides and built Python pipelines that turn 3D surface scans into standard metrics. At Magic Leap he led the qualification of more than 15 production tools and built a long-term stability program for the eyepiece line.\n\nHe earned his Ph.D. and M.S. in Materials Science and Engineering at Cornell University, an M.S. in Electrical and Computer Engineering at KAUST, and a B.S. in Electrical and Electronics Engineering at King Faisal University. At Cornell he developed a method that combines dielectric spectroscopy with Hansen affinity parameters to read pore connectivity and surface chemistry, published in Energy & Fuels, and later taught the Innovation Collaborative courses as a Visiting Lecturer. He has also worked in materials R&D at Virgin Hyperloop One.\n\nHe turns research into ventures: two Cornell invention disclosures led to NanoCapture Technologies, for safer carbon storage, and AquaPurge, for removing PFAS from water, shaped by six NSF and NASA I-Corps programs.\n\nAn IEEE Senior Member and ACS Bridge Fellow, he chairs the IEEE Ithaca Section, has chaired sessions at APS and ACS national meetings, and has mentored more than 30 students."]
+    ["Long, about 250 words", "Abdullah AlShuaibi, Ph.D., works where materials, optics, and hardware meet. He is an Experienced Module Engineer in thin film process engineering at Intel in Chandler, Arizona.\n\nBefore Intel, he was an Optical and Process Engineer at Meta Reality Labs, where he owned optical and process characterization for augmented reality waveguides and built Python pipelines that turn 3D surface scans into standard metrics. At Magic Leap he led the qualification of more than 15 production tools and built a long-term stability program for the eyepiece line.\n\nHe earned his Ph.D. and M.S. in Materials Science and Engineering at Cornell University, an M.S. in Electrical and Computer Engineering at KAUST, and a B.S. in Electrical and Electronics Engineering at King Faisal University. At Cornell he developed a method that combines dielectric spectroscopy with Hansen affinity parameters to read pore connectivity and surface chemistry, published in Energy & Fuels, and later taught the Innovation Collaborative courses as a Visiting Lecturer. He has also worked in materials R&D at Virgin Hyperloop One.\n\nHe turns research into ventures: two Cornell invention disclosures led to NanoCapture Technologies, for safer carbon storage, and AquaPurge, for removing PFAS from water, shaped by six NSF and NASA I-Corps programs.\n\nAn IEEE Senior Member and ACS Bridge Fellow, he chairs the IEEE Ithaca Section, has chaired sessions at APS and ACS national meetings, and has mentored more than 30 students."]
   ]
 };

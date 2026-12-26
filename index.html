@@ -30,7 +30,7 @@
 <meta name="theme-color" content="#091317">
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Abdullah AlShuaibi", "honorificSuffix": "Ph.D.", "url": "https://aalshuaibi.com/", "image": "https://aalshuaibi.com/img/headshot.jpg", "jobTitle": "Experienced Module Engineer", "worksFor": {"@type": "Organization", "name": "Intel"}, "alumniOf": [{"@type": "CollegeOrUniversity", "name": "Cornell University"}, {"@type": "CollegeOrUniversity", "name": "King Abdullah University of Science and Technology"}, {"@type": "CollegeOrUniversity", "name": "King Faisal University"}], "knowsAbout": ["Materials science", "Thin films", "Dielectric spectroscopy", "Semiconductor process", "Augmented reality optics"], "sameAs": ["https://www.linkedin.com/in/abdullah-alshuaibi", "https://scholar.google.com/citations?user=Laf-2dgAAAAJ", "https://github.com/aaa321-hub", "https://orcid.org/0000-0001-9073-5956", "https://www.researchgate.net/profile/Abdullah-Alshuaibi"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Abdullah AlShuaibi", "honorificSuffix": "Ph.D.", "url": "https://aalshuaibi.com/", "image": "https://aalshuaibi.com/img/headshot.jpg", "jobTitle": "Experienced Module Engineer", "worksFor": {"@type": "Organization", "name": "Intel"}, "alumniOf": [{"@type": "CollegeOrUniversity", "name": "Cornell University"}, {"@type": "CollegeOrUniversity", "name": "King Abdullah University of Science and Technology"}, {"@type": "CollegeOrUniversity", "name": "King Faisal University"}], "knowsAbout": ["Materials science", "Thin films", "Dielectric spectroscopy", "Process engineering", "Augmented reality optics"], "sameAs": ["https://www.linkedin.com/in/abdullah-alshuaibi", "https://scholar.google.com/citations?user=Laf-2dgAAAAJ", "https://github.com/aaa321-hub", "https://orcid.org/0000-0001-9073-5956", "https://www.researchgate.net/profile/Abdullah-Alshuaibi"]}</script>
 <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
 <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
@@ -572,6 +572,10 @@ h1:focus { outline: none; }
 .pubmap a circle { transition: r 0.15s; }
 .pubmap a:hover circle, .pubmap a:focus circle { r: 8; }
 .pubmap a:focus { outline: none; }
+.pubmap a:focus-visible circle { stroke: var(--amber); stroke-width: 3; }
+input[type=range]:focus-visible { outline: 3px solid var(--amber); outline-offset: 3px; }
+section[id] { scroll-margin-top: 74px; }
+body.touring { padding-bottom: 300px; }
 .pubmap a:focus circle { stroke: var(--ink); stroke-width: 2; }
 /* keyboard shortcuts help */
 .keys[hidden] { display: none; }
@@ -628,7 +632,7 @@ h1:focus { outline: none; }
     </nav>
     <details class="lang-menu lang-btn"><summary class="theme-btn" aria-label="Language: English. Choose language"><img class="flag" src="img/flags/us.svg" alt="" width="20" height="15"><span class="caret" aria-hidden="true">▾</span></summary><ul><li><a href="./" lang="en" hreflang="en" aria-current="page"><img class="flag" src="img/flags/us.svg" alt="" width="20" height="15">English</a></li><li><a href="ar/" lang="ar" hreflang="ar"><img class="flag" src="img/flags/sa.svg" alt="" width="20" height="15">عربي</a></li></ul></details>
     <button class="theme-btn qs-btn" type="button" id="qs-open" aria-label="Search the site"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true" style="vertical-align:-2px"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg><span class="tx"> Search</span><kbd>/</kbd></button>
-    <button class="theme-btn" type="button" id="theme-btn" aria-label="Switch light or dark theme">Light</button>
+    <button class="theme-btn" type="button" id="theme-btn" aria-label="Switch light or dark theme"><span aria-hidden="true">☀</span><span class="tx"> Light</span></button>
   </div>
 </header>
 
@@ -645,7 +649,7 @@ h1:focus { outline: none; }
         <p class="lede measure rise d2">I make materials, build the instruments that measure them, and write the software that turns those measurements into decisions.</p>
         <ul class="hero-facts rise d3">
           <li><b>Materials</b><span>Cornell Ph.D. on what happens at interfaces inside porous solids</span></li>
-          <li><b>Hardware</b><span>Semiconductor process at Intel, and optics for AR glasses at Meta and Magic Leap</span></li>
+          <li><b>Hardware</b><span>Thin film process at Intel, and optics for AR glasses at Meta and Magic Leap</span></li>
           <li><b>Software</b><span>Python pipelines that automate the analysis of instrument data</span></li>
         </ul>
         <div class="btn-row rise d3">
@@ -669,8 +673,8 @@ h1:focus { outline: none; }
   </section>
   <section class="fit" id="fit" hidden>
     <div class="wrap">
-      <p class="label t" id="fit-label">For this role</p>
-      <h2 id="fit-title">Most relevant for this role</h2>
+      <p class="label t" id="fit-label">Focus</p>
+      <h2 id="fit-title">Highlights</h2>
       <div class="grid3" id="fit-grid"></div>
     </div>
   </section>
@@ -787,7 +791,7 @@ h1:focus { outline: none; }
           <p class="muted">Intel</p>
         </div>
         <ul>
-          <li>Thin film process engineering for semiconductor technology development.</li>
+          <li>Thin film process engineering.</li>
         </ul>
       </article>
       <article class="job">
@@ -814,7 +818,7 @@ h1:focus { outline: none; }
           <li>Led Gage R&amp;R qualification for more than 15 tools on the eyepiece production line.</li>
           <li>Designed a long-term stability program with control charts and KPI dashboards to catch process drift before it reached product.</li>
           <li>Investigated failure modes and closed root causes with tool engineers.</li>
-          <li>Built an interactive GRR and stability dashboard adopted by the process engineering team.</li>
+          <li>Built control-chart dashboards to track tool stability.</li>
         </ul>
       </article>
       <article class="job">
@@ -861,7 +865,7 @@ h1:focus { outline: none; }
       <h2>Skills</h2>
       <ul class="cols3">
         <li><h3>Software and data</h3><p>Python (pandas, SciPy), JMP, instrument automation over API, dashboards, Linux, MATLAB, FPGA design.</p></li>
-        <li><h3>Materials and fabrication</h3><p>Cleanroom lithography, etch, and deposition. SEM, TEM, AFM, XRD, XPS, FTIR. Dielectric and impedance spectroscopy.</p></li>
+        <li><h3>Materials and fabrication</h3><p>Cleanroom device fabrication at KAUST and Cornell. SEM, TEM, AFM, XRD, XPS, FTIR. Dielectric and impedance spectroscopy.</p></li>
         <li><h3>Test, quality, and process</h3><p>Gage R&amp;R and MSA, SPC, Cpk, DMAIC, root-cause analysis, Lean Six Sigma Green Belt.</p></li>
       </ul>
     </div>
@@ -874,9 +878,11 @@ h1:focus { outline: none; }
     <div class="stack">
       <p class="label t">Science</p>
       <h1>Research</h1><h2 class="sr-only">Research themes</h2>
-      <p class="lede measure sci">I study how materials behave at interfaces, and I invent the methods that reveal it. My work runs from nanoparticles and porous solids to semiconductor devices and secure hardware, and it has produced papers, two invention disclosures, and ventures.</p>
+      <p class="lede measure sci">I study how materials behave at interfaces, and I invent the methods that reveal it. My work runs from nanoparticles and porous solids to electronic devices and secure hardware, and it has produced papers, two invention disclosures, and ventures.</p>
       <p class="lede measure plain">I figure out what happens where two materials touch, and I build new ways to measure it. That work has led to published papers, two inventions reported to Cornell, and new ventures.</p>
-      <div class="btn-row"><a class="btn ghost" href="https://scholar.google.com/citations?user=Laf-2dgAAAAJ&hl=en">Google Scholar profile</a><button class="btn ghost" type="button" id="plain-btn" aria-pressed="false">Explain it simply</button><button class="btn" type="button" id="tour-btn">Take the 2-minute tour</button></div>
+      <div class="btn-row"><a class="btn ghost" href="https://scholar.google.com/citations?user=Laf-2dgAAAAJ&hl=en">Google Scholar profile</a><button class="btn ghost" type="button" id="plain-btn">Explain it simply</button><button class="btn" type="button" id="tour-btn">Take the 2-minute tour</button></div>
+      <p class="label" id="rs-menu-l">Jump to a simulation</p>
+      <nav class="lab-menu" id="rs-menu" aria-labelledby="rs-menu-l"><button class="chip" type="button" data-go="method">Electric field to cluster size</button><button class="chip" type="button" data-go="proton">Proton relay</button><button class="chip" type="button" data-go="hansen-flow">Hansen spheres</button><button class="chip" type="button" data-go="aging">Oil aging</button><button class="chip" type="button" data-go="contact">Contact angle</button><button class="chip" type="button" data-go="mip">Mercury porosimetry</button><button class="chip" type="button" data-go="pickering">Pickering emulsions</button><button class="chip" type="button" data-go="pfas">PFAS capture</button><button class="chip" type="button" data-go="co2">CO₂ storage</button><button class="chip" type="button" data-go="rsa">RSA on FPGA</button><button class="chip" type="button" data-go="prng">Random numbers</button><button class="chip" type="button" data-go="zt6g">Zero trust 6G</button><button class="chip" type="button" data-go="wind">Wind turbine (DFIG)</button><button class="chip" type="button" data-go="demo">Dielectric and Hansen demo</button><button class="chip" type="button" data-go="film">Thin film color</button><button class="chip" type="button" data-go="pores">3D porous network</button></nav>
     </div>
   </div>
 
@@ -894,7 +900,7 @@ h1:focus { outline: none; }
           <p class="label t">Theme 2</p>
           <h3>Nanoparticles that organize at interfaces</h3>
           <p class="sci">Particles designed to gather where two liquids meet can lock an emulsion in place. With colleagues in the Giannelis Lab I worked on polymer-brush nanoparticles that form structures from bijels to strong Pickering emulsions.</p>
-          <p class="plain">Some tiny particles collect where oil meets water and hold the mixture steady, like a much stronger version of what keeps mayonnaise from separating. With my Cornell lab I worked on particles designed to do this well.</p>
+          <p class="plain">Some tiny particles collect where oil meets water and hold the mixture steady, like armor around each droplet. With my Cornell lab I worked on particles designed to do this well.</p>
           <a href="https://doi.org/10.1016/j.polymer.2025.128699">Read the paper</a>
         </li>
         <li>
@@ -922,9 +928,9 @@ h1:focus { outline: none; }
   </section>
 
   <div class="tour" id="tour" role="region" aria-label="Research tour" hidden>
-    <p class="label t" id="tour-k"></p>
+    <div aria-live="polite" aria-atomic="true"><p class="label t" id="tour-k"></p>
     <p class="tour-h" id="tour-h"></p>
-    <p id="tour-t"></p>
+    <p id="tour-t"></p></div>
     <div class="chips"><button class="chip" type="button" id="tour-prev">Back</button><button class="chip" type="button" id="tour-next">Next</button><button class="chip" type="button" id="tour-x">End tour</button></div>
   </div>
   <section id="method">
@@ -974,7 +980,7 @@ h1:focus { outline: none; }
             <div class="meter-row"><p class="label">Cluster size, ξc <output id="mt-x-out"></output></p><svg id="mt-scale" viewBox="0 0 520 70" role="img" aria-label="Cluster size compared with the pore size"></svg><p class="small muted" id="mt-x-read"></p></div>
           </div>
         </div>
-        <p class="muted small">Model: anomalous low-frequency dispersion with χ ∝ ω<sup>−p</sup> below the crossover ωc and χ ∝ ω<sup>n−1</sup> above it (Dissado-Hill cluster model). Cluster size from ξc² = 2 D / ωc with the room-temperature diffusion coefficient of water, D = 5.4 × 10⁻¹¹ m²/s. The oil-wet calcite at 45% humidity reproduces the published result (p = 0.8, n = 0.8, crossover 10 Hz, ξc ≈ 3 µm); other settings follow the published trends and are illustrative. No slope of −1 appears, which rules out DC conduction and Maxwell-Wagner polarization. From AlShuaibi et al., Energy &amp; Fuels, 2025.</p>
+        <p class="muted small">Model: anomalous low-frequency dispersion with χ ∝ ω<sup>−p</sup> below the crossover ωc and χ ∝ ω<sup>n−1</sup> above it (Dissado-Hill cluster model). Cluster size from ξc² = 2 D / ωc, with ωc the crossover frequency in hertz and D = 5.4 × 10⁻¹¹ m²/s, the diffusion coefficient used in the paper. The oil-wet calcite at 45% humidity reproduces the published result (p = 0.8, n = 0.8, crossover 10 Hz, ξc ≈ 3 µm); other settings follow the published trends and are illustrative. No slope of −1 appears, which rules out DC conduction and argues against Maxwell-Wagner polarization. From AlShuaibi et al., Energy &amp; Fuels, 2025.</p>
       </div>
     </div>
   </section>
@@ -1046,7 +1052,7 @@ h1:focus { outline: none; }
           </div>
         </div>
         <p class="demo-read" id="hf-read" aria-live="polite"></p>
-        <p class="muted small">Sixteen solvents with tabulated Hansen parameters (δD, δP, δH, in MPa½). A solvent counts as good when it sits inside a sphere, using the Hansen distance Ra² = 4(ΔδD)² + (ΔδP)² + (ΔδH)²; the δD axis is drawn doubled so the spheres look round. Sphere centers and radii are the published values; centrifuge curves are illustrative (0.1 wt% calcite, 870 nm light, about 50 minutes). Hydrophilicity is the distance from the hydrophilic sphere to water (15.5, 16, 42.3): smaller is more water-loving. From AlShuaibi et al., Energy &amp; Fuels, 2025, and my Cornell dissertation.</p>
+        <p class="muted small">Sixteen solvents with tabulated Hansen parameters (δD, δP, δH, in MPa½). A solvent counts as good when it sits inside a sphere, using the Hansen distance Ra² = 4(ΔδD)² + (ΔδP)² + (ΔδH)²; the δD axis is drawn doubled so the spheres look round. Sphere centers and radii are the published values; centrifuge curves are illustrative (0.1 wt% calcite, 870 nm light, about 50 minutes). Hydrophilicity is the distance from the hydrophilic sphere to water (15.5, 16, 42.3): smaller is more water-loving. Water itself lies outside both spheres; "water-loving" here means affinity for polar, hydrogen-bonding liquids such as alcohols. At 110 °C the remnant hydrophilic sphere sits closer to water, but its small radius (3.4) shows little water-loving character is left. From AlShuaibi et al., Energy &amp; Fuels, 2025, and my Cornell dissertation.</p>
       </div>
     </div>
   </section>
@@ -1085,7 +1091,7 @@ h1:focus { outline: none; }
           </table>
         </div>
         <p class="demo-read" id="ag-read" aria-live="polite"></p>
-        <p class="muted small">Dielectric values for the aged samples at about 55% relative humidity (water-wet values from my humidity series) and Hansen spheres from my dissertation and Energy &amp; Fuels paper; cluster size from ξc² = 2 D / ωc. AFM roughness fell from Ra 9.2 nm on water-wet calcite to 0.5 nm after aging at 150 °C. Values not reported for a step are left out rather than guessed. The pore drawing is schematic.</p>
+        <p class="muted small">Dielectric values for the aged samples at about 55% relative humidity and Hansen spheres from my dissertation and Energy &amp; Fuels paper; cluster size from ξc² = 2 D / ωc, with ωc in hertz as in the paper. The crossover rises steeply with humidity, so these values differ from the 45% example in the method panel above. AFM roughness fell from Ra 9.2 nm on water-wet calcite to 0.5 nm after aging at 150 °C. Values not reported for a step are left out rather than guessed. The pore drawing is schematic.</p>
       </div>
     </div>
   </section>
@@ -1110,7 +1116,7 @@ h1:focus { outline: none; }
           <label class="demo-ctl">Time after placing the drop <output id="ct-t-out">0.0 s</output><input type="range" id="ct-t" min="0" max="10" step="0.1" value="0"></label>
           <div class="btn-row"><button class="btn" type="button" id="ct-play">Play</button></div>
           <p class="demo-read" id="ct-read" aria-live="polite"></p>
-          <p class="muted small">Starting angles are my measurements on pressed pellets (about 20% porosity). The drop is modeled with its edge pinned while liquid is drawn into the pores at a rate that grows with the square root of time (Washburn-type imbibition). An illustration of the effect, not a fit to my data.</p>
+          <p class="muted small">Starting angles are my measurements on pressed pellets (about 25% porosity). The drop is modeled with its edge pinned while liquid is drawn into the pores at a rate that grows with the square root of time (Washburn-type imbibition, which only runs for angles below 90°). An illustration of the effect, not a fit to my data.</p>
         </div>
       </div>
     </div>
@@ -1143,7 +1149,7 @@ h1:focus { outline: none; }
         <p class="label t">Try it: my method</p>
         <h2>Particles that hold oil and water together.</h2>
         <p class="muted measure sci">Oil and water separate, but the right particles can stop them. Particles that sit at the oil-water boundary act like armor around each droplet: a Pickering emulsion. How much they prefer water or oil decides which liquid ends up inside the drops, and near perfect balance they can freeze a sponge-like mix called a bijel. This is the physics behind my work on polymer-brush nanoparticles. Tune the particle's surface and size.</p>
-        <p class="plain measure">Tiny particles can sit where oil meets water and stop the two from separating, like a much stronger mayonnaise.</p>
+        <p class="plain measure">Tiny particles can sit where oil meets water and stop the two from separating, like armor around each droplet.</p>
       </div>
       <div class="demo">
         <div class="demo-card">
@@ -1166,7 +1172,7 @@ h1:focus { outline: none; }
       <div class="stack">
         <p class="label t">Try it: my ventures</p>
         <h2>Catching PFAS on a skin of nanoparticles.</h2>
-        <p class="muted measure sci">PFAS, the "forever chemicals", have a water-loving head and a water-hating tail, so they gather wherever two liquids meet. The idea behind my venture AquaPurge is to use that: add a little of a second liquid and nanoparticles that cover each droplet's surface. Once the particles cover enough of the surface they jam into a firm skin, the droplets stop merging, and the PFAS on them can be skimmed off together. Add particles and see when the skin locks.</p>
+        <p class="muted measure sci">PFAS, the "forever chemicals", have a water-loving head and a fluorinated tail that repels both water and oil, so they gather wherever two liquids meet. The idea behind my venture AquaPurge is to use that: add a little of a second liquid and nanoparticles that cover each droplet's surface. Once the particles cover enough of the surface they jam into a firm skin, the droplets stop merging, and the PFAS on them can be skimmed off together. Add particles and see when the skin locks.</p>
         <p class="plain measure">Forever chemicals like to sit on the surface of oil droplets. Cover the droplets with enough tiny particles and they lock into a shell you can skim off, taking the chemicals with them.</p>
       </div>
       <div class="lab-wide">
@@ -1177,7 +1183,7 @@ h1:focus { outline: none; }
         </div>
         <div class="pore-legend"><span><i style="background:#7FB2E6"></i>Water</span><span><i style="background:#E3C26A"></i>Capture droplet</span><span><i style="background:#8A9BA0"></i>Nanoparticles</span><span><i style="background:#E8635A"></i>PFAS</span></div>
         <p class="demo-read" id="pf-read" aria-live="polite"></p>
-        <p class="muted small">Schematic of the AquaPurge concept at the level described on its website; no formulations or performance numbers. Particles that cover a surface jam into a solid-like layer once they fill about 84% of it, the random close packing of discs (Cui, Emrick and Russell, Science 2013). Removal on real water has not yet been measured in a pilot. More at <a href="/aquapurge/">AquaPurge</a>.</p>
+        <p class="muted small">Schematic of the AquaPurge concept at the level described on its website; no formulations or performance numbers. Particles that cover a surface jam into a solid-like layer once they fill about 84% of it (the random close packing of discs); jamming of nanoparticles at liquid interfaces was shown by Cui, Emrick and Russell, Science 2013. Partial coverage can already slow merging. Removal on real water has not yet been measured in a pilot. More at <a href="/aquapurge/">AquaPurge</a>.</p>
       </div>
     </div>
   </section>
@@ -1201,7 +1207,7 @@ h1:focus { outline: none; }
         </div>
         <div class="pore-legend"><span><i style="background:#5E5248"></i>Caprock seal</span><span><i style="background:#B9A58A"></i>Rock grains</span><span><i style="background:#69C28F"></i>CO₂</span><span><i style="background:#8A9BA0"></i>Nanoparticle skin</span></div>
         <p class="demo-read" id="co-read" aria-live="polite"></p>
-        <p class="muted small">Illustration of the NanoCapture concept, not measured data. Droplets rise by buoyancy with Stokes' law, v ∝ Δρ g r² / μ, so a droplet twice as wide rises four times faster. Bare droplets merge when they touch; wrapped ones do not. Small droplets are caught in pore throats more often (residual trapping). More at <a href="/nanocapture/">NanoCapture</a>.</p>
+        <p class="muted small">Illustration of the NanoCapture concept, not measured data. Cartoon physics: droplets rise as they would in open water (Stokes' law, v = 2Δρgr²/9μ, so twice as wide rises four times faster). In real rock, a droplet is held when its buoyancy (∝ r³) cannot beat the capillary entry pressure of a pore throat (∝ r), which is why small droplets stay trapped (residual trapping). Bare droplets merge when they touch; wrapped ones do not. Shares are by volume. More at <a href="/nanocapture/">NanoCapture</a>.</p>
       </div>
     </div>
   </section>
@@ -1210,9 +1216,9 @@ h1:focus { outline: none; }
     <div class="wrap stack" style="gap:1.6rem">
       <div class="stack">
         <p class="label t">Try it: my method</p>
-        <h2>Encryption in hardware: how my FPGA coprocessors compute RSA.</h2>
-        <p class="muted measure sci">RSA encryption is one huge calculation: raise a number to a power and keep only the remainder. My early FPGA work built hardware for exactly this, with a unit that squares, a unit that multiplies, and a controller that walks through the bits of the key. Pick small primes and a key, encrypt a letter, and step through the same square-and-multiply schedule the chip runs.</p>
-        <p class="plain measure">Online security relies on math that is easy one way and hard to undo. I designed chips that do that math fast. Pick a letter and watch the chip lock and unlock it.</p>
+        <h2>Encryption in hardware: how our FPGA coprocessors compute RSA.</h2>
+        <p class="muted measure sci">RSA encryption is one huge calculation: raise a number to a power and keep only the remainder. Our early FPGA work built hardware for exactly this, with a unit that squares, a unit that multiplies, and a controller that walks through the bits of the key. Pick small primes and a key, encrypt a letter, and step through a right-to-left square-and-multiply schedule like the one in our designs.</p>
+        <p class="plain measure">Online security relies on math that is easy one way and hard to undo. I helped design FPGA circuits that do that math fast. Pick a letter and watch the chip lock and unlock it.</p>
       </div>
       <div class="demo">
         <div class="demo-card">
@@ -1236,7 +1242,7 @@ h1:focus { outline: none; }
           <label class="demo-ctl">Letter to encrypt <output id="rs-m-out">A</output><input type="range" id="rs-m" min="0" max="25" step="1" value="0"></label>
           <label class="demo-ctl">Step <output id="rs-k-out"></output><input type="range" id="rs-k" min="0" max="10" step="1" value="0"></label>
           <p class="demo-read" id="rs-read" aria-live="polite"></p>
-          <p class="muted small">Right-to-left binary exponentiation: for each key bit, square the base, and multiply it into the result when the bit is 1. The private key d comes from the extended Euclidean algorithm, the same modular inverse my 128-bit FPGA design computed. NAF recoding writes the key with digits −1, 0 and 1 to cut the multiplies. Real RSA uses primes hundreds of digits long. From my papers in Procedia Computer Science (2014, 2019) and the International Journal of Computers &amp; Technology (2018).</p>
+          <p class="muted small">Right-to-left binary exponentiation: for each key bit, square the base, and multiply it into the result when the bit is 1. The private key d comes from the extended Euclidean algorithm, the same modular inverse as the 128-bit FPGA design in our 2019 paper. NAF recoding writes the key with digits −1, 0 and 1 to cut the multiplies. Counts include the first multiply, which just loads m, and the last square, which real hardware skips. Real RSA uses primes hundreds of digits long. From our papers in Procedia Computer Science (2014, 2019) and the International Journal of Computers &amp; Technology (2018).</p>
         </div>
       </div>
     </div>
@@ -1247,7 +1253,7 @@ h1:focus { outline: none; }
       <div class="stack">
         <p class="label t">Try it: my method</p>
         <h2>Random numbers from a chip: a shift register at work.</h2>
-        <p class="muted measure sci">Encryption keys need numbers nobody can guess, and hardware makes them with very simple circuits. A linear feedback shift register slides its bits along each clock tick and feeds a mix of a few of them back in. With the right feedback taps it visits every possible pattern before repeating. My 2015 chapter built a generator whose length can change while it runs at a fixed 1.44 GHz on a Virtex-7 FPGA. Change the register length and see how long it takes to repeat, and how random it looks.</p>
+        <p class="muted measure sci">Encryption keys need numbers nobody can guess, and hardware makes them with very simple circuits. A linear feedback shift register slides its bits along each clock tick and feeds a mix of a few of them back in. With the right feedback taps it visits every nonzero pattern before repeating. Our 2015 chapter implemented a generator whose length can change, reporting a fixed operating frequency of 1.44 GHz on the Virtex-7 FPGA family. Change the register length and see how long it takes to repeat, and how random it looks.</p>
         <p class="plain measure">Computers need unpredictable numbers for passwords and keys. A tiny circuit can make a long stream of them by shuffling bits, but a short circuit repeats itself quickly.</p>
       </div>
       <div class="demo">
@@ -1259,7 +1265,7 @@ h1:focus { outline: none; }
           <label class="demo-ctl">Register length <output id="rn-n-out"></output><input type="range" id="rn-n" min="4" max="16" step="1" value="8"></label>
           <div class="chips"><button class="chip" type="button" id="rn-step">Clock one tick</button><button class="chip" type="button" id="rn-run">Run 1,000 ticks</button></div>
           <p class="demo-read" id="rn-read" aria-live="polite"></p>
-          <p class="muted small">Fibonacci shift register with maximal-length feedback taps (period 2ⁿ − 1). The plot cuts the output stream into n-bit numbers and shows each one against the next. The balance check counts ones and zeros over a full period; a maximal register has exactly one more 1 than 0s. Registers like this are fast, which is why they suit hardware, but they are predictable once someone sees 2n bits, so real security adds more on top. From my chapter in Network Security and Communication Engineering (CRC Press, 2015).</p>
+          <p class="muted small">Fibonacci shift register with maximal-length feedback taps (period 2ⁿ − 1). The plot cuts the output stream into n-bit numbers and shows each one against the next (up to the first 1,200). The balance check counts ones and zeros over a full period; a maximal register gives exactly one more 1 than 0 (2ⁿ⁻¹ ones and 2ⁿ⁻¹ − 1 zeros). Registers like this are fast, which is why they suit hardware, but they are predictable once someone sees 2n consecutive output bits, so real security adds more on top. From our chapter in Network Security and Communication Engineering (CRC Press, 2015).</p>
         </div>
       </div>
     </div>
@@ -1270,7 +1276,7 @@ h1:focus { outline: none; }
       <div class="stack">
         <p class="label t">Try it: my method</p>
         <h2>Zero trust under attack: keeping a network alive.</h2>
-        <p class="muted measure sci">In a zero trust network no device is trusted just because it is inside: every request is checked again. Attacks arrive at random, and a broken device tries to spread to its neighbors. Stricter checking slows the spread and catches intruders sooner, but every check costs time. My 2025 IEEE MILCOM paper models attacks as random events and tunes zero trust for the best survivability in 6G networks. Set the attack rate and how strict the checks are, then run the network.</p>
+        <p class="muted measure sci">In a zero trust network no device is trusted just because it is inside: every request is checked again. Attacks arrive at random, and a broken device tries to spread to its neighbors. Stricter checking slows the spread and catches intruders sooner, but every check costs time. Our 2025 IEEE MILCOM paper with Q. Abu Al-Haija models attacks as random events and tunes zero trust for the best survivability in 6G networks. Set the attack rate and how strict the checks are, then run the network.</p>
         <p class="plain measure">Zero trust means checking every device every time, even ones already inside. More checking keeps attackers from spreading, but it slows everyone down, so there is a best balance.</p>
       </div>
       <div class="demo">
@@ -1280,10 +1286,10 @@ h1:focus { outline: none; }
         </div>
         <div class="demo-card">
           <label class="demo-ctl">Attack rate <output id="zt-a-out"></output><input type="range" id="zt-a" min="1" max="10" step="1" value="4"></label>
-          <label class="demo-ctl">How strict the checks are <output id="zt-z-out"></output><input type="range" id="zt-z" min="0" max="100" step="5" value="40"></label>
+          <label class="demo-ctl">How strict the checks are <output id="zt-z-out"></output><input type="range" id="zt-z" min="0" max="100" step="10" value="40"></label>
           <div class="chips"><button class="chip" type="button" id="zt-go">Run the network</button></div>
           <p class="demo-read" id="zt-read" aria-live="polite"></p>
-          <p class="muted small">A toy model inspired by the paper, not its equations. Attacks arrive as a Poisson process; each tick a broken device infects each neighbor with a chance that falls as checks get stricter, and is detected and restored with a chance that rises. Survivability is the average share of devices working over the run. Checking cost grows with strictness. The curve averages 8 runs at each setting. From Abu Al-Haija and AlShuaibi, IEEE MILCOM 2025.</p>
+          <p class="muted small">A toy model inspired by the paper, not its equations. Attacks arrive at random, approximately a Poisson process; each tick a broken device infects each neighbor with a chance that falls as checks get stricter, and is detected and restored with a chance that rises. Survivability is the average share of devices working over the run. Checking cost grows with strictness. The curve averages 8 runs at each setting. From Abu Al-Haija and AlShuaibi, IEEE MILCOM 2025.</p>
         </div>
       </div>
     </div>
@@ -1294,7 +1300,7 @@ h1:focus { outline: none; }
       <div class="stack">
         <p class="label t">Try it: my method</p>
         <h2>Wind to the grid: how a doubly fed generator splits its power.</h2>
-        <p class="muted measure sci">Most large wind turbines use a doubly fed induction generator (DFIG). Its stator is wired straight to the grid, and a small converter feeds the rotor so the blades can turn at the best speed for the wind. Below synchronous speed the rotor draws a little power from the grid; above it, the rotor sends power out too. My 2026 Scientific Reports paper with colleagues designs a fuzzy supervisor that blends two controllers online for this machine. Change the wind and follow the power.</p>
+        <p class="muted measure sci">Many large wind turbines, including most of the onshore fleet built over the past two decades, use a doubly fed induction generator (DFIG). Its stator is wired straight to the grid, and a small converter feeds the rotor so the blades can turn at the best speed for the wind. Below synchronous speed the rotor draws a little power from the grid; above it, the rotor sends power out too. A 2026 Scientific Reports paper I co-authored designs a fuzzy supervisor that blends two controllers online for this machine. Change the wind and follow the power.</p>
         <p class="plain measure">A wind turbine's generator sends most of its power straight to the grid, and a small electronic box lets the blades spin at the best speed for the wind.</p>
       </div>
       <div class="demo">
@@ -1335,7 +1341,7 @@ h1:focus { outline: none; }
           <div class="chips" id="hs-liq" role="group" aria-label="Test liquid"></div>
           <div class="hs-meter"><div class="hs-bar" id="hs-bar"></div><span class="hs-mark" style="left:50%"></span></div>
           <p class="demo-read" id="hs-read" aria-live="polite"></p>
-          <p class="muted small">Distance in Hansen space: Ra² = 4(ΔδD)² + (ΔδP)² + (ΔδH)². A liquid inside the surface's sphere (Ra/R0 below 1) tends to wet it.</p>
+          <p class="muted small">Distance in Hansen space: Ra² = 4(ΔδD)² + (ΔδP)² + (ΔδH)². A liquid inside the surface's sphere (Ra/R0 below 1) tends to wet it. The dielectric card shows a generic interfacial (Maxwell-Wagner) peak; the calcite data in the method panel show no such peak.</p>
         </div>
       </div>
     </div>
@@ -1352,18 +1358,18 @@ h1:focus { outline: none; }
         <div class="film-card film-look">
           <div class="film-stack" aria-hidden="true"><div class="film-layer" id="tf-layer"></div><div class="film-sub" id="tf-sub"></div></div>
           <div class="film-swatch" id="tf-swatch" aria-hidden="true"></div>
-          <p class="film-hex"><span id="tf-name">Oxide on silicon</span> <span class="muted" id="tf-hex"></span></p>
+          <p class="film-hex"><span id="tf-name">Coating on glass</span> <span class="muted" id="tf-hex"></span></p>
         </div>
         <div class="film-card">
           <div class="chips" id="tf-mat" role="group" aria-label="Film and substrate">
-            <button class="chip" type="button" data-m="0" aria-pressed="true">Oxide on silicon</button>
-            <button class="chip" type="button" data-m="1" aria-pressed="false">Nitride on silicon</button>
+            <button class="chip" type="button" data-m="0" aria-pressed="true">Coating on glass</button>
+            <button class="chip" type="button" data-m="1" aria-pressed="false">Oil film on water</button>
             <button class="chip" type="button" data-m="2" aria-pressed="false">Soap film</button>
           </div>
           <label class="demo-ctl">Film thickness <output id="tf-d-out">300 nm</output><input type="range" id="tf-d" min="0" max="1000" step="5" value="300"></label>
           <svg id="tf-plot" viewBox="0 0 520 240" role="img" aria-label="Reflectance against wavelength for the chosen film"></svg>
           <p class="demo-read" id="tf-read" aria-live="polite"></p>
-          <p class="muted small">Normal incidence, textbook refractive indices (oxide 1.46, nitride 2.0, soap 1.33, silicon about 3.9). A simplified model, not a measurement.</p>
+          <p class="muted small">Normal incidence, textbook refractive indices (MgF₂ coating 1.38 on glass 1.52, oil 1.47 on water 1.33, soap 1.33 in air). A simplified model, not a measurement.</p>
         </div>
       </div>
     </div>
@@ -1462,7 +1468,7 @@ h1:focus { outline: none; }
         <p class="muted measure">Every material answers an electric field by moving charge, and what can move depends on how fast the field flips. Slow fields let charge pile up at interfaces and let molecules turn. Faster fields only shake atoms, and the fields in light only move electrons. One spectrum, four regimes. Pick a material, switch mechanisms on and off, and change the temperature.</p>
       </div>
       <div class="lab-wide">
-        <div class="fr-scroll"><svg id="fr-plot" viewBox="0 0 1040 400" role="img" aria-label="Stored and lost permittivity from 1 hertz to ultraviolet, with the four polarization regimes marked"></svg></div>
+        <div class="fr-scroll" tabindex="0" role="region" aria-label="Permittivity chart, scroll sideways"><svg id="fr-plot" viewBox="0 0 1040 400" role="img" aria-label="Stored and lost permittivity from 1 hertz to ultraviolet, with the four polarization regimes marked"></svg></div>
         <div class="pore-legend"><span><i style="background:var(--teal)"></i>Stored energy (ε′)</span><span><i style="background:var(--amber)"></i>Lost as heat (ε″)</span></div>
         <div class="lab-ctl">
           <div class="stack" style="gap:0.9rem">
@@ -1538,7 +1544,7 @@ h1:focus { outline: none; }
       <div class="stack">
         <p class="label t">Try it</p>
         <h2>How light bends, and when it cannot escape.</h2>
-        <p class="muted measure">Light slows down in dense materials, and that change of speed bends it at every surface. Going from a dense material into a lighter one, there is an angle beyond which no light gets out at all. That trap is what carries the internet through optical fibers and what makes a diamond sparkle.</p>
+        <p class="muted measure">Light slows down in optically dense (higher-index) materials, and that change of speed bends it at every surface. Going from a higher-index material into a lower-index one, there is an angle beyond which no light gets out at all. That trap is what carries the internet through optical fibers and what makes a diamond sparkle.</p>
       </div>
       <div class="demo">
         <div class="demo-card"><svg id="sn-svg" viewBox="0 0 520 360" role="img" aria-label="A light ray hitting a surface between two materials, with reflected and refracted rays"></svg></div>
@@ -1703,7 +1709,7 @@ h1:focus { outline: none; }
           <svg id="df-bar" viewBox="0 0 520 60" role="img" aria-label="Cross-section of the steel shaded by carbon content"></svg>
         </div>
         <div class="demo-card">
-          <label class="demo-ctl">Temperature <output id="df-t-out">950 °C</output><input type="range" id="df-t" min="800" max="1100" step="5" value="950"></label>
+          <label class="demo-ctl">Temperature <output id="df-t-out">950 °C</output><input type="range" id="df-t" min="850" max="1100" step="5" value="950"></label>
           <label class="demo-ctl">Time <output id="df-h-out">4 h</output><input type="range" id="df-h" min="0" max="100" step="1" value="50"></label>
           <p class="demo-read" id="df-read" aria-live="polite"></p>
           <p class="muted small">Fick's second law for a constant surface supply: C(x, t) = Cs − (Cs − C0) erf(x / 2√(Dt)). Carbon in austenite: D = 2.3 × 10⁻⁵ m²/s × exp(−148 kJ/mol ÷ RT). Surface 1.0 wt% and starting steel 0.2 wt% carbon.</p>
@@ -1794,7 +1800,7 @@ h1:focus { outline: none; }
           <label class="demo-ctl">Binding strength <output id="ad-c-out">100</output><input type="range" id="ad-c" min="0" max="100" step="1" value="57"></label>
           <label class="demo-ctl">Gas pressure (P/P₀) <output id="ad-x-out">0.30</output><input type="range" id="ad-x" min="0" max="0.95" step="0.01" value="0.3"></label>
           <p class="demo-read" id="ad-read" aria-live="polite"></p>
-          <p class="muted small">Langmuir: n = n<sub>m</sub> K x / (1 + K x). BET: n = n<sub>m</sub> C x / ((1 − x)(1 − x + C x)), with x = P/P₀. Monolayer from nitrogen at 0.162 nm² per molecule; gas volume at standard conditions.</p>
+          <p class="muted small">Langmuir: n = n<sub>m</sub> K x / (1 + K x). BET: n = n<sub>m</sub> C x / ((1 − x)(1 − x + C x)), with x = P/P₀. Nitrogen at 77 K; monolayer from 0.162 nm² per molecule; gas volume at standard conditions. BET is valid for about 0.05 to 0.30 P/P₀; above that the curves are illustrative.</p>
         </div>
       </div>
     </div>
@@ -2135,7 +2141,7 @@ h1:focus { outline: none; }
   </div>
 </footer>
 
-<script src="content.js?v=20261226a"></script>
+<script src="content.js?v=20261226b"></script>
 <script src="bib.js?v=20261224a"></script>
 <script>
 (function () {
@@ -2272,7 +2278,7 @@ h1:focus { outline: none; }
   });
 
   // ---- Clickable path ----
-  var PD = [["King Faisal University", "B.S. in Electrical and Electronics Engineering. As a sophomore I founded the university's IEEE student branch, the start of fifteen years building IEEE communities.", "#leadership", "Leadership"], ["KAUST", "M.S. in Electrical and Computer Engineering, with cleanroom device fabrication: silicon devices where a liquid replaces the solid gate, built and tested in the KAUST cleanroom.", "#projects", "Projects"], ["Virgin Hyperloop One", "Graduate researcher intern in Materials R&D. I ran laboratory tests on candidate materials and characterized how they behave in a vacuum environment, comparing outgassed and un-outgassed samples.", "#work", "Engineering work"], ["Magic Leap", "Optical process engineering on the eyepiece factory line. I led Gage R&R qualification for more than 15 production line tools and built an interactive GRR and stability dashboard adopted by the process engineering team.", "#work", "Engineering work"], ["Cornell Ph.D.", "Materials Science and Engineering. I developed a method that combines dielectric spectroscopy with Hansen affinity parameters to read pore connectivity and surface chemistry in porous materials.", "#research", "Research"], ["Cornell postdoc and teaching", "As a postdoctoral fellow I worked on coating and emulsion characterization with a Cornell startup, and taught ENGR 5910 and ENGR 5920, the Innovation Collaborative courses, as Visiting Lecturer.", "#teaching", "Teaching"], ["Meta Reality Labs", "Optical and Process Engineer in Eyepiece Engineering. I owned optical and process characterization for AR waveguide builds and built Python pipelines that batch-process 3D surface scans into standard metrics.", "#work", "Engineering work"], ["Intel", "Experienced Module Engineer in Chandler, Arizona, working on thin film process engineering for semiconductor technology development.", "#work", "Engineering work"]];
+  var PD = [["King Faisal University", "B.S. in Electrical and Electronics Engineering. As a sophomore I founded the university's IEEE student branch, the start of fifteen years building IEEE communities.", "#leadership", "Leadership"], ["KAUST", "M.S. in Electrical and Computer Engineering, with cleanroom device fabrication: silicon devices where a liquid replaces the solid gate, built and tested in the KAUST cleanroom.", "#projects", "Projects"], ["Virgin Hyperloop One", "Graduate researcher intern in Materials R&D. I ran laboratory tests on candidate materials and characterized how they behave in a vacuum environment, comparing outgassed and un-outgassed samples.", "#work", "Engineering work"], ["Magic Leap", "Optical process engineering on the eyepiece factory line. I led Gage R&R qualification for more than 15 production line tools and built an control-chart dashboards to track tool stability.", "#work", "Engineering work"], ["Cornell Ph.D.", "Materials Science and Engineering. I developed a method that combines dielectric spectroscopy with Hansen affinity parameters to read pore connectivity and surface chemistry in porous materials.", "#research", "Research"], ["Cornell postdoc and teaching", "As a postdoctoral fellow I worked on coating and emulsion characterization with a Cornell startup, and taught ENGR 5910 and ENGR 5920, the Innovation Collaborative courses, as Visiting Lecturer.", "#teaching", "Teaching"], ["Meta Reality Labs", "Optical and Process Engineer in Eyepiece Engineering. I owned optical and process characterization for AR waveguide builds and built Python pipelines that batch-process 3D surface scans into standard metrics.", "#work", "Engineering work"], ["Intel", "Experienced Module Engineer in Chandler, Arizona, working on thin film process engineering.", "#work", "Engineering work"]];
   var detail = document.getElementById("path-detail");
   var pbtns = document.querySelectorAll(".path button");
   function pick(i) {
@@ -2354,7 +2360,7 @@ h1:focus { outline: none; }
     var kick = document.querySelector(".hero .label.t"), tag = document.querySelector(".hero .roles");
     if (kick) kick.textContent = R.kicker; if (tag) tag.textContent = R.tagline;
     var fit = document.getElementById("fit"), g = document.getElementById("fit-grid");
-    document.getElementById("fit-title").textContent = "Most relevant for " + R.name + " roles";
+    document.getElementById("fit-title").textContent = "Highlights in " + R.name;
     R.items.forEach(function (it) {
       var c = el("article", "ncard"); c.appendChild(el("p", "label", it[0])); c.appendChild(el("h3", "", it[1])); c.appendChild(el("p", "muted", it[2]));
       var a = el("a", "", "More \u2192"); a.href = it[3]; c.appendChild(a); g.appendChild(c);
@@ -2598,7 +2604,7 @@ h1:focus { outline: none; }
 
   // ---- Research demo: Hansen ----
   var LIQ = [["Water", 15.5, 16.0, 42.3], ["Ethanol", 15.8, 8.8, 19.4], ["Acetone", 15.5, 10.4, 7.0], ["DMSO", 18.4, 16.4, 10.2], ["Toluene", 18.0, 1.4, 2.0], ["Hexane", 14.9, 0.0, 0.0]];
-  var SURF = [{ c: [16.5, 13.0, 24.0], r: 13.5 }, { c: [17.2, 3.0, 4.0], r: 8.0 }];
+  var SURF = [{ c: [16.0, 14.0, 30.0], r: 15 }, { c: [17.2, 3.0, 4.0], r: 8.0 }];
   var sIdx = 0, lIdx = 0, lbox = document.getElementById("hs-liq");
   LIQ.forEach(function (l, i) { var b = el("button", "chip", l[0]); b.type = "button"; b.setAttribute("data-f", i); b.setAttribute("aria-pressed", i === 0 ? "true" : "false"); lbox.appendChild(b); });
   function drawHS() {
@@ -2612,7 +2618,7 @@ h1:focus { outline: none; }
   drawHS();
 
   // ---- Thin film color: normal-incidence interference, spectrum to sRGB ----
-  var TF = [[1.46, 3.9], [2.0, 3.9], [1.33, 1.0]], tfM = 0;
+  var TF = [[1.38, 1.52], [1.47, 1.33], [1.33, 1.0]], tfM = 0;
   var tfD = document.getElementById("tf-d"), tfPlot = document.getElementById("tf-plot");
   function lobe(l, m, a, b) { var t = (l - m) / (l < m ? a : b); return Math.exp(-0.5 * t * t); }
   function cmf(l) {
@@ -2676,7 +2682,7 @@ h1:focus { outline: none; }
   var RXM = [[-11.08, 73, 0, 5.2], [-4.52, 96, 0.02, 3.2], [-3, 4, 0.45, 2.8]], rxM = 0, rxInf = 5.2;
   var rxT = document.getElementById("rx-t"), rxS = document.getElementById("rx-s"), rxA = document.getElementById("rx-a"), rxPlot = document.getElementById("rx-plot"), rxCC = document.getElementById("rx-cc"), rxMat = document.getElementById("rx-mat");
   function fmtU(v, list, base) { var k = Math.max(0, Math.min(list.length - 1, Math.floor(Math.log10(v) / 3 - base))); var x = v / Math.pow(1000, k + base); return (x >= 100 ? x.toFixed(0) : x >= 10 ? x.toFixed(1) : x.toFixed(2).replace(/0$/, "")) + " " + list[k]; }
-  function svgTxt(svg, x, y, t, at) { var e = sv("text", Object.assign({ x: x, y: y }, at || {})); e.textContent = t; svg.appendChild(e); }
+  function svgTxt(svg, x, y, t, at) { var a = Object.assign({ x: x, y: y }, at || {}); if (/[\u0600-\u06FF]/.test(String(t))) { var ta = a["text-anchor"] || "start"; a["text-anchor"] = ta === "start" ? "end" : ta === "end" ? "start" : ta; a.direction = "rtl"; } var e = sv("text", a); e.textContent = t; svg.appendChild(e); }
   function drawRX() {
     var css = getComputedStyle(document.documentElement), line = css.getPropertyValue("--line").trim(), teal = css.getPropertyValue("--teal").trim(), amber = css.getPropertyValue("--amber").trim();
     var tau = Math.pow(10, +rxT.value), de = +rxS.value, al = +rxA.value, phi = (1 - al) * Math.PI / 2, top = rxInf + de;
@@ -2746,15 +2752,22 @@ h1:focus { outline: none; }
   // ---- Lab: shared strings (Arabic build replaces this block) ----
   var LT2 = { hz: ["1 Hz", "1 kHz", "1 MHz", "1 GHz", "1 THz", "1 PHz"], freq: "Frequency", perm: "Permittivity (log scale)", visible: "visible", bands: ["Space charge", "Dipoles", "Atoms", "Electrons"],
     frRead: "At 1 kHz, ε′ = {a}. At 2.45 GHz, where microwave ovens work, ε′ = {b} and ε″ = {c}. In visible light the refractive index is about {n}.",
-    frMat: ["Water's molecules turn freely, so it stores a lot of charge until about 20 GHz. Warm it and the peak moves up.", "Charge piles up at the pore walls and gives a giant apparent ε′ at low frequency. This is the regime my porous-materials work reads.", "Chain dipoles are slow and very sensitive to heat. Warm it toward its softening point and the loss peak races up in frequency.", "Ions shift inside the crystal and give ε′ in the thousands. That is why it fills nearly every ceramic capacitor in a phone.", "No free dipoles and almost no free charge, so ε′ stays low and flat until the infrared and ultraviolet resonances."],
+    frMat: ["Water's molecules turn freely, so it stores a lot of charge until about 20 GHz. Warm it and the peak moves up.", "Charge piles up at the pore walls and gives a giant apparent ε′ at low frequency. This is the regime my porous-materials work reads.", "Chain dipoles are slow and very sensitive to heat. Warm it toward its softening point and the loss peak races up in frequency.", "Ions shift inside the crystal and give a very large ε′, over a thousand. That is why it fills nearly every ceramic capacitor in a phone. The model leaves out its phase change near 120 °C.", "No free dipoles and almost no free charge, so ε′ stays low and flat until the infrared and ultraviolet resonances."],
     deg: "°C", air: "Air", water: "Water", glass: "Glass", diamond: "Diamond",
     snRead: "The ray bends from {a}° to {b}°, and {r}% of the light reflects.", snTIR: "Total internal reflection: past {c}° no light escapes, and 100% reflects. Optical fibers trap light this way.", snCrit: "From this material, light past {c}° would be trapped inside.", snBrew: "At {b}° (Brewster's angle) the reflected light is fully polarized, which is why polarized sunglasses cut glare.", snSame: "Same material on both sides, so the light goes straight through.",
     qdRead: "A {d} nm crystal absorbs near {l} nm and glows at about {e} nm: {c}. It holds about {N} atoms, and {s}% of them sit on the surface.", qdIR: "That is infrared, invisible to the eye, and used in night vision and telecom.",
     col: ["near ultraviolet", "violet", "blue", "green", "yellow", "orange", "red", "infrared"], uv: "UV", vis: "Visible", ir: "Infrared", nm: "nm",
     liq: ["Water", "Olive oil"], surf: ["clean glass", "acrylic", "polyethylene", "Teflon", "leaf wax"], wtRead: "{L} on {S}: contact angle {t}°.",
     wtV: ["It spreads into a thin film. The surface loves this liquid.", "It wets the surface.", "It beads up. The surface repels it.", "It rolls off like a ball: superhydrophobic, like a lotus leaf."], wtTex: "Texture amplifies whatever the flat surface already does.",
-    adX: "Relative pressure, P/P₀", adY: "Gas held, cm³/g", adRead: "At P/P₀ = {x} it holds about {v} cm³ of gas per gram, {L} layers deep. One gram has {A} m² of surface, about {t} tennis courts.", adMod: ["Langmuir stops at one layer, typical of tiny pores in zeolites, frameworks and carbons.", "BET keeps stacking layers, typical of open surfaces like silica."] };
+    adX: "Relative pressure, P/P₀", adY: "Gas held, cm³/g", adRead: "At P/P₀ = {x} it holds about {v} cm³ of gas per gram, about {L} times a full monolayer. One gram has {A} m² of surface, about {t} tennis courts.", adMod: ["Langmuir stops at one layer, typical of tiny pores in zeolites, frameworks and carbons.", "BET keeps stacking layers, typical of open surfaces like silica."] };
   function labLazy(el, fn) { var done = false; function go() { if (!done) { done = true; fn(); } } if (!el || !("IntersectionObserver" in window)) { go(); return; } var io = new IntersectionObserver(function (en) { if (en[0].isIntersecting) { io.disconnect(); go(); } }, { rootMargin: "600px 0px" }); io.observe(el); }
+  var labStatus = (function () { var n = document.createElement("p"); n.className = "sr-only"; n.setAttribute("role", "status"); n.setAttribute("aria-live", "polite"); document.body.appendChild(n); return n; })();
+  function labAnnounce(txt) { if (!txt) return; labStatus.textContent = ""; setTimeout(function () { labStatus.textContent = txt; }, 60); }
+  ["pf-read", "co-read", "zt-read", "ct-read", "hf-read", "gr-read", "mt-read", "ag-read", "rn-read", "wd-read"].forEach(function (id) {
+    var el = document.getElementById(id); if (!el || !("MutationObserver" in window)) return;
+    el.setAttribute("aria-live", "off"); var tmr = 0, last = "";
+    new MutationObserver(function () { clearTimeout(tmr); tmr = setTimeout(function () { var t = el.textContent; if (t && t !== last && el.offsetParent) { last = t; labAnnounce(t); } }, 1200); }).observe(el, { childList: true, characterData: true, subtree: true });
+  });
   function labPick(id, cb) { var g = document.getElementById(id); g.addEventListener("click", function (e) { var b = e.target.closest(".chip"); if (!b) return; g.querySelectorAll(".chip").forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); }); cb(+b.getAttribute("data-v")); }); }
   function labCss(n) { return getComputedStyle(document.documentElement).getPropertyValue(n).trim(); }
   function labClear(s) { while (s.firstChild) s.removeChild(s.firstChild); }
@@ -2775,7 +2788,7 @@ h1:focus { outline: none; }
     function cc(p, tau) { var x = Math.pow(w * tau, 1 - p[2]), ph = (1 - p[2]) * Math.PI / 2, a = 1 + x * Math.cos(ph), b = x * Math.sin(ph), D = a * a + b * b; re += p[0] * a / D; im += p[0] * b / D; }
     function lor(p) { var w0 = 2 * Math.PI * p[1], g = 2 * Math.PI * p[2], u = w0 * w0 - w * w, D = u * u + g * g * w * w; re += p[0] * w0 * w0 * u / D; im += p[0] * w0 * w0 * g * w / D; }
     if (frOn[0]) { im += sig / (8.854e-12 * w); if (m[1]) cc(m[1], m[1][1] * m[0] / sig); }
-    if (frOn[1] && m[2]) cc(m[2], m[2][1] * Math.exp(m[2][3] * k));
+    if (frOn[1] && m[2]) { var p2 = m[2]; if (m === FRM[0]) { var es = 87.74 - 0.40008 * T + 9.398e-4 * T * T - 1.41e-6 * T * T * T; p2 = [es - 3.28, p2[1], p2[2], p2[3]]; } cc(p2, p2[1] * Math.exp(p2[3] * k)); }
     if (frOn[2]) lor(m[3]);
     if (frOn[3]) lor(m[4]);
     return [re, im];
@@ -2950,7 +2963,7 @@ h1:focus { outline: none; }
 
   // ---- Lab round 3: shared strings (Arabic build replaces this block) ----
   var LT3 = { xtN: ["Simple cubic", "Body-centered cubic", "Face-centered cubic", "Hexagonal close-packed", "Diamond", "Rock salt"],
-    xtEx: ["Polonium is the only element that does this.", "Found in iron at room temperature, chromium and tungsten.", "Found in copper, aluminum, gold and silver, the soft, ductile metals.", "Found in magnesium, titanium and zinc.", "Found in diamond, silicon and germanium.", "Found in table salt and magnesium oxide."],
+    xtEx: ["Polonium is the only element that does this at ordinary pressure.", "Found in iron at room temperature, chromium and tungsten.", "Found in copper, aluminum, gold and silver, the soft, ductile metals.", "Found in magnesium, titanium and zinc.", "Found in diamond, silicon and germanium.", "Found in table salt and magnesium oxide."],
     xtRead: "{n}: {a} atoms per cell, each touching {c} neighbors, {p}% of the space filled. {e}",
     xrM: ["Polonium", "Iron", "Copper", "Gold", "Silicon", "Table salt"], xrS: ["simple cubic", "body-centered cubic", "face-centered cubic", "face-centered cubic", "diamond", "rock salt"],
     xrRead: "{m} ({s}, a = {a} Å). Strongest peak: ({h}) at 2θ = {t}°, from planes {d} Å apart.", xrMiss: "Missing peaks are cancelled by the extra atoms in the cell, which is how the structure is identified.",
@@ -2971,7 +2984,7 @@ h1:focus { outline: none; }
   var XTC = document.getElementById("xt-canvas");
   if (XTC && XTC.getContext) {
     var xtx = XTC.getContext("2d"), xtS = 2, xtTrue = false, xtYaw = 0.7, xtPitch = -0.38, xtDrag = null, xtVis = true;
-    var XTI = [[1, 6, 52], [2, 8, 68], [4, 12, 74], [6, 12, 74], [8, 4, 34], [8, 6, 67]];
+    var XTI = [[1, 6, 52], [2, 8, 68], [4, 12, 74], [6, 12, 74], [8, 4, 34], [8, 6, 65]];
     var XTR = [[0.5], [0.433], [0.354], [0.5], [0.2165], [0.181, 0.321]];
     function xtBuild(k) {
       var A = [], Ed = [], seen = {};
@@ -3123,9 +3136,9 @@ h1:focus { outline: none; }
   function aV(T) { return 1.5 + 16.8 * Math.pow(Math.max(T, 0) / 183, 2); } function bV(T) { return 100 - (0.5 + 1.7 * Math.pow(Math.max(T, 0) / 183, 2)); }
   function phState(C, T) {
     if (T >= 183) {
-      var TL = C <= 61.9 ? 327 - 144 * C / 61.9 : 183 + 49 * (100 - C) / 38.1; if (T >= TL) return { p: [0] };
+      var TL = C <= 61.9 ? 327 - 144 * C / 61.9 : 183 + 49 * (C - 61.9) / 38.1; if (T >= TL) return { p: [0] };
       if (C <= 61.9) { if (C <= 18.3 && T <= 327 - 144 * C / 18.3) return { p: [1] }; return { p: [1, 0], c: [18.3 * (327 - T) / 144, 61.9 * (327 - T) / 144] }; }
-      if (C >= 97.8 && T <= 183 + 49 * (100 - C) / 2.2) return { p: [2] }; return { p: [0, 2], c: [100 - 38.1 * (T - 183) / 49, 100 - 2.2 * (T - 183) / 49] };
+      if (C >= 97.8 && T <= 183 + 49 * (C - 97.8) / 2.2) return { p: [2] }; return { p: [0, 2], c: [61.9 + 38.1 * (T - 183) / 49, 97.8 + 2.2 * (T - 183) / 49] };
     }
     if (C <= aV(T)) return { p: [1] }; if (C >= bV(T)) return { p: [2] }; return { p: [1, 2], c: [aV(T), bV(T)] };
   }
@@ -3196,7 +3209,7 @@ h1:focus { outline: none; }
 
   // ---- Lab: share link and image download on every demo ----
   function labCopy(txt, btn) {
-    function done() { var o = btn.textContent; btn.textContent = LT3.copied; setTimeout(function () { btn.textContent = o; }, 1800); }
+    function done() { var o = btn.textContent; btn.textContent = LT3.copied; labAnnounce(LT3.copied); setTimeout(function () { btn.textContent = o; }, 1800); }
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done, function () { fb(); }); else fb();
     function fb() { var ta = document.createElement("textarea"); ta.value = txt; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0"; document.body.appendChild(ta); ta.select(); try { document.execCommand("copy"); done(); } catch (e) {} document.body.removeChild(ta); }
   }
@@ -3205,7 +3218,7 @@ h1:focus { outline: none; }
     var el = sec.querySelector(".demo svg, .film svg, .lab-wide svg, .pore canvas, .method-cell canvas, .lab-wide canvas, .demo canvas"); if (!el) return;
     if (el.tagName === "CANVAS") { var c0 = document.createElement("canvas"); c0.width = el.width; c0.height = el.height; var k0 = c0.getContext("2d"); k0.fillStyle = labCss("--bg") || "#0b1215"; k0.fillRect(0, 0, c0.width, c0.height); k0.drawImage(el, 0, 0); cb(c0); return; }
     var cl = el.cloneNode(true), src = el.querySelectorAll("*"), dst = cl.querySelectorAll("*");
-    for (var i = 0; i < src.length; i++) { var cs = getComputedStyle(src[i]); ["fill", "stroke", "stroke-width", "font-family", "font-size", "font-weight"].forEach(function (p) { var v = cs.getPropertyValue(p); if (v) dst[i].style.setProperty(p, v); }); }
+    var rtlDoc = document.documentElement.dir === "rtl"; for (var i = 0; i < src.length; i++) { var cs = getComputedStyle(src[i]); ["fill", "stroke", "stroke-width", "font-family", "font-size", "font-weight", "direction"].forEach(function (p) { var v = cs.getPropertyValue(p); if (v) dst[i].style.setProperty(p, v); }); if (rtlDoc) dst[i].style.setProperty("font-family", "Tahoma, 'Noto Naskh Arabic', 'Geeza Pro', Arial, sans-serif"); }
     var vb = el.viewBox.baseVal, W = vb.width * 2, H = vb.height * 2;
     cl.setAttribute("width", W); cl.setAttribute("height", H); cl.setAttribute("xmlns", "http://www.w3.org/2000/svg"); cl.style.color = getComputedStyle(el).color;
     var bg = document.createElementNS("http://www.w3.org/2000/svg", "rect"); bg.setAttribute("x", vb.x); bg.setAttribute("y", vb.y); bg.setAttribute("width", vb.width); bg.setAttribute("height", vb.height); bg.setAttribute("fill", labCss("--bg") || "#0b1215"); cl.insertBefore(bg, cl.firstChild);
@@ -3258,7 +3271,7 @@ h1:focus { outline: none; }
     between: "Between clusters", within: "Within one cluster", freq: "Frequency, Hz", chi: "Susceptibility (relative)", slopeP: "slope −p = −{v}", slopeN: "slope n − 1 = {v}",
     pr: ["Fairly uniform cluster sizes.", "A moderate spread of cluster sizes.", "A wide spread of cluster sizes: a highly polydisperse system."],
     nr: ["Irregular, loosely bonded clusters, closer to vapor than to ice.", "Partly ordered hydrogen bonding inside clusters.", "Well-ordered hydrogen bonding inside each cluster, closer to ice."],
-    xr: "About {n} pores across (pore size 0.2 µm from mercury porosimetry): the clusters are connected networks spanning many pores.", pore: "pore 0.2 µm", plus: "+", minus: "−",
+    xr: "About {n} pores across (pore size 0.2 µm from mercury porosimetry): the clusters are connected networks spanning many pores.", xr1: "About {n} pores across (pore size 0.2 µm from mercury porosimetry): each cluster is about the size of a single pore or two.", pore: "pore 0.2 µm", plus: "+", minus: "−",
     sol: ["Water", "EtOH", "IPA", "Acetone", "DMA", "DMSO", "NMP", "Toluene", "Xylene", "Cyclohexane", "THF", "Hexane", "Chloroform", "DCM", "MeOH", "Acetonitrile"],
     sam: ["Water-wet calcite", "Oil-aged at 25 °C", "Oil-aged at 50 °C", "Oil-aged at 75 °C", "Oil-aged at 110 °C", "Oil-aged at 150 °C"],
     s0: "Step 1: about 0.1 wt% calcite powder goes into each of 16 solvents, from water and alcohols to oils like hexane and toluene, and is shaken into a cloudy suspension.",
@@ -3346,7 +3359,7 @@ h1:focus { outline: none; }
       mtSpec.appendChild(sv("line", { x1: xc, x2: xc, y1: T, y2: B, stroke: ink, "stroke-dasharray": "5 4", "stroke-opacity": "0.6" })); svgTxt(mtSpec, xc + 5, B - 8, "ωc", { fill: ink });
       var lo = mtChi(P.fc / 300, P), hi = mtChi(P.fc * 300, P);
       svgTxt(mtSpec, X(Math.log10(P.fc / 300)), Y(Math.log10(lo[1])) - 10, LT4.slopeP.replace("{v}", P.p.toFixed(2)), { "text-anchor": "middle", fill: ink, "font-size": "10" });
-      svgTxt(mtSpec, X(Math.min(5.5, Math.log10(P.fc * 300))), Y(Math.log10(hi[1])) - 10, LT4.slopeN.replace("{v}", (P.n - 1).toFixed(2)), { "text-anchor": "middle", fill: ink, "font-size": "10" });
+      svgTxt(mtSpec, X(Math.min(5.5, Math.log10(P.fc * 300))), Y(Math.log10(hi[1])) - 10, LT4.slopeN.replace("{v}", (P.n - 1).toFixed(2).replace("-", "−")), { "text-anchor": "middle", fill: ink, "font-size": "10" });
       mtSpec.appendChild(sv("circle", { cx: X(lf), cy: Y(Math.log10(ch[0])), r: 5, fill: teal, stroke: ink })); mtSpec.appendChild(sv("circle", { cx: X(lf), cy: Y(Math.log10(ch[1])), r: 5, fill: amber, stroke: ink }));
       document.getElementById("mt-p-out").textContent = P.p.toFixed(2); document.getElementById("mt-n-out").textContent = P.n.toFixed(2);
       document.getElementById("mt-p-bar").style.width = (P.p * 100) + "%"; document.getElementById("mt-n-bar").style.width = (P.n * 100) + "%";
@@ -3357,7 +3370,7 @@ h1:focus { outline: none; }
       mtScale.appendChild(sv("rect", { x: 20, y: 14, width: len, height: 16, rx: 8, fill: teal, "fill-opacity": "0.35", stroke: teal }));
       for (var q = 0; q * pr < len - 1; q++) mtScale.appendChild(sv("circle", { cx: 20 + pr / 2 + q * pr, cy: 22, r: pr / 2 - 0.6, fill: "none", stroke: ink, "stroke-opacity": "0.4" }));
       svgTxt(mtScale, 20, 54, "ξc " + P.xi.toFixed(1) + " " + LT4.um, { fill: ink }); svgTxt(mtScale, 500, 54, LT4.pore, { "text-anchor": "end" });
-      document.getElementById("mt-x-read").textContent = LT4.xr.replace("{n}", Math.round(P.xi / 0.2));
+      document.getElementById("mt-x-read").textContent = (P.xi / 0.2 < 3 ? LT4.xr1 : LT4.xr).replace("{n}", Math.max(1, Math.round(P.xi / 0.2)));
       mtFrame(performance.now());
     }
     labPick("mt-sam", function (v) { mtS = v; mtLayout(); mtDraw(); });
@@ -3451,12 +3464,12 @@ h1:focus { outline: none; }
       var out;
       if (hfStep === 0) out = LT4.s0;
       else if (hfStep === 1) out = LT4.s1.replace("{s}", LT4.sol[hfSel]).replace("{v}", hfGood(hfSel) ? LT4.stable : LT4.unstable);
-      else if (hfStep === 2) out = LT4.s2.replace("{g}", g.join(", ")).replace("{b}", b.join(", "));
+      else if (hfStep === 2) out = LT4.s2.replace("{g}", g.join(LT4.sep || ", ")).replace("{b}", b.join(LT4.sep || ", "));
       else if (hfStep === 3) out = LT4.s3;
       else {
         out = LT4.sam[hfS] + ". " + HSAM[hfS].map(function (q) { return LT4.sph.replace("{k}", LT4.kind[q[4]]).replace("{D}", q[0]).replace("{P}", q[1]).replace("{H}", q[2]).replace("{R}", q[3]); }).join("; ") + ". ";
         var hy = HSAM[hfS].filter(function (q) { return q[4] === 1; })[0];
-        if (hy) out += LT4.wd.replace("{w}", Math.sqrt(Math.pow(hy[0] - 15.5, 2) + Math.pow(hy[1] - 16, 2) + Math.pow(hy[2] - 42.3, 2)).toFixed(1)) + " ";
+        if (hy) out += LT4.wd.replace("{w}", Math.sqrt(4 * Math.pow(hy[0] - 15.5, 2) + Math.pow(hy[1] - 16, 2) + Math.pow(hy[2] - 42.3, 2)).toFixed(1)) + " ";
         out += LT4.note[hfS];
       }
       document.getElementById("hf-read").textContent = out;
@@ -3483,7 +3496,7 @@ h1:focus { outline: none; }
   }
 
   // ---- Research sims round 2: strings (Arabic build replaces this block) ----
-  var LT5 = { grRun: "The charge has relayed across {h} molecules, about {d} nm, while each proton moved only about 0.1 nm.", grDone: "It crossed the whole cluster: {h} hops, about {d} nm.", grStuck: "The relay broke after {h} hops (about {d} nm): a gap in the hydrogen-bond network. To go further the charge needs a slow field to jump to the next cluster.", grIdle: "Press the button to release an extra proton on the left.",
+  var LT5 = { grRun: "The charge has relayed across {h} molecules, about {d} nm along the path, while each proton moved only about 0.1 nm.", grDone: "It crossed the whole cluster: {h} hops, about {d} nm.", grStuck: "The relay broke after {h} hops (about {d} nm): a gap in the hydrogen-bond network. To go further the charge needs a slow field to jump to the next cluster.", grIdle: "Press the button to release an extra proton on the left.",
     mpa: "MPa", um: "µm", nm: "nm", miX: "Pressure, MPa", miY: "Mercury in, cm³/g", miRead: "At {p}, mercury forces its way into pores down to {d} wide. {f}% of the pore volume is filled, {v} cm³/g.",
     pkO: "Mostly in water (θ below 90°): the particles curve the boundary around the oil, so oil drops form in water.", pkW: "Mostly in oil (θ above 90°): the boundary curves the other way, so water drops form in oil.", pkB: "Almost perfectly balanced: the particles sit evenly in both liquids and can jam a sponge-like, bicontinuous bijel.",
     pkE: "Holding energy ≈ {e} kT: {v}", pkV: ["weakly held, heat alone can knock it off.", "held firmly.", "effectively locked in place for good."], water: "Water", oil: "Oil" };
@@ -3614,17 +3627,17 @@ h1:focus { outline: none; }
 
   // ---- Research sims round 3: strings (Arabic build replaces this block) ----
   var LT6 = { steps: ["Water-wet calcite, no aging", "Aged in crude oil at 25 °C", "Aged in crude oil at 50 °C", "Aged in crude oil at 75 °C", "Aged in crude oil at 110 °C", "Aged in crude oil at 150 °C"],
-    st: ["Pristine calcite is water-wet: a large hydrophilic sphere, a rough surface, and water sitting directly on the calcite. Its clusters are about 190 nm, close to the pore size, with medium spread and order (p = n = 0.6).", "After aging at 25 °C a thin oil film appears. Both spheres remain, and the crossover is high (10⁶ Hz), so the water clusters are only about 10 nm across.", "At 50 °C the surface shifts toward oil-loving. Water clusters sitting on the oil grow to about 100 nm and become more ordered (n = 0.7).", "At 75 °C the hydrophobic sphere grows at the expense of the hydrophilic one; clusters stay about 100 nm with a broad spread of sizes (p = 0.8).", "At 110 °C the hydrophilic sphere shrinks to a small remnant, and the dielectric response still shows clear hopping between clusters riding on the oil layer.", "At 150 °C only a hydrophobic sphere is left, close to crude oil itself. The surface is smooth and too little water remains for the cluster response at all."],
-    na: "Not listed here", alfdNote: "Clear response; values not listed here", noneNote: "No response, too little water", smoother: "Smoother with each step", kinds: ["hydrophobic", "hydrophilic"], radius: "R", pore: "Pore space", wall: "Calcite wall", water: "water", crude: "crude oil", dP: "δP, polar", dH: "δH, hydrogen bonding",
-    ctRead: "At {t} s the angle reads {a}°.", ctWW: "Measured at 1 s it would read {a1}°, and at 5 s only {a5}°: the number depends on timing, not just on the surface.", ctOW: "The oil-wet surface resists the water, so the angle holds near {a5}° for longer, but the porous surface still pulls the number down.", ctD: "On a non-porous surface the angle stays put, which is how contact angles are meant to work.", sec: "s",
-    rsBad: "That key does not work with these primes, because e shares a factor with φ = {phi}. Pick another e.", rsRead: "n = p × q = {n}, φ = {phi}, and the private key d = {d}, from the extended Euclidean algorithm. The letter {L} = {m} encrypts to c = {c}.", rsNaf: "In binary, e = {e} is {bin}, which needs {b} multiplies; recoded in NAF as ({naf}) it needs {z}.", rsDec: "Decrypting with d takes {s} squares and {u} multiplies and gives back {m}, the letter {L}.",
+    st: ["Pristine calcite is water-wet: a large hydrophilic sphere, a rough surface, and water sitting directly on the calcite. Its water network is less regular, with smaller p and n than in the oil-aged samples.", "After aging at 25 °C a thin oil film appears. Both spheres remain, and the crossover is high (10⁶ Hz), so the water clusters are only about 10 nm across.", "At 50 °C the surface shifts toward oil-loving. Water clusters sitting on the oil grow to about 100 nm and become more ordered (n = 0.7).", "At 75 °C the hydrophobic sphere grows at the expense of the hydrophilic one; clusters stay about 100 nm with a broad spread of sizes (p = 0.8).", "At 110 °C the hydrophilic sphere shrinks to a small remnant, and the dielectric response still shows clear hopping between clusters riding on the oil layer.", "At 150 °C only a hydrophobic sphere is left, close to crude oil itself. The surface is smooth and too little water remains for the cluster response at all."],
+    na: "Not listed here", wwPN: "Lower than in the oil-aged samples", alfdNote: "Clear response; values not listed here", noneNote: "No response, too little water", smoother: "Smoother with each step", kinds: ["hydrophobic", "hydrophilic"], radius: "R", sep: ", ", hz: " Hz", nm: " nm", pore: "Pore space", wall: "Calcite wall", water: "water", crude: "crude oil", dP: "δP, polar", dH: "δH, hydrogen bonding",
+    ctRead: "At {t} s the angle reads {a}°.", ctWW: "Measured at 1 s it would read {a1}°, and at 5 s only {a5}°: the number depends on timing, not just on the surface.", ctOW: "Above 90° the pores push the water back instead of pulling it in, so the drop does not soak in and the angle holds at {a5}°. That is the easy case; the trouble is water-wet and mixed surfaces.", ctD: "On a non-porous surface the angle stays put, which is how contact angles are meant to work.", sec: "s",
+    rsBad: "That key does not work with these primes, because e shares a factor with φ = {phi}. Pick another e.", rsRead: "n = p × q = {n}, φ = {phi}, and the private key d = {d}, from the extended Euclidean algorithm. The letter {L} = {m} encrypts to c = {c}.", rsNaf: "In binary, e = {e} is {bin}, which needs {b} multiplies; recoded in NAF as ({naf}) it needs only {z}, but each −1 digit multiplies by m⁻¹ mod n, which costs one extra modular inverse up front.", rsDec: "Decrypting with d takes {s} squares and {u} multiplies and gives back {m}, the letter {L}.",
     ops: ["square", "multiply, then square"], key: "Key register: bits of e", sq: "Square unit", mul: "Multiply unit", red: "Reduce mod n", res: "Result", step: "Step {k} of {t}", start: "Start" };
 
   // ---- Oil aging, start to finish ----
   var AGC = document.getElementById("ag-canvas");
   if (AGC && AGC.getContext) {
     var agx = AGC.getContext("2d"), agS = document.getElementById("ag-s"), agHsp = document.getElementById("ag-hsp");
-    var AG = [{ sph: [[16.1, 2.4, 0.6, 5.4, 0], [16.4, 8.1, 20.6, 7.6, 1]], d: [0.6, 0.6, 3, 190], oil: 0, rough: 1, cl: [14, 9] },
+    var AG = [{ sph: [[16.1, 2.4, 0.6, 5.4, 0], [16.4, 8.1, 20.6, 7.6, 1]], d: "ww", oil: 0, rough: 1, cl: [14, 9] },
               { sph: [[16.9, 0.7, 2.7, 4.8, 0], [16.8, 12.9, 14.5, 7.7, 1]], d: [0.7, 0.5, 6], oil: 0.2, rough: 0.8, cl: [13, 10] },
               { sph: [[16.3, 2.1, 2.1, 4.4, 0], [17.2, 11.2, 13.6, 7.3, 1]], d: [0.8, 0.7, 4], oil: 0.4, rough: 0.6, cl: [9, 20] },
               { sph: [[17, 4, 1.1, 6.9, 0], [15.8, 14.6, 11, 5.9, 1]], d: [0.8, 0.6, 4], oil: 0.6, rough: 0.45, cl: [9, 20] },
@@ -3642,7 +3655,7 @@ h1:focus { outline: none; }
       var sd = 17, n = s.cl[0], r0 = s.cl[1];
       for (var c = 0; c < n; c++) { sd = (sd * 16807) % 2147483647; var u = (sd % 1000) / 1000; sd = (sd * 16807) % 2147483647; var v = (sd % 1000) / 1000; var cx = 30 + (W - 60) * (c + 0.5) / n + (u - 0.5) * 30, r = r0 * (0.7 + 0.6 * v * (i >= 2 ? 1.2 : 0.6)), cy = (film > 0 ? top(cx) : base - amp * 0.3) - r * 0.75;
         agx.fillStyle = "rgba(127,178,230,0.8)"; agx.beginPath(); agx.arc(cx, cy, r, 0, 6.283); agx.fill(); agx.strokeStyle = "rgba(40,90,150,0.6)"; agx.lineWidth = 1; agx.stroke(); }
-      agx.fillStyle = ink; agx.font = "13px " + getComputedStyle(document.body).fontFamily; agx.direction = "ltr"; agx.textAlign = "left"; agx.fillText(LT6.pore, 14, 30); agx.fillText(LT6.wall, 14, H - 14);
+      agx.fillStyle = ink; agx.font = "13px " + getComputedStyle(document.body).fontFamily; var agRtl = document.documentElement.dir === "rtl"; agx.direction = agRtl ? "rtl" : "ltr"; agx.textAlign = agRtl ? "right" : "left"; agx.fillText(LT6.pore, agRtl ? W - 14 : 14, 30); agx.fillText(LT6.wall, agRtl ? W - 14 : 14, H - 14);
       labClear(agHsp);
       var L = 60, R = 500, T = 20, B = 330, sx = (R - L) / 20, sy = (B - T) / 45;
       function X(p) { return L + p * sx; } function Y(h) { return B - h * sy; }
@@ -3655,10 +3668,10 @@ h1:focus { outline: none; }
       agHsp.appendChild(sv("circle", { cx: X(16), cy: Y(42.3), r: 6, fill: "#7FB2E6", stroke: ink })); svgTxt(agHsp, X(16) - 10, Y(42.3) + 4, LT6.water, { "text-anchor": "end", fill: ink, "font-size": "11" });
       s.sph.forEach(function (q) { var col = q[4] ? "#5B8CFF" : "#F2B84B"; gg.appendChild(sv("ellipse", { cx: X(q[1]), cy: Y(q[2]), rx: q[3] * sx, ry: q[3] * sy, fill: col, "fill-opacity": "0.35", stroke: col, "stroke-width": 2 })); gg.appendChild(sv("circle", { cx: X(q[1]), cy: Y(q[2]), r: 3, fill: col })); });
       var d = s.d, pT, nT, cT;
-      if (d === "alfd") { pT = nT = LT6.na; cT = LT6.alfdNote; } else if (d === "none") { pT = nT = cT = LT6.noneNote; }
-      else { pT = d[0].toFixed(1); nT = d[1].toFixed(1); var fc = Math.pow(10, d[2]), xi = d[3] || Math.sqrt(2 * 5.4e-11 / fc) * 1e9; cT = "10" + "⁰¹²³⁴⁵⁶⁷⁸⁹"[d[2]] + " Hz, ξc ≈ " + Math.round(xi) + " nm"; }
+      if (d === "ww") { pT = nT = LT6.wwPN; cT = LT6.na; } else if (d === "alfd") { pT = nT = LT6.na; cT = LT6.alfdNote; } else if (d === "none") { pT = nT = cT = LT6.noneNote; }
+      else { pT = d[0].toFixed(1); nT = d[1].toFixed(1); var fc = Math.pow(10, d[2]), xi = d[3] || Math.sqrt(2 * 5.4e-11 / fc) * 1e9; cT = "10" + "⁰¹²³⁴⁵⁶⁷⁸⁹"[d[2]] + LT6.hz + LT6.sep + "ξc ≈ " + Math.round(xi) + LT6.nm; }
       document.getElementById("ag-p").textContent = pT; document.getElementById("ag-n").textContent = nT; document.getElementById("ag-c").textContent = cT;
-      document.getElementById("ag-h").textContent = s.sph.map(function (q) { return LT6.kinds[q[4]] + " " + LT6.radius + " = " + q[3]; }).join(", ");
+      document.getElementById("ag-h").textContent = s.sph.map(function (q) { return LT6.kinds[q[4]] + " " + LT6.radius + " = " + q[3]; }).join(LT6.sep);
       document.getElementById("ag-r").textContent = i === 0 ? "Ra 9.2 nm" : i === 5 ? "Ra 0.5 nm" : LT6.smoother;
       document.getElementById("ag-read").textContent = LT6.st[i];
     }
@@ -3670,7 +3683,7 @@ h1:focus { outline: none; }
   var CTS = document.getElementById("ct-svg");
   if (CTS) {
     var ctSam = 0, ctDense = false, ctT = document.getElementById("ct-t"), ctAnim = 0;
-    var CT0 = [38, 110], CTK = [0.3, 0.04];
+    var CT0 = [38, 110], CTK = [0.3, 0];
     function ctCap(th, V) { var c = Math.cos(th); return Math.pow(3 * V / (Math.PI * (2 - 3 * c + c * c * c)), 1 / 3); }
     function ctAngle(t) {
       var th0 = CT0[ctSam] * Math.PI / 180, V0 = 4 / 3 * Math.PI * Math.pow(55, 3), R0 = ctCap(th0, V0), a = R0 * Math.sin(th0), k = ctDense ? 0 : CTK[ctSam];
@@ -3777,7 +3790,7 @@ h1:focus { outline: none; }
       pfx.clearRect(0, 0, W, H);
       pfx.fillStyle = dark ? "rgba(127,178,230,0.16)" : "rgba(127,178,230,0.28)"; pfx.fillRect(0, 70, W, H - 70);
       pfx.fillStyle = dark ? "rgba(227,194,106,0.12)" : "rgba(227,194,106,0.22)"; pfx.fillRect(0, 0, W, 70);
-      pfx.fillStyle = labCss("--muted"); pfx.font = "12px " + getComputedStyle(document.body).fontFamily; pfx.direction = "ltr"; pfx.textAlign = "left"; pfx.fillText(LT7.skim, 12, 20);
+      var pfRtl = document.documentElement.dir === "rtl"; pfx.fillStyle = labCss("--muted"); pfx.font = "12px " + getComputedStyle(document.body).fontFamily; pfx.direction = pfRtl ? "rtl" : "ltr"; pfx.textAlign = pfRtl ? "right" : "left"; pfx.fillText(LT7.skim, pfRtl ? W - 12 : 12, 20);
       pfDrop.forEach(function (d) {
         if (d.r < 1) return;
         pfx.fillStyle = "rgba(227,194,106,0.85)"; pfx.beginPath(); pfx.arc(d.x, d.y, d.r, 0, 6.283); pfx.fill();
@@ -3793,9 +3806,9 @@ h1:focus { outline: none; }
       });
     }
     function pfSay() {
-      var c = Math.round(pfCov() * 100), n = pfMol.filter(function (m) { return m.on >= 0; }).length;
+      var c = Math.floor(pfCov() * 100), n = pfMol.filter(function (m) { return m.on >= 0; }).length;
       document.getElementById("pf-n-out").textContent = LT7.pfN.replace("{v}", c);
-      document.getElementById("pf-read").textContent = pfPhase === 2 ? pfResult : (pfJam() ? LT7.pfJam : LT7.pfFluid).replace("{c}", c) + " " + LT7.pfCap.replace("{n}", n).replace("{t}", pfMol.length);
+      var pfR2 = document.getElementById("pf-read"), pfTx = pfPhase === 2 ? pfResult : (pfJam() ? LT7.pfJam : LT7.pfFluid).replace("{c}", c) + " " + LT7.pfCap.replace("{n}", n).replace("{t}", pfMol.length); if (pfR2.textContent !== pfTx) pfR2.textContent = pfTx;
     }
     function pfLoop(now) {
       var dt = pfLast ? Math.min(60, now - pfLast) : 16; pfLast = now;
@@ -3840,14 +3853,14 @@ h1:focus { outline: none; }
       cox.fillStyle = dark ? "#9AA4AA" : "#6B767C"; cox.fillRect(356, 70, 8, 330); cox.fillRect(180, 394, 360, 8);
       var pv = 0; coD.forEach(function (d) { if (d.st === 2) pv += d.r * d.r; }); if (pv) { var A = pv * Math.PI, rx = Math.min(330, Math.sqrt(A * 8 / Math.PI)), ry = 2 * A / (Math.PI * rx); cox.fillStyle = "rgba(105,194,143,0.85)"; cox.beginPath(); cox.ellipse(360, 70, rx, Math.max(3, ry), 0, 0, Math.PI); cox.fill(); }
       coD.forEach(function (d) { if (d.st === 2) return; cox.fillStyle = "rgba(105,194,143,0.9)"; cox.beginPath(); cox.arc(d.x, d.y, d.r, 0, 6.283); cox.fill(); if (coMode === 1) { cox.strokeStyle = "#8A9BA0"; cox.lineWidth = 2; cox.setLineDash([2, 2]); cox.stroke(); cox.setLineDash([]); } });
-      cox.direction = "ltr"; cox.textAlign = "left"; cox.font = "13px " + fnt; cox.fillStyle = "#EDE6DC"; cox.fillText(LT7.cap, 12, 40);
-      cox.fillStyle = labCss("--ink"); cox.fillText(LT7.form, 12, H - 12); cox.textAlign = "left"; cox.fillText(LT7.well, 372, 385);
+      var coRtl = document.documentElement.dir === "rtl"; cox.direction = coRtl ? "rtl" : "ltr"; cox.textAlign = coRtl ? "right" : "left"; cox.font = "13px " + fnt; cox.fillStyle = "#EDE6DC"; cox.fillText(LT7.cap, coRtl ? W - 12 : 12, 40);
+      cox.fillStyle = labCss("--ink"); cox.fillText(LT7.form, coRtl ? W - 12 : 12, H - 12); cox.textAlign = coRtl ? "right" : "left"; cox.fillText(LT7.well, coRtl ? 348 : 372, 385);
     }
     function coSay() {
       var rd = document.getElementById("co-read");
       if (!coK) { rd.textContent = LT7.coIdle; return; }
       if (!coDone) { rd.textContent = LT7.coRun.replace("{k}", coK); return; }
-      var vt = 0, vp = 0, rs = 0; coD.forEach(function (d) { var v = d.r * d.r; if (d.st === 1) vt += v; else vp += v; rs = Math.max(rs, d.r); });
+      var vt = 0, vp = 0, rs = 0; coD.forEach(function (d) { var v = d.r * d.r * d.r; if (d.st === 1) vt += v; else vp += v; rs = Math.max(rs, d.r); });
       var tot = vt + vp || 1, t = Math.round(vt / tot * 100);
       rd.textContent = LT7.coDone.replace("{t}", t).replace("{p}", 100 - t).replace("{r}", (rs / 4).toFixed(1)) + " " + (coMode ? LT7.coWrap : LT7.coBare);
     }
@@ -3865,10 +3878,10 @@ h1:focus { outline: none; }
   }
 
   var LT8 = { bits: "{n} bits", rnRead: "A {n}-bit register repeats every {p} ticks. Over one full period it gives {o} ones and {z} zeros. Longest run of the same bit: {r}. The plot shows {k} distinct points.", rnTick: "Tick {t}: output bit {b}.", taps: "Feedback taps", out: "Output",
-    zA: "{v} per 100 ticks", zZ: ["Off", "Light", "Moderate", "Strict", "Very strict"], zRun: "Running: tick {t} of 200.", zRead: "Survivability {s}%: on average {s}% of devices kept working. Checking cost: {c}% of each request's time. The best balance for this attack rate is near {b}% strictness.",
+    zA: "{v} per 100 ticks", zZ: ["Off", "Light", "Moderate", "Strict", "Very strict"], zRun: "Running: tick {t} of 200.", zRead: "Survivability {s}%: on average {s}% of devices kept working. Checking cost: {c}% of each request's time. In this toy model, the best balance for this attack rate is near {b}% strictness.",
     zX: "Strictness of checks, %", zS: "Survivability", zC: "Checking cost", zBest: "best balance",
     ms: "m/s", wdRead: "At {v} m/s the turbine makes {p} MW. The rotor turns at {w}% of synchronous speed (slip {s}), so the stator sends {ps} MW to the grid and the rotor {rd} {pr} MW.", wdOut: "also sends", wdIn: "draws", wdSync: "At {v} m/s the turbine makes {p} MW. The rotor turns at {w}% of synchronous speed, so almost all of it goes out through the stator and the rotor barely exchanges any power.", wdStop: "Below cut-in at {v} m/s: the turbine waits.", wdCut: "Above 25 m/s the turbine shuts down to protect itself.", wdPitch: " Blades are pitched {b}° to hold rated power.",
-    wdWind: "Wind", wdGen: "DFIG", wdStator: "Stator", wdRotor: "Rotor", wdConv: "Converter", wdGrid: "Grid", wdX: "Wind speed, m/s", wdY: "Power, MW", rated: "rated 1.5 MW" };
+    wdWind: "Wind", wdGen: "DFIG", wdStator: "Stator", wdRotor: "Rotor", wdConv: "Converter", wdGrid: "Grid", wdX: "Wind speed, m/s", wdY: "Power, MW", rated: "rated 1.5 MW", mw: "MW" };
 
   // ---- Shift-register random number generator ----
   var RNS = document.getElementById("rn-svg"), RNC = document.getElementById("rn-canvas");
@@ -3911,7 +3924,8 @@ h1:focus { outline: none; }
   if (ZTC && ZTC.getContext && ZTS) {
     var ztx = ZTC.getContext("2d"), ztA = document.getElementById("zt-a"), ztZ = document.getElementById("zt-z"), ztN = [], ztE = [], ztAdj = [], ztSt = [], ztT = 0, ztRun = false, ztLast = 0, ztSurv = 0, ztCurve = null, ztSeed = 1;
     function ztR() { ztSeed = (ztSeed * 16807) % 2147483647; return (ztSeed - 1) / 2147483646; }
-    function ztBuild() { ztSeed = 7; ztN = []; for (var i = 0; i < 44; i++) ztN.push([30 + ztR() * 460, 25 + ztR() * 270]); ztAdj = ztN.map(function () { return []; }); ztE = [];
+    function ztSeedSet(v) { ztSeed = v; for (var w = 0; w < 6; w++) ztR(); }
+    function ztBuild() { ztSeedSet(7); ztN = []; for (var i = 0; i < 44; i++) ztN.push([30 + ztR() * 460, 25 + ztR() * 270]); ztAdj = ztN.map(function () { return []; }); ztE = [];
       for (var a = 0; a < ztN.length; a++) for (var b = a + 1; b < ztN.length; b++) if (Math.hypot(ztN[a][0] - ztN[b][0], ztN[a][1] - ztN[b][1]) < 95) { ztE.push([a, b]); ztAdj[a].push(b); ztAdj[b].push(a); } }
     function ztParams(z, ar) { var zz = z / 100; return { att: ar / 100, blk: 0.7 * zz, sp: 0.07 * Math.pow(1 - zz, 1.5), det: 0.04 + 0.3 * zz, cost: 2 + 38 * zz * zz }; }
     function ztTick(st, P) {
@@ -3920,7 +3934,7 @@ h1:focus { outline: none; }
       for (var i = 0; i < st.length; i++) if (st[i] === 1) { ztAdj[i].forEach(function (j) { if (st[j] !== 1 && ztR() < P.sp) nx[j] = 1; }); if (ztR() < P.det) nx[i] = 2; }
       return nx;
     }
-    function ztSim(z, ar, runs) { var tot = 0, P = ztParams(z, ar); for (var r = 0; r < runs; r++) { ztSeed = 1000 + r * 31 + z; var st = ztN.map(function () { return 0; }), ok = 0; for (var t = 0; t < 200; t++) { st = ztTick(st, P); ok += st.filter(function (v) { return v !== 1; }).length / st.length; } tot += ok / 200; } return tot / runs; }
+    function ztSim(z, ar, runs) { var tot = 0, P = ztParams(z, ar); for (var r = 0; r < runs; r++) { ztSeedSet(1000 + r * 31 + z); var st = ztN.map(function () { return 0; }), ok = 0; for (var t = 0; t < 200; t++) { st = ztTick(st, P); ok += st.filter(function (v) { return v !== 1; }).length / st.length; } tot += ok / 200; } return tot / runs; }
     function ztCurveCalc() { var ar = +ztA.value, pts = []; for (var z = 0; z <= 100; z += 10) { var s = ztSim(z, ar, 8), c = ztParams(z, ar).cost; pts.push([z, s, c, s - c / 100 * 0.9]); } var best = pts.reduce(function (m, p) { return p[3] > m[3] ? p : m; }); ztCurve = { pts: pts, best: best[0] }; }
     function ztDrawNet() {
       var dark = document.documentElement.getAttribute("data-theme") !== "light", line = labCss("--line"); ztx.clearRect(0, 0, ZTC.width, ZTC.height);
@@ -3950,8 +3964,8 @@ h1:focus { outline: none; }
       if (ztRun && ZTC.offsetParent && now - ztLast > 60) { ztLast = now; var P = ztParams(+ztZ.value, +ztA.value); ztSt = ztTick(ztSt, P); ztSurv += ztSt.filter(function (v) { return v !== 1; }).length / ztSt.length; ztT++; if (ztT >= 200) ztRun = false; ztDrawNet(); ztSay(); }
       requestAnimationFrame(ztLoop);
     }
-    function ztStart() { ztSeed = 4242; ztSt = ztN.map(function () { return 0; }); ztT = 0; ztSurv = 0; ztRun = true; if (labReduce) { var P = ztParams(+ztZ.value, +ztA.value); while (ztT < 200) { ztSt = ztTick(ztSt, P); ztSurv += ztSt.filter(function (v) { return v !== 1; }).length / ztSt.length; ztT++; } ztRun = false; ztDrawNet(); ztSay(); } }
-    ztA.addEventListener("input", function () { ztT = 0; ztRun = false; ztAll(); });
+    function ztStart() { ztSeedSet(4242); ztSt = ztN.map(function () { return 0; }); ztT = 0; ztSurv = 0; ztRun = true; if (labReduce) { var P = ztParams(+ztZ.value, +ztA.value); while (ztT < 200) { ztSt = ztTick(ztSt, P); ztSurv += ztSt.filter(function (v) { return v !== 1; }).length / ztSt.length; ztT++; } ztRun = false; ztDrawNet(); ztSay(); } }
+    var ztDeb = 0; ztA.addEventListener("input", function () { ztT = 0; ztRun = false; document.getElementById("zt-a-out").textContent = LT8.zA.replace("{v}", ztA.value); clearTimeout(ztDeb); ztDeb = setTimeout(ztAll, 150); });
     ztZ.addEventListener("input", function () { ztT = 0; ztRun = false; ztDrawCurve(); ztSay(); });
     document.getElementById("zt-go").addEventListener("click", ztStart);
     labLazy(ZTC, function () { ztBuild(); ztSt = ztN.map(function () { return 0; }); ztDrawNet(); ztAll(); requestAnimationFrame(ztLoop); });
@@ -3985,9 +3999,9 @@ h1:focus { outline: none; }
       WDS.appendChild(sv("line", { x1: cx + 6, y1: cy, x2: 150, y2: cy, stroke: line, "stroke-width": 3 }));
       if (o.Pm) {
         var w1 = 1.5 + 5 * o.Ps / 1.6e6, w2 = 1.5 + 5 * Math.abs(o.Pr) / 1.6e6;
-        wdArrow(240, 85, 418, 85, w1, teal); svgTxt(WDS, 330, 78, LT8.wdStator + " " + (o.Ps / 1e6).toFixed(2) + " MW", { "text-anchor": "middle", fill: ink, "font-size": "11" });
+        wdArrow(240, 85, 418, 85, w1, teal); svgTxt(WDS, 330, 78, LT8.wdStator + " " + (o.Ps / 1e6).toFixed(2) + " " + LT8.mw, { "text-anchor": "middle", fill: ink, "font-size": "11" });
         if (Math.abs(o.Pr) >= 1e4) { if (o.Pr > 0) { wdArrow(195, 120, 195, 190, w2, amber); wdArrow(195, 192, 268, 192, w2, amber); wdArrow(370, 192, 460, 192, w2, amber); wdArrow(460, 192, 460, 122, w2, amber); } else { wdArrow(460, 122, 460, 192, w2, amber); wdArrow(460, 192, 372, 192, w2, amber); wdArrow(268, 192, 195, 192, w2, amber); wdArrow(195, 190, 195, 122, w2, amber); } }
-        svgTxt(WDS, 195, 240, LT8.wdRotor + " " + (Math.abs(o.Pr) < 1e4 ? "0.00" : (o.Pr / 1e6).toFixed(2)) + " MW", { fill: ink, "font-size": "11" });
+        svgTxt(WDS, 195, 240, LT8.wdRotor + " " + (Math.abs(o.Pr) < 1e4 ? "0.00" : (o.Pr < 0 ? "−" : "+") + Math.abs(o.Pr / 1e6).toFixed(2)) + " " + LT8.mw, { fill: ink, "font-size": "11" });
       }
       var L = 50, R = 500, T = 15, B = 180; labClear(WDC);
       function X(u) { return L + (u - 0) / 26 * (R - L); } function Y(p) { return B - p / 1.7e6 * (B - T); }
@@ -3999,8 +4013,8 @@ h1:focus { outline: none; }
       WDC.appendChild(sv("circle", { cx: X(v), cy: Y(o.Pm || 0), r: 6, fill: amber, stroke: ink }));
       var rd = document.getElementById("wd-read");
       if (o.stop) rd.textContent = LT8.wdStop.replace("{v}", v); else if (o.cut) rd.textContent = LT8.wdCut;
-      else if (Math.abs(o.Pr) < 1e4) rd.textContent = LT8.wdSync.replace("{v}", v).replace("{p}", (o.Pm / 1e6).toFixed(2)).replace("{w}", Math.round(o.n / WNS * 100));
-      else rd.textContent = LT8.wdRead.replace("{v}", v).replace("{p}", (o.Pm / 1e6).toFixed(2)).replace("{w}", Math.round(o.n / WNS * 100)).replace("{s}", o.s.toFixed(2)).replace("{ps}", (o.Ps / 1e6).toFixed(2)).replace("{rd}", o.Pr >= 0 ? LT8.wdOut : LT8.wdIn).replace("{pr}", Math.abs(o.Pr / 1e6).toFixed(2)) + (o.b > 0.05 ? LT8.wdPitch.replace("{b}", o.b.toFixed(1)) : "");
+      else if (Math.abs(o.s) < 0.03) rd.textContent = LT8.wdSync.replace("{v}", v).replace("{p}", (o.Pm / 1e6).toFixed(2)).replace("{w}", Math.round(o.n / WNS * 100));
+      else rd.textContent = LT8.wdRead.replace("{v}", v).replace("{p}", (o.Pm / 1e6).toFixed(2)).replace("{w}", Math.round(o.n / WNS * 100)).replace("{s}", o.s.toFixed(2).replace("-", "−")).replace("{ps}", (o.Ps / 1e6).toFixed(2)).replace("{rd}", o.Pr >= 0 ? LT8.wdOut : LT8.wdIn).replace("{pr}", Math.abs(o.Pr / 1e6).toFixed(2)) + (o.b > 0.05 ? LT8.wdPitch.replace("{b}", o.b.toFixed(1)) : "");
       wdOm = o.om || 0;
     }
     function wdLoop(now) { var dt = wdLastT ? Math.min(60, now - wdLastT) : 16; wdLastT = now; if (wdVis && WDS.offsetParent && !labReduce && wdOm) { wdAng = (wdAng + wdOm * dt / 1000 * 57.3) % 360; var g = WDS.querySelector("g[transform]"); if (g) g.setAttribute("transform", "rotate(" + wdAng.toFixed(1) + " 70 95)"); } requestAnimationFrame(wdLoop); }
@@ -4010,6 +4024,8 @@ h1:focus { outline: none; }
     document.getElementById("theme-btn").addEventListener("click", function () { setTimeout(wdDraw, 30); });
   }
 
+
+  (function () { var m = document.getElementById("rs-menu"); if (!m) return; m.addEventListener("click", function (e) { var b = e.target.closest("[data-go]"); if (!b) return; var t = document.getElementById(b.getAttribute("data-go")); if (!t) return; function to(beh) { window.scrollTo({ top: t.getBoundingClientRect().top + window.pageYOffset - 80, behavior: beh }); } to(labReduce ? "auto" : "smooth"); setTimeout(function () { to("auto"); }, 900); setTimeout(function () { to("auto"); }, 1600); var h = t.querySelector("h2"); if (h) { h.setAttribute("tabindex", "-1"); h.focus({ preventScroll: true }); } }); })();
   // ---- Guided research tour ----
   var LT9 = { of: "Stop {k} of {t}", done: "Finish", stops: [
     ["method", "The question", "How is water arranged inside pores too small to see? I answer it by sending a gentle electric field through the powder and reading the echo."],
@@ -4029,16 +4045,16 @@ h1:focus { outline: none; }
       if (on) on.classList.remove("tour-on"); var tgt = sec.querySelector(".wrap") || sec; tgt.classList.add("tour-on"); on = tgt;
       document.getElementById("tour-k").textContent = LT9.of.replace("{k}", k + 1).replace("{t}", LT9.stops.length);
       document.getElementById("tour-h").textContent = st[1]; document.getElementById("tour-t").textContent = st[2];
-      prev.disabled = k === 0; next.textContent = k === LT9.stops.length - 1 ? LT9.done : next.getAttribute("data-next");
-      var y = sec.getBoundingClientRect().top + window.pageYOffset - 84; window.scrollTo({ top: y, behavior: labReduce ? "auto" : "smooth" });
+      if (k === 0 && document.activeElement === prev) next.focus(); prev.disabled = k === 0; next.textContent = k === LT9.stops.length - 1 ? LT9.done : next.getAttribute("data-next");
+      function to(beh) { var v = sec.querySelector(".lab-wide, .demo, .method-grid, .film, .pore") || sec; var room = window.innerHeight - bar.offsetHeight - 90, vh = v.getBoundingClientRect().height, off = vh < room ? 74 + Math.max(0, (room - vh) / 2) : 74; window.scrollTo({ top: v.getBoundingClientRect().top + window.pageYOffset - off, behavior: beh }); } to(labReduce ? "auto" : "smooth"); setTimeout(function () { if (LT9.stops[k][0] === st[0]) to("auto"); }, 900);
     }
-    function end() { bar.hidden = true; if (on) on.classList.remove("tour-on"); on = null; btn.focus(); }
+    function end() { bar.hidden = true; document.body.classList.remove("touring"); if (on) on.classList.remove("tour-on"); on = null; btn.focus(); }
     next.setAttribute("data-next", next.textContent);
-    btn.addEventListener("click", function () { bar.hidden = false; go(0); next.focus(); });
+    btn.addEventListener("click", function () { bar.hidden = false; document.body.classList.add("touring"); go(0); next.focus(); });
     prev.addEventListener("click", function () { go(k - 1); });
     next.addEventListener("click", function () { if (k === LT9.stops.length - 1) end(); else go(k + 1); });
     document.getElementById("tour-x").addEventListener("click", end);
-    document.addEventListener("keydown", function (e) { if (bar.hidden) return; if (e.key === "Escape") end(); });
+    document.addEventListener("keydown", function (e) { if (bar.hidden || e.defaultPrevented) return; var q = document.getElementById("qs"); if (q && !q.hidden) return; if (e.key === "Escape") end(); });
     window.addEventListener("hashchange", function () { if (!bar.hidden && location.hash !== "#research") end(); });
   })();
   show();
@@ -4054,7 +4070,7 @@ h1:focus { outline: none; }
   var pb = document.getElementById("plain-btn"), rv = document.getElementById("view-research");
   if (pb && rv) pb.addEventListener("click", function () {
     var on = !rv.classList.contains("plainmode");
-    rv.classList.toggle("plainmode", on); pb.setAttribute("aria-pressed", on ? "true" : "false");
+    rv.classList.toggle("plainmode", on);
     pb.textContent = on ? "Show the scientific version" : "Explain it simply";
   });
 
@@ -4154,7 +4170,7 @@ h1:focus { outline: none; }
       if (visible) {
         if (!drag && !reduce) yaw += 0.0025;
         if (running && t - last > 260) { step(); last = t; }
-        draw();
+        if (!reduce || running || drag) draw();
       }
       requestAnimationFrame(loop);
     }
