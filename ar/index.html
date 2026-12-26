@@ -503,6 +503,12 @@ h1:focus { outline: none; }
 [data-theme="light"] .hero::before { opacity: 0.3; }
 @keyframes filmshift { 0% { background-position: 100% 0%; } 50% { background-position: 40% 40%; } 100% { background-position: 0% 100%; } }
 @media (prefers-reduced-motion: reduce) { .hero::before { animation: none; } }
+/* research tour */
+.tour { position: fixed; right: 50%; transform: translateX(50%); bottom: 16px; z-index: 60; width: min(720px, calc(100% - 24px)); background: var(--surface); border: 1px solid var(--teal); border-radius: 10px; padding: 0.9rem 1.2rem; box-shadow: 0 10px 30px rgba(0,0,0,0.35); }
+.tour[hidden] { display: none; }
+.tour p { margin: 0 0 0.5rem; }
+.tour-h { font-weight: 700; font-size: 1.05rem; }
+.tour-on { outline: 2px solid var(--teal); outline-offset: 8px; border-radius: 8px; }
 /* plain-language switch */
 .plain { display: none; }
 .plainmode .plain { display: block; }
@@ -544,6 +550,13 @@ h1:focus { outline: none; }
 /* @noflip */ #mi-plot, #pk-svg { direction: ltr; }
 #mi-plot, #pk-svg { width: 100%; height: auto; background: var(--bg); border: 1px solid var(--line); }
 #mi-plot text { font-family: var(--mono); font-size: 11px; fill: var(--muted); }
+/* @noflip */ #rn-svg, #zt-svg, #wd-svg, #wd-curve { direction: ltr; }
+#rn-svg, #zt-svg, #wd-svg, #wd-curve { width: 100%; height: auto; background: var(--bg); border: 1px solid var(--line); }
+#rn-svg text, #zt-svg text, #wd-svg text, #wd-curve text { font-family: var(--mono); font-size: 11px; fill: var(--muted); }
+#rn-canvas, #zt-canvas { width: 100%; height: auto; display: block; background: var(--bg); border: 1px solid var(--line); margin-top: 0.6rem; }
+#pf-canvas, #co-canvas { width: 100%; height: auto; display: block; background: var(--bg); border: 1px solid var(--line); }
+.demo-row { display: flex; flex-wrap: wrap; gap: 1rem 1.6rem; align-items: flex-end; margin: 1rem 0 0.6rem; }
+.demo-row .demo-ctl { flex: 1 1 280px; }
 #ag-canvas { width: 100%; height: auto; display: block; background: var(--bg); border: 1px solid var(--line); }
 /* @noflip */ #ag-hsp, #ct-svg, #rs-svg { direction: ltr; }
 #ag-hsp, #ct-svg, #rs-svg { width: 100%; height: auto; background: var(--bg); border: 1px solid var(--line); }
@@ -875,7 +888,7 @@ html[lang="ar"] .site-head .nav.end { -webkit-mask-image: none; mask-image: none
       <h1>البحث</h1><h2 class="sr-only">محاور البحث</h2>
       <p class="lede measure sci">أدرس كيف تتصرف المواد عند الواجهات، وأبتكر الطرق التي تكشف ذلك. يمتد عملي من الجسيمات النانوية والمواد المسامية إلى أجهزة أشباه الموصلات والعتاد الآمن، وأثمر أوراقاً بحثية واختراعين مُفصَحاً عنهما ومشاريع ريادية.</p>
       <p class="lede measure plain">أبحث فيما يحدث حيث تتلامس مادتان، وأبتكر طرقاً جديدة لقياسه. وقد أثمر هذا العمل أوراقاً منشورة، واختراعين قُدّم الإفصاح عنهما إلى كورنيل، ومشاريع ريادية جديدة.</p>
-      <div class="btn-row"><a class="btn ghost" href="https://scholar.google.com/citations?user=Laf-2dgAAAAJ&hl=en">الملف في جوجل سكولار</a><button class="btn ghost" type="button" id="plain-btn" aria-pressed="false">اشرحها ببساطة</button></div>
+      <div class="btn-row"><a class="btn ghost" href="https://scholar.google.com/citations?user=Laf-2dgAAAAJ&hl=en">الملف في جوجل سكولار</a><button class="btn ghost" type="button" id="plain-btn" aria-pressed="false">اشرحها ببساطة</button><button class="btn" type="button" id="tour-btn">خذ جولة في دقيقتين</button></div>
     </div>
   </div>
 
@@ -920,12 +933,19 @@ html[lang="ar"] .site-head .nav.end { -webkit-mask-image: none; mask-image: none
     </div>
   </section>
 
+  <div class="tour" id="tour" role="region" aria-label="جولة في البحث" hidden>
+    <p class="label t" id="tour-k"></p>
+    <p class="tour-h" id="tour-h"></p>
+    <p id="tour-t"></p>
+    <div class="chips"><button class="chip" type="button" id="tour-prev">رجوع</button><button class="chip" type="button" id="tour-next">التالي</button><button class="chip" type="button" id="tour-x">إنهاء الجولة</button></div>
+  </div>
   <section id="method">
     <div class="wrap stack" style="gap:1.6rem">
       <div class="stack">
         <p class="label t">جرّبها: طريقتي</p>
         <h2>من مجال كهربائي إلى حجم عناقيد الماء.</h2>
-        <p class="muted measure">هكذا يقرأ عملي في العزل الكهربائي باطن الصخر المسامي. جهد متناوب صغير عبر العينة يجعل البروتونات تقفز خلال الماء المحتجز في مسامها. المجالات البطيئة تسمح لها بالقفز بين عناقيد الماء، أما السريعة فلا تسمح إلا بالقفز داخل عنقود واحد. والتردد الذي يحدث عنده هذا التحول، أي تردد التقاطع، يعطي حجم العنقود. تابع اللوحات الأربع، وغيّر العينة والرطوبة والتردد.</p>
+        <p class="muted measure sci">هكذا يقرأ عملي في العزل الكهربائي باطن الصخر المسامي. جهد متناوب صغير عبر العينة يجعل البروتونات تقفز خلال الماء المحتجز في مسامها. المجالات البطيئة تسمح لها بالقفز بين عناقيد الماء، أما السريعة فلا تسمح إلا بالقفز داخل عنقود واحد. والتردد الذي يحدث عنده هذا التحول، أي تردد التقاطع، يعطي حجم العنقود. تابع اللوحات الأربع، وغيّر العينة والرطوبة والتردد.</p>
+        <p class="plain measure">نطبق جهداً صغيراً متغيراً على المسحوق ونصغي إلى كيف يجيب الماء بداخله. وطريقة إجابته تخبرنا بحجم تكتلات الماء دون أن نفتح شيئاً.</p>
       </div>
       <div class="lab-wide">
         <div class="lab-ctl">
@@ -976,7 +996,8 @@ html[lang="ar"] .site-head .nav.end { -webkit-mask-image: none; mask-image: none
       <div class="stack">
         <p class="label t">جرّبها: طريقتي</p>
         <h2>تكبير داخل عنقود ماء: كيف ينتقل البروتون.</h2>
-        <p class="muted measure">داخل كل عنقود ماء تنتقل الشحنة بالتتابع. يقفز بروتون إضافي إلى جزيء الماء التالي، فيمرر هذا الجزيء أحد بروتوناته إلى ما بعده، وهكذا على طول سلسلة الروابط الهيدروجينية. كل بروتون يتحرك جزءاً من النانومتر فقط، لكن الشحنة تعبر العنقود بسرعة. الشبكة المنتظمة (قيمة n عالية في قياساتي) تمنح التتابع مساراً متصلاً، أما غير المنتظمة فتقطعه. غيّر الانتظام وشاهد.</p>
+        <p class="muted measure sci">داخل كل عنقود ماء تنتقل الشحنة بالتتابع. يقفز بروتون إضافي إلى جزيء الماء التالي، فيمرر هذا الجزيء أحد بروتوناته إلى ما بعده، وهكذا على طول سلسلة الروابط الهيدروجينية. كل بروتون يتحرك جزءاً من النانومتر فقط، لكن الشحنة تعبر العنقود بسرعة. الشبكة المنتظمة (قيمة n عالية في قياساتي) تمنح التتابع مساراً متصلاً، أما غير المنتظمة فتقطعه. غيّر الانتظام وشاهد.</p>
+        <p class="plain measure">الشحنة الكهربائية في الماء لا تنقلها جزيئة واحدة تسبح عبره، بل تُمرَّر من يد إلى يد على سلسلة من الجزيئات، كسلسلة نقل الدلاء. اقطع السلسلة فتتوقف الشحنة.</p>
       </div>
       <div class="pore">
         <div class="pore-card"><canvas id="gr-canvas" width="720" height="420" role="img" aria-label="شبكة من جزيئات الماء تربطها روابط هيدروجينية، مع بروتون إضافي ينتقل من جزيء إلى جزيء"></canvas></div>
@@ -996,7 +1017,8 @@ html[lang="ar"] .site-head .nav.end { -webkit-mask-image: none; mask-image: none
       <div class="stack">
         <p class="label t">جرّبها: طريقتي</p>
         <h2>من المسحوق والمذيبات إلى كرات هانسن.</h2>
-        <p class="muted measure">هكذا أقيس ما إذا كان السطح يحب الماء أم النفط. يُرجّ المسحوق في صف من المذيبات، لكل منها بصمة هانسن معروفة. ثم يدوّرها جهاز الطرد المركزي LUMiSizer بينما يمر الضوء خلالها، فيتضح أي المعلقات تبقى معكّرة وأيها يترسب بسرعة. والمذيبات التي تُبقي الجسيمات منتشرة هي الجيدة، وأصغر كرة تحتويها في فضاء هانسن هي بصمة السطح. شغّل التجربة، أو تنقّل بين خطواتها.</p>
+        <p class="muted measure sci">هكذا أقيس ما إذا كان السطح يحب الماء أم النفط. يُرجّ المسحوق في صف من المذيبات، لكل منها بصمة هانسن معروفة. ثم يدوّرها جهاز الطرد المركزي LUMiSizer بينما يمر الضوء خلالها، فيتضح أي المعلقات تبقى معكّرة وأيها يترسب بسرعة. والمذيبات التي تُبقي الجسيمات منتشرة هي الجيدة، وأصغر كرة تحتويها في فضاء هانسن هي بصمة السطح. شغّل التجربة، أو تنقّل بين خطواتها.</p>
+        <p class="plain measure">رُجّ المسحوق في 16 سائلاً مختلفاً ثم أدِرها بسرعة. السوائل التي تبقيه معلقاً هي التي يحبها سطحه. ورسمها يُظهر هل يفضل السطح الماء أم الزيت.</p>
       </div>
       <div class="lab-wide">
         <div class="lab-ctl">
@@ -1046,7 +1068,8 @@ html[lang="ar"] .site-head .nav.end { -webkit-mask-image: none; mask-image: none
       <div class="stack">
         <p class="label t">جرّبها: طريقتي</p>
         <h2>تعتيق النفط من البداية إلى النهاية: طريقتان وقصة واحدة.</h2>
-        <p class="muted measure">لمحاكاة المكمن، عتّقت الكالسيت في النفط الخام عند درجات حرارة متزايدة. كل مرحلة تكسو السطح بمزيد من النفط. تُظهر كرات هانسن تحول السطح من محب للماء إلى محب للنفط، وتُظهر الاستجابة العازلة كيف تتغير عناقيد الماء داخل المسام معه. تنقّل بين مراحل التعتيق وشاهد اتفاق الطريقتين.</p>
+        <p class="muted measure sci">لمحاكاة المكمن، عتّقت الكالسيت في النفط الخام عند درجات حرارة متزايدة. كل مرحلة تكسو السطح بمزيد من النفط. تُظهر كرات هانسن تحول السطح من محب للماء إلى محب للنفط، وتُظهر الاستجابة العازلة كيف تتغير عناقيد الماء داخل المسام معه. تنقّل بين مراحل التعتيق وشاهد اتفاق الطريقتين.</p>
+        <p class="plain measure">انقع الصخر في النفط الخام عند درجات حرارة متزايدة فيتحول ببطء من محب للماء إلى محب للنفط. وقياسان مختلفان تماماً يرويان القصة نفسها.</p>
       </div>
       <div class="lab-wide">
         <label class="demo-ctl">مرحلة التعتيق <output id="ag-s-out"></output><input type="range" id="ag-s" min="0" max="5" step="1" value="0"></label>
@@ -1084,7 +1107,8 @@ html[lang="ar"] .site-head .nav.end { -webkit-mask-image: none; mask-image: none
       <div class="stack">
         <p class="label t">جرّبها: طريقتي</p>
         <h2>لماذا قد تخدعك زاوية التلامس على الصخر المسامي.</h2>
-        <p class="muted measure">الطريقة المعتادة لمعرفة هل يحب السطح الماء هي وضع قطرة وقياس زاويتها. لكن على قرص مسامي تبدأ القطرة بالتشرب فوراً، فتظل الزاوية تصغر وتتوقف الإجابة على لحظة القياس. قست 38° على الكالسيت المحب للماء و110° على الكالسيت المحب للنفط، لكن الاتجاه انكسر في العينة الأكثر تعتيقاً بالنفط. لهذا لجأت إلى كرات هانسن والتحليل الطيفي العازل. راقب القطرة مع الوقت.</p>
+        <p class="muted measure sci">الطريقة المعتادة لمعرفة هل يحب السطح الماء هي وضع قطرة وقياس زاويتها. لكن على قرص مسامي تبدأ القطرة بالتشرب فوراً، فتظل الزاوية تصغر وتتوقف الإجابة على لحظة القياس. قست 38° على الكالسيت المحب للماء و110° على الكالسيت المحب للنفط، لكن الاتجاه انكسر في العينة الأكثر تعتيقاً بالنفط. لهذا لجأت إلى كرات هانسن والتحليل الطيفي العازل. راقب القطرة مع الوقت.</p>
+        <p class="plain measure">ضع قطرة على سطح يشبه الإسفنج فتتشربه، فتتوقف الزاوية التي تقرؤها على لحظة النظر. لهذا احتجت إلى طرق أفضل.</p>
       </div>
       <div class="demo">
         <div class="demo-card"><svg id="ct-svg" viewBox="0 0 520 300" role="img" aria-label="قطرة على قرص مسامي تتشرب مع الوقت بينما تتغير زاوية تلامسها"></svg></div>
@@ -1109,7 +1133,8 @@ html[lang="ar"] .site-head .nav.end { -webkit-mask-image: none; mask-image: none
       <div class="stack">
         <p class="label t">جرّبها: طريقتي</p>
         <h2>كيف قيست المسام: دفع الزئبق إلى الداخل.</h2>
-        <p class="muted measure">الزئبق لا يبلل الصخر، فلا يدخل المسام إلا إذا دُفع. وكلما زاد الدفع دخل مسام أصغر. وتسجيل كمية الزئبق الداخلة عند كل ضغط يعطي أحجام المسام. وفي الكالسيت المضغوط الذي درسته ظهرت عائلة واحدة من المسام حول 0.2 ميكرومتر. ارفع الضغط وشاهد المسام تمتلئ.</p>
+        <p class="muted measure sci">الزئبق لا يبلل الصخر، فلا يدخل المسام إلا إذا دُفع. وكلما زاد الدفع دخل مسام أصغر. وتسجيل كمية الزئبق الداخلة عند كل ضغط يعطي أحجام المسام. وفي الكالسيت المضغوط الذي درسته ظهرت عائلة واحدة من المسام حول 0.2 ميكرومتر. ارفع الضغط وشاهد المسام تمتلئ.</p>
+        <p class="plain measure">ادفع الزئبق إلى المسحوق بضغط يتزايد. الضغط اللازم يخبرك بصغر الثقوب، والكمية الداخلة تخبرك بحجم الفراغ.</p>
       </div>
       <div class="demo">
         <div class="demo-card"><canvas id="mi-canvas" width="720" height="460" role="img" aria-label="مقطع عرضي لقرص كالسيت تمتلئ مسامه بالزئبق مع ارتفاع الضغط"></canvas></div>
@@ -1129,7 +1154,8 @@ html[lang="ar"] .site-head .nav.end { -webkit-mask-image: none; mask-image: none
       <div class="stack">
         <p class="label t">جرّبها: طريقتي</p>
         <h2>جسيمات تجمع النفط والماء معاً.</h2>
-        <p class="muted measure">النفط والماء ينفصلان، لكن الجسيمات المناسبة تمنع ذلك. الجسيمات التي تستقر عند الحد بين النفط والماء تعمل كدرع حول كل قطرة: مستحلب بيكرينغ. ومدى تفضيلها للماء أو النفط يحدد أي السائلين يصبح داخل القطرات، وعند التوازن شبه التام يمكنها تجميد خليط إسفنجي يسمى البايجل. هذه هي الفيزياء وراء عملي على الجسيمات النانوية ذات الفرش البوليمرية. اضبط سطح الجسيم وحجمه.</p>
+        <p class="muted measure sci">النفط والماء ينفصلان، لكن الجسيمات المناسبة تمنع ذلك. الجسيمات التي تستقر عند الحد بين النفط والماء تعمل كدرع حول كل قطرة: مستحلب بيكرينغ. ومدى تفضيلها للماء أو النفط يحدد أي السائلين يصبح داخل القطرات، وعند التوازن شبه التام يمكنها تجميد خليط إسفنجي يسمى البايجل. هذه هي الفيزياء وراء عملي على الجسيمات النانوية ذات الفرش البوليمرية. اضبط سطح الجسيم وحجمه.</p>
+        <p class="plain measure">تستطيع جسيمات دقيقة الجلوس حيث يلتقي الزيت بالماء وتمنعهما من الانفصال، كمايونيز أقوى بكثير.</p>
       </div>
       <div class="demo">
         <div class="demo-card">
@@ -1147,12 +1173,58 @@ html[lang="ar"] .site-head .nav.end { -webkit-mask-image: none; mask-image: none
     </div>
   </section>
 
+  <section id="pfas">
+    <div class="wrap stack" style="gap:1.6rem">
+      <div class="stack">
+        <p class="label t">جرّبها: مشاريعي الريادية</p>
+        <h2>التقاط مركبات PFAS على جلد من الجسيمات النانوية.</h2>
+        <p class="muted measure sci">مركبات PFAS، أو "المواد الكيميائية الأبدية"، لها رأس محب للماء وذيل كاره له، فتتجمع حيثما يلتقي سائلان. وفكرة مشروعي AquaPurge هي الاستفادة من ذلك: إضافة قليل من سائل ثانٍ وجسيمات نانوية تغطي سطح كل قطرة. وحين تغطي الجسيمات ما يكفي من السطح تنحشر في جلد متماسك، فتتوقف القطرات عن الاندماج، ويمكن قشط مركبات PFAS عليها معاً. أضف جسيمات وانظر متى يتصلب الجلد.</p>
+        <p class="plain measure">المواد الكيميائية الأبدية تحب الجلوس على سطح قطرات الزيت. غطِّ القطرات بما يكفي من الجسيمات الدقيقة فتتصلب في قشرة يمكن قشطها، فتأخذ المواد الكيميائية معها.</p>
+      </div>
+      <div class="lab-wide">
+        <canvas id="pf-canvas" width="720" height="400" role="img" aria-label="ماء فيه جزيئات PFAS وقطرات التقاط تمتلئ أسطحها بالجسيمات النانوية"></canvas>
+        <div class="demo-row">
+          <label class="demo-ctl">الجسيمات النانوية المضافة <output id="pf-n-out"></output><input type="range" id="pf-n" min="0" max="100" step="1" value="40"></label>
+          <div class="chips"><button class="chip" type="button" id="pf-skim">اقشط القطرات</button><button class="chip" type="button" id="pf-reset">ابدأ من جديد</button></div>
+        </div>
+        <div class="pore-legend"><span><i style="background:#7FB2E6"></i>الماء</span><span><i style="background:#E3C26A"></i>قطرة الالتقاط</span><span><i style="background:#8A9BA0"></i>الجسيمات النانوية</span><span><i style="background:#E8635A"></i>PFAS</span></div>
+        <p class="demo-read" id="pf-read" aria-live="polite"></p>
+        <p class="muted small">رسم توضيحي لفكرة AquaPurge بالمستوى الموصوف في موقعها؛ دون تركيبات أو أرقام أداء. الجسيمات التي تغطي سطحاً تنحشر في طبقة شبه صلبة حين تملأ نحو 84% منه، وهو الرص العشوائي الكثيف للأقراص (Cui وEmrick وRussell، Science 2013). لم تُقَس الإزالة على مياه حقيقية في تجربة تجريبية بعد. المزيد في <a href="/aquapurge/">أكوا بيرج</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="co2">
+    <div class="wrap stack" style="gap:1.6rem">
+      <div class="stack">
+        <p class="label t">جرّبها: مشاريعي الريادية</p>
+        <h2>إبقاء ثاني أكسيد الكربون المخزن في مكانه.</h2>
+        <p class="muted measure sci">ثاني أكسيد الكربون المحقون في صخور المياه المالحة العميقة أخف من الماء حوله، فيصعد. القطرات العارية تتصادم وتندمج في قطرات أكبر وتصعد أسرع وتتجمع تحت الطبقة العازلة. وفكرة مشروعي NanoCapture هي تغليف كل قطرة بجلد من الجسيمات النانوية لتبقى القطرات صغيرة وتصعد ببطء وتعلق في المسام على الطريق. احقن الكمية نفسها بالطريقتين وقارن.</p>
+        <p class="plain measure">ثاني أكسيد الكربون المخزن تحت الأرض يميل إلى الصعود. تغليف كل فقاعة بجسيمات دقيقة يبقيها صغيرة، فتعلق في الصخر بدل أن تصعد.</p>
+      </div>
+      <div class="lab-wide">
+        <canvas id="co-canvas" width="720" height="420" role="img" aria-label="مقطع في تكوين مياه مالحة تحت طبقة صخرية عازلة، تصعد فيه قطرات CO2 من بئر حقن"></canvas>
+        <div class="demo-row">
+          <div class="chips" id="co-mode" role="group" aria-label="القطرات">
+            <button class="chip" type="button" data-v="0" aria-pressed="true">قطرات CO₂ عارية</button>
+            <button class="chip" type="button" data-v="1" aria-pressed="false">قطرات مغلفة بالجسيمات</button>
+          </div>
+          <div class="chips"><button class="chip" type="button" id="co-go">احقن CO₂</button></div>
+        </div>
+        <div class="pore-legend"><span><i style="background:#5E5248"></i>الطبقة الصخرية العازلة</span><span><i style="background:#B9A58A"></i>حبيبات الصخر</span><span><i style="background:#69C28F"></i>CO₂</span><span><i style="background:#8A9BA0"></i>جلد الجسيمات النانوية</span></div>
+        <p class="demo-read" id="co-read" aria-live="polite"></p>
+        <p class="muted small">توضيح لفكرة NanoCapture، وليس بيانات مقاسة. تصعد القطرات بالطفو وفق قانون ستوكس، v ∝ Δρ g r² / μ، فالقطرة الأعرض بمرتين تصعد أسرع بأربع مرات. القطرات العارية تندمج عند التلامس؛ والمغلفة لا تندمج. والقطرات الصغيرة تعلق في أعناق المسام أكثر (الاحتجاز المتبقي). المزيد في <a href="/nanocapture/">NanoCapture</a>.</p>
+      </div>
+    </div>
+  </section>
+
   <section id="rsa">
     <div class="wrap stack" style="gap:1.6rem">
       <div class="stack">
         <p class="label t">جرّبها: طريقتي</p>
         <h2>التشفير في العتاد: كيف تحسب معالجاتي المساعدة على FPGA تشفير RSA.</h2>
-        <p class="muted measure">تشفير RSA عملية حسابية ضخمة واحدة: ارفع عدداً إلى أس واحتفظ بالباقي فقط. بنيت في أعمالي المبكرة على FPGA عتاداً لهذا بالضبط، فيه وحدة للتربيع ووحدة للضرب ووحدة تحكم تمر على بتات المفتاح. اختر عددين أوليين صغيرين ومفتاحاً، وشفّر حرفاً، وتتبع خطوة بخطوة جدول التربيع والضرب نفسه الذي تنفذه الشريحة.</p>
+        <p class="muted measure sci">تشفير RSA عملية حسابية ضخمة واحدة: ارفع عدداً إلى أس واحتفظ بالباقي فقط. بنيت في أعمالي المبكرة على FPGA عتاداً لهذا بالضبط، فيه وحدة للتربيع ووحدة للضرب ووحدة تحكم تمر على بتات المفتاح. اختر عددين أوليين صغيرين ومفتاحاً، وشفّر حرفاً، وتتبع خطوة بخطوة جدول التربيع والضرب نفسه الذي تنفذه الشريحة.</p>
+        <p class="plain measure">يعتمد الأمان على الإنترنت على رياضيات سهلة في اتجاه وصعبة العكس. صممت شرائح تنفذ هذه الرياضيات بسرعة. اختر حرفاً وشاهد الشريحة تقفله وتفتحه.</p>
       </div>
       <div class="demo">
         <div class="demo-card">
@@ -1177,6 +1249,75 @@ html[lang="ar"] .site-head .nav.end { -webkit-mask-image: none; mask-image: none
           <label class="demo-ctl">الخطوة <output id="rs-k-out"></output><input type="range" id="rs-k" min="0" max="10" step="1" value="0"></label>
           <p class="demo-read" id="rs-read" aria-live="polite"></p>
           <p class="muted small">الرفع الثنائي إلى أس من اليمين إلى اليسار: لكل بت في المفتاح يُربَّع الأساس، ويُضرب في النتيجة إذا كان البت 1. والمفتاح الخاص d يأتي من خوارزمية إقليدس الموسعة، وهو المعكوس المعياري نفسه الذي حسبه تصميمي على FPGA بطول 128 بت. وترميز NAF يكتب المفتاح بالأرقام −1 و0 و1 لتقليل عمليات الضرب. يستخدم RSA الحقيقي أعداداً أولية بمئات الخانات. من أوراقي في Procedia Computer Science (2014 و2019) وInternational Journal of Computers &amp; Technology (2018).</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="prng">
+    <div class="wrap stack" style="gap:1.6rem">
+      <div class="stack">
+        <p class="label t">جرّبها: طريقتي</p>
+        <h2>أرقام عشوائية من شريحة: سجل إزاحة أثناء العمل.</h2>
+        <p class="muted measure sci">مفاتيح التشفير تحتاج أرقاماً لا يخمنها أحد، والعتاد يصنعها بدوائر بسيطة جداً. سجل الإزاحة ذو التغذية الراجعة الخطية يزيح بتاته مع كل نبضة ساعة ويعيد إدخال مزيج من بعضها. ومع نقاط التغذية الصحيحة يمر بكل نمط ممكن قبل أن يتكرر. بنى فصلي المنشور عام 2015 مولداً يتغير طوله أثناء عمله بتردد ثابت 1.44 GHz على FPGA من عائلة Virtex-7. غيّر طول السجل وانظر كم يستغرق ليتكرر، ومدى عشوائيته.</p>
+        <p class="plain measure">تحتاج الحواسيب إلى أرقام لا يمكن توقعها لكلمات المرور والمفاتيح. دائرة صغيرة تستطيع توليد سيل طويل منها بخلط البتات، لكن الدائرة القصيرة تكرر نفسها بسرعة.</p>
+      </div>
+      <div class="demo">
+        <div class="demo-card">
+          <svg id="rn-svg" viewBox="0 0 520 150" role="img" aria-label="بتات سجل الإزاحة، مع إبراز نقاط التغذية الراجعة"></svg>
+          <canvas id="rn-canvas" width="520" height="300" role="img" aria-label="مخرجات متتالية مرسومة مقابل بعضها: نقاط قليلة ونمط ظاهر للسجلات القصيرة، وامتلاء للطويلة"></canvas>
+        </div>
+        <div class="demo-card">
+          <label class="demo-ctl">طول السجل <output id="rn-n-out"></output><input type="range" id="rn-n" min="4" max="16" step="1" value="8"></label>
+          <div class="chips"><button class="chip" type="button" id="rn-step">نبضة ساعة واحدة</button><button class="chip" type="button" id="rn-run">شغّل 1,000 نبضة</button></div>
+          <p class="demo-read" id="rn-read" aria-live="polite"></p>
+          <p class="muted small">سجل إزاحة من نوع فيبوناتشي بنقاط تغذية ذات طول أقصى (دورة 2ⁿ − 1). يقطّع الرسم سيل المخرجات إلى أعداد من n بت ويعرض كل عدد مقابل الذي يليه. فحص التوازن يعد الآحاد والأصفار على دورة كاملة؛ والسجل الأقصى يعطي آحاداً تزيد على الأصفار بواحد بالضبط. هذه السجلات سريعة، ولهذا تناسب العتاد، لكن يمكن توقعها بعد رؤية 2n بت، فيضيف الأمن الحقيقي طبقات فوقها. من فصلي في Network Security and Communication Engineering (CRC Press، 2015).</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="zt6g">
+    <div class="wrap stack" style="gap:1.6rem">
+      <div class="stack">
+        <p class="label t">جرّبها: طريقتي</p>
+        <h2>الثقة المعدومة تحت الهجوم: إبقاء الشبكة حية.</h2>
+        <p class="muted measure sci">في شبكة الثقة المعدومة لا يُوثق بأي جهاز لمجرد أنه في الداخل: كل طلب يُتحقق منه من جديد. تصل الهجمات عشوائياً، ويحاول الجهاز المخترق الانتشار إلى جيرانه. التحقق الأكثر صرامة يبطئ الانتشار ويكشف المتسللين أسرع، لكن كل تحقق يكلف وقتاً. ورقتي في IEEE MILCOM 2025 تنمذج الهجمات كأحداث عشوائية وتضبط الثقة المعدومة لأفضل قابلية بقاء في شبكات الجيل السادس. اضبط معدل الهجمات وصرامة التحقق، ثم شغّل الشبكة.</p>
+        <p class="plain measure">الثقة المعدومة تعني التحقق من كل جهاز في كل مرة، حتى الأجهزة الموجودة في الداخل. مزيد من التحقق يمنع المهاجمين من الانتشار، لكنه يبطئ الجميع، فهناك توازن أمثل.</p>
+      </div>
+      <div class="demo">
+        <div class="demo-card">
+          <canvas id="zt-canvas" width="520" height="320" role="img" aria-label="شبكة أجهزة؛ السليمة بالفيروزي، والمخترقة بالأحمر، والمستعادة بإطار"></canvas>
+          <svg id="zt-svg" viewBox="0 0 520 200" role="img" aria-label="قابلية البقاء وتكلفة التحقق مع زيادة الصرامة، مع تحديد التوازن الأمثل"></svg>
+        </div>
+        <div class="demo-card">
+          <label class="demo-ctl">معدل الهجمات <output id="zt-a-out"></output><input type="range" id="zt-a" min="1" max="10" step="1" value="4"></label>
+          <label class="demo-ctl">صرامة التحقق <output id="zt-z-out"></output><input type="range" id="zt-z" min="0" max="100" step="5" value="40"></label>
+          <div class="chips"><button class="chip" type="button" id="zt-go">شغّل الشبكة</button></div>
+          <p class="demo-read" id="zt-read" aria-live="polite"></p>
+          <p class="muted small">نموذج مبسط مستوحى من الورقة، وليس معادلاتها. تصل الهجمات كعملية بواسون؛ وفي كل نبضة يصيب الجهاز المخترق كل جار باحتمال يقل كلما زادت صرامة التحقق، ويُكتشف ويُستعاد باحتمال يزيد. قابلية البقاء هي متوسط نسبة الأجهزة العاملة طوال التشغيل. وتكلفة التحقق تزيد مع الصرامة. المنحنى متوسط 8 تشغيلات لكل إعداد. من أبو الهيجاء والشعيبي، IEEE MILCOM 2025.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="wind">
+    <div class="wrap stack" style="gap:1.6rem">
+      <div class="stack">
+        <p class="label t">جرّبها: طريقتي</p>
+        <h2>من الرياح إلى الشبكة: كيف يقسم المولد مزدوج التغذية قدرته.</h2>
+        <p class="muted measure sci">تستخدم معظم توربينات الرياح الكبيرة مولداً حثياً مزدوج التغذية (DFIG). جزؤه الثابت موصول مباشرة بالشبكة، ومحوّل صغير يغذي الدوّار لتدور الشفرات بأفضل سرعة تناسب الرياح. تحت السرعة التزامنية يسحب الدوّار قليلاً من القدرة من الشبكة؛ وفوقها يرسل الدوّار قدرة إلى الخارج أيضاً. ورقتي مع زملاء في Scientific Reports 2026 تصمم مشرفاً ضبابياً يمزج متحكمين اثنين أثناء التشغيل لهذه الآلة. غيّر الرياح وتتبع القدرة.</p>
+        <p class="plain measure">يرسل مولد توربين الرياح معظم قدرته مباشرة إلى الشبكة، وصندوق إلكتروني صغير يسمح للشفرات بالدوران بأفضل سرعة تناسب الرياح.</p>
+      </div>
+      <div class="demo">
+        <div class="demo-card">
+          <svg id="wd-svg" viewBox="0 0 520 260" role="img" aria-label="التوربين والمولد والمحوّل والشبكة، مع أسهم تبين اتجاه سريان القدرة"></svg>
+          <svg id="wd-curve" viewBox="0 0 520 220" role="img" aria-label="منحنى قدرة التوربين مقابل سرعة الرياح، مع نقطة التشغيل الحالية"></svg>
+        </div>
+        <div class="demo-card">
+          <label class="demo-ctl">سرعة الرياح <output id="wd-v-out"></output><input type="range" id="wd-v" min="3" max="25" step="0.5" value="9"></label>
+          <p class="demo-read" id="wd-read" aria-live="polite"></p>
+          <p class="muted small">توربين بقدرة 1.5 ميغاواط وقطر دوّار 70 م، وكثافة هواء 1.225 كغ/م³، ونموذج معامل القدرة القياسي Cp(λ, β). تحت الرياح المقننة يتتبع المتحكم أفضل نسبة لسرعة طرف الشفرة؛ وفوقها تُمال الشفرات للحفاظ على 1.5 ميغاواط؛ ويتوقف التوربين فوق 25 م/ث. تبقى سرعة الدوّار بين 70% و120% من السرعة التزامنية. الانزلاق s = (ns − n)/ns؛ وقدرة الجزء الثابت Ps = Pm/(1 − s) وقدرة الدوّار Pr = −s·Ps مع إهمال الفقد. نموذج من الكتب الدراسية؛ أما المشرف الضبابي نفسه ففي الورقة.</p>
         </div>
       </div>
     </div>
@@ -2006,8 +2147,8 @@ html[lang="ar"] .site-head .nav.end { -webkit-mask-image: none; mask-image: none
   </div>
 </footer>
 
-<script src="../content.js?v=20261225m"></script>
-<script src="../content.ar.js?v=20261225m"></script>
+<script src="../content.js?v=20261226a"></script>
+<script src="../content.ar.js?v=20261226a"></script>
 <script src="../bib.js?v=20261224a"></script>
 <script>
 (function () {
@@ -2626,6 +2767,7 @@ html[lang="ar"] .site-head .nav.end { -webkit-mask-image: none; mask-image: none
     liq: ["الماء", "زيت الزيتون"], surf: ["الزجاج النظيف", "الأكريليك", "البولي إيثيلين", "التفلون", "شمع الأوراق"], wtRead: "{L} على {S}: زاوية التلامس {t}°.",
     wtV: ["ينتشر في طبقة رقيقة. السطح يحب هذا السائل.", "يبلل السطح.", "يتكوّر. السطح يطرده.", "يتدحرج مثل كرة: سطح فائق الطرد للماء، مثل ورقة اللوتس."], wtTex: "الملمس يضخّم ما يفعله السطح المستوي أصلاً.",
     adX: "الضغط النسبي، P/P₀", adY: "الغاز المحتجز، سم³/غ", adRead: "عند P/P₀ = {x} يحتجز نحو {v} سم³ من الغاز لكل غرام، بعمق {L} طبقة. والغرام الواحد فيه {A} م² من السطح، أي نحو {t} ملعب تنس.", adMod: ["لانغموير يتوقف عند طبقة واحدة، وهذا معتاد في المسام الدقيقة للزيوليت والأطر والكربون.", "BET يواصل تكديس الطبقات، وهذا معتاد في الأسطح المفتوحة مثل السيليكا."] };
+  function labLazy(el, fn) { var done = false; function go() { if (!done) { done = true; fn(); } } if (!el || !("IntersectionObserver" in window)) { go(); return; } var io = new IntersectionObserver(function (en) { if (en[0].isIntersecting) { io.disconnect(); go(); } }, { rootMargin: "600px 0px" }); io.observe(el); }
   function labPick(id, cb) { var g = document.getElementById(id); g.addEventListener("click", function (e) { var b = e.target.closest(".chip"); if (!b) return; g.querySelectorAll(".chip").forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); }); cb(+b.getAttribute("data-v")); }); }
   function labCss(n) { return getComputedStyle(document.documentElement).getPropertyValue(n).trim(); }
   function labClear(s) { while (s.firstChild) s.removeChild(s.firstChild); }
@@ -2836,7 +2978,7 @@ html[lang="ar"] .site-head .nav.end { -webkit-mask-image: none; mask-image: none
     phEut: "قرب نقطة اليوتكتيك يتجمد السائل عند درجة حرارة واحدة إلى خليط دقيق من α و β. ولهذا تنصهر مادة اللحام 63/37 من القصدير والرصاص بحدّة.",
     dfX: "العمق تحت السطح، مم", dfY: "الكربون، % وزناً", hr: "ساعة", min: "دقيقة", surface: "السطح", core: "اللب",
     dfRead: "D = {D} m²/s. بعد {t} عند {T} °م، يصل الكربون إلى عمق نحو {x} مم بتركيز 0.5% وزناً، وهو هدف شائع للطبقة المقسّاة. ورفع الحرارة 100 °م سيجعل الانتشار أسرع بنحو {r} مرات.",
-    wt: "% وزناً", degC: " °م", copy: "نسخ الرابط", copied: "تم نسخ الرابط", dl: "تنزيل الصورة" };
+    wt: "% وزناً", degC: " °م", copy: "نسخ الرابط", copied: "تم نسخ الرابط", dl: "تنزيل الصورة", fig: "حفظ كشكل للعرض التقديمي" };
 
   // ---- Lab: crystal structures in 3D ----
   var XTC = document.getElementById("xt-canvas");
@@ -3072,18 +3214,40 @@ html[lang="ar"] .site-head .nav.end { -webkit-mask-image: none; mask-image: none
     function fb() { var ta = document.createElement("textarea"); ta.value = txt; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0"; document.body.appendChild(ta); ta.select(); try { document.execCommand("copy"); done(); } catch (e) {} document.body.removeChild(ta); }
   }
   function labSave(url, name) { var a = document.createElement("a"); a.href = url; a.download = name; document.body.appendChild(a); a.click(); document.body.removeChild(a); }
-  function labShot(sec) {
-    var el = sec.querySelector(".demo svg, .film svg, .lab-wide svg, .pore canvas, .method-cell canvas"); if (!el) return;
-    var name = "aalshuaibi-lab-" + sec.id + ".png";
-    if (el.tagName === "CANVAS") { var c0 = document.createElement("canvas"); c0.width = el.width; c0.height = el.height; var k0 = c0.getContext("2d"); k0.fillStyle = labCss("--surface") || "#0f1a1e"; k0.fillRect(0, 0, c0.width, c0.height); k0.drawImage(el, 0, 0); labSave(c0.toDataURL("image/png"), name); return; }
+  function labRender(sec, cb) {
+    var el = sec.querySelector(".demo svg, .film svg, .lab-wide svg, .pore canvas, .method-cell canvas, .lab-wide canvas, .demo canvas"); if (!el) return;
+    if (el.tagName === "CANVAS") { var c0 = document.createElement("canvas"); c0.width = el.width; c0.height = el.height; var k0 = c0.getContext("2d"); k0.fillStyle = labCss("--bg") || "#0b1215"; k0.fillRect(0, 0, c0.width, c0.height); k0.drawImage(el, 0, 0); cb(c0); return; }
     var cl = el.cloneNode(true), src = el.querySelectorAll("*"), dst = cl.querySelectorAll("*");
-    ["fill", "stroke", "stroke-width", "stroke-opacity", "fill-opacity", "opacity", "font-family", "font-size", "stroke-dasharray"].forEach(function () {});
     for (var i = 0; i < src.length; i++) { var cs = getComputedStyle(src[i]); ["fill", "stroke", "stroke-width", "font-family", "font-size", "font-weight"].forEach(function (p) { var v = cs.getPropertyValue(p); if (v) dst[i].style.setProperty(p, v); }); }
     var vb = el.viewBox.baseVal, W = vb.width * 2, H = vb.height * 2;
     cl.setAttribute("width", W); cl.setAttribute("height", H); cl.setAttribute("xmlns", "http://www.w3.org/2000/svg"); cl.style.color = getComputedStyle(el).color;
     var bg = document.createElementNS("http://www.w3.org/2000/svg", "rect"); bg.setAttribute("x", vb.x); bg.setAttribute("y", vb.y); bg.setAttribute("width", vb.width); bg.setAttribute("height", vb.height); bg.setAttribute("fill", labCss("--bg") || "#0b1215"); cl.insertBefore(bg, cl.firstChild);
-    var img = new Image(); img.onload = function () { var c = document.createElement("canvas"); c.width = W; c.height = H; c.getContext("2d").drawImage(img, 0, 0, W, H); labSave(c.toDataURL("image/png"), name); };
+    var img = new Image(); img.onload = function () { var c = document.createElement("canvas"); c.width = W; c.height = H; c.getContext("2d").drawImage(img, 0, 0, W, H); cb(c); };
     img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(new XMLSerializer().serializeToString(cl));
+  }
+  function labShot(sec) { labRender(sec, function (c) { labSave(c.toDataURL("image/png"), "aalshuaibi-lab-" + sec.id + ".png"); }); }
+  function labWrap(ctx, text, x, y, maxW, lh, maxLines) {
+    var rtl = document.documentElement.dir === "rtl", words = String(text || "").split(/\s+/), line = "", n = 0;
+    ctx.textAlign = rtl ? "right" : "left"; ctx.direction = rtl ? "rtl" : "ltr"; var xx = rtl ? x + maxW : x;
+    for (var i = 0; i < words.length; i++) { var t = line ? line + " " + words[i] : words[i]; if (ctx.measureText(t).width > maxW && line) { ctx.fillText(line, xx, y); y += lh; n++; line = words[i]; if (maxLines && n >= maxLines) return y; } else line = t; }
+    if (line) { ctx.fillText(line, xx, y); y += lh; } return y;
+  }
+  function labFigure(sec) {
+    labRender(sec, function (g) {
+      var W = 1920, pad = 90, fam = getComputedStyle(document.body).fontFamily, h2 = sec.querySelector("h2"), hf = h2 ? getComputedStyle(h2).fontFamily : fam;
+      var read = sec.querySelector(".demo-read"), note = sec.querySelector("p.muted.small"), gw = W - 2 * pad, gh = Math.round(g.height * gw / g.width);
+      if (gh > 1000) { gh = 1000; gw = Math.round(g.width * gh / g.height); }
+      var meas = document.createElement("canvas").getContext("2d"); meas.font = "28px " + fam;
+      var c = document.createElement("canvas"); c.width = W; c.height = pad + 70 + 30 + gh + 40 + 6 * 40 + 4 * 30 + 80; var x = c.getContext("2d");
+      x.fillStyle = labCss("--bg") || "#0b1215"; x.fillRect(0, 0, W, c.height);
+      x.fillStyle = labCss("--ink"); x.font = "700 54px " + hf; var y = labWrap(x, h2 ? h2.textContent : "", pad, pad + 40, W - 2 * pad, 64, 2);
+      y += 20; x.drawImage(g, (W - gw) / 2, y, gw, gh); y += gh + 50;
+      x.fillStyle = labCss("--ink"); x.font = "30px " + fam; if (read && read.textContent) y = labWrap(x, read.textContent, pad, y, W - 2 * pad, 42, 5) + 10;
+      x.fillStyle = labCss("--muted"); x.font = "24px " + fam; if (note && note.textContent) y = labWrap(x, note.textContent, pad, y, W - 2 * pad, 32, 5) + 10;
+      x.fillStyle = labCss("--teal"); x.font = "24px " + fam; labWrap(x, "Abdullah AlShuaibi · aalshuaibi.com", pad, y + 20, W - 2 * pad, 30, 1);
+      var out = document.createElement("canvas"); out.width = W; out.height = Math.min(c.height, y + 70); out.getContext("2d").drawImage(c, 0, 0);
+      labSave(out.toDataURL("image/png"), "aalshuaibi-figure-" + sec.id + ".png");
+    });
   }
   document.querySelectorAll("#view-lab section[id], #view-research section[id]").forEach(function (sec) {
     var head = sec.querySelector(".wrap > .stack"); if (!head) return;
@@ -3092,7 +3256,9 @@ html[lang="ar"] .site-head .nav.end { -webkit-mask-image: none; mask-image: none
     b1.addEventListener("click", function () { labCopy(location.origin + location.pathname + "?demo=" + sec.id + "#" + sec.closest(".view").id.replace("view-", ""), b1); });
     var b2 = document.createElement("button"); b2.type = "button"; b2.className = "chip"; b2.textContent = LT3.dl;
     b2.addEventListener("click", function () { labShot(sec); });
-    box.appendChild(b1); box.appendChild(b2); head.appendChild(box);
+    var b3 = document.createElement("button"); b3.type = "button"; b3.className = "chip"; b3.textContent = LT3.fig;
+    b3.addEventListener("click", function () { labFigure(sec); });
+    box.appendChild(b1); box.appendChild(b2); box.appendChild(b3); head.appendChild(box);
   });
   (function () { var q = new URLSearchParams(location.search).get("demo"), t = q && document.getElementById(q); var vw = t && t.closest(".view"); if (!vw) return; var vn = vw.id.replace("view-", ""); if (location.hash !== "#" + vn) location.hash = vn; setTimeout(function () { t.scrollIntoView(); }, 350); })();
   document.getElementById("theme-btn").addEventListener("click", function () { setTimeout(function () { drawXR(); drawSS(); drawPH(); drawDF(); if (typeof xtDraw === "function") xtDraw(); }, 30); });
@@ -3211,8 +3377,8 @@ html[lang="ar"] .site-head .nav.end { -webkit-mask-image: none; mask-image: none
     mtRH.addEventListener("input", function () { mtLayout(); mtDraw(); }); mtF.addEventListener("input", mtDraw);
     if ("IntersectionObserver" in window) new IntersectionObserver(function (en) { mtVis = en[0].isIntersecting; }).observe(MTC);
     (function loop(now) { if (!labReduce && mtVis && MTC.offsetParent) mtFrame(now); requestAnimationFrame(loop); })(performance.now());
-    mtLayout(); mtDraw();
-    document.getElementById("theme-btn").addEventListener("click", function () { setTimeout(mtDraw, 30); });
+    var mtReady = false; labLazy(MTC, function () { mtReady = true; mtLayout(); mtDraw(); });
+    document.getElementById("theme-btn").addEventListener("click", function () { setTimeout(function () { if (mtReady) mtDraw(); }, 30); });
   }
 
   // ---- Method 2: Hansen workflow from vials to spheres ----
@@ -3325,7 +3491,7 @@ html[lang="ar"] .site-head .nav.end { -webkit-mask-image: none; mask-image: none
     HFS.style.touchAction = "none"; HFS.style.cursor = "grab";
     if ("IntersectionObserver" in window) new IntersectionObserver(function (en) { hfVis = en[0].isIntersecting; }).observe(HFS);
     (function spin() { if (!labReduce && hfVis && !hfDrag && hfStep === 4 && hfT >= 1 && HFS.offsetParent) { hfYaw += 0.003; hfSpace(); } requestAnimationFrame(spin); })();
-    hfDraw();
+    labLazy(HFS, hfDraw);
     document.getElementById("theme-btn").addEventListener("click", function () { setTimeout(hfDraw, 30); });
   }
 
@@ -3379,7 +3545,7 @@ html[lang="ar"] .site-head .nav.end { -webkit-mask-image: none; mask-image: none
     document.getElementById("gr-go").addEventListener("click", function () { grLast = 0; if (labReduce) { grK = grPath.length - 1; grDone = true; grSay(); grDraw(0); return; } grK = 0; grDone = false; grSay(); });
     grO.addEventListener("input", grBuild);
     if ("IntersectionObserver" in window) new IntersectionObserver(function (en) { grVis = en[0].isIntersecting; }).observe(GRC);
-    grBuild(); grTimer = requestAnimationFrame(grTick);
+    labLazy(GRC, function () { grBuild(); grTimer = requestAnimationFrame(grTick); });
     document.getElementById("theme-btn").addEventListener("click", function () { setTimeout(function () { grDraw(0); }, 30); });
   }
 
@@ -3416,7 +3582,7 @@ html[lang="ar"] .site-head .nav.end { -webkit-mask-image: none; mask-image: none
       var Dtxt = Dc >= 1 ? +Dc.toPrecision(2) + " " + LT5.um : Dc >= 0.01 ? +(Dc).toPrecision(2) + " " + LT5.um : +(Dc * 1000).toPrecision(2) + " " + LT5.nm;
       document.getElementById("mi-read").textContent = LT5.miRead.replace("{p}", +P.toPrecision(2) + " " + LT5.mpa).replace("{d}", Dtxt).replace("{f}", Math.round(F * 100)).replace("{v}", (MIV * F).toFixed(3));
     }
-    miP.addEventListener("input", drawMI); drawMI();
+    miP.addEventListener("input", drawMI); labLazy(miP, drawMI);
     document.getElementById("theme-btn").addEventListener("click", function () { setTimeout(drawMI, 30); });
   }
 
@@ -3455,7 +3621,7 @@ html[lang="ar"] .site-head .nav.end { -webkit-mask-image: none; mask-image: none
       var E = Math.PI * r * r * 0.05 * Math.pow(1 - Math.abs(Math.cos(t)), 2) / 4.11e-21, eTxt = E >= 1000 ? Math.round(E).toLocaleString("en-US") : E >= 10 ? Math.round(E) : E.toFixed(1);
       document.getElementById("pk-read").textContent = (bij ? LT5.pkB : oilDrops ? LT5.pkO : LT5.pkW) + " " + LT5.pkE.replace("{e}", eTxt).replace("{v}", LT5.pkV[E < 10 ? 0 : E < 1000 ? 1 : 2]);
     }
-    pkT.addEventListener("input", drawPK); pkD.addEventListener("input", drawPK); drawPK();
+    pkT.addEventListener("input", drawPK); pkD.addEventListener("input", drawPK); labLazy(pkT, drawPK);
     document.getElementById("theme-btn").addEventListener("click", function () { setTimeout(drawPK, 30); });
   }
 
@@ -3510,7 +3676,7 @@ html[lang="ar"] .site-head .nav.end { -webkit-mask-image: none; mask-image: none
       document.getElementById("ag-r").textContent = i === 0 ? "Ra 9.2 nm" : i === 5 ? "Ra 0.5 nm" : LT6.smoother;
       document.getElementById("ag-read").textContent = LT6.st[i];
     }
-    agS.addEventListener("input", drawAG); drawAG();
+    agS.addEventListener("input", drawAG); labLazy(AGC, drawAG);
     document.getElementById("theme-btn").addEventListener("click", function () { setTimeout(drawAG, 30); });
   }
 
@@ -3545,7 +3711,7 @@ html[lang="ar"] .site-head .nav.end { -webkit-mask-image: none; mask-image: none
     document.getElementById("ct-dense").addEventListener("click", function () { ctDense = !ctDense; this.setAttribute("aria-pressed", ctDense ? "true" : "false"); drawCT(); });
     ctT.addEventListener("input", drawCT);
     document.getElementById("ct-play").addEventListener("click", function () { cancelAnimationFrame(ctAnim); if (labReduce) { ctT.value = 10; drawCT(); return; } var t0 = performance.now(); (function st(now) { var t = Math.min(10, (now - t0) / 500); ctT.value = t.toFixed(1); drawCT(); if (t < 10) ctAnim = requestAnimationFrame(st); })(t0); });
-    drawCT();
+    labLazy(CTS, drawCT);
     document.getElementById("theme-btn").addEventListener("click", function () { setTimeout(drawCT, 30); });
   }
 
@@ -3580,9 +3746,315 @@ html[lang="ar"] .site-head .nav.end { -webkit-mask-image: none; mask-image: none
       document.getElementById("rs-read").textContent = LT6.rsRead.replace("{n}", n).replace("{phi}", phi).replace("{d}", d).replace("{L}", L).replace("{m}", m).replace("{c}", P.res) + " " + LT6.rsNaf.replace("{e}", e).replace("{bin}", bits).replace("{b}", bits.split("").filter(function (c) { return c === "1"; }).length).replace("{naf}", nafTxt).replace("{z}", nf.filter(function (x) { return x; }).length) + " " + LT6.rsDec.replace("{s}", D.sq).replace("{u}", D.mu).replace("{m}", D.res).replace("{L}", String.fromCharCode(D.res));
     }
     labPick("rs-pq", function (v) { rsPQ = v; drawRS(); }); labPick("rs-e", function (v) { rsE = v; drawRS(); });
-    rsM.addEventListener("input", drawRS); rsK.addEventListener("input", drawRS); drawRS();
+    rsM.addEventListener("input", drawRS); rsK.addEventListener("input", drawRS); labLazy(RSS, drawRS);
     document.getElementById("theme-btn").addEventListener("click", function () { setTimeout(drawRS, 30); });
   }
+
+  var LT7 = { pfN: "{v}% من السطح", pfFluid: "تغطي الجسيمات {c}% من سطح كل قطرة، أقل من 84% اللازمة للانحشار. الجلد ما يزال مائعاً.", pfJam: "تغطي الجسيمات {c}% من سطح كل قطرة: انحشر الجلد وتصلب.", pfCap: "{n} من أصل {t} جزيئات PFAS تجلس على أسطح القطرات.",
+    pfOk: "تم القشط: طفت القطرات المتصلبة سليمة وأخرجت {p}% من مركبات PFAS من الماء.", pfBad: "اندمجت القطرات أثناء صعودها. تقلص سطحها المشترك ودفع مركبات PFAS عائدة إلى الماء، فلم يُزَل إلا {p}%. أضف مزيداً من الجسيمات.",
+    skim: "طبقة القشط", coIdle: "اضغط احقن لإرسال CO₂ إلى التكوين.", coRun: "جارٍ الحقن: {k} قطرة حتى الآن.", coDone: "{t}% من CO₂ محتجز في الصخر كقطرات صغيرة، و{p}% تجمع تحت الطبقة العازلة. أكبر قطرة: {r}× عرضها الأصلي.",
+    coBare: "اندمجت القطرات العارية في كتل كبيرة اندفعت نحو الطبقة العازلة.", coWrap: "بقيت القطرات المغلفة صغيرة وصعدت ببطء وعلقت في المسام.", cap: "الطبقة العازلة", form: "تكوين المياه المالحة", well: "بئر الحقن" };
+
+  // ---- PFAS capture on jammed nanoparticle skins ----
+  var PFC = document.getElementById("pf-canvas");
+  if (PFC && PFC.getContext) {
+    var pfx = PFC.getContext("2d"), pfN = document.getElementById("pf-n"), pfVis = true, pfMol = [], pfDrop = [], pfPhase = 0, pfT = 0, pfLast = 0, pfResult = "", pfSeed = 11;
+    function pfR() { pfSeed = (pfSeed * 16807) % 2147483647; return (pfSeed - 1) / 2147483646; }
+    function pfInit() {
+      pfSeed = 11; pfPhase = 0; pfT = 0; pfResult = "";
+      pfDrop = [[140, 250, 44], [300, 200, 40], [460, 270, 46], [600, 180, 38], [240, 330, 34]].map(function (d) { return { x: d[0], y: d[1], r: d[2], y0: d[1], cap: [] }; });
+      pfMol = []; for (var i = 0; i < 90; i++) pfMol.push({ x: 20 + pfR() * 680, y: 90 + pfR() * 290, a: pfR() * 6.283, on: -1, th: 0 });
+    }
+    function pfCov() { return Math.min(0.95, +pfN.value / 100 * 0.95); }
+    function pfJam() { return pfCov() >= 0.84; }
+    function pfStep(dt) {
+      if (pfPhase === 0) {
+        pfMol.forEach(function (m) {
+          if (m.on >= 0) return;
+          m.x += (pfR() - 0.5) * 13; m.y += (pfR() - 0.5) * 13; m.a += (pfR() - 0.5) * 0.6;
+          m.x = Math.max(10, Math.min(710, m.x)); m.y = Math.max(80, Math.min(390, m.y));
+          pfDrop.forEach(function (d, j) { if (m.on < 0 && Math.hypot(m.x - d.x, m.y - d.y) < d.r + 6) { m.on = j; m.th = Math.atan2(m.y - d.y, m.x - d.x); } });
+        });
+      } else {
+        pfT = Math.min(1, pfT + dt / 2600);
+        if (pfJam()) pfDrop.forEach(function (d, j) { var tx = [90, 230, 500, 640, 365][j]; d.x = d.x0 + (tx - d.x0) * pfT; d.y = d.y0 - (d.y0 - 40 - (j === 4 ? 0 : 0)) * pfT; });
+        else {
+          var k = Math.min(1, pfT * 1.6), cx = 0, ar = 0; pfDrop.forEach(function (d) { cx += d.x0 * d.r0 * d.r0; ar += d.r0 * d.r0; }); cx /= ar; var R = Math.sqrt(ar);
+          pfDrop.forEach(function (d, j) { d.x = d.x0 + (cx - d.x0) * k; d.y = d.y0 - (d.y0 - 60) * pfT + (250 - d.y0) * k * 0; d.r = j === 0 ? d.r0 + (R - d.r0) * k : d.r0 * (1 - k); });
+          if (k > 0.6 && !pfDrop.rel) { pfDrop.rel = true; var keep = 0; pfMol.forEach(function (m) { if (m.on >= 0) { if (keep < Math.round(R * 2 * Math.PI / 22)) { keep++; m.on = 0; } else { m.on = -1; m.x = cx + (pfR() - 0.5) * 200; m.y = 200 + pfR() * 150; } } }); }
+        }
+        if (pfT >= 1 && pfPhase === 1) { pfPhase = 2; var got = pfMol.filter(function (m) { return m.on >= 0; }).length; pfResult = (pfJam() ? LT7.pfOk : LT7.pfBad).replace("{p}", Math.round(got / pfMol.length * 100)); }
+      }
+    }
+    function pfDraw() {
+      var dark = document.documentElement.getAttribute("data-theme") !== "light", W = PFC.width, H = PFC.height, cov = pfCov(), jam = pfJam();
+      pfx.clearRect(0, 0, W, H);
+      pfx.fillStyle = dark ? "rgba(127,178,230,0.16)" : "rgba(127,178,230,0.28)"; pfx.fillRect(0, 70, W, H - 70);
+      pfx.fillStyle = dark ? "rgba(227,194,106,0.12)" : "rgba(227,194,106,0.22)"; pfx.fillRect(0, 0, W, 70);
+      pfx.fillStyle = labCss("--muted"); pfx.font = "12px " + getComputedStyle(document.body).fontFamily; pfx.direction = "ltr"; pfx.textAlign = "left"; pfx.fillText(LT7.skim, 12, 20);
+      pfDrop.forEach(function (d) {
+        if (d.r < 1) return;
+        pfx.fillStyle = "rgba(227,194,106,0.85)"; pfx.beginPath(); pfx.arc(d.x, d.y, d.r, 0, 6.283); pfx.fill();
+        var rp = 5, n = Math.round(cov * 2 * Math.PI * d.r / (2 * rp));
+        for (var k = 0; k < n; k++) { var th = k / n * 6.283; pfx.fillStyle = jam ? "#6F8187" : "#9AABB0"; pfx.beginPath(); pfx.arc(d.x + Math.cos(th) * d.r, d.y + Math.sin(th) * d.r, rp, 0, 6.283); pfx.fill(); }
+        if (jam) { pfx.strokeStyle = "rgba(63,208,201,0.9)"; pfx.lineWidth = 2; pfx.beginPath(); pfx.arc(d.x, d.y, d.r + rp + 2, 0, 6.283); pfx.stroke(); }
+      });
+      pfMol.forEach(function (m) {
+        var x = m.x, y = m.y, a = m.a;
+        if (m.on >= 0) { var d = pfDrop[m.on]; if (!d || d.r < 1) return; x = d.x + Math.cos(m.th) * (d.r + 1); y = d.y + Math.sin(m.th) * (d.r + 1); a = m.th + Math.PI; }
+        pfx.strokeStyle = "#E8635A"; pfx.lineWidth = 2; pfx.beginPath(); pfx.moveTo(x, y); pfx.lineTo(x + Math.cos(a) * 9, y + Math.sin(a) * 9); pfx.stroke();
+        pfx.fillStyle = "#E8635A"; pfx.beginPath(); pfx.arc(x, y, 3, 0, 6.283); pfx.fill();
+      });
+    }
+    function pfSay() {
+      var c = Math.round(pfCov() * 100), n = pfMol.filter(function (m) { return m.on >= 0; }).length;
+      document.getElementById("pf-n-out").textContent = LT7.pfN.replace("{v}", c);
+      document.getElementById("pf-read").textContent = pfPhase === 2 ? pfResult : (pfJam() ? LT7.pfJam : LT7.pfFluid).replace("{c}", c) + " " + LT7.pfCap.replace("{n}", n).replace("{t}", pfMol.length);
+    }
+    function pfLoop(now) {
+      var dt = pfLast ? Math.min(60, now - pfLast) : 16; pfLast = now;
+      if (pfVis && PFC.offsetParent && !labReduce) { pfStep(dt); pfDraw(); pfSay(); }
+      requestAnimationFrame(pfLoop);
+    }
+    function pfFast() { if (pfPhase === 0) for (var i = 0; i < 400; i++) pfStep(16); else while (pfPhase === 1) pfStep(100); pfDraw(); pfSay(); }
+    pfN.addEventListener("input", function () { if (pfPhase) { pfInit(); for (var q = 0; q < 250; q++) pfStep(16); } if (labReduce) pfFast(); else { pfDraw(); pfSay(); } });
+    document.getElementById("pf-skim").addEventListener("click", function () { if (pfPhase) return; pfDrop.forEach(function (d) { d.x0 = d.x; d.r0 = d.r; }); pfDrop.rel = false; pfPhase = 1; pfT = 0; if (labReduce) pfFast(); });
+    document.getElementById("pf-reset").addEventListener("click", function () { pfInit(); for (var q = 0; q < 250; q++) pfStep(16); if (labReduce) pfFast(); else { pfDraw(); pfSay(); } });
+    if ("IntersectionObserver" in window) new IntersectionObserver(function (en) { pfVis = en[0].isIntersecting; }).observe(PFC);
+    pfInit(); labLazy(PFC, function () { for (var pfi = 0; pfi < 250; pfi++) pfStep(16); pfDraw(); pfSay(); if (labReduce) pfFast(); requestAnimationFrame(pfLoop); });
+    document.getElementById("theme-btn").addEventListener("click", function () { setTimeout(pfDraw, 30); });
+  }
+
+  // ---- CO2 droplets in a saline formation: bare vs wrapped ----
+  var COC = document.getElementById("co-canvas");
+  if (COC && COC.getContext) {
+    var cox = COC.getContext("2d"), coMode = 0, coVis = true, coG = [], coD = [], coK = 0, coRun = false, coDone = false, coSeed = 5, coLast = 0, coAcc = 0;
+    function coR() { coSeed = (coSeed * 16807) % 2147483647; return (coSeed - 1) / 2147483646; }
+    function coGrains() { coSeed = 5; for (var i = 0; i < 400 && coG.length < 120; i++) { var g = [20 + coR() * 680, 90 + coR() * 300, 9 + coR() * 9], ok = Math.abs(g[0] - 360) > g[2] + 12 && g[1] < 375 - g[2]; coG.forEach(function (h) { if (Math.hypot(g[0] - h[0], g[1] - h[1]) < g[2] + h[2] + 6) ok = false; }); if (ok) coG.push(g); } }
+    function coReset() { coD = []; coK = 0; coRun = false; coDone = false; coSeed = 99; }
+    function coStep() {
+      if (coRun && coK < 100) { for (var q = 0; q < 2; q++) coD.push({ x: 290 + coR() * 140, y: 392, r: 4, st: 0 }); coK += 2; }
+      coD.forEach(function (d) {
+        if (d.st) return;
+        var v = 0.09 * d.r * d.r; d.y -= Math.min(v, 9); d.x += (coR() - 0.5) * 2.2;
+        coG.forEach(function (g) { var dx = d.x - g[0], dy = d.y - g[1], L = Math.hypot(dx, dy), m = d.r + g[2]; if (L < m) { d.x = g[0] + dx / L * m; d.y = g[1] + dy / L * m; d.x += (dx >= 0 ? 1 : -1) * 1.5; if (coR() < 0.22 * Math.pow(4 / d.r, 3)) d.st = 1; } });
+        d.x = Math.max(8, Math.min(712, d.x));
+        if (d.y - d.r <= 70) { d.y = 70 + d.r; d.st = 2; }
+      });
+      if (coMode === 0) for (var i = 0; i < coD.length; i++) for (var j = i + 1; j < coD.length; j++) { var a = coD[i], b = coD[j]; if (a.r && b.r && Math.hypot(a.x - b.x, a.y - b.y) < a.r + b.r) { var big = a.r >= b.r ? a : b, sm = big === a ? b : a; big.r = Math.cbrt(a.r * a.r * a.r + b.r * b.r * b.r); big.st = big.st === 2 || sm.st === 2 ? 2 : 0; sm.r = 0; } }
+      coD = coD.filter(function (d) { return d.r > 0; });
+      if (coRun && coK >= 100 && coD.every(function (d) { return d.st; })) { coRun = false; coDone = true; }
+    }
+    function coDraw() {
+      var dark = document.documentElement.getAttribute("data-theme") !== "light", W = COC.width, H = COC.height, fnt = getComputedStyle(document.body).fontFamily;
+      cox.clearRect(0, 0, W, H);
+      cox.fillStyle = dark ? "rgba(127,178,230,0.14)" : "rgba(127,178,230,0.25)"; cox.fillRect(0, 70, W, H - 70);
+      cox.fillStyle = "#5E5248"; cox.fillRect(0, 0, W, 70);
+      coG.forEach(function (g) { cox.fillStyle = "#B9A58A"; cox.beginPath(); cox.arc(g[0], g[1], g[2], 0, 6.283); cox.fill(); });
+      cox.fillStyle = dark ? "#9AA4AA" : "#6B767C"; cox.fillRect(356, 70, 8, 330); cox.fillRect(180, 394, 360, 8);
+      var pv = 0; coD.forEach(function (d) { if (d.st === 2) pv += d.r * d.r; }); if (pv) { var A = pv * Math.PI, rx = Math.min(330, Math.sqrt(A * 8 / Math.PI)), ry = 2 * A / (Math.PI * rx); cox.fillStyle = "rgba(105,194,143,0.85)"; cox.beginPath(); cox.ellipse(360, 70, rx, Math.max(3, ry), 0, 0, Math.PI); cox.fill(); }
+      coD.forEach(function (d) { if (d.st === 2) return; cox.fillStyle = "rgba(105,194,143,0.9)"; cox.beginPath(); cox.arc(d.x, d.y, d.r, 0, 6.283); cox.fill(); if (coMode === 1) { cox.strokeStyle = "#8A9BA0"; cox.lineWidth = 2; cox.setLineDash([2, 2]); cox.stroke(); cox.setLineDash([]); } });
+      cox.direction = "ltr"; cox.textAlign = "left"; cox.font = "13px " + fnt; cox.fillStyle = "#EDE6DC"; cox.fillText(LT7.cap, 12, 40);
+      cox.fillStyle = labCss("--ink"); cox.fillText(LT7.form, 12, H - 12); cox.textAlign = "left"; cox.fillText(LT7.well, 372, 385);
+    }
+    function coSay() {
+      var rd = document.getElementById("co-read");
+      if (!coK) { rd.textContent = LT7.coIdle; return; }
+      if (!coDone) { rd.textContent = LT7.coRun.replace("{k}", coK); return; }
+      var vt = 0, vp = 0, rs = 0; coD.forEach(function (d) { var v = d.r * d.r; if (d.st === 1) vt += v; else vp += v; rs = Math.max(rs, d.r); });
+      var tot = vt + vp || 1, t = Math.round(vt / tot * 100);
+      rd.textContent = LT7.coDone.replace("{t}", t).replace("{p}", 100 - t).replace("{r}", (rs / 4).toFixed(1)) + " " + (coMode ? LT7.coWrap : LT7.coBare);
+    }
+    function coLoop(now) {
+      var dt = coLast ? Math.min(80, now - coLast) : 16; coLast = now;
+      if (coVis && COC.offsetParent && !labReduce && coRun) { coAcc += dt; var n = 0; while (coAcc > 33 && n < 3) { coStep(); coAcc -= 33; n++; } coDraw(); coSay(); }
+      requestAnimationFrame(coLoop);
+    }
+    function coFast() { var guard = 0; while (coRun && guard++ < 6000) coStep(); coDraw(); coSay(); }
+    labPick("co-mode", function (v) { coMode = v; coReset(); coDraw(); coSay(); });
+    document.getElementById("co-go").addEventListener("click", function () { coReset(); coRun = true; if (labReduce) coFast(); });
+    if ("IntersectionObserver" in window) new IntersectionObserver(function (en) { coVis = en[0].isIntersecting; }).observe(COC);
+    coReset(); labLazy(COC, function () { coGrains(); coDraw(); coSay(); requestAnimationFrame(coLoop); });
+    document.getElementById("theme-btn").addEventListener("click", function () { setTimeout(coDraw, 30); });
+  }
+
+  var LT8 = { bits: "{n} بت", rnRead: "سجل من {n} بت يتكرر كل {p} نبضة. وعلى دورة كاملة يعطي {o} آحاداً و{z} أصفاراً. أطول تتابع للبت نفسه: {r}. ويُظهر الرسم {k} نقطة مختلفة.", rnTick: "النبضة {t}: بت الخرج {b}.", taps: "نقاط التغذية", out: "الخرج",
+    zA: "{v} لكل 100 نبضة", zZ: ["معطل", "خفيف", "متوسط", "صارم", "صارم جداً"], zRun: "جارٍ التشغيل: النبضة {t} من 200.", zRead: "قابلية البقاء {s}%: في المتوسط ظل {s}% من الأجهزة يعمل. تكلفة التحقق: {c}% من زمن كل طلب. أفضل توازن لهذا المعدل من الهجمات قرب {b}% من الصرامة.",
+    zX: "صرامة التحقق، %", zS: "قابلية البقاء", zC: "تكلفة التحقق", zBest: "أفضل توازن",
+    ms: "م/ث", wdSync: "عند {v} م/ث ينتج التوربين {p} ميغاواط. يدور الدوّار بنسبة {w}% من السرعة التزامنية، فيخرج معظمها عبر الجزء الثابت ولا يكاد الدوّار يتبادل أي قدرة.", wdRead: "عند {v} م/ث ينتج التوربين {p} ميغاواط. يدور الدوّار بنسبة {w}% من السرعة التزامنية (انزلاق {s})، فيرسل الجزء الثابت {ps} ميغاواط إلى الشبكة والدوّار {rd} {pr} ميغاواط.", wdOut: "يرسل أيضاً", wdIn: "يسحب", wdStop: "دون سرعة البدء عند {v} م/ث: التوربين ينتظر.", wdCut: "فوق 25 م/ث يتوقف التوربين لحماية نفسه.", wdPitch: " الشفرات مائلة {b}° للحفاظ على القدرة المقننة.",
+    wdWind: "الرياح", wdGen: "DFIG", wdStator: "الجزء الثابت", wdRotor: "الدوّار", wdConv: "المحوّل", wdGrid: "الشبكة", wdX: "سرعة الرياح، م/ث", wdY: "القدرة، ميغاواط", rated: "المقننة 1.5 ميغاواط" };
+
+  // ---- Shift-register random number generator ----
+  var RNS = document.getElementById("rn-svg"), RNC = document.getElementById("rn-canvas");
+  if (RNS && RNC && RNC.getContext) {
+    var RT = { 4: [4, 3], 5: [5, 3], 6: [6, 5], 7: [7, 6], 8: [8, 6, 5, 4], 9: [9, 5], 10: [10, 7], 11: [11, 9], 12: [12, 11, 10, 4], 13: [13, 12, 11, 8], 14: [14, 13, 12, 2], 15: [15, 14], 16: [16, 15, 13, 4] };
+    var rnN = document.getElementById("rn-n"), rnReg = [], rnT = 0, rnBit = -1, rnx = RNC.getContext("2d"), rnStats = null;
+    function rnStep(reg, n) { var fb = 0; RT[n].forEach(function (t) { fb ^= reg[t - 1]; }); var o = reg[n - 1]; for (var i = n - 1; i > 0; i--) reg[i] = reg[i - 1]; reg[0] = fb; return o; }
+    function rnAnalyze(n) {
+      var reg = []; for (var i = 0; i < n; i++) reg.push(i === 0 ? 1 : 0); var start = reg.join(""), p = 0, ones = 0, run = 0, best = 0, last = -1, bits = [];
+      do { var o = rnStep(reg, n); p++; ones += o; if (o === last) run++; else { run = 1; last = o; } best = Math.max(best, run); if (bits.length < 4 * 65536) bits.push(o); } while (reg.join("") !== start && p < 70000);
+      var pts = {}, W = [], word = 0, L = bits.length; for (var k = 0; k < Math.min(1200, L); k++) { word = 0; for (var j = 0; j < n; j++) word = word * 2 + bits[(k * n + j) % L]; W.push(word); }
+      for (var q = 0; q + 1 < W.length; q++) pts[W[q] + "," + W[q + 1]] = 1;
+      return { p: p, ones: ones, best: best, W: W, k: Object.keys(pts).length };
+    }
+    function rnReset() { var n = +rnN.value; rnReg = []; for (var i = 0; i < n; i++) rnReg.push(i === 0 ? 1 : 0); rnT = 0; rnBit = -1; rnStats = rnAnalyze(n); }
+    function rnDraw() {
+      var n = +rnN.value, ink = labCss("--ink"), line = labCss("--line"), teal = labCss("--teal"), amber = labCss("--amber");
+      document.getElementById("rn-n-out").textContent = LT8.bits.replace("{n}", n);
+      labClear(RNS); var w = Math.min(30, 440 / n), x0 = 20;
+      svgTxt(RNS, x0, 20, LT8.taps, { fill: amber, "font-size": "11" });
+      for (var i = 0; i < n; i++) { var tap = RT[n].indexOf(i + 1) >= 0, x = x0 + i * w; RNS.appendChild(sv("rect", { x: x, y: 50, width: w - 4, height: 30, rx: 4, fill: rnReg[i] ? teal : "none", "fill-opacity": rnReg[i] ? "0.35" : "1", stroke: tap ? amber : line, "stroke-width": tap ? 2.5 : 1.2 })); svgTxt(RNS, x + (w - 4) / 2, 70, rnReg[i], { "text-anchor": "middle", fill: ink, "font-size": "12" }); if (tap) RNS.appendChild(sv("line", { x1: x + (w - 4) / 2, y1: 50, x2: x + (w - 4) / 2, y2: 32, stroke: amber, "stroke-width": 1.5 })); }
+      var xe = x0 + n * w; RNS.appendChild(sv("path", { d: "M" + (x0 + (w - 4) / 2) + ",32 L" + (xe - w / 2) + ",32 M" + x0 + ",32 L" + (x0 - 10) + ",32 L" + (x0 - 10) + ",65 L" + x0 + ",65", fill: "none", stroke: amber, "stroke-width": 1.5 }));
+      RNS.appendChild(sv("line", { x1: xe, y1: 65, x2: xe + 24, y2: 65, stroke: ink, "stroke-width": 1.5 })); svgTxt(RNS, xe + 4, 100, LT8.out + (rnBit >= 0 ? ": " + rnBit : ""), { fill: ink, "font-size": "12" });
+      svgTxt(RNS, x0, 130, "XOR", { fill: amber, "font-size": "11" });
+      var dark = document.documentElement.getAttribute("data-theme") !== "light", Wc = RNC.width, Hc = RNC.height, M = Math.pow(2, n);
+      rnx.clearRect(0, 0, Wc, Hc); rnx.strokeStyle = line; rnx.strokeRect(40.5, 10.5, Wc - 60, Hc - 30);
+      rnx.fillStyle = dark ? "rgba(63,208,201,0.85)" : "rgba(20,130,125,0.85)";
+      var s = rnStats, sz = n <= 6 ? 6 : n <= 9 ? 3.5 : 2; for (var q = 0; q + 1 < s.W.length; q++) { var px = 40 + (s.W[q] + 0.5) / M * (Wc - 60), py = 10 + (1 - (s.W[q + 1] + 0.5) / M) * (Hc - 30); rnx.fillRect(px - sz / 2, py - sz / 2, sz, sz); }
+      document.getElementById("rn-read").textContent = (rnT ? LT8.rnTick.replace("{t}", rnT).replace("{b}", rnBit) + " " : "") + LT8.rnRead.replace("{n}", n).replace("{p}", s.p.toLocaleString()).replace("{o}", s.ones.toLocaleString()).replace("{z}", (s.p - s.ones).toLocaleString()).replace("{r}", s.best).replace("{k}", s.k);
+    }
+    rnN.addEventListener("input", function () { rnReset(); rnDraw(); });
+    document.getElementById("rn-step").addEventListener("click", function () { rnBit = rnStep(rnReg, +rnN.value); rnT++; rnDraw(); });
+    document.getElementById("rn-run").addEventListener("click", function () { var n = +rnN.value; for (var i = 0; i < 1000; i++) rnBit = rnStep(rnReg, n); rnT += 1000; rnDraw(); });
+    labLazy(RNS, function () { rnReset(); rnDraw(); });
+    document.getElementById("theme-btn").addEventListener("click", function () { setTimeout(function () { if (rnStats) rnDraw(); }, 30); });
+  }
+
+  // ---- Zero trust network under random attacks ----
+  var ZTC = document.getElementById("zt-canvas"), ZTS = document.getElementById("zt-svg");
+  if (ZTC && ZTC.getContext && ZTS) {
+    var ztx = ZTC.getContext("2d"), ztA = document.getElementById("zt-a"), ztZ = document.getElementById("zt-z"), ztN = [], ztE = [], ztAdj = [], ztSt = [], ztT = 0, ztRun = false, ztLast = 0, ztSurv = 0, ztCurve = null, ztSeed = 1;
+    function ztR() { ztSeed = (ztSeed * 16807) % 2147483647; return (ztSeed - 1) / 2147483646; }
+    function ztBuild() { ztSeed = 7; ztN = []; for (var i = 0; i < 44; i++) ztN.push([30 + ztR() * 460, 25 + ztR() * 270]); ztAdj = ztN.map(function () { return []; }); ztE = [];
+      for (var a = 0; a < ztN.length; a++) for (var b = a + 1; b < ztN.length; b++) if (Math.hypot(ztN[a][0] - ztN[b][0], ztN[a][1] - ztN[b][1]) < 95) { ztE.push([a, b]); ztAdj[a].push(b); ztAdj[b].push(a); } }
+    function ztParams(z, ar) { var zz = z / 100; return { att: ar / 100, blk: 0.7 * zz, sp: 0.07 * Math.pow(1 - zz, 1.5), det: 0.04 + 0.3 * zz, cost: 2 + 38 * zz * zz }; }
+    function ztTick(st, P) {
+      var nx = st.slice();
+      if (ztR() < P.att) { var t = Math.floor(ztR() * st.length); if (st[t] !== 1 && ztR() > P.blk) nx[t] = 1; }
+      for (var i = 0; i < st.length; i++) if (st[i] === 1) { ztAdj[i].forEach(function (j) { if (st[j] !== 1 && ztR() < P.sp) nx[j] = 1; }); if (ztR() < P.det) nx[i] = 2; }
+      return nx;
+    }
+    function ztSim(z, ar, runs) { var tot = 0, P = ztParams(z, ar); for (var r = 0; r < runs; r++) { ztSeed = 1000 + r * 31 + z; var st = ztN.map(function () { return 0; }), ok = 0; for (var t = 0; t < 200; t++) { st = ztTick(st, P); ok += st.filter(function (v) { return v !== 1; }).length / st.length; } tot += ok / 200; } return tot / runs; }
+    function ztCurveCalc() { var ar = +ztA.value, pts = []; for (var z = 0; z <= 100; z += 10) { var s = ztSim(z, ar, 8), c = ztParams(z, ar).cost; pts.push([z, s, c, s - c / 100 * 0.9]); } var best = pts.reduce(function (m, p) { return p[3] > m[3] ? p : m; }); ztCurve = { pts: pts, best: best[0] }; }
+    function ztDrawNet() {
+      var dark = document.documentElement.getAttribute("data-theme") !== "light", line = labCss("--line"); ztx.clearRect(0, 0, ZTC.width, ZTC.height);
+      ztx.strokeStyle = dark ? "rgba(160,180,185,0.3)" : "rgba(60,80,85,0.3)"; ztx.lineWidth = 1; ztE.forEach(function (e) { var a = ztN[e[0]], b = ztN[e[1]], hot = ztSt[e[0]] === 1 || ztSt[e[1]] === 1; ztx.strokeStyle = hot ? "rgba(232,99,90,0.6)" : (dark ? "rgba(160,180,185,0.3)" : "rgba(60,80,85,0.3)"); ztx.beginPath(); ztx.moveTo(a[0], a[1]); ztx.lineTo(b[0], b[1]); ztx.stroke(); });
+      ztN.forEach(function (p, i) { var s = ztSt[i] || 0; ztx.beginPath(); ztx.arc(p[0], p[1], 8, 0, 6.283); ztx.fillStyle = s === 1 ? "#E8635A" : "#3FD0C9"; ztx.fill(); if (s === 2) { ztx.strokeStyle = "#F2B84B"; ztx.lineWidth = 2.5; ztx.stroke(); } });
+    }
+    function ztDrawCurve() {
+      if (!ztCurve) return; var ink = labCss("--ink"), line = labCss("--line"), teal = labCss("--teal"), amber = labCss("--amber"), L = 50, R = 500, T = 15, B = 160; labClear(ZTS);
+      function X(z) { return L + z / 100 * (R - L); } function Y(v) { return B - v * (B - T); }
+      ZTS.appendChild(sv("line", { x1: L, x2: R, y1: B, y2: B, stroke: line })); ZTS.appendChild(sv("line", { x1: L, x2: L, y1: T, y2: B, stroke: line }));
+      [0, 50, 100].forEach(function (z) { svgTxt(ZTS, X(z), B + 15, z, { "text-anchor": "middle" }); }); [0, 0.5, 1].forEach(function (v) { svgTxt(ZTS, L - 6, Y(v) + 4, Math.round(v * 100) + "%", { "text-anchor": "end" }); });
+      svgTxt(ZTS, (L + R) / 2, 192, LT8.zX, { "text-anchor": "middle" });
+      ZTS.appendChild(sv("polyline", { points: ztCurve.pts.map(function (p) { return X(p[0]) + "," + Y(p[1]); }).join(" "), fill: "none", stroke: teal, "stroke-width": 2.5 }));
+      ZTS.appendChild(sv("polyline", { points: ztCurve.pts.map(function (p) { return X(p[0]) + "," + Y(p[2] / 100); }).join(" "), fill: "none", stroke: amber, "stroke-width": 2, "stroke-dasharray": "5 4" }));
+      var bx = X(ztCurve.best); ZTS.appendChild(sv("line", { x1: bx, x2: bx, y1: T, y2: B, stroke: ink, "stroke-dasharray": "2 3", "stroke-opacity": "0.6" })); svgTxt(ZTS, bx + 4, T + 10, LT8.zBest, { fill: ink, "font-size": "10" });
+      var z = +ztZ.value, cur = ztCurve.pts[Math.round(z / 10)]; ZTS.appendChild(sv("circle", { cx: X(z), cy: Y(cur[1]), r: 5, fill: teal, stroke: ink }));
+      svgTxt(ZTS, R - 4, Y(ztCurve.pts[10][1]) - 8, LT8.zS, { "text-anchor": "end", fill: teal, "font-size": "11" }); svgTxt(ZTS, R - 4, Y(ztCurve.pts[10][2] / 100) + 16, LT8.zC, { "text-anchor": "end", fill: amber, "font-size": "11" });
+    }
+    function ztSay() {
+      var z = +ztZ.value, a = +ztA.value; document.getElementById("zt-a-out").textContent = LT8.zA.replace("{v}", a); document.getElementById("zt-z-out").textContent = z + "% · " + LT8.zZ[Math.min(4, Math.floor(z / 20.01))];
+      if (ztRun) { document.getElementById("zt-read").textContent = LT8.zRun.replace("{t}", ztT); return; }
+      var s = ztT >= 200 ? ztSurv / 200 : ztCurve.pts[Math.round(z / 10)][1];
+      document.getElementById("zt-read").textContent = LT8.zRead.replace(/\{s\}/g, Math.round(s * 100)).replace("{c}", Math.round(ztParams(z, a).cost)).replace("{b}", ztCurve.best);
+    }
+    function ztAll() { ztCurveCalc(); ztDrawCurve(); ztSay(); }
+    function ztLoop(now) {
+      if (ztRun && ZTC.offsetParent && now - ztLast > 60) { ztLast = now; var P = ztParams(+ztZ.value, +ztA.value); ztSt = ztTick(ztSt, P); ztSurv += ztSt.filter(function (v) { return v !== 1; }).length / ztSt.length; ztT++; if (ztT >= 200) ztRun = false; ztDrawNet(); ztSay(); }
+      requestAnimationFrame(ztLoop);
+    }
+    function ztStart() { ztSeed = 4242; ztSt = ztN.map(function () { return 0; }); ztT = 0; ztSurv = 0; ztRun = true; if (labReduce) { var P = ztParams(+ztZ.value, +ztA.value); while (ztT < 200) { ztSt = ztTick(ztSt, P); ztSurv += ztSt.filter(function (v) { return v !== 1; }).length / ztSt.length; ztT++; } ztRun = false; ztDrawNet(); ztSay(); } }
+    ztA.addEventListener("input", function () { ztT = 0; ztRun = false; ztAll(); });
+    ztZ.addEventListener("input", function () { ztT = 0; ztRun = false; ztDrawCurve(); ztSay(); });
+    document.getElementById("zt-go").addEventListener("click", ztStart);
+    labLazy(ZTC, function () { ztBuild(); ztSt = ztN.map(function () { return 0; }); ztDrawNet(); ztAll(); requestAnimationFrame(ztLoop); });
+    document.getElementById("theme-btn").addEventListener("click", function () { setTimeout(function () { if (ztN.length) { ztDrawNet(); ztDrawCurve(); } }, 30); });
+  }
+
+  // ---- DFIG wind turbine power flow ----
+  var WDS = document.getElementById("wd-svg"), WDC = document.getElementById("wd-curve");
+  if (WDS && WDC) {
+    var wdV = document.getElementById("wd-v"), wdAng = 0, wdVis = true, wdLastT = 0, wdOm = 0;
+    var WR = 35, RHO = 1.225, PR = 1.5e6, GB = 75, WNS = 1500;
+    function cpf(l, b) { var li = 1 / (1 / (l + 0.08 * b) - 0.035 / (b * b * b + 1)); return Math.max(0, 0.5176 * (116 / li - 0.4 * b - 5) * Math.exp(-21 / li) + 0.0068 * l); }
+    var LOPT = 8.1, CPMAX = cpf(8.1, 0);
+    function wdOp(v) {
+      if (v < 4) return { stop: 1 }; if (v > 25) return { cut: 1 };
+      var A = Math.PI * WR * WR, nMin = 0.7 * WNS, nMax = 1.2 * WNS, om = LOPT * v / WR, n = om * 60 / (2 * Math.PI) * GB; n = Math.max(nMin, Math.min(nMax, n)); om = n / GB * 2 * Math.PI / 60;
+      var lam = om * WR / v, b = 0, Pm = 0.5 * RHO * A * Math.pow(v, 3) * cpf(lam, 0);
+      if (Pm > PR) { var lo = 0, hi = 45; for (var i = 0; i < 40; i++) { b = (lo + hi) / 2; if (0.5 * RHO * A * Math.pow(v, 3) * cpf(lam, b) > PR) lo = b; else hi = b; } Pm = PR; }
+      var s = (WNS - n) / WNS, Ps = Pm / (1 - s), Pr = -s * Ps; return { Pm: Pm, n: n, s: s, Ps: Ps, Pr: Pr, b: b, om: om };
+    }
+    function wdArrow(x1, y1, x2, y2, w, col) { var g = sv("g", {}); g.appendChild(sv("line", { x1: x1, y1: y1, x2: x2, y2: y2, stroke: col, "stroke-width": w })); var a = Math.atan2(y2 - y1, x2 - x1), h = 6 + w; g.appendChild(sv("path", { d: "M" + x2 + "," + y2 + " L" + (x2 - h * Math.cos(a - 0.45)) + "," + (y2 - h * Math.sin(a - 0.45)) + " L" + (x2 - h * Math.cos(a + 0.45)) + "," + (y2 - h * Math.sin(a + 0.45)) + " Z", fill: col })); WDS.appendChild(g); }
+    function wdBox(x, y, w, h, t) { var line = labCss("--line"), ink = labCss("--ink"); WDS.appendChild(sv("rect", { x: x, y: y, width: w, height: h, rx: 6, fill: "none", stroke: line, "stroke-width": 1.5 })); svgTxt(WDS, x + w / 2, y + h / 2 + 4, t, { "text-anchor": "middle", fill: ink, "font-size": "12" }); }
+    function wdDraw() {
+      var v = +wdV.value, o = wdOp(v), ink = labCss("--ink"), line = labCss("--line"), teal = labCss("--teal"), amber = labCss("--amber");
+      document.getElementById("wd-v-out").textContent = v + " " + LT8.ms;
+      labClear(WDS);
+      var cx = 70, cy = 95; WDS.appendChild(sv("line", { x1: cx, y1: cy, x2: cx, y2: 240, stroke: line, "stroke-width": 5 }));
+      var bl = sv("g", { transform: "rotate(" + wdAng.toFixed(1) + " " + cx + " " + cy + ")" }); [0, 120, 240].forEach(function (a) { bl.appendChild(sv("path", { d: "M" + cx + "," + cy + " l-5,-8 l5,-62 l5,62 Z", fill: ink, "fill-opacity": "0.8", transform: "rotate(" + a + " " + cx + " " + cy + ")" })); }); WDS.appendChild(bl); WDS.appendChild(sv("circle", { cx: cx, cy: cy, r: 6, fill: ink }));
+      for (var k = 0; k < 3; k++) wdArrow(4, 60 + k * 30, 24, 60 + k * 30, 1.5, labCss("--muted")); svgTxt(WDS, 4, 48, LT8.wdWind, { fill: ink, "font-size": "11" });
+      wdBox(150, 70, 90, 50, LT8.wdGen); wdBox(270, 170, 100, 44, LT8.wdConv); wdBox(420, 70, 80, 50, LT8.wdGrid);
+      WDS.appendChild(sv("line", { x1: cx + 6, y1: cy, x2: 150, y2: cy, stroke: line, "stroke-width": 3 }));
+      if (o.Pm) {
+        var w1 = 1.5 + 5 * o.Ps / 1.6e6, w2 = 1.5 + 5 * Math.abs(o.Pr) / 1.6e6;
+        wdArrow(240, 85, 418, 85, w1, teal); svgTxt(WDS, 330, 78, LT8.wdStator + " " + (o.Ps / 1e6).toFixed(2) + " MW", { "text-anchor": "middle", fill: ink, "font-size": "11" });
+        if (Math.abs(o.Pr) >= 1e4) { if (o.Pr > 0) { wdArrow(195, 120, 195, 190, w2, amber); wdArrow(195, 192, 268, 192, w2, amber); wdArrow(370, 192, 460, 192, w2, amber); wdArrow(460, 192, 460, 122, w2, amber); } else { wdArrow(460, 122, 460, 192, w2, amber); wdArrow(460, 192, 372, 192, w2, amber); wdArrow(268, 192, 195, 192, w2, amber); wdArrow(195, 190, 195, 122, w2, amber); } }
+        svgTxt(WDS, 195, 240, LT8.wdRotor + " " + (Math.abs(o.Pr) < 1e4 ? "0.00" : (o.Pr / 1e6).toFixed(2)) + " MW", { fill: ink, "font-size": "11" });
+      }
+      var L = 50, R = 500, T = 15, B = 180; labClear(WDC);
+      function X(u) { return L + (u - 0) / 26 * (R - L); } function Y(p) { return B - p / 1.7e6 * (B - T); }
+      WDC.appendChild(sv("line", { x1: L, x2: R, y1: B, y2: B, stroke: line })); WDC.appendChild(sv("line", { x1: L, x2: L, y1: T, y2: B, stroke: line }));
+      [0, 5, 10, 15, 20, 25].forEach(function (u) { svgTxt(WDC, X(u), B + 15, u, { "text-anchor": "middle" }); }); [0, 0.5, 1, 1.5].forEach(function (p) { svgTxt(WDC, L - 6, Y(p * 1e6) + 4, p, { "text-anchor": "end" }); });
+      svgTxt(WDC, (L + R) / 2, 212, LT8.wdX, { "text-anchor": "middle" }); svgTxt(WDC, 12, (T + B) / 2, LT8.wdY, { "text-anchor": "middle", transform: "rotate(-90 12 " + (T + B) / 2 + ")" });
+      var pts = []; for (var u = 3; u <= 25.01; u += 0.25) { var q = wdOp(u); pts.push(X(u) + "," + Y(q.Pm || 0)); } WDC.appendChild(sv("polyline", { points: pts.join(" "), fill: "none", stroke: teal, "stroke-width": 2.5 }));
+      WDC.appendChild(sv("line", { x1: L, x2: R, y1: Y(PR), y2: Y(PR), stroke: amber, "stroke-dasharray": "4 4" })); svgTxt(WDC, L + 6, Y(PR) - 6, LT8.rated, { fill: amber, "font-size": "10" });
+      WDC.appendChild(sv("circle", { cx: X(v), cy: Y(o.Pm || 0), r: 6, fill: amber, stroke: ink }));
+      var rd = document.getElementById("wd-read");
+      if (o.stop) rd.textContent = LT8.wdStop.replace("{v}", v); else if (o.cut) rd.textContent = LT8.wdCut;
+      else if (Math.abs(o.Pr) < 1e4) rd.textContent = LT8.wdSync.replace("{v}", v).replace("{p}", (o.Pm / 1e6).toFixed(2)).replace("{w}", Math.round(o.n / WNS * 100));
+      else rd.textContent = LT8.wdRead.replace("{v}", v).replace("{p}", (o.Pm / 1e6).toFixed(2)).replace("{w}", Math.round(o.n / WNS * 100)).replace("{s}", o.s.toFixed(2)).replace("{ps}", (o.Ps / 1e6).toFixed(2)).replace("{rd}", o.Pr >= 0 ? LT8.wdOut : LT8.wdIn).replace("{pr}", Math.abs(o.Pr / 1e6).toFixed(2)) + (o.b > 0.05 ? LT8.wdPitch.replace("{b}", o.b.toFixed(1)) : "");
+      wdOm = o.om || 0;
+    }
+    function wdLoop(now) { var dt = wdLastT ? Math.min(60, now - wdLastT) : 16; wdLastT = now; if (wdVis && WDS.offsetParent && !labReduce && wdOm) { wdAng = (wdAng + wdOm * dt / 1000 * 57.3) % 360; var g = WDS.querySelector("g[transform]"); if (g) g.setAttribute("transform", "rotate(" + wdAng.toFixed(1) + " 70 95)"); } requestAnimationFrame(wdLoop); }
+    wdV.addEventListener("input", wdDraw);
+    if ("IntersectionObserver" in window) new IntersectionObserver(function (en) { wdVis = en[0].isIntersecting; }).observe(WDS);
+    labLazy(WDS, function () { wdDraw(); requestAnimationFrame(wdLoop); });
+    document.getElementById("theme-btn").addEventListener("click", function () { setTimeout(wdDraw, 30); });
+  }
+
+  // ---- Guided research tour ----
+  var LT9 = { of: "المحطة {k} من {t}", done: "إنهاء", stops: [
+    ["method", "السؤال", "كيف يترتب الماء داخل مسام أصغر من أن تُرى؟ أجيب بإرسال مجال كهربائي لطيف عبر المسحوق وقراءة صداه."],
+    ["proton", "ما يراه المجال", "يأتي الصدى من شحنات تقفز على سلاسل من جزيئات الماء. ومدى ما تقطعه يخبرني بحجم كل عنقود ماء ومدى انتظامه."],
+    ["hansen-flow", "طريقة ثانية مستقلة", "لفحص السطح نفسه أختبر المسحوق في 16 سائلاً. السوائل التي تبقيه معلقاً ترسم هل يحب السطح الماء أم الزيت."],
+    ["aging", "طريقتان وقصة واحدة", "حين يُعتّق الصخر في النفط الخام يصبح محباً للنفط. والطريقة الكهربائية وطريقة السوائل تتفقان في كل مرحلة."],
+    ["contact", "لماذا لم يكفِ الاختبار المعتاد", "اختبار القطرة القياسي يعطي إجابة متحركة على الصخر المسامي، ولهذا بنيت الطريقتين أعلاه."],
+    ["mip", "قياس الثقوب", "دفع الزئبق إلى المسحوق قاس المسام مباشرة: نحو 0.2 ميكرومتر عرضاً."],
+    ["pickering", "جسيمات على الحد الفاصل", "صممنا في مختبري في كورنيل جسيمات تجلس بين الزيت والماء وتمسك الخلائط معاً."],
+    ["pfas", "إلى المشاريع الريادية: مياه نظيفة", "جلد الجسيمات نفسه يمكنه احتجاز المواد الكيميائية الأبدية على القطرات لتُقشط من الماء."],
+    ["co2", "إلى المشاريع الريادية: تخزين أكثر أماناً للكربون", "ويمكنه تغليف قطرات CO₂ تحت الأرض لتبقى صغيرة وفي مكانها. شكراً على الجولة. كل قسم أعلاه متاح لك لتجربه."]] };
+  (function () {
+    var btn = document.getElementById("tour-btn"), bar = document.getElementById("tour"); if (!btn || !bar) return;
+    var k = 0, on = null, prev = document.getElementById("tour-prev"), next = document.getElementById("tour-next");
+    function go(i) {
+      k = Math.max(0, Math.min(LT9.stops.length - 1, i)); var st = LT9.stops[k], sec = document.getElementById(st[0]); if (!sec) return;
+      if (on) on.classList.remove("tour-on"); var tgt = sec.querySelector(".wrap") || sec; tgt.classList.add("tour-on"); on = tgt;
+      document.getElementById("tour-k").textContent = LT9.of.replace("{k}", k + 1).replace("{t}", LT9.stops.length);
+      document.getElementById("tour-h").textContent = st[1]; document.getElementById("tour-t").textContent = st[2];
+      prev.disabled = k === 0; next.textContent = k === LT9.stops.length - 1 ? LT9.done : next.getAttribute("data-next");
+      var y = sec.getBoundingClientRect().top + window.pageYOffset - 84; window.scrollTo({ top: y, behavior: labReduce ? "auto" : "smooth" });
+    }
+    function end() { bar.hidden = true; if (on) on.classList.remove("tour-on"); on = null; btn.focus(); }
+    next.setAttribute("data-next", next.textContent);
+    btn.addEventListener("click", function () { bar.hidden = false; go(0); next.focus(); });
+    prev.addEventListener("click", function () { go(k - 1); });
+    next.addEventListener("click", function () { if (k === LT9.stops.length - 1) end(); else go(k + 1); });
+    document.getElementById("tour-x").addEventListener("click", end);
+    document.addEventListener("keydown", function (e) { if (bar.hidden) return; if (e.key === "Escape") end(); });
+    window.addEventListener("hashchange", function () { if (!bar.hidden && location.hash !== "#research") end(); });
+  })();
   show();
 })();
 </script>

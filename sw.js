@@ -1,7 +1,7 @@
 /* Offline support for aalshuaibi.com. Pages: newest from the network, saved copy when offline.
    Files (images, fonts, scripts): saved copy first, refreshed in the background.
    Bump VERSION when the list below changes. */
-var VERSION = "site-202612260500";
+var VERSION = "site-202612261200";
 var CORE = ["/", "/ar/", "/content.js", "/content.ar.js", "/bib.js", "/fonts/fonts.css", "/AlShuaibi_CV.pdf", "/favicon.svg", "/img/headshot.jpg", "/img/icon-192.png"];
 self.addEventListener("install", function (e) {
   e.waitUntil(caches.open(VERSION).then(function (c) { return c.addAll(CORE); }).catch(function () {}).then(function () { return self.skipWaiting(); }));
