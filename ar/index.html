@@ -225,9 +225,9 @@ section + section { border-top: 1px solid var(--line); }
 .split { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: clamp(1.25rem, 4vw, 4rem); align-items: start; }
 .job { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: clamp(1.25rem, 4vw, 4rem); padding-block: 2.2rem; border-top: 1px solid var(--line); }
 .job:first-of-type { border-top: 2px solid var(--teal); }
-.job ul, .plain { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 0.75rem; }
-.job li, .plain li { padding-right: 1.3rem; position: relative; }
-.job li::before, .plain li::before { content: ""; position: absolute; right: 0; top: 0.72em; width: 0.6rem; height: 2px; background: var(--amber); }
+.job ul, .plain-list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 0.75rem; }
+.job li, .plain-list li { padding-right: 1.3rem; position: relative; }
+.job li::before, .plain-list li::before { content: ""; position: absolute; right: 0; top: 0.72em; width: 0.6rem; height: 2px; background: var(--amber); }
 .cols3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.25rem, 3vw, 2.5rem); list-style: none; margin: 0; padding: 0; }
 .cols3 > li { border-top: 2px solid var(--line); padding-top: 1rem; display: flex; flex-direction: column; gap: 0.5rem; }
 .cols3 p { color: var(--muted); }
@@ -834,9 +834,9 @@ html[lang="ar"] .site-head .nav.end { -webkit-mask-image: none; mask-image: none
         </div>
         <ul>
           <li>قدتُ تأهيل Gage R&amp;R لأكثر من 15 أداة على خط إنتاج العدسات.</li>
-          <li>صمّمتُ برنامج استقرار طويل المدى بمخططات تحكم ولوحات مؤشرات أداء لرصد انحراف العملية قبل أن يصل إلى المنتج.</li>
+          <li>صمّمتُ برنامج استقرار طويل المدى بمخططات ضبط ولوحات مؤشرات أداء لرصد انحراف العملية قبل أن يصل إلى المنتج.</li>
           <li>حققتُ في أنماط الإخفاق وعالجتُ أسبابها الجذرية مع مهندسي الأدوات.</li>
-          <li>بنيت لوحات معلومات بمخططات ضبط لمتابعة استقرار الأدوات.</li>
+          <li>بنيتُ لوحات معلومات بمخططات ضبط لمتابعة استقرار الأدوات.</li>
         </ul>
       </article>
       <article class="job">
@@ -917,7 +917,7 @@ html[lang="ar"] .site-head .nav.end { -webkit-mask-image: none; mask-image: none
         <li>
           <p class="label t">المحور 2</p>
           <h3>جسيمات نانوية تنتظم عند الواجهات</h3>
-          <p class="sci">الجسيمات المصممة لتتجمع حيث يلتقي سائلان تستطيع تثبيت المستحلب في مكانه. مع زملائي في مختبر جيانيليس عملتُ على جسيمات نانوية بفرش بوليمرية تكوّن بنى تتراوح من الـ bijels إلى مستحلبات بيكرينغ القوية.</p>
+          <p class="sci">الجسيمات المصممة لتتجمع حيث يلتقي سائلان تستطيع تثبيت المستحلب في مكانه. مع زملائي في مختبر جيانيليس عملتُ على جسيمات نانوية بفرش بوليمرية تكوّن بنى تتراوح من البايجلات (bijels) إلى مستحلبات بيكرينغ القوية القوية.</p>
           <p class="plain">بعض الجسيمات الدقيقة تتجمع حيث يلتقي الزيت بالماء وتثبّت الخليط، كدرع حول كل قطرة. وعملت مع مختبري في كورنيل على جسيمات مصممة لأداء ذلك بكفاءة.</p>
           <a href="https://doi.org/10.1016/j.polymer.2025.128699">اقرأ الورقة</a>
         </li>
@@ -998,7 +998,7 @@ html[lang="ar"] .site-head .nav.end { -webkit-mask-image: none; mask-image: none
             <div class="meter-row"><p class="label">حجم العنقود، ξc <output id="mt-x-out"></output></p><svg id="mt-scale" viewBox="0 0 520 70" role="img" aria-label="حجم العنقود مقارنة بحجم المسام"></svg><p class="small muted" id="mt-x-read"></p></div>
           </div>
         </div>
-        <p class="muted small">النموذج: التشتت الشاذ عند الترددات المنخفضة حيث χ ∝ ω<sup>−p</sup> تحت تردد التقاطع ωc و χ ∝ ω<sup>n−1</sup> فوقه (نموذج العناقيد لديسادو-هيل). حجم العنقود من ξc² = 2 D / ωc، حيث ωc تردد التقاطع بالهرتز وD = 5.4 × 10⁻¹¹ م²/ث، وهو معامل الانتشار المستخدم في الورقة. يعيد الكالسيت المحب للنفط عند رطوبة 45% إنتاج النتيجة المنشورة (p = 0.8، n = 0.8، تردد التقاطع 10 هرتز، ξc ≈ 3 ميكرومتر)؛ والإعدادات الأخرى تتبع الاتجاهات المنشورة وهي توضيحية. لا يظهر ميل −1، وهذا يستبعد التوصيل المستمر ويرجّح غياب استقطاب ماكسويل-فاغنر. من الشعيبي وآخرين، Energy &amp; Fuels، 2025.</p>
+        <p class="muted small">النموذج: التشتت الشاذ عند الترددات المنخفضة حيث χ ∝ ω<sup>−p</sup> تحت تردد التقاطع ωc و χ ∝ ω<sup>n−1</sup> فوقه (نموذج العناقيد لديسادو-هيل). حجم العنقود من ξc² = 2 D / ωc، حيث ωc تردد التقاطع بالهرتز وD = 5.4 × 10⁻¹¹ م²/ث، وهو معامل الانتشار المستخدم في الورقة. يعيد الكالسيت المحب للنفط عند رطوبة 45% إنتاج النتيجة المنشورة (p = 0.8، n = 0.8، تردد التقاطع 10 هرتز، ξc ≈ 3 ميكرومتر)؛ والإعدادات الأخرى تتبع الاتجاهات المنشورة وهي توضيحية. لا يظهر ميل −1، وهذا يستبعد التوصيل بالتيار المستمر ويرجّح غياب استقطاب ماكسويل-فاغنر. من الشعيبي وآخرين، Energy &amp; Fuels، 2025.</p>
       </div>
     </div>
   </section>
@@ -1018,7 +1018,7 @@ html[lang="ar"] .site-head .nav.end { -webkit-mask-image: none; mask-image: none
           <div class="btn-row"><button class="btn" type="button" id="gr-go">أطلق بروتوناً</button></div>
           <p class="demo-read" id="gr-read" aria-live="polite"></p>
           <div class="pore-legend"><span><i style="background:#E8635A"></i>الأكسجين</span><span><i style="background:#E6EEF0"></i>الهيدروجين</span><span><i style="background:#F2B84B"></i>البروتون الإضافي (الشحنة)</span></div>
-          <p class="muted small">آلية غروتوس مرسومة في بعدين. تفصل بين ذرات الأكسجين المتجاورة نحو 0.28 نانومتر، ولا تُحتسب الرابطة الهيدروجينية إلا إذا كان الجزيئان متقاربين ومتوافقين في الاتجاه. توضيح للفكرة، وليست محاكاة ديناميكية جزيئية.</p>
+          <p class="muted small">آلية غروتوس مرسومة في بعدين. تفصل بين ذرات الأكسجين المتجاورة نحو 0.28 نانومتر، ولا تُحتسب الرابطة الهيدروجينية إلا إذا كان الجزيئان متقاربين ومتوافقين في الاتجاه. توضيحٌ للفكرة، وليس محاكاة ديناميكية جزيئية ديناميكية جزيئية.</p>
         </div>
       </div>
     </div>
@@ -1070,7 +1070,7 @@ html[lang="ar"] .site-head .nav.end { -webkit-mask-image: none; mask-image: none
           </div>
         </div>
         <p class="demo-read" id="hf-read" aria-live="polite"></p>
-        <p class="muted small">ستة عشر مذيباً بمعاملات هانسن المجدولة (δD وδP وδH، بوحدة MPa½). يُعد المذيب جيداً إذا وقع داخل الكرة، باستخدام مسافة هانسن Ra² = 4(ΔδD)² + (ΔδP)² + (ΔδH)²؛ ويُرسم محور δD مضاعفاً لتبدو الكرات مستديرة. مراكز الكرات وأنصاف أقطارها هي القيم المنشورة؛ ومنحنيات الطرد المركزي توضيحية (0.1% وزناً من الكالسيت، وضوء 870 نانومتر، ونحو 50 دقيقة). مؤشر الألفة للماء هو المسافة من الكرة المحبة للماء إلى الماء (15.5، 16، 42.3): كلما صغرت زادت الألفة للماء. الماء نفسه يقع خارج الكرتين؛ و"محب للماء" هنا تعني الألفة للسوائل القطبية المكوِّنة للروابط الهيدروجينية مثل الكحولات. عند 110 °م تقع بقية الكرة المحبة للماء أقرب إلى الماء، لكن نصف قطرها الصغير (3.4) يدل على أنه لم يبق إلا قليل من الألفة للماء. من الشعيبي وآخرين، Energy &amp; Fuels، 2025، وأطروحتي في كورنيل.</p>
+        <p class="muted small">ستة عشر مذيباً بمعاملات هانسن المجدولة (δD وδP وδH، بوحدة ميغاباسكال½). يُعد المذيب جيداً إذا وقع داخل الكرة، باستخدام مسافة هانسن Ra² = 4(ΔδD)² + (ΔδP)² + (ΔδH)²؛ ويُرسم محور δD مضاعفاً لتبدو الكرات مستديرة. مراكز الكرات وأنصاف أقطارها هي القيم المنشورة؛ ومنحنيات الطرد المركزي توضيحية (0.1% وزناً من الكالسيت، وضوء 870 نانومتر، ونحو 50 دقيقة). مؤشر الألفة للماء هو المسافة من الكرة المحبة للماء إلى الماء (15.5، 16، 42.3): كلما صغرت زادت الألفة للماء. الماء نفسه يقع خارج الكرتين؛ و"محب للماء" هنا تعني الألفة للسوائل القطبية المكوِّنة للروابط الهيدروجينية مثل الكحولات. عند 110 °م تقع الكرة المحبة للماء المتبقية أقرب إلى الماء، لكن نصف قطرها الصغير (3.4) يدل على أنه لم يبقَ إلا قليل من الألفة للماء. من الشعيبي وآخرين، Energy &amp; Fuels، 2025، وأطروحتي في كورنيل.</p>
       </div>
     </div>
   </section>
@@ -1109,7 +1109,7 @@ html[lang="ar"] .site-head .nav.end { -webkit-mask-image: none; mask-image: none
           </table>
         </div>
         <p class="demo-read" id="ag-read" aria-live="polite"></p>
-        <p class="muted small">قيم العزل الكهربائي للعينات المعتّقة عند رطوبة نسبية نحو 55%، وكرات هانسن من أطروحتي وورقة Energy &amp; Fuels؛ وحجم العنقود من ξc² = 2 D / ωc، مع ωc بالهرتز كما في الورقة. يرتفع تردد التقاطع بشدة مع الرطوبة، لذا تختلف هذه القيم عن مثال الرطوبة 45% في لوحة الطريقة أعلاه. انخفضت الخشونة بمجهر القوة الذرية من ‎Ra 9.2 nm‎ على الكالسيت المحب للماء إلى ‎0.5 nm‎ بعد التعتيق عند 150 °م. القيم غير المنشورة لمرحلة ما تُركت بدل تخمينها. ورسم المسام توضيحي.</p>
+        <p class="muted small">قيم العزل الكهربائي للعينات المعتّقة عند رطوبة نسبية نحو 55%، وكرات هانسن من أطروحتي وورقة Energy &amp; Fuels؛ وحجم العنقود من ξc² = 2 D / ωc، مع ωc بالهرتز كما في الورقة. العينات المعتّقة سلسلة قياس منفصلة، لذا لا تُقارن قيم تردد التقاطع فيها مباشرة بسلسلة الرطوبة في لوحة الطريقة أعلاه. انخفضت الخشونة المقيسة بمجهر القوة الذرية من 9.2 نانومتر على الكالسيت المحب للماء إلى 0.5 نانومتر بعد التعتيق عند 150 °م. تُركت القيم غير المنشورة لأي مرحلة فارغةً بدلاً من تخمينها. ورسم المسام توضيحي.</p>
       </div>
     </div>
   </section>
@@ -1131,10 +1131,10 @@ html[lang="ar"] .site-head .nav.end { -webkit-mask-image: none; mask-image: none
             <button class="chip" type="button" data-v="1" aria-pressed="false">كالسيت مبلل بالنفط</button>
           </div>
           <div class="chips"><button class="chip" type="button" id="ct-dense" aria-pressed="false">اجعله غير مسامي</button></div>
-          <label class="demo-ctl">الزمن بعد وضع القطرة <output id="ct-t-out">0.0 s</output><input type="range" id="ct-t" min="0" max="10" step="0.1" value="0"></label>
+          <label class="demo-ctl">الزمن بعد وضع القطرة <output id="ct-t-out"></output><input type="range" id="ct-t" min="0" max="10" step="0.1" value="0"></label>
           <div class="btn-row"><button class="btn" type="button" id="ct-play">تشغيل</button></div>
           <p class="demo-read" id="ct-read" aria-live="polite"></p>
-          <p class="muted small">زوايا البداية من قياساتي على أقراص مضغوطة (مسامية نحو 25%). تُمثَّل القطرة بخط تلامس مثبَّت بينما يُسحب السائل إلى المسام بمعدل يزداد مع الجذر التربيعي للزمن (تشرّب وفق معادلة لوكاس-واشبورن، ولا يحدث إلا للزوايا الأقل من 90°). هذا توضيح للظاهرة، وليس مطابقة لبياناتي.</p>
+          <p class="muted small">زوايا البداية من قياساتي على أقراص مضغوطة (مسامية نحو 25%). تُمثَّل القطرة بخط تلامس مثبَّت بينما يُسحب السائل إلى المسام، بحيث يزداد الحجم الممتص مع الجذر التربيعي للزمن (تشرّب وفق معادلة لوكاس-واشبورن، ولا يحدث إلا للزوايا الأقل من 90°). هذا توضيح للظاهرة، وليس مطابقة لبياناتي.</p>
         </div>
       </div>
     </div>
@@ -1153,9 +1153,9 @@ html[lang="ar"] .site-head .nav.end { -webkit-mask-image: none; mask-image: none
         <div class="demo-card">
           <svg id="mi-plot" viewBox="0 0 520 300" role="img" aria-label="الزئبق المدفوع إلى العينة مقابل الضغط، مع توزيع أحجام المسام"></svg>
           <div class="pore-legend"><span><i style="background:var(--teal)"></i>الزئبق الداخل، سم³/غ</span><span><i style="background:var(--amber)"></i>أحجام المسام</span></div>
-          <label class="demo-ctl">ضغط الزئبق <output id="mi-p-out"></output><input type="range" id="mi-p" min="-2.9" max="2.3" step="0.02" value="0.8"></label>
+          <label class="demo-ctl">ضغط الزئبق <output id="mi-p-out"></output><input type="range" id="mi-p" min="-2.9" max="2.316" step="0.02" value="0.8"></label>
           <p class="demo-read" id="mi-read" aria-live="polite"></p>
-          <p class="muted small">معادلة واشبورن: D = −4γ cos θ / P، مع توتر سطح الزئبق γ = 0.485 N/m وزاوية تلامس θ = 140°. نطاق الضغط من 0.0013 إلى 207 MPa كما قيس. حجم المسام نحو 0.2 ميكرومتر وحجمها الكلي 0.12 سم³/غ من ورقتي في Energy &amp; Fuels، وامتزاز النيتروجين أعطى 9 م²/غ فقط، أي لا توجد تقريباً مسام متوسطة دقيقة. ورسم القرص تخطيطي.</p>
+          <p class="muted small">معادلة واشبورن: D = −4γ cos θ / P، مع التوتر السطحي للزئبق γ = 0.485 نيوتن/م وزاوية تلامس θ = 140°. نطاق الضغط من 0.0013 إلى 207 ميغاباسكال كما قيس. قطر المسام نحو 0.2 ميكرومتر وحجمها الكلي 0.12 سم³/غ من ورقتي في Energy &amp; Fuels، وامتزاز النيتروجين أعطى 9 م²/غ فقط، أي لا تكاد توجد مسام متوسطة أو دقيقة. ورسم القرص تخطيطي.</p>
         </div>
       </div>
     </div>
@@ -1179,7 +1179,7 @@ html[lang="ar"] .site-head .nav.end { -webkit-mask-image: none; mask-image: none
           <label class="demo-ctl">قطر الجسيم <output id="pk-d-out"></output><input type="range" id="pk-d" min="0" max="100" step="1" value="40"></label>
           <div class="pore-legend"><span><i style="background:#7FB2E6"></i>الماء</span><span><i style="background:#E3C26A"></i>النفط</span><span><i style="background:#8A9BA0"></i>الجسيمات</span></div>
           <p class="demo-read" id="pk-read" aria-live="polite"></p>
-          <p class="muted small">طاقة انتزاع جسيم واحد من الحد الفاصل: E = π r² γ (1 − |cos θ|)²، مع توتر بين النفط والماء γ = 50 mN/m، مقارنةً بالطاقة الحرارية kT في درجة حرارة الغرفة. زاوية التلامس مقاسة عبر الماء. والفرش البوليمرية المطعّمة على الجسيمات تضبط هذه الزاوية. فيزياء من الكتب الدراسية، وليست بيانات من الورقة.</p>
+          <p class="muted small">طاقة انتزاع جسيم واحد من الحد الفاصل: E = π r² γ (1 − |cos θ|)²، مع توتر بيني بين النفط والماء γ = 50 ملي نيوتن/م، مقارنةً بالطاقة الحرارية kT في درجة حرارة الغرفة. زاوية التلامس مقاسة من جهة الماء. والفرش البوليمرية المطعّمة على الجسيمات تضبط هذه الزاوية. فيزياء من الكتب الدراسية، وليست بيانات من الورقة.</p>
         </div>
       </div>
     </div>
@@ -1190,7 +1190,7 @@ html[lang="ar"] .site-head .nav.end { -webkit-mask-image: none; mask-image: none
       <div class="stack">
         <p class="label t">جرّبها: مشاريعي الريادية</p>
         <h2>التقاط مركبات PFAS على غلاف من الجسيمات النانوية.</h2>
-        <p class="muted measure sci">مركبات PFAS، أو "المواد الكيميائية الأبدية"، لها رأس محب للماء وذيل مفلور يطرد الماء والزيت معاً، فتتجمع حيثما يلتقي سائلان. وفكرة مشروعي AquaPurge هي الاستفادة من ذلك: إضافة قليل من سائل ثانٍ وجسيمات نانوية تغطي سطح كل قطرة. وحين تغطي الجسيمات ما يكفي من السطح تنحشر (انحشار بيني) في غلاف متماسك، فتتوقف القطرات عن الاندماج، ويمكن قشطها مع ما عليها من مركبات PFAS. أضف جسيمات وانظر متى يتصلب الغلاف.</p>
+        <p class="muted measure sci">مركبات PFAS، أو "المواد الكيميائية الأبدية"، لها رأس محب للماء وذيل مفلور يطرد الماء والزيت معاً، فتتجمع حيثما يلتقي سائلان. وفكرة مشروعي أكوا بيرج هي الاستفادة من ذلك: إضافة قليل من سائل ثانٍ وجسيمات نانوية تغطي سطح كل قطرة. وحين تغطي الجسيمات ما يكفي من السطح تنحشر (انحشار بيني) في غلاف متماسك، فتتوقف القطرات عن الاندماج، ويمكن قشطها مع ما عليها من مركبات PFAS. أضف جسيمات وانظر متى يتصلب الغلاف.</p>
         <p class="plain measure">المواد الكيميائية الأبدية تحب الجلوس على سطح قطرات الزيت. غطِّ القطرات بما يكفي من الجسيمات الدقيقة فتتصلب في قشرة يمكن قشطها، فتأخذ المواد الكيميائية معها.</p>
       </div>
       <div class="lab-wide">
@@ -1201,7 +1201,7 @@ html[lang="ar"] .site-head .nav.end { -webkit-mask-image: none; mask-image: none
         </div>
         <div class="pore-legend"><span><i style="background:#7FB2E6"></i>الماء</span><span><i style="background:#E3C26A"></i>قطرة الالتقاط</span><span><i style="background:#8A9BA0"></i>الجسيمات النانوية</span><span><i style="background:#E8635A"></i>PFAS</span></div>
         <p class="demo-read" id="pf-read" aria-live="polite"></p>
-        <p class="muted small">رسم توضيحي لفكرة AquaPurge بالمستوى الموصوف في موقعها؛ دون تركيبات أو أرقام أداء. الجسيمات التي تغطي سطحاً تنحشر في طبقة شبه صلبة حين تملأ نحو 84% منه (الرص العشوائي الكثيف للأقراص)؛ وقد أثبت Cui وEmrick وRussell انحشار الجسيمات النانوية عند الأسطح البينية السائلة (Science 2013). والتغطية الجزئية قد تبطئ الاندماج من قبل. لم تُقَس كفاءة الإزالة بعدُ على مياه حقيقية في تجربة على نطاق تجريبي. المزيد في <a href="/aquapurge/">أكوا بيرج</a>.</p>
+        <p class="muted small">رسم توضيحي لفكرة أكوا بيرج بالمستوى الموصوف في موقعها؛ دون تركيبات أو أرقام أداء. الجسيمات التي تغطي سطحاً تنحشر في طبقة شبه صلبة حين تملأ نحو 84% منه (الرص العشوائي الكثيف للأقراص)؛ وقد أثبت Cui وEmrick وRussell انحشار الجسيمات النانوية عند الأسطح البينية السائلة (Science 2013). والتغطية الجزئية قد تبطئ الاندماج من قبل. ولم تُقَس كفاءة الإزالة بعدُ على مياه حقيقية على نطاق تجريبي. المزيد في <a href="/aquapurge/">أكوا بيرج</a>.</p>
       </div>
     </div>
   </section>
@@ -1211,7 +1211,7 @@ html[lang="ar"] .site-head .nav.end { -webkit-mask-image: none; mask-image: none
       <div class="stack">
         <p class="label t">جرّبها: مشاريعي الريادية</p>
         <h2>إبقاء ثاني أكسيد الكربون المخزن في مكانه.</h2>
-        <p class="muted measure sci">ثاني أكسيد الكربون المحقون في الطبقات الجوفية المالحة العميقة أخف من الماء حوله، فيصعد. القطرات العارية تتصادم وتندمج في قطرات أكبر وتصعد أسرع وتتجمع تحت الطبقة العازلة. وفكرة مشروعي NanoCapture هي تغليف كل قطرة بغلاف من الجسيمات النانوية لتبقى القطرات صغيرة وتصعد ببطء وتعلق في المسام على الطريق. احقن الكمية نفسها بالطريقتين وقارن.</p>
+        <p class="muted measure sci">ثاني أكسيد الكربون المحقون في الطبقات الجوفية المالحة العميقة أخف من الماء حوله، فيصعد. القطرات العارية تتصادم وتندمج في قطرات أكبر وتصعد أسرع وتتجمع تحت الصخر الغطائي. وفكرة مشروعي نانو كابتشر هي تغليف كل قطرة بغلاف من الجسيمات النانوية لتبقى القطرات صغيرة وتصعد ببطء وتعلق في المسام على الطريق. احقن الكمية نفسها بالطريقتين وقارن.</p>
         <p class="plain measure">ثاني أكسيد الكربون المخزن تحت الأرض يميل إلى الصعود. تغليف كل فقاعة بجسيمات دقيقة يبقيها صغيرة، فتعلق في الصخر بدل أن تصعد.</p>
       </div>
       <div class="lab-wide">
@@ -1225,7 +1225,7 @@ html[lang="ar"] .site-head .nav.end { -webkit-mask-image: none; mask-image: none
         </div>
         <div class="pore-legend"><span><i style="background:#5E5248"></i>الصخر الغطائي</span><span><i style="background:#B9A58A"></i>حبيبات الصخر</span><span><i style="background:#69C28F"></i>CO₂</span><span><i style="background:#8A9BA0"></i>غلاف الجسيمات النانوية</span></div>
         <p class="demo-read" id="co-read" aria-live="polite"></p>
-        <p class="muted small">توضيح لفكرة NanoCapture، وليس بيانات مقاسة. فيزياء مبسطة: تصعد القطرات كما لو كانت في ماء مفتوح (قانون ستوكس، v = 2Δρgr²/9μ، فالقطرة التي يبلغ عرضها الضعف تصعد بسرعة أربعة أضعاف). أما في الصخر الحقيقي فتُحتجز القطرة حين يعجز طفوها (∝ r³) عن تجاوز ضغط الدخول الشعري لحلق المسامّة (∝ r)، ولهذا تبقى القطرات الصغيرة محتجزة (الاحتجاز الشعري المتبقي). القطرات العارية تندمج عند التلامس؛ والمغلفة لا تندمج. النسب محسوبة بالحجم. المزيد في <a href="/nanocapture/">NanoCapture</a>.</p>
+        <p class="muted small">توضيح لفكرة نانو كابتشر، وليس بيانات مقاسة. فيزياء مبسطة: تصعد القطرات كما لو كانت في ماء مفتوح (قانون ستوكس، v = 2Δρgr²/9μ، فالقطرة التي يبلغ قطرها الضعف تصعد أسرع بأربعة أضعاف). أما في الصخر الحقيقي فتُحتجز القطرة حين تعجز قوة طفوها (∝ r³) عن تجاوز القوة الشعرية التي تثبّتها عند حلق المسامّة (∝ γr)، ولهذا تبقى القطرات الصغيرة محتجزة (الاحتجاز الشعري المتبقي). القطرات العارية تندمج عند التلامس؛ والمغلفة لا تندمج. النسب محسوبة بالحجم. المزيد في <a href="/nanocapture/">NanoCapture</a>.</p>
       </div>
     </div>
   </section>
@@ -1260,7 +1260,7 @@ html[lang="ar"] .site-head .nav.end { -webkit-mask-image: none; mask-image: none
           <label class="demo-ctl">الحرف المراد تشفيره <output id="rs-m-out">A</output><input type="range" id="rs-m" min="0" max="25" step="1" value="0"></label>
           <label class="demo-ctl">الخطوة <output id="rs-k-out"></output><input type="range" id="rs-k" min="0" max="10" step="1" value="0"></label>
           <p class="demo-read" id="rs-read" aria-live="polite"></p>
-          <p class="muted small">الرفع الثنائي إلى أس من اليمين إلى اليسار: لكل بت في المفتاح يُربَّع الأساس، ويُضرب في النتيجة إذا كان البت 1. والمفتاح الخاص d يأتي من خوارزمية إقليدس الموسعة، وهو المعكوس الضربي المعياري نفسه الذي حسبه تصميم FPGA بطول 128 بت في ورقتنا عام 2019. والتمثيل غير المتجاور (NAF) يكتب المفتاح بالأرقام −1 و0 و1 لتقليل عمليات الضرب. تشمل الأعداد أول عملية ضرب، وهي مجرد تحميل لـ m، وآخر عملية تربيع، وهي ما يتخطاه العتاد الحقيقي. يستخدم RSA الحقيقي أعداداً أولية بمئات الخانات. من أوراقنا في Procedia Computer Science (2014 و2019) وInternational Journal of Computers &amp; Technology (2018).</p>
+          <p class="muted small">الرفع الثنائي إلى أس من اليمين إلى اليسار: لكل بت في المفتاح يُضرب الأساس في النتيجة إذا كان البت 1، ثم يُربَّع الأساس. والمفتاح الخاص d يأتي من خوارزمية إقليدس الموسعة، وهو المعكوس الضربي المعياري نفسه الذي حسبه تصميم FPGA بطول 128 بت في ورقتنا عام 2019. والتمثيل غير المتجاور (NAF) يكتب المفتاح بالأرقام −1 و0 و1 لتقليل عمليات الضرب. يشمل العدّ أول عملية ضرب، وهي مجرد تحميل لـ m، وآخر عملية تربيع، وهي ما يتخطاه العتاد الحقيقي. يستخدم RSA الحقيقي أعداداً أولية بمئات الخانات. من أوراقنا في Procedia Computer Science (2014 و2019) وInternational Journal of Computers &amp; Technology (2018).</p>
         </div>
       </div>
     </div>
@@ -1271,7 +1271,7 @@ html[lang="ar"] .site-head .nav.end { -webkit-mask-image: none; mask-image: none
       <div class="stack">
         <p class="label t">جرّبها: طريقتي</p>
         <h2>أرقام عشوائية من شريحة: سجل إزاحة أثناء العمل.</h2>
-        <p class="muted measure sci">مفاتيح التشفير تحتاج أرقاماً لا يخمنها أحد، والعتاد يصنعها بدوائر بسيطة جداً. سجل الإزاحة ذو التغذية الراجعة الخطية يزيح بتاته مع كل دورة ساعة ويعيد إدخال مزيج من بعضها. ومع مآخذ التغذية الراجعة الصحيحة يمر بكل نمط غير صفري قبل أن يتكرر. نفّذ فصلنا المنشور عام 2015 مولداً متغير الطول، وأفاد بتردد تشغيل ثابت قدره 1.44 GHz على عائلة Virtex-7 من FPGA. غيّر طول السجل وانظر كم يستغرق ليتكرر، ومدى عشوائيته.</p>
+        <p class="muted measure sci">مفاتيح التشفير تحتاج أرقاماً لا يخمنها أحد، والعتاد يصنعها بدوائر بسيطة جداً. سجل الإزاحة ذو التغذية الراجعة الخطية يزيح بتاته مع كل دورة ساعة ويعيد إدخال مزيج من بعضها. ومع مآخذ التغذية الراجعة الصحيحة يمر بكل نمط غير صفري قبل أن يتكرر. نفّذ فصلنا المنشور عام 2015 مولداً متغير الطول، وأفاد بتردد تشغيل ثابت قدره 1.44 غيغاهرتز على عائلة Virtex-7 من FPGA. غيّر طول السجل وانظر كم يستغرق ليتكرر، ومدى عشوائيته.</p>
         <p class="plain measure">تحتاج الحواسيب إلى أرقام لا يمكن توقعها لكلمات المرور والمفاتيح. دائرة صغيرة تستطيع توليد سيل طويل منها بخلط البتات، لكن الدائرة القصيرة تكرر نفسها بسرعة.</p>
       </div>
       <div class="demo">
@@ -1318,7 +1318,7 @@ html[lang="ar"] .site-head .nav.end { -webkit-mask-image: none; mask-image: none
       <div class="stack">
         <p class="label t">جرّبها: طريقتي</p>
         <h2>من الرياح إلى الشبكة: كيف يقسم المولد مزدوج التغذية قدرته.</h2>
-        <p class="muted measure sci">تستخدم توربينات رياح كبيرة كثيرة، منها معظم التوربينات البرية المبنية خلال العقدين الماضيين، مولداً حثياً مزدوج التغذية (DFIG). عضوه الثابت موصول مباشرة بالشبكة، ومحوّل قدرة إلكتروني صغير يغذي العضو الدوّار لتدور الشفرات بأفضل سرعة تناسب الرياح. دون السرعة التزامنية يسحب العضو الدوّار قليلاً من القدرة من الشبكة؛ وفوقها يرسل قدرة إلى الخارج أيضاً. ورقة في Scientific Reports عام 2026 شاركتُ في تأليفها تصمم متحكماً إشرافياً قائماً على المنطق الضبابي يمزج بين متحكّمين أثناء التشغيل لهذه الآلة. غيّر الرياح وتتبع القدرة.</p>
+        <p class="muted measure sci">يستخدم كثير من توربينات الرياح الكبيرة، منها نسبة كبيرة من التوربينات البرية المبنية منذ العقد الأول من هذا القرن، مولداً حثياً مزدوج التغذية (DFIG). عضوه الثابت موصول مباشرة بالشبكة، ومحوّل قدرة إلكتروني صغير يغذي العضو الدوّار لتدور الشفرات بأفضل سرعة تناسب الرياح. دون السرعة التزامنية يسحب العضو الدوّار قليلاً من القدرة من الشبكة؛ وفوقها يرسل قدرة إلى الخارج أيضاً. ورقة في Scientific Reports عام 2026 شاركتُ في تأليفها تصمم متحكماً إشرافياً قائماً على المنطق الضبابي يمزج بين متحكّمين أثناء التشغيل لهذه الآلة. غيّر الرياح وتتبع القدرة.</p>
         <p class="plain measure">يرسل مولد توربين الرياح معظم قدرته مباشرة إلى الشبكة، وصندوق إلكتروني صغير يسمح للشفرات بالدوران بأفضل سرعة تناسب الرياح.</p>
       </div>
       <div class="demo">
@@ -1359,7 +1359,7 @@ html[lang="ar"] .site-head .nav.end { -webkit-mask-image: none; mask-image: none
           <div class="chips" id="hs-liq" role="group" aria-label="السائل المختبَر"></div>
           <div class="hs-meter"><div class="hs-bar" id="hs-bar"></div><span class="hs-mark" style="left:50%"></span></div>
           <p class="demo-read" id="hs-read" aria-live="polite"></p>
-          <p class="muted small">المسافة في فضاء هانسن: Ra² = 4(ΔδD)² + (ΔδP)² + (ΔδH)². السائل الواقع داخل كرة السطح (Ra/R0 أقل من 1) يميل إلى ترطيبه. تُظهر بطاقة العزل الكهربائي قمة بينية عامة (ماكسويل-فاغنر)؛ أما بيانات الكالسيت في لوحة الطريقة فلا تُظهر مثل هذه القمة.</p>
+          <p class="muted small">المسافة في فضاء هانسن: Ra² = 4(ΔδD)² + (ΔδP)² + (ΔδH)². السائل الواقع داخل كرة السطح (Ra/R0 أقل من 1) له ألفة عالية معه. تُظهر بطاقة العزل الكهربائي قمة بينية عامة (ماكسويل-فاغنر)؛ أما بيانات الكالسيت في لوحة الطريقة فلا تُظهر مثل هذه القمة.</p>
         </div>
       </div>
     </div>
@@ -1522,7 +1522,7 @@ html[lang="ar"] .site-head .nav.end { -webkit-mask-image: none; mask-image: none
             </tbody>
           </table>
         </div>
-        <p class="muted small">مجموع استرخاءات كول-كول ومذبذبات لورنتز والتوصيل المستمر، مع قوانين أرهينيوس للحرارة. معاملات تقريبية من الكتب الدراسية؛ نموذج تعليمي وليس مطابقة لبيانات. قرب رنين قوي قد تصبح ε′ سالبة، فتظهر هبوطاً إلى أسفل الرسم.</p>
+        <p class="muted small">مجموع استرخاءات كول-كول ومذبذبات لورنتز والتوصيل بالتيار المستمر، مع قوانين أرهينيوس للحرارة. معاملات تقريبية من الكتب الدراسية؛ نموذج تعليمي وليس مطابقة لبيانات. قرب رنين قوي قد تصبح ε′ سالبة، فتظهر هبوطاً إلى أسفل الرسم.</p>
       </div>
     </div>
   </section>
@@ -1594,7 +1594,7 @@ html[lang="ar"] .site-head .nav.end { -webkit-mask-image: none; mask-image: none
       <div class="stack">
         <p class="label t">جرّبها</p>
         <h2>المواد النانوية: بلورة أصغر، لون مختلف.</h2>
-        <p class="muted measure">صغّر بلورة شبه موصلة إلى بضعة نانومترات ويحدث أمران. تنضغط إلكتروناتها، فيتحول الضوء الذي تبعثه نحو الأزرق. وينتهي جزء كبير من ذراتها على السطح، حيث تحدث الكيمياء. هذه البلورات، المسماة النقاط الكمية، تضيء شاشات التلفاز الحديثة. غيّر الحجم والمادة.</p>
+        <p class="muted measure">صغّر بلورة شبه موصلة إلى بضعة نانومترات ويحدث أمران. تنحصر إلكتروناتها، فيتحول الضوء الذي تبعثه نحو الأزرق. وينتهي جزء كبير من ذراتها على السطح، حيث تحدث الكيمياء. هذه البلورات، المسماة النقاط الكمية، تضيء شاشات التلفاز الحديثة. غيّر الحجم والمادة.</p>
       </div>
       <div class="film">
         <div class="film-card film-look"><svg id="qd-svg" viewBox="0 0 360 430" role="img" aria-label="بلورة نانوية مرسومة ذرةً ذرة، تتوهج باللون الذي تبعثه، وتحتها شريط الطيف"></svg></div>
@@ -1607,7 +1607,7 @@ html[lang="ar"] .site-head .nav.end { -webkit-mask-image: none; mask-image: none
           <label class="demo-ctl">قطر البلورة <output id="qd-d-out">4.0 نانومتر</output><input type="range" id="qd-d" min="0" max="100" step="1" value="40"></label>
           <div class="pore-legend"><span><i style="background:#F2B84B"></i>ذرات السطح</span><span><i style="background:#8A9BA0"></i>ذرات داخلية</span></div>
           <p class="demo-read" id="qd-read" aria-live="polite"></p>
-          <p class="muted small">الأحجام من منحنيات منشورة (Yu et al., Chemistry of Materials, 2003؛ Moreels et al., ACS Nano, 2009). لون التوهج مأخوذ بعد قمة الامتصاص الأولى بقليل. والبلورة مرسومة كشريحة مسطحة تمر بمنتصفها.</p>
+          <p class="muted small">الأحجام من منحنيات منشورة (Yu et al., Chemistry of Materials, 2003؛ Moreels et al., ACS Nano, 2009). لون التوهج مأخوذ بعد قمة الامتصاص الأولى بقليل. والبلورة مرسومة مقطعاً مستوياً يمر بمركزها.</p>
         </div>
       </div>
     </div>
@@ -1874,7 +1874,7 @@ html[lang="ar"] .site-head .nav.end { -webkit-mask-image: none; mask-image: none
         </div>
         <div class="stack">
           <p class="lede">جسيمات نانوية تبطئ حركة ثاني أكسيد الكربون تحت الأرض، لتصبح مشاريع تخزين الكربون أكثر أماناً وأسهل في التحقق.</p>
-          <ul class="plain">
+          <ul class="plain-list">
             <li>إفصاح عن اختراع في جامعة كورنيل، يناير 2025.</li>
             <li>اكتشاف العملاء مع مطوري مشاريع التخزين ومختبرات الخدمات والجهات التنظيمية عبر برامج I‑Corps، منها NASA للمركبات الفضائية الصغيرة في سولت ليك سيتي، وNSF AgCorps في أنهايم، وNSF I‑Corps في قمة ARPA-E لابتكار الطاقة 2026.</li>
             <li>أكبر درس من تلك المقابلات: المشغّلون لم يبحثوا عن مادة مضافة أفضل، بل أرادوا يقيناً أكبر بشأن مكان ذهاب ثاني أكسيد الكربون.</li>
@@ -1938,7 +1938,7 @@ html[lang="ar"] .site-head .nav.end { -webkit-mask-image: none; mask-image: none
     <div class="wrap feature">
       <div class="stack">
         <p class="label t">المجتمع</p>
-        <h2>حاضر في الفرع وفي المدينة.</h2>
+        <h2>حضورٌ في الفرع وفي المدينة.</h2>
         <p class="measure muted">أجمع المهندسين عبر فعاليات IEEE، وأتطوع مع بنك الطعام Ithaca Kitchen Cupboard وجيش الخلاص.</p>
         <div class="btn-row"><a class="btn ghost" href="#teaching">التدريس والإرشاد</a><a class="btn ghost" href="#honors">الجوائز</a></div>
       </div>
@@ -1973,7 +1973,7 @@ html[lang="ar"] .site-head .nav.end { -webkit-mask-image: none; mask-image: none
       <div class="stack">
         <h2>الإرشاد</h2>
         <p class="muted">أكثر من 30 طالباً، عبر برامج منها:</p>
-        <ul class="plain">
+        <ul class="plain-list">
           <li>مجتمع الإرشاد الوطني التابع للجمعية الفيزيائية الأمريكية، من 2023 إلى الآن.</li>
           <li>برنامج نقش للإرشاد، مرشد.</li>
           <li>المجلس الأكاديمي متعدد الثقافات في كورنيل، مرشد أقران، من 2024 إلى 2025.</li>
@@ -1984,7 +1984,7 @@ html[lang="ar"] .site-head .nav.end { -webkit-mask-image: none; mask-image: none
       <div class="stack">
         <h2>التوعية العلمية</h2>
         <p class="muted">أنقل العلم إلى طلاب لم يلتقوا بمهندس بعد.</p>
-        <ul class="plain">
+        <ul class="plain-list">
           <li>يوم Expanding Your Horizons للعلوم والتقنية لطلاب إيثاكا ومقاطعة تومكنز، من 2022 إلى 2023.</li>
           <li>محكّم ملصقات بحثية، مؤتمر Upstate LSAMP، كورنيل، 2019.</li>
           <li>برنامج إثراء المعرفة للعلوم والتقنية، أرامكو السعودية، من 2013 إلى 2014.</li>
@@ -2039,7 +2039,7 @@ html[lang="ar"] .site-head .nav.end { -webkit-mask-image: none; mask-image: none
     <div class="wrap stack" style="gap:1.6rem">
       <p class="label">دكتوراه كورنيل، 2024</p>
       <div class="photos" style="grid-template-columns:repeat(3,minmax(0,1fr))">
-        <figure><img style="aspect-ratio:4/3" src="../img/phd-hooding-2024.webp" alt="عبدالله في حفل تقليد الدكتوراه بجامعة كورنيل" loading="lazy"><figcaption>حفل التقليد.</figcaption></figure>
+        <figure><img style="aspect-ratio:4/3" src="../img/phd-hooding-2024.webp" alt="عبدالله في حفل تقليد الدكتوراه بجامعة كورنيل" loading="lazy"><figcaption>حفل تقليد وشاح الدكتوراه.</figcaption></figure>
         <figure><img style="aspect-ratio:4/3" src="../img/phd-diplomas-group.webp" alt="مجموعة من خريجي الدكتوراه الجدد في كورنيل بالأرواب يحملون شهاداتهم" loading="lazy"><figcaption>مع زملاء دفعتي.</figcaption></figure>
         <figure><img style="aspect-ratio:4/3;object-position:center 70%" src="../img/phd-regalia-arts-quad.webp" alt="عبدالله بروب الدكتوراه في ساحة الآداب بجامعة كورنيل" loading="lazy"><figcaption>في ساحة الآداب.</figcaption></figure>
       </div>
@@ -2106,7 +2106,7 @@ html[lang="ar"] .site-head .nav.end { -webkit-mask-image: none; mask-image: none
       </div>
       <div class="kit" id="kit">
         <p class="label t">ملف المتحدث والإعلام</p>
-        <h2>ستقدّمني؟ استخدم هذه.</h2>
+        <h2>هل ستقدّمني؟ استخدم هذه المواد.</h2>
         <p class="muted measure">نبذات جاهزة بثلاثة أطوال، وصورة شخصية، وسيرتي الذاتية، لبرامج الفعاليات والتقديم والمقالات.</p>
         <div class="btn-row" style="margin-top:1rem"><a class="btn" href="../img/headshot.jpg" data-goatcounter-click="headshot-download" download="Abdullah AlShuaibi headshot.jpg">تنزيل الصورة الشخصية</a><a class="btn ghost" href="../AlShuaibi_CV.pdf" download="AlShuaibi_CV.pdf" data-goatcounter-click="cv-download">تنزيل السيرة الذاتية</a><a class="btn ghost" href="../img/qr-aalshuaibi.png" download="AlShuaibi QR code.png" data-goatcounter-click="qr-download">تنزيل رمز QR</a></div>
         <div class="bios" id="bios"></div>
@@ -2159,8 +2159,8 @@ html[lang="ar"] .site-head .nav.end { -webkit-mask-image: none; mask-image: none
   </div>
 </footer>
 
-<script src="../content.js?v=20261226d"></script>
-<script src="../content.ar.js?v=20261226d"></script>
+<script src="../content.js?v=20261226f"></script>
+<script src="../content.ar.js?v=20261226f"></script>
 <script src="../bib.js?v=20261224a"></script>
 <script>
 (function () {
@@ -2603,9 +2603,9 @@ html[lang="ar"] .site-head .nav.end { -webkit-mask-image: none; mask-image: none
     while (plot.firstChild) plot.removeChild(plot.firstChild);
     var L = 46, R = 505, T = 16, B = 254, fmin = 0, fmax = 6;
     var css = getComputedStyle(document.documentElement), line = css.getPropertyValue("--line").trim(), muted = css.getPropertyValue("--muted").trim(), teal = css.getPropertyValue("--teal").trim(), amber = css.getPropertyValue("--amber").trim();
-    for (var d = 0; d <= 6; d++) { var x = L + (R - L) * d / 6; plot.appendChild(sv("line", { x1: x, x2: x, y1: T, y2: B, stroke: line, "stroke-width": 1 })); var t = sv("text", { x: x, y: B + 18, fill: muted, "font-size": 11, "text-anchor": d === 0 ? "start" : d === 6 ? "end" : "middle", "font-family": "IBM Plex Mono, monospace" }); t.textContent = d === 0 ? "1 Hz" : d === 3 ? "1 kHz" : d === 6 ? "1 MHz" : ""; plot.appendChild(t); }
-    var xl = sv("text", { x: (L + R) / 2, y: 294, fill: muted, "font-size": 11, "text-anchor": "middle", "font-family": "IBM Plex Mono, monospace" }); xl.textContent = "التردد"; plot.appendChild(xl);
-    var yl = sv("text", { x: 14, y: (T + B) / 2, fill: muted, "font-size": 11, "text-anchor": "middle", transform: "rotate(-90 14 " + (T + B) / 2 + ")", "font-family": "IBM Plex Mono, monospace" }); yl.textContent = "الفقد العازل"; plot.appendChild(yl);
+    for (var d = 0; d <= 6; d++) { var x = L + (R - L) * d / 6; plot.appendChild(sv("line", { x1: x, x2: x, y1: T, y2: B, stroke: line, "stroke-width": 1 })); var t = sv("text", { x: x, y: B + 18, fill: muted, "font-size": 11, "text-anchor": d === 0 ? "start" : d === 6 ? "end" : "middle", "font-family": MONO }); t.textContent = d === 0 ? "1 Hz" : d === 3 ? "1 kHz" : d === 6 ? "1 MHz" : ""; plot.appendChild(t); }
+    var xl = sv("text", { x: (L + R) / 2, y: 294, fill: muted, "font-size": 11, "text-anchor": "middle", "font-family": MONO }); xl.textContent = "التردد"; plot.appendChild(xl);
+    var yl = sv("text", { x: 14, y: (T + B) / 2, fill: muted, "font-size": 11, "text-anchor": "middle", transform: "rotate(-90 14 " + (T + B) / 2 + ")", "font-family": MONO }); yl.textContent = "الفقد العازل"; plot.appendChild(yl);
     // two Cole-Cole style loss peaks: interfacial (MWS) peak + bulk-water tail
     var peakLog = 1.4 + 3.2 * conn, amp1 = 0.25 + 0.75 * wat * (1 - 0.35 * conn), width = 0.9 + 0.8 * (1 - conn);
     var pts = [], maxY = 0, ys = [];
@@ -2630,7 +2630,7 @@ html[lang="ar"] .site-head .nav.end { -webkit-mask-image: none; mask-image: none
     var l = LIQ[lIdx], s = SURF[sIdx];
     var ra = Math.sqrt(4 * Math.pow(l[1] - s.c[0], 2) + Math.pow(l[2] - s.c[1], 2) + Math.pow(l[3] - s.c[2], 2)), red = ra / s.r;
     document.getElementById("hs-bar").style.width = Math.min(100, red * 50) + "%";
-    document.getElementById("hs-read").textContent = l[0] + ": Ra = " + ra.toFixed(1) + " MPa½, Ra/R0 = " + red.toFixed(2) + ". " + (red < 1 ? "داخل الكرة: يُتوقع أن يرطّب هذا السائل السطح." : red < 1.3 ? "قرب الحافة: ترطيب جزئي." : "خارج الكرة: يُتوقع أن يطرده السطح.");
+    document.getElementById("hs-read").textContent = l[0] + ": Ra = " + ra.toFixed(1) + " MPa½, Ra/R0 = " + red.toFixed(2) + ". " + (red < 1 ? "داخل الكرة: ألفة عالية، فيُتوقع أن يُبقي هذا السائل جسيمات هذا السطح مشتتة." : red < 1.3 ? "قرب الحافة: ألفة حدّية." : "خارج الكرة: ألفة منخفضة، فتترسب الجسيمات.");
   }
   chipGroup("hs-liq", function (f) { lIdx = +f; drawHS(); });
   document.getElementById("hs-surf").addEventListener("click", function (e) { var b = e.target.closest(".chip"); if (!b) return; this.querySelectorAll(".chip").forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); }); sIdx = +b.getAttribute("data-s"); drawHS(); });
@@ -2684,7 +2684,7 @@ html[lang="ar"] .site-head .nav.end { -webkit-mask-image: none; mask-image: none
     [400, 500, 600, 700].forEach(function (l) { var t = sv("text", { x: px(l), y: H - B + 16, "text-anchor": "middle" }); t.textContent = l; tfPlot.appendChild(t); });
     var ax = sv("text", { x: W - Rr, y: H - 2, "text-anchor": "end" }); ax.textContent = "الطول الموجي، نانومتر"; tfPlot.appendChild(ax);
     var ay = sv("text", { x: 4, y: T + 4 }); ay.textContent = "الانعكاسية"; tfPlot.appendChild(ay);
-    document.getElementById("tf-read").textContent = d === 0 ? "لا غشاء بعد: أنت ترى السطح العاري."
+    document.getElementById("tf-read").textContent = d === 0 ? "لا غشاء: لا شيء ينعكس."
       : "أقوى انعكاس قرب " + hi[0] + " نانومتر، وأضعفه قرب " + lo[0] + " نانومتر.";
   }
   var tfMat = document.getElementById("tf-mat");
@@ -2693,7 +2693,7 @@ html[lang="ar"] .site-head .nav.end { -webkit-mask-image: none; mask-image: none
   drawTF();
 
   // ---- Lab: dielectric relaxation (Cole-Cole) ----
-  var LT = { hz: ["هرتز", "كيلوهرتز", "ميغاهرتز", "غيغاهرتز", "تيراهرتز"], tu: ["بيكوثانية", "نانوثانية", "ميكروثانية", "ملي ثانية", "ثانية"], freq: "التردد", perm: "السماحية", ccx: "المخزّن، ε′", ccy: "المفقود، ε″",
+  var LT = { hz: ["هرتز", "كيلوهرتز", "ميغاهرتز", "غيغاهرتز", "تيراهرتز"], tu: ["بيكوثانية", "نانوثانية", "ميكروثانية", "ميلي ثانية", "ثانية"], freq: "التردد", perm: "السماحية", ccx: "المخزّن، ε′", ccy: "المفقود، ε″",
     peak: "تقع قمة الفقد عند {f}.", debye: "زمن استرخاء واحد، لذا القمة حادة ومخطط كول-كول نصف دائرة كاملة.", spread: "توزّع أزمنة الاسترخاء يجعل القمة أعرض وأقل ارتفاعاً، ويجعل نصف الدائرة مسطحاً.",
     mat: ["يبلغ الماء في درجة حرارة الغرفة قمته قرب 19 غيغاهرتز. وتعمل أفران الميكروويف عند 2.45 غيغاهرتز، على الجانب المنخفض من هذه القمة.", "التجمد يبطئ دوران الجزيئات ملايين المرات، فتنزل قمة الجليد إلى بضعة كيلوهرتز.", "تسترخي البوليمرات عبر حركات كثيرة لسلاسلها في آن واحد، لذا قمتها عريضة ومنخفضة."],
     mm: "مم", liq: ["الماء", "الإيثانول", "الزئبق"], up: "يصعد {L} مسافة {h} مم في أنبوب قطره {d} مم.", down: "ينخفض {L} مسافة {h} مم تحت مستوى الوعاء في أنبوب قطره {d} مم.", flat: "{L} لا يكاد يتحرك عند زاوية التلامس هذه.",
@@ -2771,11 +2771,11 @@ html[lang="ar"] .site-head .nav.end { -webkit-mask-image: none; mask-image: none
   // ---- Lab: shared strings (Arabic build replaces this block) ----
   var LT2 = { hz: ["1 هرتز", "1 كيلوهرتز", "1 ميغاهرتز", "1 غيغاهرتز", "1 تيراهرتز", "1 بيتاهرتز"], freq: "التردد", perm: "السماحية (مقياس لوغاريتمي)", visible: "مرئي", bands: ["الشحنة الفراغية", "ثنائيات القطب", "الذرات", "الإلكترونات"],
     frRead: "عند 1 كيلوهرتز: ε′ = {a}. وعند 2.45 غيغاهرتز، حيث تعمل أفران الميكروويف: ε′ = {b} و ε″ = {c}. وفي الضوء المرئي يبلغ معامل الانكسار نحو {n}.",
-    frMat: ["تدور جزيئات الماء بحرية، فيخزّن كثيراً من الشحنة حتى نحو 20 غيغاهرتز. سخّنه فتتحرك القمة إلى الأعلى.", "تتراكم الشحنات عند جدران المسام فتعطي قيمة ظاهرية هائلة لـ ε′ عند الترددات المنخفضة. وهذا هو النظام الذي يقرؤه عملي على المواد المسامية.", "ثنائيات القطب في السلاسل بطيئة وشديدة الحساسية للحرارة. سخّنه نحو نقطة ليونته فتندفع قمة الفقد إلى ترددات أعلى.", "تنزاح الأيونات داخل البلورة فتعطي ε′ كبيرة جداً تتجاوز الألف. ولهذا يملأ هذا السيراميك معظم المكثفات الخزفية في الهواتف. ويُغفل النموذج تحوّله الطوري قرب 120 °م.", "لا ثنائيات قطب حرة ولا شحنات حرة تقريباً، فتبقى ε′ منخفضة وثابتة حتى رنين الأشعة تحت الحمراء وفوق البنفسجية."],
+    frMat: ["تدور جزيئات الماء بحرية، فيخزّن كثيراً من الشحنة حتى نحو 20 غيغاهرتز. سخّنه فتنتقل القمة إلى ترددات أعلى.", "تتراكم الشحنات عند جدران المسام فتعطي قيمة ظاهرية هائلة لـ ε′ عند الترددات المنخفضة. وهذا هو النظام الذي يقرؤه عملي على المواد المسامية.", "ثنائيات القطب في السلاسل بطيئة وشديدة الحساسية للحرارة. سخّنه نحو درجة حرارة التزجّج فتندفع قمة الفقد إلى ترددات أعلى.", "تنزاح الأيونات داخل البلورة فتعطي ε′ كبيرة جداً تتجاوز الألف. ولهذا يملأ هذا السيراميك معظم المكثفات الخزفية في الهواتف. ويُغفل النموذج تحوّله الطوري قرب 120 °م.", "لا ثنائيات قطب حرة ولا شحنات حرة تقريباً، فتبقى ε′ منخفضة وثابتة حتى رنين الأشعة تحت الحمراء وفوق البنفسجية."],
     deg: "°م", air: "الهواء", water: "الماء", glass: "الزجاج", diamond: "الألماس",
     snRead: "ينكسر الشعاع من {a}° إلى {b}°، وينعكس {r}% من الضوء.", snTIR: "انعكاس داخلي كلي: بعد {c}° لا يخرج أي ضوء، وينعكس 100%. هكذا تحبس الألياف البصرية الضوء.", snCrit: "من هذه المادة، يُحبس الضوء في الداخل بعد زاوية {c}°.", snBrew: "عند {b}° (زاوية بروستر) يكون الضوء المنعكس مستقطباً تماماً، ولهذا تقلل النظارات المستقطبة الوهج.", snSame: "المادة نفسها على الجانبين، فيمر الضوء مستقيماً.",
     qdRead: "بلورة قطرها {d} نانومتر تمتص قرب {l} نانومتر وتتوهج عند نحو {e} نانومتر: {c}. تحتوي نحو {N} ذرة، و{s}% منها على السطح.", qdIR: "هذه أشعة تحت حمراء لا تراها العين، وتُستخدم في الرؤية الليلية والاتصالات.",
-    col: ["قريب من فوق البنفسجي", "بنفسجي", "أزرق", "أخضر", "أصفر", "برتقالي", "أحمر", "أشعة تحت حمراء"], uv: "فوق البنفسجي", vis: "مرئي", ir: "تحت الأحمر", nm: "نانومتر",
+    col: ["قريب من فوق البنفسجي", "بنفسجي", "أزرق", "أخضر", "أصفر", "برتقالي", "أحمر", "أشعة تحت حمراء"], uv: "فوق البنفسجي", vis: "مرئي", ir: "تحت الحمراء", nm: "نانومتر",
     liq: ["الماء", "زيت الزيتون"], surf: ["الزجاج النظيف", "الأكريليك", "البولي إيثيلين", "التفلون", "شمع الأوراق"], wtRead: "{L} على {S}: زاوية التلامس {t}°.",
     wtV: ["ينتشر في طبقة رقيقة. السطح يحب هذا السائل.", "يبلل السطح.", "يتكوّر. السطح يطرده.", "يتدحرج مثل كرة: سطح فائق الطرد للماء، مثل ورقة اللوتس."], wtTex: "الملمس يضخّم ما يفعله السطح المستوي أصلاً.",
     adX: "الضغط النسبي، P/P₀", adY: "الغاز المحتجز، سم³/غ", adRead: "عند P/P₀ = {x} يحتجز نحو {v} سم³ من الغاز لكل غرام، أي نحو {L} ضعف طبقة أحادية كاملة. والغرام الواحد فيه {A} م² من السطح، أي نحو {t} ملعب تنس.", adMod: ["لانغموير يتوقف عند طبقة واحدة، وهذا معتاد في المسام الدقيقة للزيوليت والأطر والكربون.", "BET يواصل تكديس الطبقات، وهذا معتاد في الأسطح المفتوحة مثل السيليكا."] };
@@ -2784,6 +2784,7 @@ html[lang="ar"] .site-head .nav.end { -webkit-mask-image: none; mask-image: none
     Object.defineProperty(P, "font", { configurable: true, get: d.get, set: function (v) { var c = this.canvas, k = 1; if (c && c.clientWidth && c.width && window.innerWidth < 700 && c.closest && c.closest("#view-research, #view-lab")) { var sc = c.clientWidth / c.width; if (sc < 0.62) k = Math.min(parseFloat(c.getAttribute("data-fsmax")) || 1.9, 0.62 / sc); } d.set.call(this, k === 1 ? v : String(v).replace(/(\d+(?:\.\d+)?)px/, function (m, n) { return (parseFloat(n) * k).toFixed(1) + "px"; })); } }); })();
   function lab3DKeys(el, turn, redraw) { if (!el) return; el.setAttribute("tabindex", "0"); el.setAttribute("aria-label", el.getAttribute("aria-label") + (window.__LT9keys || ". Use the arrow keys to rotate.")); el.addEventListener("keydown", function (e) { var m = { ArrowLeft: [-0.12, 0], ArrowRight: [0.12, 0], ArrowUp: [0, -0.1], ArrowDown: [0, 0.1] }[e.key]; if (!m) return; e.preventDefault(); turn(m[0], m[1]); redraw(); }); }
   window.lab3DKeys = lab3DKeys;
+  var MONO = document.documentElement.lang === "ar" ? "'IBM Plex Sans Arabic', 'IBM Plex Mono', monospace" : "IBM Plex Mono, monospace";
   function labLazy(el, fn) { var done = false; function go() { if (!done) { done = true; fn(); } } if (!el || !("IntersectionObserver" in window)) { go(); return; } var io = new IntersectionObserver(function (en) { if (en[0].isIntersecting) { io.disconnect(); go(); } }, { rootMargin: "600px 0px" }); io.observe(el); }
   var labStatus = (function () { var n = document.createElement("p"); n.className = "sr-only"; n.setAttribute("role", "status"); n.setAttribute("aria-live", "polite"); document.body.appendChild(n); return n; })();
   function labAnnounce(txt) { if (!txt) return; labStatus.textContent = ""; setTimeout(function () { labStatus.textContent = txt; }, 60); }
@@ -2795,7 +2796,8 @@ html[lang="ar"] .site-head .nav.end { -webkit-mask-image: none; mask-image: none
   function labPick(id, cb) { var g = document.getElementById(id); g.addEventListener("click", function (e) { var b = e.target.closest(".chip"); if (!b) return; g.querySelectorAll(".chip").forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); }); cb(+b.getAttribute("data-v")); }); }
   function labCss(n) { return getComputedStyle(document.documentElement).getPropertyValue(n).trim(); }
   function labClear(s) { while (s.firstChild) s.removeChild(s.firstChild); }
-  function labNum(v) { var a = Math.abs(v); return a >= 1000 ? Math.round(v).toLocaleString("en-US") : a >= 10 ? v.toFixed(1) : a >= 0.01 ? v.toFixed(2) : v.toExponential(1); }
+  function labSci(v) { if (v === 0) return "0"; var e = Math.floor(Math.log10(Math.abs(v))), m = v / Math.pow(10, e); return m.toFixed(1) + " × 10" + String(e).replace("-", "⁻").replace(/\d/g, function (d) { return "⁰¹²³⁴⁵⁶⁷⁸⁹"[d]; }); }
+  function labNum(v) { var a = Math.abs(v); return a >= 1000 ? Math.round(v).toLocaleString("en-US") : a >= 10 ? v.toFixed(1) : a >= 0.01 ? v.toFixed(2) : labSci(v); }
   var labReduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   // ---- Lab: frequency regimes, 1 Hz to ultraviolet ----
@@ -2819,7 +2821,7 @@ html[lang="ar"] .site-head .nav.end { -webkit-mask-image: none; mask-image: none
   }
   function drawFR() {
     var line = labCss("--line"), teal = labCss("--teal"), amber = labCss("--amber"), m = FRM[frM], T = +frT.value;
-    document.getElementById("fr-t-out").textContent = T + " " + LT2.deg;
+    document.getElementById("fr-t-out").textContent = String(T).replace("-", "−") + " " + LT2.deg;
     labClear(frPlot);
     var L = 64, R = 1020, Tp = 30, B = 340, F1 = 16, Y0 = -3, Y1 = 5;
     function X(lf) { return L + (R - L) * lf / F1; } function Y(v) { var l = Math.log10(Math.max(v, 1e-3)); return B - (Math.min(l, Y1) - Y0) / (Y1 - Y0) * (B - Tp); }
@@ -2912,7 +2914,7 @@ html[lang="ar"] .site-head .nav.end { -webkit-mask-image: none; mask-image: none
     defs.appendChild(gd);
     qdSvg.appendChild(sv("rect", { x: bx0, y: by, width: bx1 - bx0, height: 14, fill: "currentColor", "fill-opacity": "0.12" }));
     qdSvg.appendChild(sv("rect", { x: BX(380), y: by, width: BX(780) - BX(380), height: 14, fill: "url(#qd-rain)" }));
-    svgTxt(qdSvg, BX(330), by + 32, LT2.uv, { "text-anchor": "middle" }); svgTxt(qdSvg, BX(580), by + 32, LT2.vis, { "text-anchor": "middle" }); svgTxt(qdSvg, BX(1400), by + 32, LT2.ir, { "text-anchor": "middle" });
+    svgTxt(qdSvg, BX(300), by + (document.documentElement.lang === "ar" ? 54 : 32), LT2.uv, { "text-anchor": "start" }); svgTxt(qdSvg, BX(580), by + 32, LT2.vis, { "text-anchor": "middle" }); svgTxt(qdSvg, BX(1400), by + 32, LT2.ir, { "text-anchor": "middle" });
     var mx = BX(le); qdSvg.appendChild(sv("path", { d: "M" + mx + "," + (by - 2) + " l-7,-12 l14,0 Z", fill: labCss("--ink") }));
     var vol = Math.PI / 6 * d * d * d, N = Math.round(q.rho * vol), inner = Math.max(0, d - 0.6), sfrac = 1 - Math.pow(inner / d, 3);
     var ci = le < 400 ? 0 : le < 450 ? 1 : le < 495 ? 2 : le < 570 ? 3 : le < 590 ? 4 : le < 620 ? 5 : le < 750 ? 6 : 7;
@@ -2955,7 +2957,7 @@ html[lang="ar"] .site-head .nav.end { -webkit-mask-image: none; mask-image: none
     var line = labCss("--line"), teal = labCss("--teal"), amber = labCss("--amber"), A = +adA.value, K = adK(), x0 = +adX.value, nm = A * 0.22976;
     document.getElementById("ad-a-out").textContent = A + " m²/g"; document.getElementById("ad-c-out").textContent = K; document.getElementById("ad-x-out").textContent = x0.toFixed(2);
     labClear(adPlot);
-    var L = 56, R = 505, T = 14, B = 254, top = 0;
+    var L = 68, R = 505, T = 14, B = 254, top = 0;
     for (var i = 0; i <= 95; i++) top = Math.max(top, nm * adN(i / 100, K));
     var step = [10, 20, 50, 100, 200, 500, 1000, 2000, 5000].filter(function (s) { return top / s <= 5; })[0] || 10000, ymax = Math.ceil(top / step) * step;
     function X(x) { return L + (R - L) * x; } function Y(v) { return B - v / ymax * (B - T); }
@@ -2988,21 +2990,21 @@ html[lang="ar"] .site-head .nav.end { -webkit-mask-image: none; mask-image: none
   // ---- Lab round 3: shared strings (Arabic build replaces this block) ----
   var LT3 = { xtN: ["مكعب بسيط", "مكعب متمركز الجسم", "مكعب متمركز الأوجه", "سداسي متراص", "الألماس", "ملح صخري"],
     xtEx: ["البولونيوم هو العنصر الوحيد الذي يتخذ هذه البنية عند الضغط العادي.", "توجد في الحديد عند درجة حرارة الغرفة، وفي الكروم والتنغستن.", "توجد في النحاس والألومنيوم والذهب والفضة، وهي المعادن الطرية اللدنة.", "توجد في المغنيسيوم والتيتانيوم والزنك.", "توجد في الألماس والسيليكون والجرمانيوم.", "توجد في ملح الطعام وأكسيد المغنيسيوم."],
-    xtRead: "{n}: {a} ذرات في الخلية، كل ذرة تلامس {c} جيران، وتمتلئ {p}% من المساحة. {e}",
+    xtRead: "{n}: عدد الذرات في الخلية {a}، وعدد الجيران الملامسين لكل ذرة {c}، وتملأ الذرات {p}% من الحجم. {e}",
     xrM: ["البولونيوم", "الحديد", "النحاس", "الذهب", "السيليكون", "ملح الطعام"], xrS: ["مكعب بسيط", "مكعب متمركز الجسم", "مكعب متمركز الأوجه", "مكعب متمركز الأوجه", "الألماس", "ملح صخري"],
     xrRead: "{m} ({s}، a = {a} Å). أقوى قمة: ({h}) عند 2θ = {t}°، من مستويات تفصل بينها {d} Å.", xrMiss: "القمم الغائبة تلغيها الذرات الإضافية في الخلية، وهكذا تُعرف البنية.",
     xrUp: "مدّ الشبكة يباعد بين المستويات، فتنتقل كل القمم إلى زوايا أصغر.", xrDn: "ضغط الشبكة يقرّب المستويات، فتنتقل كل القمم إلى زوايا أكبر.", xrX: "زاوية الحيود 2θ (درجات)", xrY: "الشدة",
     ssM: ["فولاذ طري", "سبيكة ألومنيوم", "النحاس", "النايلون", "المطاط", "سيراميك الألومينا", "الزجاج"], ssX: "الانفعال، %", ssY: "الإجهاد، ميغاباسكال", gpa: "غيغاباسكال", mpa: "ميغاباسكال",
-    ssDuct: "{m}: الصلابة {E}، ومقاومة الخضوع {y} ميغاباسكال، ومقاومة الشد {u} ميغاباسكال، ويتمدد {f}% قبل الكسر، والمتانة {T} ميغاجول/م³.",
-    ssBrit: "{m}: الصلابة {E}، وينكسر عند {u} ميغاباسكال بعد تمدد {f}% فقط دون خضوع، والمتانة {T} ميغاجول/م³.",
-    ssRub: "{m}: الصلابة {E}، ويتمدد {f}% ويبلغ {u} ميغاباسكال قبل الكسر، والمتانة {T} ميغاجول/م³.",
+    ssDuct: "{m}: معامل يونغ {E}، ومقاومة الخضوع {y} ميغاباسكال، ومقاومة الشد {u} ميغاباسكال، ويتمدد {f}% قبل الكسر، والمتانة {T} ميغاجول/م³.",
+    ssBrit: "{m}: معامل يونغ {E}، وينكسر عند {u} ميغاباسكال بعد تمدد {f}% فقط دون خضوع، والمتانة {T} ميغاجول/م³.",
+    ssRub: "{m}: معامل يونغ {E}، ويتمدد {f}% ويبلغ {u} ميغاباسكال قبل الكسر، والمتانة {T} ميغاجول/م³.",
     ssNow: "الآن عند انفعال {s}% وإجهاد {p} ميغاباسكال:", ssSt: ["مرن، يعود إلى طوله إذا تُرك.", "لدن، يبقى ممدوداً بشكل دائم.", "تخصّر، القضيب يرقّ في موضع واحد.", "انكسر."],
     phN: ["سائل", "صلب α (غني بالرصاص)", "صلب β (غني بالقصدير)"], phX: "القصدير، % وزناً", phY: "درجة الحرارة، °م",
     ph1: "عند {T} °م و{C}% قصدير: الكل {p}.", ph2: "عند {T} °م و{C}% قصدير: {f1}% {p1} يحتوي {c1}% قصدير، و{f2}% {p2} يحتوي {c2}% قصدير.",
     phEut: "قرب نقطة اليوتكتيك يتجمد السائل عند درجة حرارة واحدة إلى خليط دقيق من α و β. ولهذا تنصهر مادة اللحام 63/37 من القصدير والرصاص بحدّة.",
-    dfX: "العمق تحت السطح، مم", dfY: "الكربون، % وزناً", hr: "ساعة", min: "دقيقة", surface: "السطح", core: "اللب",
-    dfRead: "D = {D} m²/s. بعد {t} عند {T} °م، يصل الكربون إلى عمق نحو {x} مم بتركيز 0.5% وزناً، وهو هدف شائع للطبقة المقسّاة. ورفع الحرارة 100 °م سيجعل الانتشار أسرع بنحو {r} مرات.",
-    wt: "% وزناً", degC: " °م", copy: "نسخ الرابط", copied: "تم نسخ الرابط", dl: "تنزيل الصورة", fig: "حفظ كصورة لشريحة العرض" };
+    dfX: "العمق تحت السطح، مم", dfY: "الكربون، % وزناً", hr: "س", min: "د", surface: "السطح", core: "اللب",
+    dfRead: "D = {D} م²/ث. بعد {t} عند {T} °م، يصل الكربون إلى عمق نحو {x} مم بتركيز 0.5% وزناً، وهو هدف شائع للطبقة المقسّاة. ورفع الحرارة 100 °م سيجعل الانتشار أسرع بنحو {r} مرة.",
+    wt: "% وزناً", degC: " °م", copy: "نسخ الرابط", copied: "تم نسخ الرابط", dl: "تنزيل الصورة", fig: "حفظ صورةً لشريحة عرض" };
 
   // ---- Lab: crystal structures in 3D ----
   var XTC = document.getElementById("xt-canvas");
@@ -3090,7 +3092,7 @@ html[lang="ar"] .site-head .nav.end { -webkit-mask-image: none; mask-image: none
   }
   function drawXR() {
     var line = labCss("--line"), teal = labCss("--teal"), ink = labCss("--ink"), P = xrPeaks(), m = XRM[xrM];
-    document.getElementById("xr-s-out").textContent = (+xrS.value).toFixed(1) + "%";
+    document.getElementById("xr-s-out").textContent = (+xrS.value).toFixed(1).replace("-", "−") + "%";
     labClear(xrPlot);
     var L = 30, R = 505, T = 22, B = 254;
     function X(t) { return L + (R - L) * (t - 20) / 100; } function Y(v) { return B - v / 112 * (B - T); }
@@ -3227,7 +3229,7 @@ html[lang="ar"] .site-head .nav.end { -webkit-mask-image: none; mask-image: none
     dfBar.appendChild(sv("rect", { x: L, y: 8, width: R - L, height: 30, fill: "url(#df-grad)" }));
     svgTxt(dfBar, L, 54, LT3.surface, { "text-anchor": "start" }); svgTxt(dfBar, R, 54, LT3.core, { "text-anchor": "end" });
     var r = dfD(T + 100) / D;
-    document.getElementById("df-read").textContent = LT3.dfRead.replace("{D}", D.toExponential(1)).replace("{t}", tl).replace("{T}", T).replace("{x}", xc.toFixed(2)).replace("{r}", r.toFixed(1));
+    document.getElementById("df-read").textContent = LT3.dfRead.replace("{D}", labSci(D)).replace("{t}", tl).replace("{T}", T).replace("{x}", xc.toFixed(2)).replace("{r}", r.toFixed(1));
   }
   dfT.addEventListener("input", drawDF); dfH.addEventListener("input", drawDF); drawDF();
 
@@ -3288,7 +3290,7 @@ html[lang="ar"] .site-head .nav.end { -webkit-mask-image: none; mask-image: none
   document.getElementById("theme-btn").addEventListener("click", function () { setTimeout(function () { drawXR(); drawSS(); drawPH(); drawDF(); if (typeof xtDraw === "function") xtDraw(); }, 30); });
 
   // ---- Research method simulations: strings (Arabic build replaces this block) ----
-  var LT4 = { hz: "هرتز", khz: "كيلوهرتز", mhz: "ميغاهرتز", mhzl: "ميلي هرتز", um: "ميكرومتر",
+  var LT4 = { sep: "، ", hz: "هرتز", khz: "كيلوهرتز", mhz: "ميغاهرتز", mhzl: "ميلي هرتز", um: "ميكرومتر",
     aLow: "تحت تردد التقاطع ({c})، ينقلب المجال ببطء، فتجد البروتونات وقتاً للقفز بين عناقيد الماء عبر المسام.",
     aHigh: "فوق تردد التقاطع ({c})، ينقلب المجال بسرعة لا تسمح بالقفزات الطويلة، فلا تقفز البروتونات إلا داخل عنقودها.",
     bRead: "عند {f} يسبق التيار الجهد بزاوية {t}°، فتكون زاوية الفقد {d}°. المخزّن χ′ = {a} والمفقود χ″ = {b} (وحدات نسبية).",
@@ -3296,15 +3298,15 @@ html[lang="ar"] .site-head .nav.end { -webkit-mask-image: none; mask-image: none
     pr: ["أحجام عناقيد متقاربة إلى حد ما.", "تفاوت متوسط في أحجام العناقيد.", "تفاوت كبير في أحجام العناقيد: نظام شديد التعدد في الأحجام."],
     nr: ["عناقيد غير منتظمة وضعيفة الترابط، أقرب إلى البخار منها إلى الجليد.", "روابط هيدروجينية منتظمة جزئياً داخل العناقيد.", "روابط هيدروجينية منتظمة جيداً داخل كل عنقود، أقرب إلى الجليد."],
     xr: "عرض العنقود نحو {n} ضعف قطر المسام (0.2 ميكرومتر من قياس المسامية بحقن الزئبق): العناقيد شبكات متصلة تمتد عبر مسام كثيرة.", xr1: "عرض العنقود نحو {n} ضعف قطر المسام (0.2 ميكرومتر من قياس المسامية بحقن الزئبق): كل عنقود بحجم مسامّة أو اثنتين تقريباً.", pore: "مسام 0.2 ميكرومتر", plus: "+", minus: "−",
-    sol: ["ماء", "EtOH", "IPA", "Acetone", "DMA", "DMSO", "NMP", "Toluene", "Xylene", "Cyclohexane", "THF", "Hexane", "Chloroform", "DCM", "MeOH", "Acetonitrile"],
+    sol: ["ماء", "EtOH", "IPA", "أسيتون", "DMA", "DMSO", "NMP", "تولوين", "زايلين", "هكسان حلقي", "THF", "هكسان", "كلوروفورم", "DCM", "MeOH", "أسيتونيتريل"],
     sam: ["كالسيت مبلل بالماء", "معتّق بالنفط عند 25 °م", "معتّق بالنفط عند 50 °م", "معتّق بالنفط عند 75 °م", "معتّق بالنفط عند 110 °م", "معتّق بالنفط عند 150 °م"],
     s0: "الخطوة 1: يوضع نحو 0.1% وزناً من مسحوق الكالسيت في كل من 16 مذيباً، من الماء والكحولات إلى زيوت مثل الهكسان والتولوين، ويُرجّ حتى يصبح معلقاً معكّراً.",
     s1: "الخطوة 2: يدوّر جهاز LUMiSizer القوارير بينما يمر ضوء بطول 870 نانومتر خلالها. وعندما تترسب الجسيمات يمر ضوء أكثر، فالمنحنى الذي يرتفع بسرعة يعني معلقاً غير مستقر. {s}: {v}.",
-    stable: "يبقى منتشراً، مذيب جيد", unstable: "يترسب بسرعة، مذيب سيئ",
-    s2: "الخطوة 3: المذيبات الجيدة تُبقي المسحوق منتشراً: {g}. المذيبات السيئة: {b}.",
+    stable: "يبقى منتشراً، مذيب جيد", unstable: "يترسب بسرعة، مذيب رديء",
+    s2: "الخطوة 3: المذيبات الجيدة تُبقي المسحوق منتشراً: {g}. المذيبات الرديئة: {b}.",
     s3: "الخطوة 4: يصبح كل مذيب نقطة عند (δD، δP، δH). وتتجمع المذيبات الجيدة في مناطق خاصة بها من فضاء هانسن.",
     sph: "الكرة {k} عند ({D}، {P}، {H}) بنصف قطر R = {R}", kind: ["الكارهة للماء", "المحبة للماء"], wd: "المسافة من الكرة المحبة للماء إلى الماء: {w}.",
-    note: ["كرتان: الكالسيت محب للماء في الغالب، مع جانب أصغر محب للنفط.", "بعد التعتيق بالنفط عند 25 °م يحتفظ بالطابعين، والكرة المحبة للماء ما زالت أكبر.", "عند 50 °م يميل السطح نحو حب النفط.", "عند 75 °م يكبر الجانب الكاره للماء على حساب الجانب المحب له.", "عند 110 °م تنكمش الكرة المحبة للماء إلى بقية صغيرة.", "عند 150 °م لا تبقى إلا كرة كارهة للماء: السطح مبلل بالنفط تماماً، قريب من النفط الخام نفسه."],
+    note: ["كرتان: الكالسيت محب للماء في الغالب، مع جانب أصغر محب للنفط.", "بعد التعتيق بالنفط عند 25 °م يحتفظ بالطابعين، والكرة المحبة للماء ما زالت أكبر.", "عند 50 °م يميل السطح نحو الألفة للنفط.", "عند 75 °م يكبر الجانب الكاره للماء على حساب الجانب المحب له.", "عند 110 °م تنكمش الكرة المحبة للماء إلى بقية صغيرة.", "عند 150 °م لا تبقى إلا كرة كارهة للماء: السطح مبلل بالنفط تماماً، قريب من النفط الخام نفسه."],
     time: "الزمن، دقيقة", trans: "الضوء النافذ، %", dD: "δD", dP: "δP", dH: "δH" };
 
   // ---- Method 1: field, response, spectrum, interpretation ----
@@ -3318,7 +3320,10 @@ html[lang="ar"] .site-head .nav.end { -webkit-mask-image: none; mask-image: none
     function mtPar() {
       var rh = +mtRH.value, d = rh - 45, o = mtS === 1;
       var p = o ? 0.8 + 0.03 * Math.sin(rh / 7) : 0.35 + 0.02 * Math.sin(rh / 9), n = o ? Math.max(0.4, Math.min(0.9, 0.8 - 0.006 * d)) : Math.max(0.15, Math.min(0.6, 0.35 - 0.003 * d));
-      var lfc = (o ? 1 : 1.6) + 0.03 * d, A = (o ? 1 : 0.5) * Math.pow(rh / 45, 1.3), fc = Math.pow(10, lfc), xi = Math.sqrt(2 * 5.4e-11 / fc) * 1e6;
+      function tab(xs, ys, x) { if (x <= xs[0]) return ys[0]; for (var i = 1; i < xs.length; i++) if (x <= xs[i]) return ys[i - 1] + (ys[i] - ys[i - 1]) * (x - xs[i - 1]) / (xs[i] - xs[i - 1]); return ys[ys.length - 1]; }
+      var RHs = [10, 20, 30, 40, 45, 50, 55, 60, 70, 80, 90], LF = [0.2, 0.15, 0.45, 0.9, 1.0, 1.2, 1.3, 3.5, 3.0, 3.5, 4.3], NN = [0.93, 0.8, 0.83, 0.81, 0.8, 0.7, 0.66, 0.63, 0.58, 0.53, 0.59];
+      if (o) n = tab(RHs, NN, rh);
+      var lfc = tab(RHs, LF, rh) + (o ? 0 : 0.6), A = (o ? 1 : 0.5) * Math.pow(rh / 45, 1.3), fc = Math.pow(10, lfc), xi = Math.sqrt(2 * 5.4e-11 / fc) * 1e6;
       return { p: p, n: n, fc: fc, A: A, xi: xi };
     }
     function mtChi(f, P) { var l = Math.log(f / P.fc), w = 1 / (1 + Math.exp(-l / 0.6)), c2 = Math.exp(Math.log(P.A) + (1 - w) * (-P.p * l) + w * ((P.n - 1) * l)), r = Math.pow(Math.tan(Math.PI * P.p / 2), 1 - w) * Math.pow(Math.tan(Math.PI * (1 - P.n) / 2), w); return [c2 / r, c2]; }
@@ -3432,12 +3437,12 @@ html[lang="ar"] .site-head .nav.end { -webkit-mask-image: none; mask-image: none
         bx.fillStyle = "rgba(235,232,220," + (0.9 * fill) + ")"; bx.fillRect(x, y + h - sedH, w, sedH);
         if (hfStep === 0 && hfT < 1) { bx.fillStyle = "rgba(235,232,220,0.9)"; for (var k = 0; k < 6; k++) { var py = y + (hfT * 1.6 - k * 0.12) * h; if (py > y && py < y + h) { bx.beginPath(); bx.arc(x + 10 + k * 8, py, 2.5, 0, 6.283); bx.fill(); } } }
         bx.strokeRect(x, y, w, h); if (i === hfSel) { bx.strokeStyle = "#F2B84B"; bx.lineWidth = 3; bx.strokeRect(x - 5, y - 5, w + 10, h + 10); }
-        bx.fillStyle = ink; bx.font = "12px IBM Plex Mono, monospace"; bx.textAlign = "center"; bx.fillText(HFB.clientWidth < 520 && /^[A-Za-z]/.test(LT4.sol[i]) ? ["H₂O", "EtOH", "IPA", "Acet", "DMA", "DMSO", "NMP", "Tol", "Xyl", "CyHx", "THF", "Hex", "CHCl₃", "DCM", "MeOH", "MeCN"][i] : LT4.sol[i].slice(0, 8), x + w / 2, y + h + 16);
+        bx.fillStyle = ink; bx.font = "12px " + MONO; bx.textAlign = "center"; bx.fillText(HFB.clientWidth < 520 && /^[A-Za-z]/.test(LT4.sol[i]) ? ["H₂O", "EtOH", "IPA", "Acet", "DMA", "DMSO", "NMP", "Tol", "Xyl", "CyHx", "THF", "Hex", "CHCl₃", "DCM", "MeOH", "MeCN"][i] : (/^[A-Za-z]/.test(LT4.sol[i]) ? LT4.sol[i].slice(0, 8) : LT4.sol[i]), x + w / 2, y + h + 16);
         if (hfStep >= 2) { bx.fillStyle = good ? "#3FD0C9" : "#8A9BA0"; bx.font = "bold 18px IBM Plex Mono, monospace"; bx.fillText(good ? "✓" : "✕", x + w / 2, y + 12); }
       }
       var cx0 = 70, cx1 = 690, cy0 = 380, cy1 = 500;
       bx.strokeStyle = mut; bx.lineWidth = 1; bx.strokeRect(cx0, cy0, cx1 - cx0, cy1 - cy0);
-      bx.fillStyle = mut; bx.font = "11px IBM Plex Mono, monospace"; bx.textAlign = "center"; bx.fillText(LT4.time, (cx0 + cx1) / 2, 516); bx.textAlign = "end"; bx.fillText("100", cx0 - 6, cy0 + 8); bx.fillText("0", cx0 - 6, cy1); bx.save(); bx.translate(16, (cy0 + cy1) / 2); bx.rotate(-Math.PI / 2); bx.textAlign = "center"; bx.fillText(LT4.trans, 0, 0); bx.restore();
+      bx.fillStyle = mut; bx.font = "11px " + MONO; bx.textAlign = "center"; bx.fillText(LT4.time, (cx0 + cx1) / 2, 516); bx.textAlign = "end"; bx.fillText("100", cx0 - 6, cy0 + 8); bx.fillText("0", cx0 - 6, cy1); bx.save(); bx.translate(16, (cy0 + cy1) / 2); bx.rotate(-Math.PI / 2); bx.textAlign = "center"; bx.fillText(LT4.trans, 0, 0); bx.restore();
       [0, 10, 20, 30, 40, 50].forEach(function (m) { bx.textAlign = "center"; bx.fillText(m, cx0 + (cx1 - cx0) * m / 50, cy1 + 14 > 512 ? 512 : cy1 + 13); });
       var tmax = 50 * spin;
       for (var j = 0; j < 16; j++) {
@@ -3461,9 +3466,9 @@ html[lang="ar"] .site-head .nav.end { -webkit-mask-image: none; mask-image: none
       [D[0], D[1]].forEach(function (a) { [P[0], P[1]].forEach(function (b) { [Hh[0], Hh[1]].forEach(function (c) { C.push([a, b, c]); }); }); });
       hx.strokeStyle = mut; hx.lineWidth = 1.2;
       [[0, 1], [0, 2], [0, 4], [1, 3], [1, 5], [2, 3], [2, 6], [3, 7], [4, 5], [4, 6], [5, 7], [6, 7]].forEach(function (e) { var a = hfProj(C[e[0]]), b = hfProj(C[e[1]]); hx.beginPath(); hx.moveTo(a[0], a[1]); hx.lineTo(b[0], b[1]); hx.stroke(); });
-      hx.fillStyle = ink; hx.font = "14px IBM Plex Mono, monospace"; hx.textAlign = "center";
+      hx.fillStyle = ink; hx.font = "14px " + MONO; hx.textAlign = "center";
       var la = hfProj([19.6, 0, 0]), lp = hfProj([14, 22, 0]), lh = hfProj([14, 0, 48]); hx.fillText(LT4.dD, la[0], la[1]); hx.fillText(LT4.dP, lp[0], lp[1]); hx.fillText(LT4.dH, lh[0], lh[1]);
-      hx.font = "10px IBM Plex Mono, monospace"; hx.fillStyle = mut;
+      hx.font = "10px " + MONO; hx.fillStyle = mut;
       [[14, 0, 0, "14"], [19, 0, 0, "19"], [14, 20, 0, "20"], [14, 0, 45, "45"]].forEach(function (t) { var q = hfProj([t[0], t[1], t[2]]); hx.fillText(t[3], q[0], q[1] + 14); });
       var showPts = hfStep >= 3 ? (hfStep === 3 ? hfT : 1) : 0, grow = hfStep === 4 ? hfT : 0;
       var items = [];
@@ -3479,7 +3484,7 @@ html[lang="ar"] .site-head .nav.end { -webkit-mask-image: none; mask-image: none
         } else {
           var good = hfGood(o.pt), r = 6 * showPts;
           hx.globalAlpha = showPts; hx.fillStyle = good ? "#3FD0C9" : "#8A9BA0"; hx.beginPath(); hx.arc(c[0], c[1], r, 0, 6.283); hx.fill(); hx.strokeStyle = ink; hx.lineWidth = 1; hx.stroke();
-          hx.fillStyle = ink; hx.font = "10px IBM Plex Mono, monospace"; if (o.pt === 0 || o.pt === hfSel) hx.fillText(LT4.sol[o.pt], c[0], c[1] - 10); hx.globalAlpha = 1;
+          hx.fillStyle = ink; hx.font = "10px " + MONO; if (o.pt === 0 || o.pt === hfSel) hx.fillText(LT4.sol[o.pt], c[0], c[1] - 10); hx.globalAlpha = 1;
         }
       });
     }
@@ -3520,8 +3525,8 @@ html[lang="ar"] .site-head .nav.end { -webkit-mask-image: none; mask-image: none
   }
 
   // ---- Research sims round 2: strings (Arabic build replaces this block) ----
-  var LT5 = { grRun: "انتقلت الشحنة عبر جزيئات عددها {h}، نحو {d} نانومتر على طول المسار، بينما تحرك كل بروتون نحو 0.1 نانومتر فقط.", grDone: "عبرت العنقود كله: {h} قفزة، نحو {d} نانومتر.", grStuck: "انقطع التتابع بعد {h} قفزات (نحو {d} نانومتر): فجوة في شبكة الروابط الهيدروجينية. ولتتقدم الشحنة أكثر تحتاج إلى مجال بطيء لتقفز إلى العنقود التالي.", grIdle: "اضغط الزر لإطلاق بروتون إضافي من اليسار.",
-    mpa: "MPa", um: "ميكرومتر", nm: "نانومتر", miX: "الضغط، MPa", miY: "الزئبق الداخل، سم³/غ", miRead: "عند {p} يشق الزئبق طريقه إلى مسام بعرض {d} فما فوق. امتلأت {f}% من حجم المسام، أي {v} سم³/غ.",
+  var LT5 = { grRun: "انتقلت الشحنة عبر جزيئات عددها {h}، نحو {d} نانومتر على طول المسار، بينما تحرك كل بروتون نحو 0.1 نانومتر فقط.", grDone: "عبرت العنقود كله (عدد القفزات: {h})، نحو {d} نانومتر على طول المسار.", grStuck: "انقطع التتابع بعد {h} قفزات (نحو {d} نانومتر): فجوة في شبكة الروابط الهيدروجينية. ولتتقدم الشحنة أكثر تحتاج إلى مجال بطيء لتقفز إلى العنقود التالي.", grIdle: "اضغط الزر لإطلاق بروتون إضافي من اليسار.",
+    mpa: "ميغاباسكال", um: "ميكرومتر", nm: "نانومتر", miX: "الضغط، ميغاباسكال", miY: "الزئبق الداخل، سم³/غ", miRead: "عند {p} يشق الزئبق طريقه إلى مسام بعرض {d} فما فوق. امتلأت {f}% من حجم المسام، أي {v} سم³/غ.",
     pkO: "في الماء غالباً (θ أقل من 90°): تحني الجسيمات الحد الفاصل حول النفط، فتتكون قطرات نفط في الماء.", pkW: "في النفط غالباً (θ أكبر من 90°): ينحني الحد في الاتجاه الآخر، فتتكون قطرات ماء في النفط.", pkB: "متوازنة تقريباً: تستقر الجسيمات بالتساوي في السائلين ويمكنها تجميد بايجل إسفنجي متصل الطورين.",
     pkE: "طاقة التثبيت ≈ {e} kT: {v}", pkV: ["مثبّت بضعف، والحرارة وحدها قد تزيحه.", "مثبّت بقوة.", "مثبّت في مكانه نهائياً تقريباً."], water: "الماء", oil: "النفط" };
 
@@ -3592,7 +3597,7 @@ html[lang="ar"] .site-head .nav.end { -webkit-mask-image: none; mask-image: none
       MIPO.forEach(function (q) { var full = q[3] >= Dc; if (full) { var g = mx.createRadialGradient(q[0] - q[2] * 0.3, q[1] - q[2] * 0.3, 1, q[0], q[1], q[2]); g.addColorStop(0, "#F4F6F8"); g.addColorStop(1, "#8D98A3"); mx.fillStyle = g; } else mx.fillStyle = dark ? "rgba(10,18,22,0.9)" : "rgba(255,255,255,0.9)"; mx.beginPath(); mx.arc(q[0], q[1], q[2], 0, 6.283); mx.fill(); mx.strokeStyle = dark ? "rgba(170,190,195,0.4)" : "rgba(60,80,85,0.4)"; mx.lineWidth = 1; mx.stroke(); });
       MIG.forEach(function (g) { mx.fillStyle = dark ? "rgba(150,160,170," + (0.75 + 0.2 * g[3]) + ")" : "rgba(160,166,174," + (0.8 + 0.15 * g[3]) + ")"; mx.beginPath(); for (var k = 0; k < 8; k++) { var an = k / 8 * 6.283, rr = g[2] * (0.86 + 0.14 * Math.sin(k * 2.1 + g[3] * 7)); mx.lineTo(g[0] + Math.cos(an) * rr, g[1] + Math.sin(an) * rr); } mx.closePath(); mx.fill(); });
       labClear(miPlot);
-      var L = 56, R = 505, T = 14, B = 254, X0 = -3, X1 = 2.5;
+      var L = 66, R = 505, T = 14, B = 254, X0 = -3, X1 = 2.5;
       function X(v) { return L + (R - L) * (v - X0) / (X1 - X0); } function Y(v) { return B - v / 0.14 * (B - T); }
       for (var d = -3; d <= 2; d++) { miPlot.appendChild(sv("line", { x1: X(d), x2: X(d), y1: T, y2: B, stroke: line })); svgTxt(miPlot, X(d), B + 18, d === -3 ? "0.001" : d === -2 ? "0.01" : d === -1 ? "0.1" : String(Math.pow(10, d)), { "text-anchor": "middle" }); }
       for (var v = 0; v <= 0.1201; v += 0.04) { miPlot.appendChild(sv("line", { x1: L, x2: R, y1: Y(v), y2: Y(v), stroke: line, "stroke-dasharray": "2 4" })); svgTxt(miPlot, L - 6, Y(v) + 4, v.toFixed(2), { "text-anchor": "end" }); }
@@ -3651,10 +3656,10 @@ html[lang="ar"] .site-head .nav.end { -webkit-mask-image: none; mask-image: none
 
   // ---- Research sims round 3: strings (Arabic build replaces this block) ----
   var LT6 = { steps: ["كالسيت محب للماء، دون تعتيق", "معتّق في النفط الخام عند 25 °م", "معتّق في النفط الخام عند 50 °م", "معتّق في النفط الخام عند 75 °م", "معتّق في النفط الخام عند 110 °م", "معتّق في النفط الخام عند 150 °م"],
-    st: ["الكالسيت الأصلي محب للماء: كرة محبة للماء كبيرة، وسطح خشن، وماء يجلس مباشرة على الكالسيت. شبكة الماء فيه أقل انتظاماً، وقيم p وn أصغر منها في العينات المعتّقة بالنفط.", "بعد التعتيق عند 25 °م تظهر طبقة نفط رقيقة. تبقى الكرتان، وتردد التقاطع مرتفع (10⁶ هرتز)، فعرض عناقيد الماء نحو 10 نانومتر فقط.", "عند 50 °م يميل السطح إلى حب النفط. تكبر عناقيد الماء الجالسة على النفط إلى نحو 100 نانومتر وتصبح أكثر انتظاماً (n = 0.7).", "عند 75 °م تكبر الكرة الكارهة للماء على حساب المحبة له؛ وتبقى العناقيد نحو 100 نانومتر بتفاوت واسع في الأحجام (p = 0.8).", "عند 110 °م تنكمش الكرة المحبة للماء إلى بقية صغيرة، وما تزال استجابة العزل الكهربائي تُظهر قفزاً واضحاً بين العناقيد فوق طبقة النفط.", "عند 150 °م لا تبقى إلا كرة كارهة للماء، قريبة من النفط الخام نفسه. السطح أملس، ولم يبق من الماء ما يكفي لاستجابة العناقيد أصلاً."],
-    na: "غير مدرجة هنا", wwPN: "أقل منها في العينات المعتّقة بالنفط", alfdNote: "استجابة واضحة؛ القيم غير مدرجة هنا", noneNote: "لا استجابة، الماء قليل جداً", smoother: "أنعم مع كل مرحلة", kinds: ["كارهة للماء", "محبة للماء"], radius: "R", sep: "، ", hz: " هرتز", nm: " نانومتر", pore: "فراغ المسامّة", wall: "جدار الكالسيت", water: "الماء", crude: "النفط الخام", dP: "القطبية δP", dH: "الرابطة الهيدروجينية δH",
+    st: ["الكالسيت الأصلي محب للماء: كرة محبة للماء كبيرة، وسطح خشن، وماء يلامس الكالسيت مباشرة. شبكة الماء فيه أقل انتظاماً، وقيم p وn أصغر منها في العينات المعتّقة بالنفط.", "بعد التعتيق عند 25 °م تظهر طبقة نفط رقيقة. تبقى الكرتان، وتردد التقاطع مرتفع (10⁶ هرتز)، فعرض عناقيد الماء نحو 10 نانومتر فقط.", "عند 50 °م يميل السطح إلى حب النفط. تكبر عناقيد الماء الجالسة على النفط إلى نحو 100 نانومتر وتصبح أكثر انتظاماً (n = 0.7).", "عند 75 °م تكبر الكرة الكارهة للماء على حساب المحبة له؛ وتبقى العناقيد نحو 100 نانومتر بتفاوت واسع في الأحجام (p = 0.8).", "عند 110 °م تنكمش الكرة المحبة للماء إلى بقية صغيرة، وما تزال استجابة العزل الكهربائي تُظهر قفزاً واضحاً بين العناقيد فوق طبقة النفط.", "عند 150 °م لا تبقى إلا كرة كارهة للماء، قريبة من النفط الخام نفسه. السطح أملس، ولم يبقَ من الماء ما يكفي لاستجابة العناقيد أصلاً."],
+    na: "غير مدرجة هنا", wwPN: "أقل منها في العينات المعتّقة بالنفط", alfdNote: "استجابة واضحة؛ القيم غير مدرجة هنا", noneNote: "لا استجابة، الماء قليل جداً", smoother: "أنعم مع كل مرحلة", r0: "الخشونة 9.2 نانومتر", r5: "الخشونة 0.5 نانومتر", kinds: ["كارهة للماء", "محبة للماء"], radius: "R", sep: "، ", hz: " هرتز", nm: " نانومتر", pore: "فراغ المسامّة", wall: "جدار الكالسيت", water: "الماء", crude: "النفط الخام", dP: "القطبية δP", dH: "الرابطة الهيدروجينية δH",
     ctRead: "عند {t} ثانية تبلغ الزاوية {a}°.", ctWW: "لو قيست عند ثانية واحدة لكانت {a1}°، وعند 5 ثوانٍ {a5}° فقط: الرقم يعتمد على التوقيت، لا على السطح وحده.", ctOW: "فوق 90° تدفع المسام الماء إلى الخارج بدل أن تسحبه، فلا تتشرب القطرة وتبقى الزاوية عند {a5}°. هذه هي الحالة السهلة؛ أما المشكلة ففي الأسطح المحبة للماء والمختلطة.", ctD: "على سطح غير مسامي تبقى الزاوية ثابتة، وهكذا يُفترض أن تعمل زوايا التلامس.", sec: "ث",
-    rsBad: "هذا المفتاح لا يصلح مع هذين العددين، لأن e يشترك في عامل مع φ = {phi}. اختر e آخر.", rsRead: "n = p × q = {n}، و φ = {phi}، والمفتاح الخاص d = {d} من خوارزمية إقليدس الموسعة. الحرف {L} = {m} يُشفَّر إلى c = {c}.", rsNaf: "بالنظام الثنائي e = {e} هو {bin}، وعدد عمليات الضرب: {b}؛ وبالتمثيل غير المتجاور (NAF) ‏({naf}) ينخفض العدد إلى {z}، لكن كل رقم −1 يعني الضرب في m⁻¹ mod n، وهذا يكلف حساب معكوس ضربي معياري إضافي في البداية.", rsDec: "فك التشفير بالمفتاح d يحتاج إلى عمليات تربيع عددها {s} وعمليات ضرب عددها {u}، ويعيد {m}، أي الحرف {L}.",
+    rsBad: "هذا المفتاح لا يصلح مع هذين العددين، لأن e يشترك في عامل مع φ = {phi}. اختر e آخر.", rsRead: "n = p × q = {n}، و φ = {phi}، والمفتاح الخاص d = {d} من خوارزمية إقليدس الموسعة. الحرف {L} = {m} يُشفَّر إلى c = {c}.", rsNaf0: "بالنظام الثنائي e = {e} هو {bin}، وعدد عمليات الضرب: {b}؛ والتمثيل غير المتجاور (NAF) مطابق له هنا، فلا يوفّر شيئاً.", rsNaf: "بالنظام الثنائي e = {e} هو {bin}، وعدد عمليات الضرب: {b}؛ وبالتمثيل غير المتجاور (NAF) ‏({naf}) ينخفض العدد إلى {z}، لكن كل رقم −1 يعني الضرب في m⁻¹ mod n، وهذا يكلف حساب معكوس ضربي معياري إضافي في البداية.", rsDec: "فك التشفير بالمفتاح d يحتاج إلى عمليات تربيع عددها {s} وعمليات ضرب عددها {u}، ويعيد {m}، أي الحرف {L}.",
     ops: ["تربيع", "ضرب ثم تربيع"], key: "سجل المفتاح: بتات e", sq: "وحدة التربيع", mul: "وحدة الضرب", red: "الاختزال بالمقياس n", res: "النتيجة", step: "الخطوة {k} من {t}", start: "البداية" };
 
   // ---- Oil aging, start to finish ----
@@ -3696,7 +3701,7 @@ html[lang="ar"] .site-head .nav.end { -webkit-mask-image: none; mask-image: none
       else { pT = d[0].toFixed(1); nT = d[1].toFixed(1); var fc = Math.pow(10, d[2]), xi = d[3] || Math.sqrt(2 * 5.4e-11 / fc) * 1e9; cT = "10" + "⁰¹²³⁴⁵⁶⁷⁸⁹"[d[2]] + LT6.hz + LT6.sep + "ξc ≈ " + Math.round(xi) + LT6.nm; }
       document.getElementById("ag-p").textContent = pT; document.getElementById("ag-n").textContent = nT; document.getElementById("ag-c").textContent = cT;
       document.getElementById("ag-h").textContent = s.sph.map(function (q) { return LT6.kinds[q[4]] + " " + LT6.radius + " = " + q[3]; }).join(LT6.sep);
-      document.getElementById("ag-r").textContent = i === 0 ? "Ra 9.2 nm" : i === 5 ? "Ra 0.5 nm" : LT6.smoother;
+      document.getElementById("ag-r").textContent = i === 0 ? LT6.r0 : i === 5 ? LT6.r5 : LT6.smoother;
       document.getElementById("ag-read").textContent = LT6.st[i];
     }
     agS.addEventListener("input", drawAG); labLazy(AGC, drawAG);
@@ -3753,7 +3758,7 @@ html[lang="ar"] .site-head .nav.end { -webkit-mask-image: none; mask-image: none
       var rows = document.getElementById("rs-rows"); while (rows.firstChild) rows.removeChild(rows.firstChild);
       labClear(RSS);
       if (gcd(e, phi) !== 1) { document.getElementById("rs-read").textContent = LT6.rsBad.replace("{phi}", phi); rsK.max = 0; document.getElementById("rs-k-out").textContent = ""; return; }
-      var d = inv(e, phi), P = powSteps(m, e, n), D = powSteps(P.res, d, n), bits = e.toString(2), nf = naf(e), nz = nf.filter(function (x) { return x; }).length - 1;
+      var d = inv(e, phi), P = powSteps(m, e, n), D = powSteps(P.res, d, n), bits = e.toString(2), nf = naf(e);
       rsK.max = P.rows.length; if (+rsK.value > P.rows.length) rsK.value = P.rows.length; var k = +rsK.value;
       document.getElementById("rs-k-out").textContent = k === 0 ? LT6.start : LT6.step.replace("{k}", k).replace("{t}", P.rows.length);
       P.rows.forEach(function (r, i) { var tr = document.createElement("tr"); if (i + 1 === k) tr.className = "on"; [i + 1, r[0], LT6.ops[r[0]], i < k ? r[1] : "", i < k ? r[2] : ""].forEach(function (v) { var td = document.createElement("td"); td.textContent = v; tr.appendChild(td); }); rows.appendChild(tr); });
@@ -3766,7 +3771,7 @@ html[lang="ar"] .site-head .nav.end { -webkit-mask-image: none; mask-image: none
       box(185, 190, 150, 60, LT6.res, k === P.rows.length, k > 0 ? cur[1] : 1);
       [[95, 150, 260, 190], [260, 150, 260, 190], [425, 150, 260, 190]].forEach(function (a) { RSS.appendChild(sv("line", { x1: a[0], y1: a[1], x2: a[2], y2: a[3], stroke: line, "stroke-width": 1.5 })); });
       var nafTxt = nf.slice().reverse().map(function (x) { return x === -1 ? "−1" : String(x); }).join(" ");
-      document.getElementById("rs-read").textContent = LT6.rsRead.replace("{n}", n).replace("{phi}", phi).replace("{d}", d).replace("{L}", L).replace("{m}", m).replace("{c}", P.res) + " " + LT6.rsNaf.replace("{e}", e).replace("{bin}", bits).replace("{b}", bits.split("").filter(function (c) { return c === "1"; }).length).replace("{naf}", nafTxt).replace("{z}", nf.filter(function (x) { return x; }).length) + " " + LT6.rsDec.replace("{s}", D.sq).replace("{u}", D.mu).replace("{m}", D.res).replace("{L}", String.fromCharCode(D.res));
+      document.getElementById("rs-read").textContent = LT6.rsRead.replace("{n}", n).replace("{phi}", phi).replace("{d}", d).replace("{L}", L).replace("{m}", m).replace("{c}", P.res) + " " + (nf.indexOf(-1) < 0 ? LT6.rsNaf0 : LT6.rsNaf).replace("{e}", e).replace("{bin}", bits).replace("{b}", bits.split("").filter(function (c) { return c === "1"; }).length).replace("{naf}", "\u2066" + nafTxt + "\u2069").replace("{z}", nf.filter(function (x) { return x; }).length) + " " + LT6.rsDec.replace("{s}", D.sq).replace("{u}", D.mu).replace("{m}", D.res).replace("{L}", String.fromCharCode(D.res));
     }
     labPick("rs-pq", function (v) { rsPQ = v; drawRS(); }); labPick("rs-e", function (v) { rsE = v; drawRS(); });
     rsM.addEventListener("input", drawRS); rsK.addEventListener("input", drawRS); labLazy(RSS, drawRS);
@@ -3904,7 +3909,7 @@ html[lang="ar"] .site-head .nav.end { -webkit-mask-image: none; mask-image: none
   var LT8 = { bits: "{n} بت", rnRead: "سجل من {n} بت يتكرر كل {p} دورة ساعة. وعلى دورة كاملة: عدد الآحاد {o} وعدد الأصفار {z}. أطول سلسلة متتالية من البت نفسه: {r}. عدد النقاط المختلفة في الرسم: {k}.", rnTick: "الدورة {t}: بت الخرج {b}.", taps: "مآخذ التغذية الراجعة", out: "الخرج",
     zA: "{v} لكل 100 خطوة زمنية", zZ: ["معطل", "خفيف", "متوسط", "صارم", "صارم جداً"], zRun: "جارٍ التشغيل: الخطوة {t} من 200.", zRead: "قابلية البقاء {s}%: ظلت {s}% من الأجهزة تعمل في المتوسط. تكلفة التحقق: {c}% من زمن كل طلب. في هذا النموذج المبسط يقع أفضل توازن عند هذا المعدل من الهجمات قرب صرامة {b}%.",
     zX: "صرامة التحقق، %", zS: "قابلية البقاء", zC: "تكلفة التحقق", zBest: "أفضل توازن",
-    ms: "م/ث", wdRead: "عند {v} م/ث ينتج التوربين {p} ميغاواط. يدور العضو الدوّار بنسبة {w}% من السرعة التزامنية (انزلاق {s})، فيرسل العضو الثابت {ps} ميغاواط إلى الشبكة والعضو الدوّار {rd} {pr} ميغاواط.", wdOut: "يرسل أيضاً", wdIn: "يسحب من الشبكة", wdSync: "عند {v} م/ث ينتج التوربين {p} ميغاواط. يدور العضو الدوّار بنسبة {w}% من السرعة التزامنية، فيخرج معظمها عبر العضو الثابت ولا يكاد العضو الدوّار يتبادل أي قدرة.", wdStop: "دون سرعة بدء التشغيل عند {v} م/ث: التوربين متوقف بانتظار الرياح.", wdCut: "فوق 25 م/ث يتوقف التوربين لحماية نفسه.", wdPitch: " زاوية ميل الشفرات {b}° للحفاظ على القدرة المقننة.",
+    ms: "م/ث", wdRead: "عند {v} م/ث ينتج التوربين {p} ميغاواط. يدور العضو الدوّار بنسبة {w}% من السرعة التزامنية (انزلاق {s})، فيرسل العضو الثابت {ps} ميغاواط إلى الشبكة والعضو الدوّار {rd} {pr} ميغاواط.", wdOut: "يرسل أيضاً", wdIn: "يسحب من الشبكة", wdSync: "عند {v} م/ث ينتج التوربين {p} ميغاواط. يدور العضو الدوّار بنسبة {w}% من السرعة التزامنية، فتخرج معظم القدرة عبر العضو الثابت ولا يكاد العضو الدوّار يتبادل أي قدرة.", wdStop: "دون سرعة بدء التشغيل عند {v} م/ث: التوربين متوقف بانتظار الرياح.", wdCut: "فوق 25 م/ث يتوقف التوربين لحماية نفسه.", wdPitch: " زاوية ميل الشفرات {b}° للحفاظ على القدرة المقننة.",
     wdWind: "الرياح", wdGen: "DFIG", wdStator: "العضو الثابت:", wdRotor: "العضو الدوّار:", wdConv: "محوّل القدرة", wdGrid: "الشبكة", wdX: "سرعة الرياح، م/ث", wdY: "القدرة، ميغاواط", rated: "المقننة 1.5 ميغاواط", mw: "ميغاواط" };
 
   // ---- Shift-register random number generator ----
@@ -3978,7 +3983,7 @@ html[lang="ar"] .site-head .nav.end { -webkit-mask-image: none; mask-image: none
       svgTxt(ZTS, R - 4, Y(ztCurve.pts[10][1]) < T + 22 ? Y(ztCurve.pts[10][1]) + 18 : Y(ztCurve.pts[10][1]) - 8, LT8.zS, { "text-anchor": "end", fill: teal, "font-size": "11" }); svgTxt(ZTS, R - 4, Y(ztCurve.pts[10][2] / 100) + 16, LT8.zC, { "text-anchor": "end", fill: amber, "font-size": "11" });
     }
     function ztSay() {
-      var z = +ztZ.value, a = +ztA.value; document.getElementById("zt-a-out").textContent = LT8.zA.replace("{v}", a); document.getElementById("zt-z-out").textContent = z + "% · " + LT8.zZ[Math.min(4, Math.floor(z / 20.01))];
+      var z = +ztZ.value, a = +ztA.value; document.getElementById("zt-a-out").textContent = LT8.zA.replace("{v}", a); document.getElementById("zt-z-out").textContent = z + "% · " + LT8.zZ[z === 0 ? 0 : Math.min(4, Math.ceil(z / 25))];
       if (ztRun) { document.getElementById("zt-read").textContent = LT8.zRun.replace("{t}", ztT); return; }
       var s = ztT >= 200 ? ztSurv / 200 : ztCurve.pts[Math.round(z / 10)][1];
       document.getElementById("zt-read").textContent = LT8.zRead.replace(/\{s\}/g, Math.round(s * 100)).replace("{c}", Math.round(ztParams(z, a).cost)).replace("{b}", ztCurve.best);
@@ -4059,7 +4064,7 @@ html[lang="ar"] .site-head .nav.end { -webkit-mask-image: none; mask-image: none
     ["contact", "لماذا لم يكفِ الاختبار المعتاد", "اختبار القطرة القياسي يعطي إجابة متحركة على الصخر المسامي، ولهذا بنيت الطريقتين أعلاه."],
     ["mip", "قياس الثقوب", "دفع الزئبق إلى المسحوق قاس المسام مباشرة: نحو 0.2 ميكرومتر عرضاً."],
     ["pickering", "جسيمات على الحد الفاصل", "صمّمنا في مختبرنا في كورنيل جسيمات تجلس بين الزيت والماء وتمسك الخلائط معاً."],
-    ["pfas", "إلى المشاريع الريادية: مياه نظيفة", "جلد الجسيمات نفسه يمكنه احتجاز المواد الكيميائية الأبدية على القطرات لتُقشط من الماء."],
+    ["pfas", "إلى المشاريع الريادية: مياه نظيفة", "غلاف الجسيمات نفسه يمكنه احتجاز المواد الكيميائية الأبدية على القطرات لتُقشط من الماء."],
     ["co2", "إلى المشاريع الريادية: تخزين أكثر أماناً للكربون", "ويمكنه تغليف قطرات CO₂ تحت الأرض لتبقى صغيرة وفي مكانها. شكراً على الجولة. يمكنك تجربة كل قسم أعلاه بنفسك."]] };
   (function () {
     var btn = document.getElementById("tour-btn"), bar = document.getElementById("tour"); if (!btn || !bar) return;

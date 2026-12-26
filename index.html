@@ -224,9 +224,9 @@ section + section { border-top: 1px solid var(--line); }
 .split { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: clamp(1.25rem, 4vw, 4rem); align-items: start; }
 .job { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: clamp(1.25rem, 4vw, 4rem); padding-block: 2.2rem; border-top: 1px solid var(--line); }
 .job:first-of-type { border-top: 2px solid var(--teal); }
-.job ul, .plain { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 0.75rem; }
-.job li, .plain li { padding-left: 1.3rem; position: relative; }
-.job li::before, .plain li::before { content: ""; position: absolute; left: 0; top: 0.72em; width: 0.6rem; height: 2px; background: var(--amber); }
+.job ul, .plain-list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 0.75rem; }
+.job li, .plain-list li { padding-left: 1.3rem; position: relative; }
+.job li::before, .plain-list li::before { content: ""; position: absolute; left: 0; top: 0.72em; width: 0.6rem; height: 2px; background: var(--amber); }
 .cols3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.25rem, 3vw, 2.5rem); list-style: none; margin: 0; padding: 0; }
 .cols3 > li { border-top: 2px solid var(--line); padding-top: 1rem; display: flex; flex-direction: column; gap: 0.5rem; }
 .cols3 p { color: var(--muted); }
@@ -1097,7 +1097,7 @@ body.touring { padding-bottom: 300px; }
           </table>
         </div>
         <p class="demo-read" id="ag-read" aria-live="polite"></p>
-        <p class="muted small">Dielectric values for the aged samples at about 55% relative humidity and Hansen spheres from my dissertation and Energy &amp; Fuels paper; cluster size from ξc² = 2 D / ωc, with ωc in hertz as in the paper. The crossover rises steeply with humidity, so these values differ from the 45% example in the method panel above. AFM roughness fell from Ra 9.2 nm on water-wet calcite to 0.5 nm after aging at 150 °C. Values not reported for a step are left out rather than guessed. The pore drawing is schematic.</p>
+        <p class="muted small">Dielectric values for the aged samples at about 55% relative humidity and Hansen spheres from my dissertation and Energy &amp; Fuels paper; cluster size from ξc² = 2 D / ωc, with ωc in hertz as in the paper. The aged samples are a separate measurement series, so their crossover values are not directly comparable with the humidity series in the method panel above. AFM roughness fell from 9.2 nm on water-wet calcite to 0.5 nm after aging at 150 °C. Values not reported for a step are left out rather than guessed. The pore drawing is schematic.</p>
       </div>
     </div>
   </section>
@@ -1119,10 +1119,10 @@ body.touring { padding-bottom: 300px; }
             <button class="chip" type="button" data-v="1" aria-pressed="false">Oil-wet calcite</button>
           </div>
           <div class="chips"><button class="chip" type="button" id="ct-dense" aria-pressed="false">Make it non-porous</button></div>
-          <label class="demo-ctl">Time after placing the drop <output id="ct-t-out">0.0 s</output><input type="range" id="ct-t" min="0" max="10" step="0.1" value="0"></label>
+          <label class="demo-ctl">Time after placing the drop <output id="ct-t-out"></output><input type="range" id="ct-t" min="0" max="10" step="0.1" value="0"></label>
           <div class="btn-row"><button class="btn" type="button" id="ct-play">Play</button></div>
           <p class="demo-read" id="ct-read" aria-live="polite"></p>
-          <p class="muted small">Starting angles are my measurements on pressed pellets (about 25% porosity). The drop is modeled with its edge pinned while liquid is drawn into the pores at a rate that grows with the square root of time (Washburn-type imbibition, which only runs for angles below 90°). An illustration of the effect, not a fit to my data.</p>
+          <p class="muted small">Starting angles are my measurements on pressed pellets (about 25% porosity). The drop is modeled with its edge pinned while liquid is drawn into the pores, with the absorbed volume growing as the square root of time (Washburn-type imbibition, which only runs for angles below 90°). An illustration of the effect, not a fit to my data.</p>
         </div>
       </div>
     </div>
@@ -1141,7 +1141,7 @@ body.touring { padding-bottom: 300px; }
         <div class="demo-card">
           <svg id="mi-plot" viewBox="0 0 520 300" role="img" aria-label="Mercury pushed into the sample against pressure, with the pore size distribution"></svg>
           <div class="pore-legend"><span><i style="background:var(--teal)"></i>Mercury in, cm³/g</span><span><i style="background:var(--amber)"></i>Pore sizes</span></div>
-          <label class="demo-ctl">Mercury pressure <output id="mi-p-out"></output><input type="range" id="mi-p" min="-2.9" max="2.3" step="0.02" value="0.8"></label>
+          <label class="demo-ctl">Mercury pressure <output id="mi-p-out"></output><input type="range" id="mi-p" min="-2.9" max="2.316" step="0.02" value="0.8"></label>
           <p class="demo-read" id="mi-read" aria-live="polite"></p>
           <p class="muted small">Washburn equation: D = −4γ cos θ / P, with mercury's surface tension γ = 0.485 N/m and contact angle θ = 140°. Pressure range 0.0013 to 207 MPa as measured. Pore size about 0.2 µm and pore volume 0.12 cm³/g from my Energy &amp; Fuels paper; nitrogen sorption gave only 9 m²/g, so almost no tiny mesopores. The pellet drawing is schematic.</p>
         </div>
@@ -1213,7 +1213,7 @@ body.touring { padding-bottom: 300px; }
         </div>
         <div class="pore-legend"><span><i style="background:#5E5248"></i>Caprock seal</span><span><i style="background:#B9A58A"></i>Rock grains</span><span><i style="background:#69C28F"></i>CO₂</span><span><i style="background:#8A9BA0"></i>Nanoparticle skin</span></div>
         <p class="demo-read" id="co-read" aria-live="polite"></p>
-        <p class="muted small">Illustration of the NanoCapture concept, not measured data. Cartoon physics: droplets rise as they would in open water (Stokes' law, v = 2Δρgr²/9μ, so twice as wide rises four times faster). In real rock, a droplet is held when its buoyancy (∝ r³) cannot beat the capillary entry pressure of a pore throat (∝ r), which is why small droplets stay trapped (residual trapping). Bare droplets merge when they touch; wrapped ones do not. Shares are by volume. More at <a href="/nanocapture/">NanoCapture</a>.</p>
+        <p class="muted small">Illustration of the NanoCapture concept, not measured data. Cartoon physics: droplets rise as they would in open water (Stokes' law, v = 2Δρgr²/9μ, so twice as wide rises four times faster). In real rock, a droplet is held when its buoyancy force (∝ r³) cannot beat the capillary force pinning it at a pore throat (∝ γr), so small droplets stay trapped (capillary or residual trapping). Bare droplets merge when they touch; wrapped ones do not. Shares are by volume. More at <a href="/nanocapture/">NanoCapture</a>.</p>
       </div>
     </div>
   </section>
@@ -1248,7 +1248,7 @@ body.touring { padding-bottom: 300px; }
           <label class="demo-ctl">Letter to encrypt <output id="rs-m-out">A</output><input type="range" id="rs-m" min="0" max="25" step="1" value="0"></label>
           <label class="demo-ctl">Step <output id="rs-k-out"></output><input type="range" id="rs-k" min="0" max="10" step="1" value="0"></label>
           <p class="demo-read" id="rs-read" aria-live="polite"></p>
-          <p class="muted small">Right-to-left binary exponentiation: for each key bit, square the base, and multiply it into the result when the bit is 1. The private key d comes from the extended Euclidean algorithm, the same modular inverse as the 128-bit FPGA design in our 2019 paper. NAF recoding writes the key with digits −1, 0 and 1 to cut the multiplies. Counts include the first multiply, which just loads m, and the last square, which real hardware skips. Real RSA uses primes hundreds of digits long. From our papers in Procedia Computer Science (2014, 2019) and the International Journal of Computers &amp; Technology (2018).</p>
+          <p class="muted small">Right-to-left binary exponentiation: for each key bit, multiply the base into the result when the bit is 1, then square the base. The private key d comes from the extended Euclidean algorithm, the same modular inverse as the 128-bit FPGA design in our 2019 paper. NAF recoding writes the key with digits −1, 0 and 1 to cut the multiplies. Counts include the first multiply, which just loads m, and the last square, which real hardware skips. Real RSA uses primes hundreds of digits long. From our papers in Procedia Computer Science (2014, 2019) and the International Journal of Computers &amp; Technology (2018).</p>
         </div>
       </div>
     </div>
@@ -1306,7 +1306,7 @@ body.touring { padding-bottom: 300px; }
       <div class="stack">
         <p class="label t">Try it: my method</p>
         <h2>Wind to the grid: how a doubly fed generator splits its power.</h2>
-        <p class="muted measure sci">Many large wind turbines, including most of the onshore fleet built over the past two decades, use a doubly fed induction generator (DFIG). Its stator is wired straight to the grid, and a small converter feeds the rotor so the blades can turn at the best speed for the wind. Below synchronous speed the rotor draws a little power from the grid; above it, the rotor sends power out too. A 2026 Scientific Reports paper I co-authored designs a fuzzy supervisor that blends two controllers online for this machine. Change the wind and follow the power.</p>
+        <p class="muted measure sci">Many large wind turbines, including a large share of the onshore fleet built since the 2000s, use a doubly fed induction generator (DFIG). Its stator is wired straight to the grid, and a small converter feeds the rotor so the blades can turn at the best speed for the wind. Below synchronous speed the rotor draws a little power from the grid; above it, the rotor sends power out too. A 2026 Scientific Reports paper I co-authored designs a fuzzy supervisor that blends two controllers online for this machine. Change the wind and follow the power.</p>
         <p class="plain measure">A wind turbine's generator sends most of its power straight to the grid, and a small electronic box lets the blades spin at the best speed for the wind.</p>
       </div>
       <div class="demo">
@@ -1347,7 +1347,7 @@ body.touring { padding-bottom: 300px; }
           <div class="chips" id="hs-liq" role="group" aria-label="Test liquid"></div>
           <div class="hs-meter"><div class="hs-bar" id="hs-bar"></div><span class="hs-mark" style="left:50%"></span></div>
           <p class="demo-read" id="hs-read" aria-live="polite"></p>
-          <p class="muted small">Distance in Hansen space: Ra² = 4(ΔδD)² + (ΔδP)² + (ΔδH)². A liquid inside the surface's sphere (Ra/R0 below 1) tends to wet it. The dielectric card shows a generic interfacial (Maxwell-Wagner) peak; the calcite data in the method panel show no such peak.</p>
+          <p class="muted small">Distance in Hansen space: Ra² = 4(ΔδD)² + (ΔδP)² + (ΔδH)². A liquid inside the surface's sphere (Ra/R0 below 1) has high affinity for it. The dielectric card shows a generic interfacial (Maxwell-Wagner) peak; the calcite data in the method panel show no such peak.</p>
         </div>
       </div>
     </div>
@@ -1862,7 +1862,7 @@ body.touring { padding-bottom: 300px; }
         </div>
         <div class="stack">
           <p class="lede">Nanoparticles that slow the movement of CO2 underground, so carbon storage projects are safer and easier to verify.</p>
-          <ul class="plain">
+          <ul class="plain-list">
             <li>Cornell invention disclosure, January 2025.</li>
             <li>Customer discovery with storage developers, service labs, and regulators through I-Corps programs including NASA Small Spacecraft in Salt Lake City, NSF AgCorps in Anaheim, and NSF I-Corps at the 2026 ARPA-E Energy Innovation Summit.</li>
             <li>The biggest lesson from those interviews: operators were not looking for a better additive. They wanted less uncertainty about where the CO2 goes.</li>
@@ -1961,7 +1961,7 @@ body.touring { padding-bottom: 300px; }
       <div class="stack">
         <h2>Mentoring</h2>
         <p class="muted">More than 30 students, through programs including:</p>
-        <ul class="plain">
+        <ul class="plain-list">
           <li>APS National Mentoring Community, 2023 to present.</li>
           <li>Nuqsh mentoring program, mentor.</li>
           <li>Cornell Multicultural Academic Council, peer mentor, 2024 to 2025.</li>
@@ -1972,7 +1972,7 @@ body.touring { padding-bottom: 300px; }
       <div class="stack">
         <h2>Outreach</h2>
         <p class="muted">Bringing science to students who have not met an engineer yet.</p>
-        <ul class="plain">
+        <ul class="plain-list">
           <li>Expanding Your Horizons, STEM day for Ithaca and Tompkins County students, 2022 to 2023.</li>
           <li>Poster judge, Upstate LSAMP Conference, Cornell, 2019.</li>
           <li>Ithra Knowledge STEM outreach, Saudi Aramco, 2013 to 2014.</li>
@@ -2147,7 +2147,7 @@ body.touring { padding-bottom: 300px; }
   </div>
 </footer>
 
-<script src="content.js?v=20261226d"></script>
+<script src="content.js?v=20261226f"></script>
 <script src="bib.js?v=20261224a"></script>
 <script>
 (function () {
@@ -2590,9 +2590,9 @@ body.touring { padding-bottom: 300px; }
     while (plot.firstChild) plot.removeChild(plot.firstChild);
     var L = 46, R = 505, T = 16, B = 254, fmin = 0, fmax = 6;
     var css = getComputedStyle(document.documentElement), line = css.getPropertyValue("--line").trim(), muted = css.getPropertyValue("--muted").trim(), teal = css.getPropertyValue("--teal").trim(), amber = css.getPropertyValue("--amber").trim();
-    for (var d = 0; d <= 6; d++) { var x = L + (R - L) * d / 6; plot.appendChild(sv("line", { x1: x, x2: x, y1: T, y2: B, stroke: line, "stroke-width": 1 })); var t = sv("text", { x: x, y: B + 18, fill: muted, "font-size": 11, "text-anchor": d === 0 ? "start" : d === 6 ? "end" : "middle", "font-family": "IBM Plex Mono, monospace" }); t.textContent = d === 0 ? "1 Hz" : d === 3 ? "1 kHz" : d === 6 ? "1 MHz" : ""; plot.appendChild(t); }
-    var xl = sv("text", { x: (L + R) / 2, y: 294, fill: muted, "font-size": 11, "text-anchor": "middle", "font-family": "IBM Plex Mono, monospace" }); xl.textContent = "Frequency"; plot.appendChild(xl);
-    var yl = sv("text", { x: 14, y: (T + B) / 2, fill: muted, "font-size": 11, "text-anchor": "middle", transform: "rotate(-90 14 " + (T + B) / 2 + ")", "font-family": "IBM Plex Mono, monospace" }); yl.textContent = "Dielectric loss"; plot.appendChild(yl);
+    for (var d = 0; d <= 6; d++) { var x = L + (R - L) * d / 6; plot.appendChild(sv("line", { x1: x, x2: x, y1: T, y2: B, stroke: line, "stroke-width": 1 })); var t = sv("text", { x: x, y: B + 18, fill: muted, "font-size": 11, "text-anchor": d === 0 ? "start" : d === 6 ? "end" : "middle", "font-family": MONO }); t.textContent = d === 0 ? "1 Hz" : d === 3 ? "1 kHz" : d === 6 ? "1 MHz" : ""; plot.appendChild(t); }
+    var xl = sv("text", { x: (L + R) / 2, y: 294, fill: muted, "font-size": 11, "text-anchor": "middle", "font-family": MONO }); xl.textContent = "Frequency"; plot.appendChild(xl);
+    var yl = sv("text", { x: 14, y: (T + B) / 2, fill: muted, "font-size": 11, "text-anchor": "middle", transform: "rotate(-90 14 " + (T + B) / 2 + ")", "font-family": MONO }); yl.textContent = "Dielectric loss"; plot.appendChild(yl);
     // two Cole-Cole style loss peaks: interfacial (MWS) peak + bulk-water tail
     var peakLog = 1.4 + 3.2 * conn, amp1 = 0.25 + 0.75 * wat * (1 - 0.35 * conn), width = 0.9 + 0.8 * (1 - conn);
     var pts = [], maxY = 0, ys = [];
@@ -2617,7 +2617,7 @@ body.touring { padding-bottom: 300px; }
     var l = LIQ[lIdx], s = SURF[sIdx];
     var ra = Math.sqrt(4 * Math.pow(l[1] - s.c[0], 2) + Math.pow(l[2] - s.c[1], 2) + Math.pow(l[3] - s.c[2], 2)), red = ra / s.r;
     document.getElementById("hs-bar").style.width = Math.min(100, red * 50) + "%";
-    document.getElementById("hs-read").textContent = l[0] + ": Ra = " + ra.toFixed(1) + " MPa½, Ra/R0 = " + red.toFixed(2) + ". " + (red < 1 ? "Inside the sphere: this liquid should wet the surface." : red < 1.3 ? "Near the edge: partial wetting." : "Outside the sphere: the surface should repel it.");
+    document.getElementById("hs-read").textContent = l[0] + ": Ra = " + ra.toFixed(1) + " MPa½, Ra/R0 = " + red.toFixed(2) + ". " + (red < 1 ? "Inside the sphere: high affinity, so this liquid should keep particles of this surface dispersed." : red < 1.3 ? "Near the edge: borderline affinity." : "Outside the sphere: low affinity, so particles would settle out.");
   }
   chipGroup("hs-liq", function (f) { lIdx = +f; drawHS(); });
   document.getElementById("hs-surf").addEventListener("click", function (e) { var b = e.target.closest(".chip"); if (!b) return; this.querySelectorAll(".chip").forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); }); sIdx = +b.getAttribute("data-s"); drawHS(); });
@@ -2671,7 +2671,7 @@ body.touring { padding-bottom: 300px; }
     [400, 500, 600, 700].forEach(function (l) { var t = sv("text", { x: px(l), y: H - B + 16, "text-anchor": "middle" }); t.textContent = l; tfPlot.appendChild(t); });
     var ax = sv("text", { x: W - Rr, y: H - 2, "text-anchor": "end" }); ax.textContent = "Wavelength, nm"; tfPlot.appendChild(ax);
     var ay = sv("text", { x: 4, y: T + 4 }); ay.textContent = "Reflectance"; tfPlot.appendChild(ay);
-    document.getElementById("tf-read").textContent = d === 0 ? "No film yet: you are looking at the bare surface."
+    document.getElementById("tf-read").textContent = d === 0 ? "No film: nothing reflects."
       : "Brightest reflection near " + hi[0] + " nm, darkest near " + lo[0] + " nm.";
   }
   var tfMat = document.getElementById("tf-mat");
@@ -2771,6 +2771,7 @@ body.touring { padding-bottom: 300px; }
     Object.defineProperty(P, "font", { configurable: true, get: d.get, set: function (v) { var c = this.canvas, k = 1; if (c && c.clientWidth && c.width && window.innerWidth < 700 && c.closest && c.closest("#view-research, #view-lab")) { var sc = c.clientWidth / c.width; if (sc < 0.62) k = Math.min(parseFloat(c.getAttribute("data-fsmax")) || 1.9, 0.62 / sc); } d.set.call(this, k === 1 ? v : String(v).replace(/(\d+(?:\.\d+)?)px/, function (m, n) { return (parseFloat(n) * k).toFixed(1) + "px"; })); } }); })();
   function lab3DKeys(el, turn, redraw) { if (!el) return; el.setAttribute("tabindex", "0"); el.setAttribute("aria-label", el.getAttribute("aria-label") + (window.__LT9keys || ". Use the arrow keys to rotate.")); el.addEventListener("keydown", function (e) { var m = { ArrowLeft: [-0.12, 0], ArrowRight: [0.12, 0], ArrowUp: [0, -0.1], ArrowDown: [0, 0.1] }[e.key]; if (!m) return; e.preventDefault(); turn(m[0], m[1]); redraw(); }); }
   window.lab3DKeys = lab3DKeys;
+  var MONO = document.documentElement.lang === "ar" ? "'IBM Plex Sans Arabic', 'IBM Plex Mono', monospace" : "IBM Plex Mono, monospace";
   function labLazy(el, fn) { var done = false; function go() { if (!done) { done = true; fn(); } } if (!el || !("IntersectionObserver" in window)) { go(); return; } var io = new IntersectionObserver(function (en) { if (en[0].isIntersecting) { io.disconnect(); go(); } }, { rootMargin: "600px 0px" }); io.observe(el); }
   var labStatus = (function () { var n = document.createElement("p"); n.className = "sr-only"; n.setAttribute("role", "status"); n.setAttribute("aria-live", "polite"); document.body.appendChild(n); return n; })();
   function labAnnounce(txt) { if (!txt) return; labStatus.textContent = ""; setTimeout(function () { labStatus.textContent = txt; }, 60); }
@@ -2782,7 +2783,8 @@ body.touring { padding-bottom: 300px; }
   function labPick(id, cb) { var g = document.getElementById(id); g.addEventListener("click", function (e) { var b = e.target.closest(".chip"); if (!b) return; g.querySelectorAll(".chip").forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); }); cb(+b.getAttribute("data-v")); }); }
   function labCss(n) { return getComputedStyle(document.documentElement).getPropertyValue(n).trim(); }
   function labClear(s) { while (s.firstChild) s.removeChild(s.firstChild); }
-  function labNum(v) { var a = Math.abs(v); return a >= 1000 ? Math.round(v).toLocaleString("en-US") : a >= 10 ? v.toFixed(1) : a >= 0.01 ? v.toFixed(2) : v.toExponential(1); }
+  function labSci(v) { if (v === 0) return "0"; var e = Math.floor(Math.log10(Math.abs(v))), m = v / Math.pow(10, e); return m.toFixed(1) + " × 10" + String(e).replace("-", "⁻").replace(/\d/g, function (d) { return "⁰¹²³⁴⁵⁶⁷⁸⁹"[d]; }); }
+  function labNum(v) { var a = Math.abs(v); return a >= 1000 ? Math.round(v).toLocaleString("en-US") : a >= 10 ? v.toFixed(1) : a >= 0.01 ? v.toFixed(2) : labSci(v); }
   var labReduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   // ---- Lab: frequency regimes, 1 Hz to ultraviolet ----
@@ -2806,7 +2808,7 @@ body.touring { padding-bottom: 300px; }
   }
   function drawFR() {
     var line = labCss("--line"), teal = labCss("--teal"), amber = labCss("--amber"), m = FRM[frM], T = +frT.value;
-    document.getElementById("fr-t-out").textContent = T + " " + LT2.deg;
+    document.getElementById("fr-t-out").textContent = String(T).replace("-", "−") + " " + LT2.deg;
     labClear(frPlot);
     var L = 64, R = 1020, Tp = 30, B = 340, F1 = 16, Y0 = -3, Y1 = 5;
     function X(lf) { return L + (R - L) * lf / F1; } function Y(v) { var l = Math.log10(Math.max(v, 1e-3)); return B - (Math.min(l, Y1) - Y0) / (Y1 - Y0) * (B - Tp); }
@@ -2899,7 +2901,7 @@ body.touring { padding-bottom: 300px; }
     defs.appendChild(gd);
     qdSvg.appendChild(sv("rect", { x: bx0, y: by, width: bx1 - bx0, height: 14, fill: "currentColor", "fill-opacity": "0.12" }));
     qdSvg.appendChild(sv("rect", { x: BX(380), y: by, width: BX(780) - BX(380), height: 14, fill: "url(#qd-rain)" }));
-    svgTxt(qdSvg, BX(330), by + 32, LT2.uv, { "text-anchor": "middle" }); svgTxt(qdSvg, BX(580), by + 32, LT2.vis, { "text-anchor": "middle" }); svgTxt(qdSvg, BX(1400), by + 32, LT2.ir, { "text-anchor": "middle" });
+    svgTxt(qdSvg, BX(300), by + (document.documentElement.lang === "ar" ? 54 : 32), LT2.uv, { "text-anchor": "start" }); svgTxt(qdSvg, BX(580), by + 32, LT2.vis, { "text-anchor": "middle" }); svgTxt(qdSvg, BX(1400), by + 32, LT2.ir, { "text-anchor": "middle" });
     var mx = BX(le); qdSvg.appendChild(sv("path", { d: "M" + mx + "," + (by - 2) + " l-7,-12 l14,0 Z", fill: labCss("--ink") }));
     var vol = Math.PI / 6 * d * d * d, N = Math.round(q.rho * vol), inner = Math.max(0, d - 0.6), sfrac = 1 - Math.pow(inner / d, 3);
     var ci = le < 400 ? 0 : le < 450 ? 1 : le < 495 ? 2 : le < 570 ? 3 : le < 590 ? 4 : le < 620 ? 5 : le < 750 ? 6 : 7;
@@ -2942,7 +2944,7 @@ body.touring { padding-bottom: 300px; }
     var line = labCss("--line"), teal = labCss("--teal"), amber = labCss("--amber"), A = +adA.value, K = adK(), x0 = +adX.value, nm = A * 0.22976;
     document.getElementById("ad-a-out").textContent = A + " m²/g"; document.getElementById("ad-c-out").textContent = K; document.getElementById("ad-x-out").textContent = x0.toFixed(2);
     labClear(adPlot);
-    var L = 56, R = 505, T = 14, B = 254, top = 0;
+    var L = 68, R = 505, T = 14, B = 254, top = 0;
     for (var i = 0; i <= 95; i++) top = Math.max(top, nm * adN(i / 100, K));
     var step = [10, 20, 50, 100, 200, 500, 1000, 2000, 5000].filter(function (s) { return top / s <= 5; })[0] || 10000, ymax = Math.ceil(top / step) * step;
     function X(x) { return L + (R - L) * x; } function Y(v) { return B - v / ymax * (B - T); }
@@ -3077,7 +3079,7 @@ body.touring { padding-bottom: 300px; }
   }
   function drawXR() {
     var line = labCss("--line"), teal = labCss("--teal"), ink = labCss("--ink"), P = xrPeaks(), m = XRM[xrM];
-    document.getElementById("xr-s-out").textContent = (+xrS.value).toFixed(1) + "%";
+    document.getElementById("xr-s-out").textContent = (+xrS.value).toFixed(1).replace("-", "−") + "%";
     labClear(xrPlot);
     var L = 30, R = 505, T = 22, B = 254;
     function X(t) { return L + (R - L) * (t - 20) / 100; } function Y(v) { return B - v / 112 * (B - T); }
@@ -3214,7 +3216,7 @@ body.touring { padding-bottom: 300px; }
     dfBar.appendChild(sv("rect", { x: L, y: 8, width: R - L, height: 30, fill: "url(#df-grad)" }));
     svgTxt(dfBar, L, 54, LT3.surface, { "text-anchor": "start" }); svgTxt(dfBar, R, 54, LT3.core, { "text-anchor": "end" });
     var r = dfD(T + 100) / D;
-    document.getElementById("df-read").textContent = LT3.dfRead.replace("{D}", D.toExponential(1)).replace("{t}", tl).replace("{T}", T).replace("{x}", xc.toFixed(2)).replace("{r}", r.toFixed(1));
+    document.getElementById("df-read").textContent = LT3.dfRead.replace("{D}", labSci(D)).replace("{t}", tl).replace("{T}", T).replace("{x}", xc.toFixed(2)).replace("{r}", r.toFixed(1));
   }
   dfT.addEventListener("input", drawDF); dfH.addEventListener("input", drawDF); drawDF();
 
@@ -3305,7 +3307,10 @@ body.touring { padding-bottom: 300px; }
     function mtPar() {
       var rh = +mtRH.value, d = rh - 45, o = mtS === 1;
       var p = o ? 0.8 + 0.03 * Math.sin(rh / 7) : 0.35 + 0.02 * Math.sin(rh / 9), n = o ? Math.max(0.4, Math.min(0.9, 0.8 - 0.006 * d)) : Math.max(0.15, Math.min(0.6, 0.35 - 0.003 * d));
-      var lfc = (o ? 1 : 1.6) + 0.03 * d, A = (o ? 1 : 0.5) * Math.pow(rh / 45, 1.3), fc = Math.pow(10, lfc), xi = Math.sqrt(2 * 5.4e-11 / fc) * 1e6;
+      function tab(xs, ys, x) { if (x <= xs[0]) return ys[0]; for (var i = 1; i < xs.length; i++) if (x <= xs[i]) return ys[i - 1] + (ys[i] - ys[i - 1]) * (x - xs[i - 1]) / (xs[i] - xs[i - 1]); return ys[ys.length - 1]; }
+      var RHs = [10, 20, 30, 40, 45, 50, 55, 60, 70, 80, 90], LF = [0.2, 0.15, 0.45, 0.9, 1.0, 1.2, 1.3, 3.5, 3.0, 3.5, 4.3], NN = [0.93, 0.8, 0.83, 0.81, 0.8, 0.7, 0.66, 0.63, 0.58, 0.53, 0.59];
+      if (o) n = tab(RHs, NN, rh);
+      var lfc = tab(RHs, LF, rh) + (o ? 0 : 0.6), A = (o ? 1 : 0.5) * Math.pow(rh / 45, 1.3), fc = Math.pow(10, lfc), xi = Math.sqrt(2 * 5.4e-11 / fc) * 1e6;
       return { p: p, n: n, fc: fc, A: A, xi: xi };
     }
     function mtChi(f, P) { var l = Math.log(f / P.fc), w = 1 / (1 + Math.exp(-l / 0.6)), c2 = Math.exp(Math.log(P.A) + (1 - w) * (-P.p * l) + w * ((P.n - 1) * l)), r = Math.pow(Math.tan(Math.PI * P.p / 2), 1 - w) * Math.pow(Math.tan(Math.PI * (1 - P.n) / 2), w); return [c2 / r, c2]; }
@@ -3419,12 +3424,12 @@ body.touring { padding-bottom: 300px; }
         bx.fillStyle = "rgba(235,232,220," + (0.9 * fill) + ")"; bx.fillRect(x, y + h - sedH, w, sedH);
         if (hfStep === 0 && hfT < 1) { bx.fillStyle = "rgba(235,232,220,0.9)"; for (var k = 0; k < 6; k++) { var py = y + (hfT * 1.6 - k * 0.12) * h; if (py > y && py < y + h) { bx.beginPath(); bx.arc(x + 10 + k * 8, py, 2.5, 0, 6.283); bx.fill(); } } }
         bx.strokeRect(x, y, w, h); if (i === hfSel) { bx.strokeStyle = "#F2B84B"; bx.lineWidth = 3; bx.strokeRect(x - 5, y - 5, w + 10, h + 10); }
-        bx.fillStyle = ink; bx.font = "12px IBM Plex Mono, monospace"; bx.textAlign = "center"; bx.fillText(HFB.clientWidth < 520 && /^[A-Za-z]/.test(LT4.sol[i]) ? ["H₂O", "EtOH", "IPA", "Acet", "DMA", "DMSO", "NMP", "Tol", "Xyl", "CyHx", "THF", "Hex", "CHCl₃", "DCM", "MeOH", "MeCN"][i] : LT4.sol[i].slice(0, 8), x + w / 2, y + h + 16);
+        bx.fillStyle = ink; bx.font = "12px " + MONO; bx.textAlign = "center"; bx.fillText(HFB.clientWidth < 520 && /^[A-Za-z]/.test(LT4.sol[i]) ? ["H₂O", "EtOH", "IPA", "Acet", "DMA", "DMSO", "NMP", "Tol", "Xyl", "CyHx", "THF", "Hex", "CHCl₃", "DCM", "MeOH", "MeCN"][i] : (/^[A-Za-z]/.test(LT4.sol[i]) ? LT4.sol[i].slice(0, 8) : LT4.sol[i]), x + w / 2, y + h + 16);
         if (hfStep >= 2) { bx.fillStyle = good ? "#3FD0C9" : "#8A9BA0"; bx.font = "bold 18px IBM Plex Mono, monospace"; bx.fillText(good ? "✓" : "✕", x + w / 2, y + 12); }
       }
       var cx0 = 70, cx1 = 690, cy0 = 380, cy1 = 500;
       bx.strokeStyle = mut; bx.lineWidth = 1; bx.strokeRect(cx0, cy0, cx1 - cx0, cy1 - cy0);
-      bx.fillStyle = mut; bx.font = "11px IBM Plex Mono, monospace"; bx.textAlign = "center"; bx.fillText(LT4.time, (cx0 + cx1) / 2, 516); bx.textAlign = "end"; bx.fillText("100", cx0 - 6, cy0 + 8); bx.fillText("0", cx0 - 6, cy1); bx.save(); bx.translate(16, (cy0 + cy1) / 2); bx.rotate(-Math.PI / 2); bx.textAlign = "center"; bx.fillText(LT4.trans, 0, 0); bx.restore();
+      bx.fillStyle = mut; bx.font = "11px " + MONO; bx.textAlign = "center"; bx.fillText(LT4.time, (cx0 + cx1) / 2, 516); bx.textAlign = "end"; bx.fillText("100", cx0 - 6, cy0 + 8); bx.fillText("0", cx0 - 6, cy1); bx.save(); bx.translate(16, (cy0 + cy1) / 2); bx.rotate(-Math.PI / 2); bx.textAlign = "center"; bx.fillText(LT4.trans, 0, 0); bx.restore();
       [0, 10, 20, 30, 40, 50].forEach(function (m) { bx.textAlign = "center"; bx.fillText(m, cx0 + (cx1 - cx0) * m / 50, cy1 + 14 > 512 ? 512 : cy1 + 13); });
       var tmax = 50 * spin;
       for (var j = 0; j < 16; j++) {
@@ -3448,9 +3453,9 @@ body.touring { padding-bottom: 300px; }
       [D[0], D[1]].forEach(function (a) { [P[0], P[1]].forEach(function (b) { [Hh[0], Hh[1]].forEach(function (c) { C.push([a, b, c]); }); }); });
       hx.strokeStyle = mut; hx.lineWidth = 1.2;
       [[0, 1], [0, 2], [0, 4], [1, 3], [1, 5], [2, 3], [2, 6], [3, 7], [4, 5], [4, 6], [5, 7], [6, 7]].forEach(function (e) { var a = hfProj(C[e[0]]), b = hfProj(C[e[1]]); hx.beginPath(); hx.moveTo(a[0], a[1]); hx.lineTo(b[0], b[1]); hx.stroke(); });
-      hx.fillStyle = ink; hx.font = "14px IBM Plex Mono, monospace"; hx.textAlign = "center";
+      hx.fillStyle = ink; hx.font = "14px " + MONO; hx.textAlign = "center";
       var la = hfProj([19.6, 0, 0]), lp = hfProj([14, 22, 0]), lh = hfProj([14, 0, 48]); hx.fillText(LT4.dD, la[0], la[1]); hx.fillText(LT4.dP, lp[0], lp[1]); hx.fillText(LT4.dH, lh[0], lh[1]);
-      hx.font = "10px IBM Plex Mono, monospace"; hx.fillStyle = mut;
+      hx.font = "10px " + MONO; hx.fillStyle = mut;
       [[14, 0, 0, "14"], [19, 0, 0, "19"], [14, 20, 0, "20"], [14, 0, 45, "45"]].forEach(function (t) { var q = hfProj([t[0], t[1], t[2]]); hx.fillText(t[3], q[0], q[1] + 14); });
       var showPts = hfStep >= 3 ? (hfStep === 3 ? hfT : 1) : 0, grow = hfStep === 4 ? hfT : 0;
       var items = [];
@@ -3466,7 +3471,7 @@ body.touring { padding-bottom: 300px; }
         } else {
           var good = hfGood(o.pt), r = 6 * showPts;
           hx.globalAlpha = showPts; hx.fillStyle = good ? "#3FD0C9" : "#8A9BA0"; hx.beginPath(); hx.arc(c[0], c[1], r, 0, 6.283); hx.fill(); hx.strokeStyle = ink; hx.lineWidth = 1; hx.stroke();
-          hx.fillStyle = ink; hx.font = "10px IBM Plex Mono, monospace"; if (o.pt === 0 || o.pt === hfSel) hx.fillText(LT4.sol[o.pt], c[0], c[1] - 10); hx.globalAlpha = 1;
+          hx.fillStyle = ink; hx.font = "10px " + MONO; if (o.pt === 0 || o.pt === hfSel) hx.fillText(LT4.sol[o.pt], c[0], c[1] - 10); hx.globalAlpha = 1;
         }
       });
     }
@@ -3579,7 +3584,7 @@ body.touring { padding-bottom: 300px; }
       MIPO.forEach(function (q) { var full = q[3] >= Dc; if (full) { var g = mx.createRadialGradient(q[0] - q[2] * 0.3, q[1] - q[2] * 0.3, 1, q[0], q[1], q[2]); g.addColorStop(0, "#F4F6F8"); g.addColorStop(1, "#8D98A3"); mx.fillStyle = g; } else mx.fillStyle = dark ? "rgba(10,18,22,0.9)" : "rgba(255,255,255,0.9)"; mx.beginPath(); mx.arc(q[0], q[1], q[2], 0, 6.283); mx.fill(); mx.strokeStyle = dark ? "rgba(170,190,195,0.4)" : "rgba(60,80,85,0.4)"; mx.lineWidth = 1; mx.stroke(); });
       MIG.forEach(function (g) { mx.fillStyle = dark ? "rgba(150,160,170," + (0.75 + 0.2 * g[3]) + ")" : "rgba(160,166,174," + (0.8 + 0.15 * g[3]) + ")"; mx.beginPath(); for (var k = 0; k < 8; k++) { var an = k / 8 * 6.283, rr = g[2] * (0.86 + 0.14 * Math.sin(k * 2.1 + g[3] * 7)); mx.lineTo(g[0] + Math.cos(an) * rr, g[1] + Math.sin(an) * rr); } mx.closePath(); mx.fill(); });
       labClear(miPlot);
-      var L = 56, R = 505, T = 14, B = 254, X0 = -3, X1 = 2.5;
+      var L = 66, R = 505, T = 14, B = 254, X0 = -3, X1 = 2.5;
       function X(v) { return L + (R - L) * (v - X0) / (X1 - X0); } function Y(v) { return B - v / 0.14 * (B - T); }
       for (var d = -3; d <= 2; d++) { miPlot.appendChild(sv("line", { x1: X(d), x2: X(d), y1: T, y2: B, stroke: line })); svgTxt(miPlot, X(d), B + 18, d === -3 ? "0.001" : d === -2 ? "0.01" : d === -1 ? "0.1" : String(Math.pow(10, d)), { "text-anchor": "middle" }); }
       for (var v = 0; v <= 0.1201; v += 0.04) { miPlot.appendChild(sv("line", { x1: L, x2: R, y1: Y(v), y2: Y(v), stroke: line, "stroke-dasharray": "2 4" })); svgTxt(miPlot, L - 6, Y(v) + 4, v.toFixed(2), { "text-anchor": "end" }); }
@@ -3639,9 +3644,9 @@ body.touring { padding-bottom: 300px; }
   // ---- Research sims round 3: strings (Arabic build replaces this block) ----
   var LT6 = { steps: ["Water-wet calcite, no aging", "Aged in crude oil at 25 °C", "Aged in crude oil at 50 °C", "Aged in crude oil at 75 °C", "Aged in crude oil at 110 °C", "Aged in crude oil at 150 °C"],
     st: ["Pristine calcite is water-wet: a large hydrophilic sphere, a rough surface, and water sitting directly on the calcite. Its water network is less regular, with smaller p and n than in the oil-aged samples.", "After aging at 25 °C a thin oil film appears. Both spheres remain, and the crossover is high (10⁶ Hz), so the water clusters are only about 10 nm across.", "At 50 °C the surface shifts toward oil-loving. Water clusters sitting on the oil grow to about 100 nm and become more ordered (n = 0.7).", "At 75 °C the hydrophobic sphere grows at the expense of the hydrophilic one; clusters stay about 100 nm with a broad spread of sizes (p = 0.8).", "At 110 °C the hydrophilic sphere shrinks to a small remnant, and the dielectric response still shows clear hopping between clusters riding on the oil layer.", "At 150 °C only a hydrophobic sphere is left, close to crude oil itself. The surface is smooth and too little water remains for the cluster response at all."],
-    na: "Not listed here", wwPN: "Lower than in the oil-aged samples", alfdNote: "Clear response; values not listed here", noneNote: "No response, too little water", smoother: "Smoother with each step", kinds: ["hydrophobic", "hydrophilic"], radius: "R", sep: ", ", hz: " Hz", nm: " nm", pore: "Pore space", wall: "Calcite wall", water: "water", crude: "crude oil", dP: "δP, polar", dH: "δH, hydrogen bonding",
+    na: "Not listed here", wwPN: "Lower than in the oil-aged samples", alfdNote: "Clear response; values not listed here", noneNote: "No response, too little water", smoother: "Smoother with each step", r0: "Roughness 9.2 nm", r5: "Roughness 0.5 nm", kinds: ["hydrophobic", "hydrophilic"], radius: "R", sep: ", ", hz: " Hz", nm: " nm", pore: "Pore space", wall: "Calcite wall", water: "water", crude: "crude oil", dP: "δP, polar", dH: "δH, hydrogen bonding",
     ctRead: "At {t} s the angle reads {a}°.", ctWW: "Measured at 1 s it would read {a1}°, and at 5 s only {a5}°: the number depends on timing, not just on the surface.", ctOW: "Above 90° the pores push the water back instead of pulling it in, so the drop does not soak in and the angle holds at {a5}°. That is the easy case; the trouble is water-wet and mixed surfaces.", ctD: "On a non-porous surface the angle stays put, which is how contact angles are meant to work.", sec: "s",
-    rsBad: "That key does not work with these primes, because e shares a factor with φ = {phi}. Pick another e.", rsRead: "n = p × q = {n}, φ = {phi}, and the private key d = {d}, from the extended Euclidean algorithm. The letter {L} = {m} encrypts to c = {c}.", rsNaf: "In binary, e = {e} is {bin}, which needs {b} multiplies; recoded in NAF as ({naf}) it needs only {z}, but each −1 digit multiplies by m⁻¹ mod n, which costs one extra modular inverse up front.", rsDec: "Decrypting with d takes {s} squares and {u} multiplies and gives back {m}, the letter {L}.",
+    rsBad: "That key does not work with these primes, because e shares a factor with φ = {phi}. Pick another e.", rsRead: "n = p × q = {n}, φ = {phi}, and the private key d = {d}, from the extended Euclidean algorithm. The letter {L} = {m} encrypts to c = {c}.", rsNaf0: "In binary, e = {e} is {bin}, which needs {b} multiplies; its NAF form is the same here, so it saves nothing.", rsNaf: "In binary, e = {e} is {bin}, which needs {b} multiplies; recoded in NAF as ({naf}) it needs only {z}, but each −1 digit multiplies by m⁻¹ mod n, which costs one extra modular inverse up front.", rsDec: "Decrypting with d takes {s} squares and {u} multiplies and gives back {m}, the letter {L}.",
     ops: ["square", "multiply, then square"], key: "Key register: bits of e", sq: "Square unit", mul: "Multiply unit", red: "Reduce mod n", res: "Result", step: "Step {k} of {t}", start: "Start" };
 
   // ---- Oil aging, start to finish ----
@@ -3683,7 +3688,7 @@ body.touring { padding-bottom: 300px; }
       else { pT = d[0].toFixed(1); nT = d[1].toFixed(1); var fc = Math.pow(10, d[2]), xi = d[3] || Math.sqrt(2 * 5.4e-11 / fc) * 1e9; cT = "10" + "⁰¹²³⁴⁵⁶⁷⁸⁹"[d[2]] + LT6.hz + LT6.sep + "ξc ≈ " + Math.round(xi) + LT6.nm; }
       document.getElementById("ag-p").textContent = pT; document.getElementById("ag-n").textContent = nT; document.getElementById("ag-c").textContent = cT;
       document.getElementById("ag-h").textContent = s.sph.map(function (q) { return LT6.kinds[q[4]] + " " + LT6.radius + " = " + q[3]; }).join(LT6.sep);
-      document.getElementById("ag-r").textContent = i === 0 ? "Ra 9.2 nm" : i === 5 ? "Ra 0.5 nm" : LT6.smoother;
+      document.getElementById("ag-r").textContent = i === 0 ? LT6.r0 : i === 5 ? LT6.r5 : LT6.smoother;
       document.getElementById("ag-read").textContent = LT6.st[i];
     }
     agS.addEventListener("input", drawAG); labLazy(AGC, drawAG);
@@ -3740,7 +3745,7 @@ body.touring { padding-bottom: 300px; }
       var rows = document.getElementById("rs-rows"); while (rows.firstChild) rows.removeChild(rows.firstChild);
       labClear(RSS);
       if (gcd(e, phi) !== 1) { document.getElementById("rs-read").textContent = LT6.rsBad.replace("{phi}", phi); rsK.max = 0; document.getElementById("rs-k-out").textContent = ""; return; }
-      var d = inv(e, phi), P = powSteps(m, e, n), D = powSteps(P.res, d, n), bits = e.toString(2), nf = naf(e), nz = nf.filter(function (x) { return x; }).length - 1;
+      var d = inv(e, phi), P = powSteps(m, e, n), D = powSteps(P.res, d, n), bits = e.toString(2), nf = naf(e);
       rsK.max = P.rows.length; if (+rsK.value > P.rows.length) rsK.value = P.rows.length; var k = +rsK.value;
       document.getElementById("rs-k-out").textContent = k === 0 ? LT6.start : LT6.step.replace("{k}", k).replace("{t}", P.rows.length);
       P.rows.forEach(function (r, i) { var tr = document.createElement("tr"); if (i + 1 === k) tr.className = "on"; [i + 1, r[0], LT6.ops[r[0]], i < k ? r[1] : "", i < k ? r[2] : ""].forEach(function (v) { var td = document.createElement("td"); td.textContent = v; tr.appendChild(td); }); rows.appendChild(tr); });
@@ -3753,7 +3758,7 @@ body.touring { padding-bottom: 300px; }
       box(185, 190, 150, 60, LT6.res, k === P.rows.length, k > 0 ? cur[1] : 1);
       [[95, 150, 260, 190], [260, 150, 260, 190], [425, 150, 260, 190]].forEach(function (a) { RSS.appendChild(sv("line", { x1: a[0], y1: a[1], x2: a[2], y2: a[3], stroke: line, "stroke-width": 1.5 })); });
       var nafTxt = nf.slice().reverse().map(function (x) { return x === -1 ? "−1" : String(x); }).join(" ");
-      document.getElementById("rs-read").textContent = LT6.rsRead.replace("{n}", n).replace("{phi}", phi).replace("{d}", d).replace("{L}", L).replace("{m}", m).replace("{c}", P.res) + " " + LT6.rsNaf.replace("{e}", e).replace("{bin}", bits).replace("{b}", bits.split("").filter(function (c) { return c === "1"; }).length).replace("{naf}", nafTxt).replace("{z}", nf.filter(function (x) { return x; }).length) + " " + LT6.rsDec.replace("{s}", D.sq).replace("{u}", D.mu).replace("{m}", D.res).replace("{L}", String.fromCharCode(D.res));
+      document.getElementById("rs-read").textContent = LT6.rsRead.replace("{n}", n).replace("{phi}", phi).replace("{d}", d).replace("{L}", L).replace("{m}", m).replace("{c}", P.res) + " " + (nf.indexOf(-1) < 0 ? LT6.rsNaf0 : LT6.rsNaf).replace("{e}", e).replace("{bin}", bits).replace("{b}", bits.split("").filter(function (c) { return c === "1"; }).length).replace("{naf}", "\u2066" + nafTxt + "\u2069").replace("{z}", nf.filter(function (x) { return x; }).length) + " " + LT6.rsDec.replace("{s}", D.sq).replace("{u}", D.mu).replace("{m}", D.res).replace("{L}", String.fromCharCode(D.res));
     }
     labPick("rs-pq", function (v) { rsPQ = v; drawRS(); }); labPick("rs-e", function (v) { rsE = v; drawRS(); });
     rsM.addEventListener("input", drawRS); rsK.addEventListener("input", drawRS); labLazy(RSS, drawRS);
@@ -3965,7 +3970,7 @@ body.touring { padding-bottom: 300px; }
       svgTxt(ZTS, R - 4, Y(ztCurve.pts[10][1]) < T + 22 ? Y(ztCurve.pts[10][1]) + 18 : Y(ztCurve.pts[10][1]) - 8, LT8.zS, { "text-anchor": "end", fill: teal, "font-size": "11" }); svgTxt(ZTS, R - 4, Y(ztCurve.pts[10][2] / 100) + 16, LT8.zC, { "text-anchor": "end", fill: amber, "font-size": "11" });
     }
     function ztSay() {
-      var z = +ztZ.value, a = +ztA.value; document.getElementById("zt-a-out").textContent = LT8.zA.replace("{v}", a); document.getElementById("zt-z-out").textContent = z + "% · " + LT8.zZ[Math.min(4, Math.floor(z / 20.01))];
+      var z = +ztZ.value, a = +ztA.value; document.getElementById("zt-a-out").textContent = LT8.zA.replace("{v}", a); document.getElementById("zt-z-out").textContent = z + "% · " + LT8.zZ[z === 0 ? 0 : Math.min(4, Math.ceil(z / 25))];
       if (ztRun) { document.getElementById("zt-read").textContent = LT8.zRun.replace("{t}", ztT); return; }
       var s = ztT >= 200 ? ztSurv / 200 : ztCurve.pts[Math.round(z / 10)][1];
       document.getElementById("zt-read").textContent = LT8.zRead.replace(/\{s\}/g, Math.round(s * 100)).replace("{c}", Math.round(ztParams(z, a).cost)).replace("{b}", ztCurve.best);
