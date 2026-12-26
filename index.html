@@ -576,8 +576,9 @@ h1:focus { outline: none; }
 input[type=range]:focus-visible { outline: 3px solid var(--amber); outline-offset: 3px; }
 section[id] { scroll-margin-top: 74px; }
 @media (max-width: 560px) {
-  #view-research svg text, #view-lab svg text { font-size: 17px; }
-  #ag-hsp text, #rs-svg text, #zt-svg text, #wd-svg text, #wd-curve text, #rn-svg text { font-size: 17px; }
+  #view-research svg text, #view-lab svg text { font-size: 15px; paint-order: stroke; stroke: var(--bg); stroke-width: 3px; stroke-linejoin: round; }
+  #ag-hsp text, #rs-svg text, #zt-svg text, #wd-svg text, #wd-curve text, #rn-svg text { font-size: 15px; }
+  #view-research svg text[transform*="rotate"], #view-lab svg text[transform*="rotate"] { font-size: 12px; }
 }
 
 body.touring { padding-bottom: 300px; }
@@ -1047,7 +1048,7 @@ body.touring { padding-bottom: 300px; }
         <div class="method-grid">
           <div class="method-cell">
             <h3>The bench: vials and centrifuge</h3>
-            <canvas id="hf-bench" width="720" height="520" role="img" aria-label="Sixteen vials of powder in different solvents, clearing as they spin, with a light transmission curve for the chosen solvent"></canvas>
+            <canvas id="hf-bench" data-fsmax="1.2" width="720" height="520" role="img" aria-label="Sixteen vials of powder in different solvents, clearing as they spin, with a light transmission curve for the chosen solvent"></canvas>
             <div class="chips" id="hf-sol" role="group" aria-label="Solvent to inspect"></div>
           </div>
           <div class="method-cell">
@@ -2146,7 +2147,7 @@ body.touring { padding-bottom: 300px; }
   </div>
 </footer>
 
-<script src="content.js?v=20261226c"></script>
+<script src="content.js?v=20261226d"></script>
 <script src="bib.js?v=20261224a"></script>
 <script>
 (function () {
@@ -2589,7 +2590,7 @@ body.touring { padding-bottom: 300px; }
     while (plot.firstChild) plot.removeChild(plot.firstChild);
     var L = 46, R = 505, T = 16, B = 254, fmin = 0, fmax = 6;
     var css = getComputedStyle(document.documentElement), line = css.getPropertyValue("--line").trim(), muted = css.getPropertyValue("--muted").trim(), teal = css.getPropertyValue("--teal").trim(), amber = css.getPropertyValue("--amber").trim();
-    for (var d = 0; d <= 6; d++) { var x = L + (R - L) * d / 6; plot.appendChild(sv("line", { x1: x, x2: x, y1: T, y2: B, stroke: line, "stroke-width": 1 })); var t = sv("text", { x: x, y: B + 18, fill: muted, "font-size": 11, "text-anchor": "middle", "font-family": "IBM Plex Mono, monospace" }); t.textContent = d === 0 ? "1 Hz" : d === 3 ? "1 kHz" : d === 6 ? "1 MHz" : ""; plot.appendChild(t); }
+    for (var d = 0; d <= 6; d++) { var x = L + (R - L) * d / 6; plot.appendChild(sv("line", { x1: x, x2: x, y1: T, y2: B, stroke: line, "stroke-width": 1 })); var t = sv("text", { x: x, y: B + 18, fill: muted, "font-size": 11, "text-anchor": d === 0 ? "start" : d === 6 ? "end" : "middle", "font-family": "IBM Plex Mono, monospace" }); t.textContent = d === 0 ? "1 Hz" : d === 3 ? "1 kHz" : d === 6 ? "1 MHz" : ""; plot.appendChild(t); }
     var xl = sv("text", { x: (L + R) / 2, y: 294, fill: muted, "font-size": 11, "text-anchor": "middle", "font-family": "IBM Plex Mono, monospace" }); xl.textContent = "Frequency"; plot.appendChild(xl);
     var yl = sv("text", { x: 14, y: (T + B) / 2, fill: muted, "font-size": 11, "text-anchor": "middle", transform: "rotate(-90 14 " + (T + B) / 2 + ")", "font-family": "IBM Plex Mono, monospace" }); yl.textContent = "Dielectric loss"; plot.appendChild(yl);
     // two Cole-Cole style loss peaks: interfacial (MWS) peak + bulk-water tail
@@ -2767,7 +2768,7 @@ body.touring { padding-bottom: 300px; }
     adX: "Relative pressure, P/P₀", adY: "Gas held, cm³/g", adRead: "At P/P₀ = {x} it holds about {v} cm³ of gas per gram, about {L} times a full monolayer. One gram has {A} m² of surface, about {t} tennis courts.", adMod: ["Langmuir stops at one layer, typical of tiny pores in zeolites, frameworks and carbons.", "BET keeps stacking layers, typical of open surfaces like silica."] };
   // Phones: keep canvas labels readable when a chart is shrunk to fit
   (function () { var P = window.CanvasRenderingContext2D && CanvasRenderingContext2D.prototype, d = P && Object.getOwnPropertyDescriptor(P, "font"); if (!d || !d.set) return;
-    Object.defineProperty(P, "font", { configurable: true, get: d.get, set: function (v) { var c = this.canvas, k = 1; if (c && c.clientWidth && c.width && window.innerWidth < 700 && c.closest && c.closest("#view-research, #view-lab")) { var sc = c.clientWidth / c.width; if (sc < 0.62) k = Math.min(1.9, 0.62 / sc); } d.set.call(this, k === 1 ? v : String(v).replace(/(\d+(?:\.\d+)?)px/, function (m, n) { return (parseFloat(n) * k).toFixed(1) + "px"; })); } }); })();
+    Object.defineProperty(P, "font", { configurable: true, get: d.get, set: function (v) { var c = this.canvas, k = 1; if (c && c.clientWidth && c.width && window.innerWidth < 700 && c.closest && c.closest("#view-research, #view-lab")) { var sc = c.clientWidth / c.width; if (sc < 0.62) k = Math.min(parseFloat(c.getAttribute("data-fsmax")) || 1.9, 0.62 / sc); } d.set.call(this, k === 1 ? v : String(v).replace(/(\d+(?:\.\d+)?)px/, function (m, n) { return (parseFloat(n) * k).toFixed(1) + "px"; })); } }); })();
   function lab3DKeys(el, turn, redraw) { if (!el) return; el.setAttribute("tabindex", "0"); el.setAttribute("aria-label", el.getAttribute("aria-label") + (window.__LT9keys || ". Use the arrow keys to rotate.")); el.addEventListener("keydown", function (e) { var m = { ArrowLeft: [-0.12, 0], ArrowRight: [0.12, 0], ArrowUp: [0, -0.1], ArrowDown: [0, 0.1] }[e.key]; if (!m) return; e.preventDefault(); turn(m[0], m[1]); redraw(); }); }
   window.lab3DKeys = lab3DKeys;
   function labLazy(el, fn) { var done = false; function go() { if (!done) { done = true; fn(); } } if (!el || !("IntersectionObserver" in window)) { go(); return; } var io = new IntersectionObserver(function (en) { if (en[0].isIntersecting) { io.disconnect(); go(); } }, { rootMargin: "600px 0px" }); io.observe(el); }
@@ -3418,7 +3419,7 @@ body.touring { padding-bottom: 300px; }
         bx.fillStyle = "rgba(235,232,220," + (0.9 * fill) + ")"; bx.fillRect(x, y + h - sedH, w, sedH);
         if (hfStep === 0 && hfT < 1) { bx.fillStyle = "rgba(235,232,220,0.9)"; for (var k = 0; k < 6; k++) { var py = y + (hfT * 1.6 - k * 0.12) * h; if (py > y && py < y + h) { bx.beginPath(); bx.arc(x + 10 + k * 8, py, 2.5, 0, 6.283); bx.fill(); } } }
         bx.strokeRect(x, y, w, h); if (i === hfSel) { bx.strokeStyle = "#F2B84B"; bx.lineWidth = 3; bx.strokeRect(x - 5, y - 5, w + 10, h + 10); }
-        bx.fillStyle = ink; bx.font = "12px IBM Plex Mono, monospace"; bx.textAlign = "center"; bx.fillText(LT4.sol[i].slice(0, 8), x + w / 2, y + h + 16);
+        bx.fillStyle = ink; bx.font = "12px IBM Plex Mono, monospace"; bx.textAlign = "center"; bx.fillText(HFB.clientWidth < 520 && /^[A-Za-z]/.test(LT4.sol[i]) ? ["H₂O", "EtOH", "IPA", "Acet", "DMA", "DMSO", "NMP", "Tol", "Xyl", "CyHx", "THF", "Hex", "CHCl₃", "DCM", "MeOH", "MeCN"][i] : LT4.sol[i].slice(0, 8), x + w / 2, y + h + 16);
         if (hfStep >= 2) { bx.fillStyle = good ? "#3FD0C9" : "#8A9BA0"; bx.font = "bold 18px IBM Plex Mono, monospace"; bx.fillText(good ? "✓" : "✕", x + w / 2, y + 12); }
       }
       var cx0 = 70, cx1 = 690, cy0 = 380, cy1 = 500;
@@ -3959,7 +3960,7 @@ body.touring { padding-bottom: 300px; }
       svgTxt(ZTS, (L + R) / 2, 192, LT8.zX, { "text-anchor": "middle" });
       ZTS.appendChild(sv("polyline", { points: ztCurve.pts.map(function (p) { return X(p[0]) + "," + Y(p[1]); }).join(" "), fill: "none", stroke: teal, "stroke-width": 2.5 }));
       ZTS.appendChild(sv("polyline", { points: ztCurve.pts.map(function (p) { return X(p[0]) + "," + Y(p[2] / 100); }).join(" "), fill: "none", stroke: amber, "stroke-width": 2, "stroke-dasharray": "5 4" }));
-      var bx = X(ztCurve.best); ZTS.appendChild(sv("line", { x1: bx, x2: bx, y1: T, y2: B, stroke: ink, "stroke-dasharray": "2 3", "stroke-opacity": "0.6" })); svgTxt(ZTS, bx + 4, T + 10, LT8.zBest, { fill: ink, "font-size": "10" });
+      var bx = X(ztCurve.best); ZTS.appendChild(sv("line", { x1: bx, x2: bx, y1: T, y2: B, stroke: ink, "stroke-dasharray": "2 3", "stroke-opacity": "0.6" })); svgTxt(ZTS, bx + 4, B - 8, LT8.zBest, { fill: ink, "font-size": "10" });
       var z = +ztZ.value, cur = ztCurve.pts[Math.round(z / 10)]; ZTS.appendChild(sv("circle", { cx: X(z), cy: Y(cur[1]), r: 5, fill: teal, stroke: ink }));
       svgTxt(ZTS, R - 4, Y(ztCurve.pts[10][1]) < T + 22 ? Y(ztCurve.pts[10][1]) + 18 : Y(ztCurve.pts[10][1]) - 8, LT8.zS, { "text-anchor": "end", fill: teal, "font-size": "11" }); svgTxt(ZTS, R - 4, Y(ztCurve.pts[10][2] / 100) + 16, LT8.zC, { "text-anchor": "end", fill: amber, "font-size": "11" });
     }
