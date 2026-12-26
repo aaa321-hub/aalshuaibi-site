@@ -71,7 +71,7 @@ window.SITE = {
     ["NSF and NASA I-Corps customer discovery", "Six I-Corps customer discovery programs supported by NSF and NASA, including NASA I-Corps Small Spacecraft in Salt Lake City, NSF AgCorps in Anaheim, and NSF I-Corps at the 2026 ARPA-E Energy Innovation Summit.", "Entrepreneurship", "Ventures"],
     ["Liquid-gate transistors", "Silicon devices where a liquid replaces the solid gate, built and tested in the KAUST cleanroom.", "Devices · Nanofab", "Materials"],
     ["RSA cryptosystem on an FPGA", "A hardware implementation of RSA encryption from scalable modules. My undergraduate research project and first publication.", "FPGA · Security", "Security"],
-    ["Nanoparticle photoresists", "A study of how particle size changes photopatterning in hybrid inorganic-organic resists.", "Lithography", "Materials"],
+    ["Nanoparticle hybrid films", "A Cornell study of how nanoparticle size affects patterning in hybrid inorganic-organic films.", "Materials", "Materials"],
     ["Perovskite-graphene solar cell", "A design concept for an inkjet-printed hybrid solar cell with improved stability.", "Energy", "Materials"],
     ["Zero trust for 6G and IoT", "A run of IEEE papers on survivability, blockchain protocols, and secure data aggregation for connected systems.", "Security · Networks", "Security"],
     ["Graduate consulting", "Client projects with the Cornell Graduate Consulting Club, which I later led as President.", "Consulting", "Leadership"]
@@ -168,7 +168,7 @@ window.SITE = {
       "items": [
         ["Now", "Thin film process at Intel", "Experienced Module Engineer in thin film process engineering.", "#work"],
         ["Production", "Qualified a production line", "At Magic Leap I led Gage R&R qualification for more than 15 tools and built a long-term stability program with control charts that catches drift before it reaches product.", "#work"],
-        ["Fab and quality", "Cleanroom hands and SPC habits", "Lithography, etch, and deposition at KAUST and Cornell, plus SPC, Cpk, DMAIC, and a Lean Six Sigma Green Belt.", "#work"]
+        ["Fab and quality", "Cleanroom hands and SPC habits", "Cleanroom device fabrication at KAUST and Cornell, plus SPC, Cpk, DMAIC, and a Lean Six Sigma Green Belt.", "#work"]
       ],
       "order": ["Materials", "Software", "Ventures", "Leadership", "Security"]
     },

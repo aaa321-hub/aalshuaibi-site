@@ -44,13 +44,13 @@ story = [
     Paragraph('<b>Characterization:</b> optical and dimensional measurement, ellipsometry, thin-film thickness and refractive index, confocal and '
               'interferometric profilometry (Keyence), XPS, XRD, FTIR, SEM, TEM, AFM, contact angle, interfacial tension, LUMiSizer, '
               'impedance and dielectric spectroscopy', B),
-    Paragraph('<b>Process and quality:</b> cleanroom lithography, etch, and deposition (including ALD), Gage R&amp;R/MSA, SPC, Cpk, DOE, '
+    Paragraph('<b>Process and quality:</b> cleanroom device fabrication (KAUST, Cornell), Gage R&amp;R/MSA, SPC, Cpk, DOE, '
               'DMAIC, root-cause analysis, SOPs and test methods, Lean Six Sigma Green Belt', B),
     Paragraph('<b>Simulation and optical design:</b> COMSOL, Zemax OpticStudio, CODE V, VirtualLab, custom finite element scripts', B),
 
     Paragraph('EXPERIENCE', SEC),
     role('Experienced Module Engineer | Intel, Chandler, AZ | 2026 to present'),
-    bl('Thin film process engineering for semiconductor technology development.'),
+    bl('Thin film process engineering.'),
     role('Optical and Process Engineer | Meta Reality Labs, Redmond, WA | 2026'),
     bl('Owned optical and process characterization for AR waveguide builds, from surface and thin-film measurements to optical performance.'),
     bl('Ran cross-operator Gage R&amp;R studies and aligned operators on one measurement and processing convention.'),
@@ -91,7 +91,7 @@ story = [
 
 SimpleDocTemplate(OUT, pagesize=letter, leftMargin=0.6 * inch, rightMargin=0.6 * inch, topMargin=0.5 * inch, bottomMargin=0.45 * inch,
                   title='Abdullah AlShuaibi CV', author='Abdullah AlShuaibi', subject='Curriculum vitae',
-                  keywords='materials science, thin film process, optics, semiconductors, Cornell').build(story)
+                  keywords='materials science, thin film process, optics, Cornell').build(story)
 n = len(PdfReader(OUT).pages)
 print('wrote', OUT, 'pages:', n)
 if n != 1: raise SystemExit('CV must be one page')
