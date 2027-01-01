@@ -34,6 +34,7 @@ window.SITE = {
     ["Hardware → security", "From cryptography on FPGA chips to zero trust for 6G and IoT networks, I connect circuits to the systems they protect."]
   ],
   "news": [
+    ["2026", "New paper in Scientific Reports", "Co-authored work on wind turbines with doubly fed generators: a fuzzy supervisor that blends two controllers while the turbine runs.", "", "https://doi.org/10.1038/s41598-026-66396-2"],
     ["2026", "Joined Intel", "Started as an Experienced Module Engineer in thin film process in Chandler, Arizona.", "joined-intel.webp", ""],
     ["2026", "Pitching NanoCapture Technologies", "Nanoparticles for safer, more predictable carbon storage.", "pitch-co2-storage.webp", "nanocapture/"],
     ["2026", "At IEEE headquarters", "Treasurer training for IEEE section leaders, representing the Ithaca Section.", "ieee-headquarters.webp", ""],
@@ -138,8 +139,8 @@ window.SITE = {
       ["2011 to 2014", "Founder and Chair", "IEEE Student Branch, King Faisal University"]
     ],
     "courses": [
-      ["Spring 2026", "ENGR 5920: Innovation Collaborative", "Visiting Lecturer, Cornell Engineering", "30"],
-      ["Fall 2025", "ENGR 5910: Innovation Collaborative", "Visiting Lecturer, Cornell Engineering", "30"],
+      ["Spring 2026", "ENGRG 5920: Innovation Collaborative", "Visiting Lecturer, Cornell Engineering", "30"],
+      ["Fall 2025", "ENGRG 5910: Innovation Collaborative", "Visiting Lecturer, Cornell Engineering", "30"],
       ["Fall 2023", "STSCI 5954: Project Development and Professional Communication", "Teaching Assistant, Cornell Statistics and Data Science", "70"]
     ],
     "awards": [
@@ -207,7 +208,7 @@ window.SITE = {
      [["The problem", "Process changes on a production line can only be trusted if every tool measures consistently, day after day."],
       ["What I did", "I led Gage R&R qualification for more than 15 tools on the eyepiece production line, designed a long-term stability program with control charts and KPI dashboards, and investigated failure modes with the tool engineers until root causes were closed."],
       ["The result", "Drift is caught before it reaches product, and the control-chart dashboards I built made tool stability easy to track."],
-      ["My role", "Optical Process Engineer, owning tool qualification and the stability program."]],
+      ["My role", "Optical process engineering intern, leading tool qualification and the stability program."]],
      "#work", "See the full role"],
     ["venture", "NanoCapture Technologies · 2025 to now", "From invention disclosure to customer discovery",
      "Taking a lab result about carbon storage to the people who would actually use it.",

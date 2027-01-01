@@ -55,7 +55,7 @@ story = [
     bl('Led optical and process characterization for AR waveguide builds, from surface and thin-film measurements to optical performance.'),
     bl('Ran cross-operator Gage R&amp;R studies and aligned operators on one measurement and processing convention.'),
     bl('Built Python pipelines that batch-process 3D surface scans into standard metrics, replacing manual per-scan analysis.'),
-    role('Optical Process Engineer | Magic Leap, Plantation, FL | 2023'),
+    role('Optical Process Engineering Intern | Magic Leap, Plantation, FL | 2023'),
     bl('Led Gage R&amp;R qualification for more than 15 tools on the eyepiece production line.'),
     bl('Designed a long-term stability program with control charts and dashboards to catch process drift early.'),
     role('Postdoctoral Research Fellow | Cornell University, Ithaca, NY | June 2024 to May 2026'),
@@ -85,7 +85,7 @@ story = [
     Paragraph('PUBLICATIONS, TEACHING AND LEADERSHIP', SEC),
     Paragraph('8 journal articles, 5 conference papers, 4 book chapters, 1 preprint; 30+ publications and talks across materials, energy, '
               'control systems, and hardware security. Full list: aalshuaibi.com', B),
-    Paragraph('Visiting Lecturer, Cornell Engineering: ENGR 5910 (Fall 2025) and ENGR 5920 (Spring 2026), about 30 students.', B),
+    Paragraph('Visiting Lecturer, Cornell Engineering: ENGRG 5910 (Fall 2025) and ENGRG 5920 (Spring 2026), about 30 students.', B),
     Paragraph('Chair, IEEE Ithaca Section (2025 to 2027). ACS Bridge Fellow (2025). Cornell NextGen Professors Fellow (2024).', B),
 ]
 
