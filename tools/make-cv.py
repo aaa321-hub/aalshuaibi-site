@@ -58,7 +58,7 @@ story = [
     role('Optical Process Engineering Intern | Magic Leap, Plantation, FL | 2023'),
     bl('Led Gage R&amp;R qualification for more than 15 tools on the eyepiece production line.'),
     bl('Designed a long-term stability program with control charts and dashboards to catch process drift early.'),
-    role('Postdoctoral Research Fellow | Cornell University, Ithaca, NY | June 2024 to May 2026'),
+    role('Postdoctoral Associate | Cornell University, Ithaca, NY | June 2024 to May 2026'),
     bl('Characterized coatings and emulsions with DryFiber, a Cornell-licensed startup developing fluorine-free water and oil repellents.'),
     bl('Two invention disclosures at Cornell, in carbon storage and PFAS removal from water.'),
     role('Graduate Researcher | Cornell University, Ithaca, NY | 2018 to 2024'),
