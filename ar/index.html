@@ -1436,7 +1436,7 @@ html[lang="ar"] .site-head .nav.end { -webkit-mask-image: none; mask-image: none
           <button class="chip" type="button" data-f="conferences" aria-pressed="false">مؤتمرات</button>
           <button class="chip" type="button" data-f="chapters" aria-pressed="false">فصول</button>
           <button class="chip" type="button" data-f="preprints" aria-pressed="false">مسودات</button>
-          <button class="chip" type="button" data-f="dissertation" aria-pressed="false">الرسالة</button>
+          <button class="chip" type="button" data-f="dissertation" aria-pressed="false">الرسائل العلمية</button>
         </div>
       </div>
       <p class="result-note" id="pub-note" aria-live="polite"></p>
@@ -1448,7 +1448,7 @@ html[lang="ar"] .site-head .nav.end { -webkit-mask-image: none; mask-image: none
       <ul class="pubs" data-pubs="chapters"></ul></div>
       <div class="pub-group" data-group="preprints"><div class="group-title"><h3>مسودات</h3><b data-count="preprints"></b></div>
       <ul class="pubs" data-pubs="preprints"></ul></div>
-      <div class="pub-group" data-group="dissertation"><div class="group-title"><h3>الرسالة</h3></div>
+      <div class="pub-group" data-group="dissertation"><div class="group-title"><h3>الرسائل العلمية والأطروحة</h3></div>
       <ul class="pubs" data-pubs="dissertation"></ul></div>
     </div>
   </section>
@@ -4115,7 +4115,7 @@ html[lang="ar"] .site-head .nav.end { -webkit-mask-image: none; mask-image: none
                   ["الأمن والشبكات", /6g|iot|darknet|cyber|zero trust|attack|security|secure|extremist|ai |artificial|regulat|network|digital/i],
                   ["عتاد الحوسبة", /fpga|rsa\b|modular|hardware|circuit|transistor|pseudo.?random|frequency analysis/i]];
     var TYPEC = { journals: "#3FD0C9", conferences: "#F2B84B", chapters: "#B49CFF", preprints: "#8A9BA0", dissertation: "#FF8A7A" };
-    var TYPEN = { journals: "ورقة في مجلة", conferences: "ورقة مؤتمر", chapters: "فصل في كتاب", preprints: "مسودة بحثية", dissertation: "أطروحة" };
+    var TYPEN = { journals: "ورقة في مجلة", conferences: "ورقة مؤتمر", chapters: "فصل في كتاب", preprints: "مسودة بحثية", dissertation: "رسالة علمية" };
     var items = [];
     Object.keys(SITE.pubs).forEach(function (k) { (SITE.pubs[k] || []).forEach(function (p) {
       var title = String(p[1]).replace(/<[^>]+>/g, ""), t = TOPICS.length - 1;

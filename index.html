@@ -1424,7 +1424,7 @@ body.touring { padding-bottom: 300px; }
           <button class="chip" type="button" data-f="conferences" aria-pressed="false">Conferences</button>
           <button class="chip" type="button" data-f="chapters" aria-pressed="false">Chapters</button>
           <button class="chip" type="button" data-f="preprints" aria-pressed="false">Preprints</button>
-          <button class="chip" type="button" data-f="dissertation" aria-pressed="false">Dissertation</button>
+          <button class="chip" type="button" data-f="dissertation" aria-pressed="false">Theses</button>
         </div>
       </div>
       <p class="result-note" id="pub-note" aria-live="polite"></p>
@@ -1436,7 +1436,7 @@ body.touring { padding-bottom: 300px; }
       <ul class="pubs" data-pubs="chapters"></ul></div>
       <div class="pub-group" data-group="preprints"><div class="group-title"><h3>Preprints</h3><b data-count="preprints"></b></div>
       <ul class="pubs" data-pubs="preprints"></ul></div>
-      <div class="pub-group" data-group="dissertation"><div class="group-title"><h3>Dissertation</h3></div>
+      <div class="pub-group" data-group="dissertation"><div class="group-title"><h3>Theses and dissertation</h3></div>
       <ul class="pubs" data-pubs="dissertation"></ul></div>
     </div>
   </section>
@@ -4102,7 +4102,7 @@ body.touring { padding-bottom: 300px; }
                   ["Security and networks", /6g|iot|darknet|cyber|zero trust|attack|security|secure|extremist|ai |artificial|regulat|network|digital/i],
                   ["Computing hardware", /fpga|rsa\b|modular|hardware|circuit|transistor|pseudo.?random|frequency analysis/i]];
     var TYPEC = { journals: "#3FD0C9", conferences: "#F2B84B", chapters: "#B49CFF", preprints: "#8A9BA0", dissertation: "#FF8A7A" };
-    var TYPEN = { journals: "Journal article", conferences: "Conference paper", chapters: "Book chapter", preprints: "Preprint", dissertation: "Dissertation" };
+    var TYPEN = { journals: "Journal article", conferences: "Conference paper", chapters: "Book chapter", preprints: "Preprint", dissertation: "Thesis" };
     var items = [];
     Object.keys(SITE.pubs).forEach(function (k) { (SITE.pubs[k] || []).forEach(function (p) {
       var title = String(p[1]).replace(/<[^>]+>/g, ""), t = TOPICS.length - 1;

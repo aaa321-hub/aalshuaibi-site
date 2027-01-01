@@ -104,7 +104,8 @@ window.SITE = {
       ["2026", "Mechanical and Structural Evolution of Drill Bit Metal Under Compressive Load in Smart Mining Systems", "https://www.preprints.org/manuscript/202610.2981", "Preprints"]
     ],
     "dissertation": [
-      ["2024", "Probing the Microstructure and Surface Chemistry of Porous Media Using Dielectric Spectroscopy and Hansen Affinity Parameters", "https://ecommons.cornell.edu/entities/publication/e386e642-a0db-43f0-bd19-45c2fc5c8381", "Ph.D. dissertation, Cornell University"]
+      ["2024", "Probing the Microstructure and Surface Chemistry of Porous Media Using Dielectric Spectroscopy and Hansen Affinity Parameters", "https://ecommons.cornell.edu/entities/publication/e386e642-a0db-43f0-bd19-45c2fc5c8381", "Ph.D. dissertation, Cornell University"],
+      ["2020", "Responsive Nanosized Capsules for Achieving Ultralow Interfacial Tension and Wettability Alteration", "https://doi.org/10.7298/y9dw-dt97", "Co-authored chapter in A. W. Alsmaeil's M.S. thesis, Cornell University"]
     ]
   },
   "tables": {
