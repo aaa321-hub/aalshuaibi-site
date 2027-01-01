@@ -31,12 +31,12 @@ def role(t): return Paragraph(t, ROLE)
 story = [
     Paragraph('ABDULLAH ALSHUAIBI, PH.D., SMIEEE', NAME),
     Paragraph('Materials Scientist | Thin Film Process Engineer | Ph.D. Materials Science (Cornell), M.S. ECE (KAUST)', SUB),
-    Paragraph('abalshuaibi@gmail.com | (607) 279-7638 | linkedin.com/in/abdullah-alshuaibi | aalshuaibi.com', SUB),
+    Paragraph('abalshuaibi@gmail.com | linkedin.com/in/abdullah-alshuaibi | aalshuaibi.com', SUB),
 
     Paragraph('SUMMARY', SEC),
     Paragraph('Scientist and engineer working where materials, optics, and hardware meet, from thin film process engineering at Intel '
               'and AR optics at Meta Reality Labs and Magic Leap to interface science at Cornell. Develops process, characterization, and '
-              'automation tools, from cleanroom fabrication to Python data pipelines. Founder of research-based ventures in carbon storage '
+              'automation tools, from cleanroom fabrication to Python data pipelines. Led Cornell venture projects in carbon storage '
               'and PFAS removal, and Chair of the IEEE Ithaca Section.', B),
 
     Paragraph('CORE SKILLS', SEC),
@@ -52,7 +52,7 @@ story = [
     role('Experienced Module Engineer | Intel, Chandler, AZ | 2026 to present'),
     bl('Thin film process engineering.'),
     role('Optical and Process Engineer | Meta Reality Labs, Redmond, WA | 2026'),
-    bl('Owned optical and process characterization for AR waveguide builds, from surface and thin-film measurements to optical performance.'),
+    bl('Led optical and process characterization for AR waveguide builds, from surface and thin-film measurements to optical performance.'),
     bl('Ran cross-operator Gage R&amp;R studies and aligned operators on one measurement and processing convention.'),
     bl('Built Python pipelines that batch-process 3D surface scans into standard metrics, replacing manual per-scan analysis.'),
     role('Optical Process Engineer | Magic Leap, Plantation, FL | 2023'),
@@ -71,10 +71,10 @@ story = [
     Paragraph('<b>Earlier roles:</b> Saudi Aramco internships (2011 to 2013); Engineer II, SABIC, Jubail (2014); Researcher, Saudi Aramco '
               'R&amp;D Center (2017); Business Analyst, Horv\u00e1th &amp; Partners (2017 to 2018).', B),
 
-    Paragraph('VENTURES', SEC),
-    Paragraph('<b>NanoCapture Technologies</b> (technical founder): nanoparticles for safer, more predictable CO<sub>2</sub> storage; customer discovery '
-              'through six I-Corps programs (NSF and NASA). <b>AquaPurge</b> (founder and inventor): low-energy PFAS removal from water. '
-              '<b>EnergeTech</b> (team venture; technical lead, materials): porous carbons for energy storage, Cornell Green Technology '
+    Paragraph('CORNELL VENTURE PROJECTS (2024 TO 2026)', SEC),
+    Paragraph('<b>NanoCapture Technologies</b> (technical lead): nanoparticles for safer, more predictable CO<sub>2</sub> storage; customer discovery '
+              'through six I-Corps programs (NSF and NASA). <b>AquaPurge</b> (inventor and project lead): low-energy PFAS removal from water. '
+              '<b>EnergeTech</b> (team project; technical lead, materials): porous carbons for energy storage, Cornell Green Technology '
               'Innovation Fellowship.', B),
 
     Paragraph('EDUCATION', SEC),
